@@ -1,0 +1,94 @@
+// Checkbox. See Checkbox.guidance.md.
+// A native <input type="checkbox"> restyled with appearance: none, so it works without JavaScript.
+@use 'checkbox-tokens' as tokens;
+
+@layer pl.components {
+  .pl-checkbox {
+    display: grid;
+    grid-template-columns: tokens.$checkbox-size 1fr;
+    column-gap: tokens.$checkbox-gap;
+    align-items: start;
+  }
+
+  .pl-checkbox__input {
+    display: grid;
+    place-items: center;
+    width: tokens.$checkbox-size;
+    height: tokens.$checkbox-size;
+    margin: 0;
+    border: tokens.$checkbox-border-width solid tokens.$checkbox-border;
+    border-radius: tokens.$checkbox-radius;
+    background-color: tokens.$checkbox-bg;
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: tokens.$checkbox-checked;
+      background-color: tokens.$checkbox-checked;
+    }
+
+    // The tick: a mask filled with the mark colour, so it follows the tokens.
+    &::before {
+      content: '';
+      width: 75%;
+      height: 75%;
+      background-color: tokens.$checkbox-mark;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transform: scale(0);
+    }
+
+    &:checked::before {
+      transform: scale(1);
+    }
+
+    &:indeterminate {
+      border-color: tokens.$checkbox-checked;
+      background-color: tokens.$checkbox-checked;
+
+      &::before {
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
+        transform: scale(1);
+      }
+    }
+
+    &[aria-invalid='true'] {
+      border-color: tokens.$checkbox-border-error;
+    }
+
+    &:disabled {
+      border-color: tokens.$checkbox-bg-disabled;
+      background-color: tokens.$checkbox-bg-disabled;
+      cursor: not-allowed;
+
+      &::before {
+        background-color: tokens.$checkbox-fg-disabled;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  // At least as tall as the control, so a one-line label centres on it.
+  .pl-checkbox__label {
+    display: flex;
+    align-items: center;
+    min-height: tokens.$checkbox-size;
+    cursor: pointer;
+  }
+
+  .pl-checkbox__input:disabled + .pl-checkbox__label {
+    color: tokens.$checkbox-fg-disabled;
+    cursor: not-allowed;
+  }
+
+  .pl-checkbox__hint {
+    grid-column: 2;
+    color: tokens.$checkbox-hint-fg;
+    font-size: tokens.$checkbox-hint-font-size;
+  }
+}

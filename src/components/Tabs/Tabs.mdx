@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
+import raw from './Tabs.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={TabsStories} />
+
+# Tabs
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={TabsStories.Default} />
+<Controls of={TabsStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Tabs uses. Edit them in `tokens/component/tabs.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="tabs" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

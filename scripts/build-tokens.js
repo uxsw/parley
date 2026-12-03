@@ -49,6 +49,10 @@ const CONTRAST_PAIRS = [
   ['color.border.error', 'color.background.default', 3, 'error field border (1.4.11)'],
   ['color.field.text', 'color.field.background', 4.5, 'text typed into a field'],
   ['color.field.placeholder', 'color.field.background', 4.5, 'placeholder text'],
+  ['color.control.border', 'color.background.default', 3, 'checkbox, radio and switch boundary'],
+  ['color.control.checked', 'color.background.default', 3, 'checked control (1.4.11)'],
+  ['color.control.mark', 'color.control.checked', 3, 'tick, dot or switch thumb when on'],
+  ['color.control.thumb', 'color.control.border', 3, 'switch thumb when off'],
   // Button. Checked on the component tokens, so a change made in Figma is checked too.
   ['button.fg.primary', 'button.bg.primary', 4.5, 'primary button label'],
   ['button.fg.primary', 'button.bg.primary-hover', 4.5, 'primary button label on hover'],
@@ -69,6 +73,24 @@ const CONTRAST_PAIRS = [
   ['text-input.border-error', 'color.background.default', 3, 'text input error boundary'],
   ['field.error-fg', 'color.background.default', 4.5, 'field error message'],
   ['field.hint-fg', 'color.background.default', 4.5, 'field hint'],
+  // Controls
+  ...['checkbox', 'radio-group'].flatMap((c) => [
+    [`${c}.border`, 'color.background.default', 3, `${c} boundary`],
+    [`${c}.checked`, 'color.background.default', 3, `checked ${c}`],
+    [`${c}.mark`, `${c}.checked`, 3, `${c} tick or dot`],
+  ]),
+  ['switch.track-off', 'color.background.default', 3, 'switch track when off'],
+  ['switch.track-on', 'color.background.default', 3, 'switch track when on'],
+  ['switch.thumb-off', 'switch.track-off', 3, 'switch thumb when off'],
+  ['switch.thumb-on', 'switch.track-on', 3, 'switch thumb when on'],
+  ['fieldset.error-fg', 'color.background.default', 4.5, 'group error message'],
+  ['select.fg', 'select.bg', 4.5, 'select value'],
+  ['select.border', 'color.background.default', 3, 'select boundary'],
+  ['select.option-fg', 'select.option-bg-highlight', 4.5, 'highlighted option'],
+  ['tabs.tab-fg', 'color.background.default', 4.5, 'unselected tab label'],
+  ['tabs.tab-fg', 'tabs.tab-bg-hover', 4.5, 'tab label on hover'],
+  ['tabs.indicator', 'color.background.default', 3, 'selected tab indicator (1.4.11)'],
+  ['dialog.fg', 'dialog.bg', 4.5, 'dialog text'],
 ];
 
 const tierOf = (t) => t.filePath.match(/tokens\/(primitive|foundation|semantic|component)\//)[1];

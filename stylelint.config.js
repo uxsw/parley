@@ -27,8 +27,11 @@ export default {
     ],
     'max-nesting-depth': [3, { ignoreAtRules: ['layer', 'media', 'supports', 'container'] }],
     'custom-property-pattern': [
-      `^(pl-|_)${kebab}$`,
-      { message: (name) => `"${name}" must be public (--pl-…) or private (--_component-…)` },
+      `^(pl-|_|radix-)${kebab}$`,
+      {
+        message: (name) =>
+          `"${name}" must be public (--pl-…), private (--_component-…) or a Radix variable (--radix-…)`,
+      },
     ],
 
     // Colours come from tokens only.

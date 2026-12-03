@@ -1,0 +1,83 @@
+// Radio. See RadioGroup.guidance.md.
+// A native <input type="radio"> restyled with appearance: none, so it works without JavaScript.
+@use 'radio-group-tokens' as tokens;
+
+@layer pl.components {
+  .pl-radio {
+    display: grid;
+    grid-template-columns: tokens.$radio-group-size 1fr;
+    column-gap: tokens.$radio-group-gap;
+    align-items: start;
+  }
+
+  .pl-radio__input {
+    display: grid;
+    place-items: center;
+    width: tokens.$radio-group-size;
+    height: tokens.$radio-group-size;
+    margin: 0;
+    border: tokens.$radio-group-border-width solid tokens.$radio-group-border;
+    border-radius: tokens.$radio-group-radius;
+    background-color: tokens.$radio-group-bg;
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: tokens.$radio-group-checked;
+      background-color: tokens.$radio-group-checked;
+    }
+
+    // The dot.
+    &::before {
+      content: '';
+      width: 45%;
+      height: 45%;
+      border-radius: tokens.$radio-group-radius;
+      background-color: tokens.$radio-group-mark;
+      transform: scale(0);
+    }
+
+    &:checked::before {
+      transform: scale(1);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: tokens.$radio-group-border-error;
+    }
+
+    &:disabled {
+      border-color: tokens.$radio-group-bg-disabled;
+      background-color: tokens.$radio-group-bg-disabled;
+      cursor: not-allowed;
+
+      &::before {
+        background-color: tokens.$radio-group-fg-disabled;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  // At least as tall as the control, so a one-line label centres on it.
+  .pl-radio__label {
+    display: flex;
+    align-items: center;
+    min-height: tokens.$radio-group-size;
+    cursor: pointer;
+  }
+
+  .pl-radio__input:disabled + .pl-radio__label {
+    color: tokens.$radio-group-fg-disabled;
+    cursor: not-allowed;
+  }
+
+  .pl-radio__hint {
+    grid-column: 2;
+    color: tokens.$radio-group-hint-fg;
+    font-size: tokens.$radio-group-hint-font-size;
+  }
+}

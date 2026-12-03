@@ -11,6 +11,10 @@
       "$value": "#ffffff00",
       "$description": "Fully transparent. Used for fills that show the surface through."
     },
+    "scrim": {
+      "$value": "#1a1d23b3",
+      "$description": "Dark translucent wash behind modal dialogs."
+    },
     "neutral": {
       "50": {
         "$value": "#f5f7fa"

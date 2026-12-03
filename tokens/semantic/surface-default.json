@@ -54,6 +54,10 @@
       "placeholder": {
         "$value": "{color.neutral.600}",
         "$description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
+      },
+      "highlight": {
+        "$value": "{color.brand.50}",
+        "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
       }
     },
     "action": {
@@ -114,6 +118,34 @@
     "focus": {
       "$value": "{color.brand.600}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
+    },
+    "control": {
+      "background": {
+        "$value": "{color.white}",
+        "$description": "Fill of an unchecked checkbox or radio."
+      },
+      "border": {
+        "$value": "{color.neutral.600}",
+        "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
+      },
+      "checked": {
+        "$value": "{color.brand.600}",
+        "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
+      },
+      "mark": {
+        "$value": "{color.white}",
+        "$description": "The tick, radio dot, or thumb of a switch that is on."
+      },
+      "thumb": {
+        "$value": "{color.white}",
+        "$description": "Thumb of a switch that is off."
+      }
+    },
+    "overlay": {
+      "backdrop": {
+        "$value": "{color.scrim}",
+        "$description": "Wash behind modal dialogs."
+      }
     }
   }
 }

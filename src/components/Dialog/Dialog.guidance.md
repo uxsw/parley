@@ -1,0 +1,82 @@
+---
+name: Dialog
+status: alpha
+summary: A modal window for a short, focused task or decision that needs an answer before carrying on.
+css: pl-dialog
+react: Dialog
+figma: Dialog
+---
+
+## When to use
+
+- To confirm something with consequences, such as deleting.
+- For a short task that belongs to the current page, such as renaming a file.
+- To warn that something is about to happen, such as a session timing out.
+
+## When not to use
+
+- For long or complex tasks. Use a page.
+- For information people may want to keep reading alongside the page.
+- To show something people didn't ask for, such as a newsletter prompt.
+
+## Content
+
+- The title asks the question or names the task: "Delete this draft?", "Rename file".
+- Explain consequences briefly in the body.
+- Button labels say what they do ("Delete draft"), not "Yes" or "OK". Put the primary action first.
+
+## Accessibility
+
+- A native `<dialog>` opened with `showModal()`: focus moves into it, the page behind is inert,
+  Escape closes it, and focus returns to the button that opened it.
+- The title is the dialog's accessible name.
+- The close button is labelled for screen readers (`closeLabel`, default "Close").
+- Set `closeOnBackdrop={false}` when a stray click could lose what someone typed.
+- The page behind doesn't scroll while the dialog is open.
+
+## Plain HTML
+
+Use the same markup and open it with `dialog.showModal()`, or without JavaScript with
+`<button commandfor="my-dialog" command="show-modal">` in browsers that support invoker commands.
+A form with `method="dialog"` inside closes it on submit.
+
+## Examples
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Delete draft</Button>
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Delete this draft?"
+  footer={
+    <Stack direction="row" gap={3}>
+      <Button onClick={deleteDraft}>Delete draft</Button>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+    </Stack>
+  }
+>
+  <p>You can’t undo this.</p>
+</Dialog>
+```
+
+```html
+<dialog
+  class="pl-dialog"
+  id="delete-draft"
+  aria-labelledby="delete-draft-title"
+  data-surface="default"
+>
+  <div class="pl-dialog__inner">
+    <div class="pl-dialog__header">
+      <h2 class="pl-dialog__title" id="delete-draft-title">Delete this draft?</h2>
+    </div>
+    <div class="pl-dialog__body"><p>You can’t undo this.</p></div>
+    <form method="dialog" class="pl-dialog__footer pl-stack pl-stack--row pl-stack--gap-3">
+      <button class="pl-button" value="delete">Delete draft</button>
+      <button class="pl-button pl-button--secondary" value="cancel">Cancel</button>
+    </form>
+  </div>
+</dialog>
+```

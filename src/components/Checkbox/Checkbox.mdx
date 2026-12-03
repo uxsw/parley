@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from './Checkbox.stories';
+import raw from './Checkbox.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={CheckboxStories} />
+
+# Checkbox
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={CheckboxStories.Default} />
+<Controls of={CheckboxStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Checkbox uses. Edit them in `tokens/component/checkbox.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="checkbox" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

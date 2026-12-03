@@ -1,0 +1,43 @@
+// Fieldset: groups related controls under a legend. See Fieldset.guidance.md.
+@use 'fieldset-tokens' as tokens;
+
+@layer pl.components {
+  .pl-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$fieldset-gap;
+  }
+
+  .pl-fieldset__legend {
+    margin-block-end: tokens.$fieldset-gap;
+    font-size: tokens.$fieldset-legend-font-size;
+    font-weight: tokens.$fieldset-legend-font-weight;
+  }
+
+  .pl-fieldset__hint {
+    color: tokens.$fieldset-hint-fg;
+    font-size: tokens.$fieldset-hint-font-size;
+  }
+
+  .pl-fieldset__error {
+    color: tokens.$fieldset-error-fg;
+    font-weight: tokens.$fieldset-error-font-weight;
+  }
+
+  .pl-fieldset__content {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$fieldset-options-gap;
+  }
+
+  .pl-fieldset__content--row {
+    flex-flow: row wrap;
+    column-gap: tokens.$fieldset-gap;
+  }
+
+  // A bar beside the group, so the error is not shown by colour alone.
+  .pl-fieldset--error {
+    padding-inline-start: tokens.$fieldset-error-indent;
+    border-inline-start: tokens.$fieldset-error-border-width solid tokens.$fieldset-error-border;
+  }
+}

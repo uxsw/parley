@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as SelectStories from './Select.stories';
+import raw from './Select.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={SelectStories} />
+
+# Select
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={SelectStories.Default} />
+<Controls of={SelectStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Select uses. Edit them in `tokens/component/select.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="select" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

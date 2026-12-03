@@ -1,0 +1,85 @@
+// Switch. See Switch.guidance.md.
+// A native <input type="checkbox" role="switch"> restyled, so it works without JavaScript.
+@use 'switch-tokens' as tokens;
+
+@layer pl.components {
+  .pl-switch {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: tokens.$switch-gap;
+    align-items: start;
+  }
+
+  .pl-switch__input {
+    position: relative;
+    width: tokens.$switch-track-width;
+    height: tokens.$switch-track-height;
+    margin: 0;
+    border-radius: tokens.$switch-radius;
+    background-color: tokens.$switch-track-off;
+    appearance: none;
+    cursor: pointer;
+
+    // The thumb, centred vertically in the track.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
+      inset-inline-start: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
+      width: tokens.$switch-thumb-size;
+      height: tokens.$switch-thumb-size;
+      border-radius: tokens.$switch-radius;
+      background-color: tokens.$switch-thumb-off;
+    }
+
+    &:checked {
+      background-color: tokens.$switch-track-on;
+
+      &::before {
+        background-color: tokens.$switch-thumb-on;
+        translate: calc(#{tokens.$switch-track-width} - #{tokens.$switch-track-height}) 0;
+      }
+    }
+
+    &:disabled {
+      background-color: tokens.$switch-bg-disabled;
+      cursor: not-allowed;
+
+      &::before {
+        background-color: tokens.$switch-fg-disabled;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: translate 0.15s ease;
+      }
+    }
+
+    @media (forced-colors: active) {
+      outline: tokens.$switch-border-width solid CanvasText;
+
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+
+  .pl-switch__label {
+    display: flex;
+    align-items: center;
+    min-height: tokens.$switch-track-height;
+    cursor: pointer;
+  }
+
+  .pl-switch__input:disabled + .pl-switch__label {
+    color: tokens.$switch-fg-disabled;
+    cursor: not-allowed;
+  }
+
+  .pl-switch__hint {
+    grid-column: 2;
+    color: tokens.$switch-hint-fg;
+    font-size: tokens.$switch-hint-font-size;
+  }
+}

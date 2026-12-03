@@ -8,7 +8,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 ## Rules
 
 1. **Use Pilotlight components first.** In React, import from Pilotlight:
-   `import { Alert, Button, Card, Field, Link, Stack, TextInput, Textarea } from 'pilotlight'`. In plain HTML, use the
+   `import { Alert, Button, Card, Checkbox, Dialog, Field, Fieldset, Link, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'pilotlight'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Pilotlight covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -61,6 +61,7 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-field-background` | Fill of text inputs, textareas and selects. |
 | `--pl-color-field-text` | Text typed into a field. |
 | `--pl-color-field-placeholder` | Placeholder text. Meets 4.5:1, but never use it instead of a label. |
+| `--pl-color-field-highlight` | Option under the pointer or keyboard focus in a list, such as a select menu. |
 | `--pl-color-action-primary-background` |  |
 | `--pl-color-action-primary-background-hover` |  |
 | `--pl-color-action-primary-text` |  |
@@ -75,6 +76,12 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-action-disabled-text` |  |
 | `--pl-color-action-disabled-border` |  |
 | `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |
+| `--pl-color-control-background` | Fill of an unchecked checkbox or radio. |
+| `--pl-color-control-border` | Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1. |
+| `--pl-color-control-checked` | Fill of a checked checkbox or radio, and the track of a switch that is on. |
+| `--pl-color-control-mark` | The tick, radio dot, or thumb of a switch that is on. |
+| `--pl-color-control-thumb` | Thumb of a switch that is off. |
+| `--pl-color-overlay-backdrop` | Wash behind modal dialogs. |
 
 Status colours (the same on every surface): `--pl-color-feedback-info-background`, `--pl-color-feedback-info-border`, `--pl-color-feedback-info-text`, `--pl-color-feedback-info-icon`, `--pl-color-feedback-success-background`, `--pl-color-feedback-success-border`, `--pl-color-feedback-success-text`, `--pl-color-feedback-success-icon`, `--pl-color-feedback-warning-background`, `--pl-color-feedback-warning-border`, `--pl-color-feedback-warning-text`, `--pl-color-feedback-warning-icon`, `--pl-color-feedback-danger-background`, `--pl-color-feedback-danger-border`, `--pl-color-feedback-danger-text`, `--pl-color-feedback-danger-icon`.
 
@@ -113,7 +120,7 @@ interface AlertOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -196,7 +203,7 @@ interface ButtonOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -309,7 +316,7 @@ interface CardOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -366,6 +373,195 @@ Also accepts the native element's attributes (`className`, `onClick`, `aria-*` a
 </div>
 ```
 
+### Checkbox
+
+Lets people select any number of options, or confirm a single statement such as agreeing to terms.
+
+- React: `<Checkbox>` · CSS: `.pl-checkbox` · Status: alpha
+
+```ts
+interface CheckboxOwnProps {
+  /** Visible label. Clicking it toggles the checkbox. */
+  label: ReactNode;
+  /** Help text under the label. */
+  hint?: ReactNode;
+  /** Shows a dash: some, but not all, of a set of items are selected. */
+  indeterminate?: boolean;
+  /** Marks the checkbox as having an error. Put the message on the CheckboxGroup or Fieldset. */
+  invalid?: boolean;
+}
+
+interface CheckboxOption {
+  value: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  disabled?: boolean;
+}
+
+interface CheckboxGroupProps {
+  /** The question. */
+  legend: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  /** Name shared by every checkbox, for form submission. */
+  name: string;
+  options: CheckboxOption[];
+  /** Selected values (controlled). */
+  value?: string[];
+  /** Selected values to start with (uncontrolled). */
+  defaultValue?: string[];
+  onChange?: (value: string[]) => void;
+  /** Lay the options out in a row. Only for two or three short options. */
+  inline?: boolean;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- `CheckboxGroup`: when people can choose more than one answer to a question.
+- A single `Checkbox`: to confirm or opt in, such as "I agree to the terms".
+
+#### When not to use
+
+- When only one answer is allowed. Use a RadioGroup.
+- For a setting that takes effect straight away. Use a Switch.
+
+#### Content
+
+- Write labels as answers to the legend's question, and keep them short.
+- Say "Select all that apply" in the hint when people can choose several.
+- Don't pre-select options unless most people will want them.
+
+#### Accessibility
+
+- A native `<input type="checkbox">`, so it works without JavaScript, submits with the form and
+  is fully keyboard accessible. The 24px box and its label are both clickable.
+- Groups use a fieldset and legend (CheckboxGroup does this).
+- Errors go on the group; every checkbox in it is marked `aria-invalid`.
+- `indeterminate` shows a dash, for a "select all" box when only some items are selected.
+
+#### Examples
+
+```tsx
+<CheckboxGroup
+  legend="How can we contact you?"
+  hint="Select all that apply"
+  name="contact"
+  options={[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]}
+/>
+
+<Checkbox name="terms" label="I agree to the terms and conditions" />
+```
+
+```html
+<div class="pl-checkbox">
+  <input class="pl-checkbox__input" type="checkbox" id="terms" name="terms" />
+  <label class="pl-checkbox__label" for="terms">I agree to the terms and conditions</label>
+</div>
+```
+
+### Dialog
+
+A modal window for a short, focused task or decision that needs an answer before carrying on.
+
+- React: `<Dialog>` · CSS: `.pl-dialog` · Status: alpha
+
+```ts
+interface DialogProps {
+  /** Whether the dialog is open. */
+  open: boolean;
+  /** Called when the dialog closes: close button, Escape key or a click on the backdrop. */
+  onClose: () => void;
+  /** Dialog heading. Also its accessible name. */
+  title: ReactNode;
+  children?: ReactNode;
+  /** Actions at the bottom, usually a primary and a secondary Button. */
+  footer?: ReactNode;
+  /** Width. md (32rem) by default. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Label for the close button, for screen readers. */
+  closeLabel?: string;
+  /** Close when the backdrop is clicked. Turn off for dialogs where input could be lost. */
+  closeOnBackdrop?: boolean;
+}
+```
+
+#### When to use
+
+- To confirm something with consequences, such as deleting.
+- For a short task that belongs to the current page, such as renaming a file.
+- To warn that something is about to happen, such as a session timing out.
+
+#### When not to use
+
+- For long or complex tasks. Use a page.
+- For information people may want to keep reading alongside the page.
+- To show something people didn't ask for, such as a newsletter prompt.
+
+#### Content
+
+- The title asks the question or names the task: "Delete this draft?", "Rename file".
+- Explain consequences briefly in the body.
+- Button labels say what they do ("Delete draft"), not "Yes" or "OK". Put the primary action first.
+
+#### Accessibility
+
+- A native `<dialog>` opened with `showModal()`: focus moves into it, the page behind is inert,
+  Escape closes it, and focus returns to the button that opened it.
+- The title is the dialog's accessible name.
+- The close button is labelled for screen readers (`closeLabel`, default "Close").
+- Set `closeOnBackdrop={false}` when a stray click could lose what someone typed.
+- The page behind doesn't scroll while the dialog is open.
+
+#### Plain HTML
+
+Use the same markup and open it with `dialog.showModal()`, or without JavaScript with
+`<button commandfor="my-dialog" command="show-modal">` in browsers that support invoker commands.
+A form with `method="dialog"` inside closes it on submit.
+
+#### Examples
+
+```tsx
+const [open, setOpen] = useState(false);
+
+<Button onClick={() => setOpen(true)}>Delete draft</Button>
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Delete this draft?"
+  footer={
+    <Stack direction="row" gap={3}>
+      <Button onClick={deleteDraft}>Delete draft</Button>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+    </Stack>
+  }
+>
+  <p>You can’t undo this.</p>
+</Dialog>
+```
+
+```html
+<dialog
+  class="pl-dialog"
+  id="delete-draft"
+  aria-labelledby="delete-draft-title"
+  data-surface="default"
+>
+  <div class="pl-dialog__inner">
+    <div class="pl-dialog__header">
+      <h2 class="pl-dialog__title" id="delete-draft-title">Delete this draft?</h2>
+    </div>
+    <div class="pl-dialog__body"><p>You can’t undo this.</p></div>
+    <form method="dialog" class="pl-dialog__footer pl-stack pl-stack--row pl-stack--gap-3">
+      <button class="pl-button" value="delete">Delete draft</button>
+      <button class="pl-button pl-button--secondary" value="cancel">Cancel</button>
+    </form>
+  </div>
+</dialog>
+```
+
 ### Field
 
 The label, hint and error message around a form control, connected so they are announced together.
@@ -373,6 +569,12 @@ The label, hint and error message around a form control, connected so they are a
 - React: `<Field>` · CSS: `.pl-field` · Status: alpha
 
 ```ts
+interface FieldControlProps {
+  id: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: true;
+}
+
 interface FieldProps {
   /** Visible label. Always required: placeholders are not labels. */
   label: ReactNode;
@@ -387,8 +589,6 @@ interface FieldProps {
   children: (control: FieldControlProps) => ReactNode;
 }
 ```
-
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
 
 #### When to use
 
@@ -441,6 +641,70 @@ Also accepts the native element's attributes (`className`, `onClick`, `aria-*` a
 </div>
 ```
 
+### Fieldset
+
+Groups related controls under a legend, such as a set of radios or the parts of an address.
+
+- React: `<Fieldset>` · CSS: `.pl-fieldset` · Status: alpha
+
+```ts
+interface FieldsetOwnProps {
+  /** The question or group name. Required: it is announced before each control in the group. */
+  legend: ReactNode;
+  /** Help text under the legend. */
+  hint?: ReactNode;
+  /** Error message for the group as a whole. */
+  error?: ReactNode;
+  /** Lay the options out in a wrapping row. Only for two or three short options. */
+  inline?: boolean;
+  children: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- Around any set of controls that answer one question: radios, checkboxes, or several inputs
+  such as an address or a date. RadioGroup and CheckboxGroup include it.
+
+#### When not to use
+
+- Around a single control. Use Field (TextInput and Textarea include it).
+- For visual grouping only. Use Stack or a surface.
+
+#### Content
+
+- The legend is the question: "What is your address?", "How would you like to be contacted?".
+- Put the group's error on the Fieldset, not on each control: "Select how you would like to be
+  contacted".
+
+#### Accessibility
+
+- A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
+- Hint and error are linked to the group with `aria-describedby`.
+- An error adds a bar beside the group and "Error:" for screen reader users, so it is not shown
+  by colour alone.
+
+#### Examples
+
+```tsx
+<Fieldset legend="What is your address?" error={error}>
+  <TextInput label="Address line 1" autoComplete="address-line1" />
+  <TextInput label="Postcode" autoComplete="postal-code" />
+</Fieldset>
+```
+
+```html
+<fieldset class="pl-fieldset pl-fieldset--error" aria-describedby="address-error">
+  <legend class="pl-fieldset__legend">What is your address?</legend>
+  <p class="pl-fieldset__error" id="address-error">
+    <span class="pl-visually-hidden">Error: </span>Enter your address
+  </p>
+  <div class="pl-fieldset__content">…</div>
+</fieldset>
+```
+
 ### Link
 
 Takes people to another page, or another place on the same page.
@@ -457,7 +721,7 @@ interface LinkOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -509,6 +773,181 @@ when leaving the page would lose the user's work, such as a link from a form to 
 </a>
 ```
 
+### RadioGroup
+
+Lets people choose exactly one answer from a short list of options.
+
+- React: `<RadioGroup>` · CSS: `.pl-radio` · Status: alpha
+
+```ts
+interface RadioOption {
+  value: string;
+  label: ReactNode;
+  hint?: ReactNode;
+  disabled?: boolean;
+}
+
+interface RadioGroupProps {
+  /** The question. */
+  legend: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  /** Name shared by every radio, for form submission and arrow-key movement. */
+  name: string;
+  options: RadioOption[];
+  /** Selected value (controlled). */
+  value?: string;
+  /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */
+  inline?: boolean;
+}
+```
+
+#### When to use
+
+- For a question with one answer from a short list, roughly six options or fewer.
+- For yes or no questions, with `inline`.
+
+#### When not to use
+
+- When people can choose more than one. Use a CheckboxGroup.
+- For long lists. Use a Select.
+- For an on/off setting that takes effect straight away. Use a Switch.
+
+#### Content
+
+- The legend is the question. Labels are the answers, short and parallel.
+- Order options logically (alphabetically, by frequency, or in a natural sequence).
+- Usually leave nothing selected, so people make a choice rather than accept a default.
+- Add an option such as "None of these" or "I don't know" if not every answer is covered.
+
+#### Accessibility
+
+- Native `<input type="radio">` elements sharing a `name`: arrow keys move between options,
+  and they work without JavaScript.
+- Grouped in a fieldset with the question as its legend.
+- Errors go on the group; every radio in it is marked `aria-invalid`.
+
+#### Examples
+
+```tsx
+<RadioGroup
+  legend="How would you like to be contacted?"
+  name="contact"
+  options={[
+    { value: 'email', label: 'Email' },
+    { value: 'phone', label: 'Phone' },
+  ]}
+/>
+```
+
+```html
+<fieldset class="pl-fieldset">
+  <legend class="pl-fieldset__legend">How would you like to be contacted?</legend>
+  <div class="pl-fieldset__content">
+    <div class="pl-radio">
+      <input class="pl-radio__input" type="radio" id="contact-email" name="contact" value="email" />
+      <label class="pl-radio__label" for="contact-email">Email</label>
+    </div>
+  </div>
+</fieldset>
+```
+
+### Select
+
+Lets people choose one option from a list that's too long for radios.
+
+- React: `<Select>` · CSS: `.pl-select` · Status: alpha
+
+```ts
+interface SelectOption {
+  value: string;
+  label: ReactNode;
+  disabled?: boolean;
+}
+
+interface SelectProps {
+  /** Visible label. Required. */
+  label: ReactNode;
+  hint?: ReactNode;
+  error?: ReactNode;
+  options: SelectOption[];
+  /** Shown until something is chosen, e.g. "Choose a country". */
+  placeholder?: ReactNode;
+  /** Selected value (controlled). */
+  value?: string;
+  /** Selected value to start with (uncontrolled). */
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  /** Name for form submission. */
+  name?: string;
+  required?: boolean;
+  disabled?: boolean;
+  /** Height and text size. Match nearby inputs and buttons. */
+  size?: 'sm' | 'md' | 'lg';
+  id?: string;
+}
+```
+
+#### When to use
+
+- To choose one option from a list of more than about six, such as a country or a month.
+
+#### When not to use
+
+- For six options or fewer. Use a RadioGroup: every option is visible without opening anything.
+- When people can choose more than one. Use a CheckboxGroup.
+- For very long lists people would rather type, such as every country in the world. A searchable
+  combobox (not built yet) works better.
+
+#### Content
+
+- See Field for labels, hints and errors.
+- Use a placeholder that says what to do ("Choose a country"), not an option that looks like an
+  answer.
+- Order options logically: alphabetically, or most common first.
+
+#### Plain HTML
+
+React uses Radix Select for a fully styled option list. In plain HTML, use a native `<select>`
+with the same class, wrapped in `pl-select__wrap` for the chevron. It looks the same closed;
+the open list is the browser's own.
+
+#### Accessibility
+
+- React: Radix Select gives full keyboard support (arrows, typing to jump, Escape) and is
+  announced as a combobox with its label, hint and error.
+- The option list opens on the trigger's surface, so it matches inverse or brand sections.
+- Plain HTML: a native `<select>` is accessible by default.
+
+#### Examples
+
+```tsx
+<Select
+  label="Where do you live?"
+  placeholder="Choose a country"
+  name="country"
+  options={[
+    { value: 'england', label: 'England' },
+    { value: 'wales', label: 'Wales' },
+  ]}
+/>
+```
+
+```html
+<div class="pl-field">
+  <label class="pl-field__label" for="country">Where do you live?</label>
+  <div class="pl-select__wrap">
+    <select class="pl-select" id="country" name="country">
+      <option value="england">England</option>
+      <option value="wales">Wales</option>
+    </select>
+  </div>
+</div>
+```
+
 ### Stack
 
 Spaces a group of elements evenly in a column or a wrapping row, using the space scale.
@@ -526,7 +965,7 @@ interface StackProps extends HTMLAttributes<HTMLElement> {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -568,6 +1007,153 @@ Also accepts the native element's attributes (`className`, `onClick`, `aria-*` a
 <div class="pl-stack pl-stack--row pl-stack--gap-3">…</div>
 ```
 
+### Switch
+
+Turns a single setting on or off, taking effect straight away.
+
+- React: `<Switch>` · CSS: `.pl-switch` · Status: alpha
+
+```ts
+interface SwitchOwnProps {
+  /** What the switch turns on or off, e.g. "Email notifications". Not "On" or "Off". */
+  label: ReactNode;
+  /** Help text under the label. */
+  hint?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- For settings that apply immediately, with no Save button: notifications, dark mode,
+  showing or hiding something.
+
+#### When not to use
+
+- In a form that's submitted later. Use a Checkbox: people expect switches to act at once.
+- For choices that aren't on or off. Use radios.
+
+#### Content
+
+- Label the thing being switched, such as "Email notifications", not "On" or "Turn on".
+- Don't change the label when the state changes: the switch itself shows on or off.
+
+#### Accessibility
+
+- A native checkbox with `role="switch"`, announced as "switch, on" or "off". Works without
+  JavaScript and toggles with the Space key.
+- The thumb moves and the track changes colour, so state is not shown by colour alone.
+- The thumb movement is skipped for people who prefer reduced motion.
+- If switching something has a visible effect elsewhere on the page, consider announcing it.
+
+#### Examples
+
+```tsx
+<Switch label="Email notifications" checked={on} onChange={(e) => setOn(e.target.checked)} />
+```
+
+```html
+<div class="pl-switch">
+  <input class="pl-switch__input" type="checkbox" role="switch" id="notifications" />
+  <label class="pl-switch__label" for="notifications">Email notifications</label>
+</div>
+```
+
+### Tabs
+
+Lets people switch between related panels of content without leaving the page.
+
+- React: `<Tabs>` · CSS: `.pl-tabs` · Status: alpha
+
+```ts
+interface TabItem {
+  /** Unique id for the tab. */
+  value: string;
+  /** Short tab label. */
+  label: ReactNode;
+  /** The panel shown when the tab is selected. */
+  content: ReactNode;
+}
+
+interface TabsProps {
+  items: TabItem[];
+  /** Describes the set of tabs for screen readers, e.g. "Account settings". */
+  label: string;
+  /** Selected tab (controlled). */
+  value?: string;
+  /** Tab selected at first (uncontrolled). Defaults to the first. */
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
+  className?: string;
+}
+```
+
+#### When to use
+
+- To split related content into sections people only need one of at a time, such as the parts
+  of a record or settings grouped by topic.
+
+#### When not to use
+
+- When people need to compare content across tabs, or read it all. Put it on one page with
+  headings.
+- For steps in a process. Use a sequence of pages.
+- For navigation between pages. Use links.
+
+#### Content
+
+- Keep labels short (one or two words) and distinct.
+- Don't use more tabs than fit comfortably; the list scrolls sideways if it overflows, which
+  hides tabs.
+- The first tab should be the one most people need.
+
+#### Accessibility
+
+- Built on Radix Tabs: the tab list is one Tab stop; arrow keys move between tabs and
+  Home and End jump to the first and last. Tab then moves into the panel.
+- Give the set a `label` that describes it, such as "Account settings".
+- The selected tab has a thick underline and darker text, so it is not shown by colour alone.
+
+#### Plain HTML
+
+The CSS works on any markup that follows the ARIA tabs pattern (`role="tablist"`, `role="tab"`
+with `aria-selected`, `role="tabpanel"`), but switching tabs needs JavaScript. Until Pilotlight
+ships a small script for this, prefer headings and sections in plain HTML.
+
+#### Examples
+
+```tsx
+<Tabs
+  label="Application sections"
+  items={[
+    { value: 'details', label: 'Details', content: <DetailsPanel /> },
+    { value: 'address', label: 'Address', content: <AddressPanel /> },
+  ]}
+/>
+```
+
+```html
+<div class="pl-tabs">
+  <div class="pl-tabs__list" role="tablist" aria-label="Application sections">
+    <button class="pl-tabs__tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">
+      Details
+    </button>
+    <button
+      class="pl-tabs__tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="p2"
+      id="t2"
+      tabindex="-1"
+    >
+      Address
+    </button>
+  </div>
+  <div class="pl-tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">…</div>
+</div>
+```
+
 ### TextInput
 
 Lets people enter a single line of text, such as a name, email address or reference number.
@@ -587,7 +1173,7 @@ interface TextInputOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 
@@ -656,7 +1242,7 @@ interface TextareaOwnProps {
 }
 ```
 
-Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
 
 #### When to use
 

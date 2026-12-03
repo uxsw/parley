@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as FieldsetStories from './Fieldset.stories';
+import raw from './Fieldset.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={FieldsetStories} />
+
+# Fieldset
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={FieldsetStories.Default} />
+<Controls of={FieldsetStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Fieldset uses. Edit them in `tokens/component/fieldset.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="fieldset" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

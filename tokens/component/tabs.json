@@ -1,0 +1,56 @@
+{
+  "tabs": {
+    "$description": "Switch between related panels of content on the same page.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Space between the tab list and the panel."
+    },
+    "tab-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "tab-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "tab-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "Underline of the selected tab."
+    },
+    "list-border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "focus-inset": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it."
+    },
+    "list-border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "tab-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "tab-fg-selected": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "tab-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.action.primary.background}"
+    }
+  }
+}

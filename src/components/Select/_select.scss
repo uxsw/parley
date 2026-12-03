@@ -1,0 +1,140 @@
+// Select. See Select.guidance.md.
+// .pl-select styles both the Radix trigger (React) and a native <select> (plain HTML).
+@use 'select-tokens' as tokens;
+
+@layer pl.components {
+  .pl-select {
+    --_select-height: #{tokens.$select-height-md};
+    --_select-padding-inline: #{tokens.$select-padding-inline-md};
+    --_select-font-size: #{tokens.$select-font-size-md};
+    --_select-border: #{tokens.$select-border};
+    --_select-border-width: #{tokens.$select-border-width};
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: tokens.$select-gap;
+    width: 100%;
+    min-height: var(--_select-height);
+    padding-block: 0;
+    padding-inline: var(--_select-padding-inline);
+    border: var(--_select-border-width) solid var(--_select-border);
+    border-radius: tokens.$select-radius;
+    background-color: tokens.$select-bg;
+    color: tokens.$select-fg;
+    font-size: var(--_select-font-size);
+    text-align: start;
+    cursor: pointer;
+    appearance: none;
+
+    &[data-placeholder] {
+      color: tokens.$select-placeholder;
+    }
+
+    &[aria-invalid='true'] {
+      --_select-border: #{tokens.$select-border-error};
+      --_select-border-width: #{tokens.$select-border-width-error};
+    }
+
+    &:disabled,
+    &[data-disabled] {
+      background-color: tokens.$select-bg-disabled;
+      color: tokens.$select-fg-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  .pl-select--sm {
+    --_select-height: #{tokens.$select-height-sm};
+    --_select-padding-inline: #{tokens.$select-padding-inline-sm};
+    --_select-font-size: #{tokens.$select-font-size-sm};
+  }
+
+  .pl-select--lg {
+    --_select-height: #{tokens.$select-height-lg};
+    --_select-padding-inline: #{tokens.$select-padding-inline-lg};
+    --_select-font-size: #{tokens.$select-font-size-lg};
+  }
+
+  .pl-select__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    > svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+  }
+
+  // Plain HTML: wrap a native <select class="pl-select"> to get the same chevron.
+  .pl-select__wrap {
+    position: relative;
+
+    > .pl-select {
+      padding-inline-end: calc(var(--_select-padding-inline) + #{tokens.$select-icon-space});
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: tokens.$select-padding-inline-md;
+      width: 1.25em;
+      background-color: tokens.$select-fg;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+
+  // The option list (React only).
+  .pl-select__menu {
+    z-index: 100;
+    min-width: var(--radix-select-trigger-width);
+    max-height: var(--radix-select-content-available-height);
+    padding: tokens.$select-menu-padding;
+    overflow: hidden;
+    border: tokens.$select-border-width solid tokens.$select-menu-border;
+    border-radius: tokens.$select-menu-radius;
+    background-color: tokens.$select-menu-bg;
+  }
+
+  .pl-select__option {
+    display: grid;
+    grid-template-columns: 1.25em 1fr;
+    gap: tokens.$select-gap;
+    align-items: center;
+    padding-block: tokens.$select-option-padding-block;
+    padding-inline: tokens.$select-option-padding-inline;
+    border-radius: tokens.$select-radius;
+    color: tokens.$select-option-fg;
+    cursor: pointer;
+    user-select: none;
+
+    &[data-highlighted] {
+      outline: none;
+      background-color: tokens.$select-option-bg-highlight;
+    }
+
+    &[data-disabled] {
+      color: tokens.$select-fg-disabled;
+      cursor: not-allowed;
+    }
+
+    // The option text (Radix ItemText takes no class). Always column 2, with or without the tick.
+    > :last-child {
+      grid-column: 2;
+    }
+  }
+
+  .pl-select__check {
+    display: inline-flex;
+    grid-column: 1;
+    color: tokens.$select-option-check;
+
+    > svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+  }
+}

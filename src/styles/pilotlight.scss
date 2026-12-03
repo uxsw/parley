@@ -18,6 +18,13 @@
 @use '../components/Textarea/textarea';
 @use '../components/Card/card';
 @use '../components/Alert/alert';
+@use '../components/Fieldset/fieldset';
+@use '../components/Checkbox/checkbox';
+@use '../components/RadioGroup/radio-group';
+@use '../components/Switch/switch';
+@use '../components/Select/select';
+@use '../components/Tabs/tabs';
+@use '../components/Dialog/dialog';
 
 // Utilities (last, so they win)
 @use 'base/utilities';

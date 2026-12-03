@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as DialogStories from './Dialog.stories';
+import raw from './Dialog.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={DialogStories} />
+
+# Dialog
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={DialogStories.Default} />
+<Controls of={DialogStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Dialog uses. Edit them in `tokens/component/dialog.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="dialog" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

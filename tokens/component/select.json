@@ -1,0 +1,128 @@
+{
+  "select": {
+    "$description": "Choose one option from a list. The trigger matches TextInput.",
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{touch-size.md}"
+      },
+      "md": {
+        "$value": "{touch-size.default}"
+      },
+      "lg": {
+        "$value": "{touch-size.lg}"
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{space.sm}"
+      },
+      "md": {
+        "$value": "{space.3}"
+      },
+      "lg": {
+        "$value": "{space.md}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{font-size.sm}"
+      },
+      "md": {
+        "$value": "{font-size.md}"
+      },
+      "lg": {
+        "$value": "{font-size.lg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "border-width-error": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "icon-space": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "Room for the chevron at the end of a native select."
+    },
+    "menu-padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "menu-radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "option-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "option-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.field.background}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.field.text}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.field.placeholder}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.border.error}"
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.background}"
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.text}"
+    },
+    "menu-bg": {
+      "$type": "color",
+      "$value": "{color.field.background}"
+    },
+    "menu-border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "option-fg": {
+      "$type": "color",
+      "$value": "{color.field.text}"
+    },
+    "option-bg-highlight": {
+      "$type": "color",
+      "$value": "{color.field.highlight}",
+      "$description": "Option under the pointer or keyboard focus."
+    },
+    "option-check": {
+      "$type": "color",
+      "$value": "{color.text.link}",
+      "$description": "Tick beside the selected option."
+    }
+  }
+}

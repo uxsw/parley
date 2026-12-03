@@ -1,0 +1,50 @@
+// Tabs. See Tabs.guidance.md. Behaviour comes from Radix Tabs (React).
+@use 'tabs-tokens' as tokens;
+
+@layer pl.components {
+  .pl-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$tabs-gap;
+  }
+
+  // The list's bottom line is an inset shadow, not a border, so the selected tab's underline can
+  // sit on top of it without overhanging. Nothing overflows vertically, so only a horizontal
+  // scrollbar appears when the tabs don't fit.
+  .pl-tabs__list {
+    display: flex;
+    overflow: auto hidden;
+    box-shadow: inset 0 calc(-1 * #{tokens.$tabs-list-border-width}) 0 tokens.$tabs-list-border;
+  }
+
+  .pl-tabs__tab {
+    flex-shrink: 0;
+    padding-block: tokens.$tabs-tab-padding-block;
+    padding-inline: tokens.$tabs-tab-padding-inline;
+    border: 0;
+    border-block-end: tokens.$tabs-indicator-width solid transparent;
+    background: none;
+    color: tokens.$tabs-tab-fg;
+    font-weight: tokens.$tabs-tab-font-weight;
+    cursor: pointer;
+
+    &:hover {
+      background-color: tokens.$tabs-tab-bg-hover;
+    }
+
+    &:focus-visible {
+      outline-offset: calc(-1 * #{tokens.$tabs-focus-inset});
+    }
+
+    &[aria-selected='true'] {
+      border-block-end-color: tokens.$tabs-indicator;
+      color: tokens.$tabs-tab-fg-selected;
+    }
+
+    @media (forced-colors: active) {
+      &[aria-selected='true'] {
+        border-block-end-color: Highlight;
+      }
+    }
+  }
+}

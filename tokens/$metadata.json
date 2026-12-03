@@ -12,8 +12,15 @@
     "component/alert",
     "component/button",
     "component/card",
+    "component/checkbox",
+    "component/dialog",
     "component/field",
+    "component/fieldset",
     "component/link",
+    "component/radio-group",
+    "component/select",
+    "component/switch",
+    "component/tabs",
     "component/text-input",
     "component/textarea"
   ]

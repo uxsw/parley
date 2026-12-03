@@ -1,0 +1,59 @@
+{
+  "checkbox": {
+    "$description": "A checkbox with its label and optional hint.",
+    "size": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}",
+      "$description": "Box size: 24px, the minimum target size."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Space between the control and its label."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}"
+    },
+    "hint-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "hint-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.control.background}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.border.error}"
+    },
+    "checked": {
+      "$type": "color",
+      "$value": "{color.control.checked}"
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{color.control.mark}"
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.background}"
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.text}"
+    }
+  }
+}

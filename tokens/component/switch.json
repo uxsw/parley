@@ -1,0 +1,65 @@
+{
+  "switch": {
+    "$description": "An on/off switch with its label.",
+    "track-width": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "40px."
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}",
+      "$description": "24px."
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "16px. Centred in the track."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}",
+      "$description": "Outline in forced-colour (high contrast) mode."
+    },
+    "hint-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "hint-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "track-off": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    },
+    "track-on": {
+      "$type": "color",
+      "$value": "{color.control.checked}"
+    },
+    "thumb-off": {
+      "$type": "color",
+      "$value": "{color.control.thumb}"
+    },
+    "thumb-on": {
+      "$type": "color",
+      "$value": "{color.control.mark}"
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.background}"
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.text}"
+    }
+  }
+}

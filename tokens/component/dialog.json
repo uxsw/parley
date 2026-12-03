@@ -1,0 +1,67 @@
+{
+  "dialog": {
+    "$description": "A modal window for a short, focused task or decision.",
+    "width": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.sm}"
+      },
+      "md": {
+        "$value": "{size.md}"
+      },
+      "lg": {
+        "$value": "{size.lg}"
+      }
+    },
+    "viewport-margin": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Minimum space between the dialog and the edge of the screen."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.2xl}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "title-line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.default}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.text.default}",
+      "$description": "Text colour. The dialog is always a default surface, whatever opened it."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "{color.overlay.backdrop}"
+    }
+  }
+}

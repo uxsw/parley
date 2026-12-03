@@ -1,0 +1,61 @@
+// Dialog. See Dialog.guidance.md. A native <dialog> opened with showModal(), which traps
+// focus, makes the page behind inert, closes on Escape and returns focus to the opener.
+@use 'dialog-tokens' as tokens;
+
+@layer pl.components {
+  .pl-dialog {
+    --_dialog-width: #{tokens.$dialog-width-md};
+
+    width: min(var(--_dialog-width), 100% - 2 * #{tokens.$dialog-viewport-margin});
+    max-height: calc(100% - 2 * #{tokens.$dialog-viewport-margin});
+    padding: 0;
+    border: tokens.$dialog-border-width solid tokens.$dialog-border;
+    border-radius: tokens.$dialog-radius;
+    background-color: tokens.$dialog-bg;
+    color: tokens.$dialog-fg;
+
+    &::backdrop {
+      background-color: tokens.$dialog-backdrop;
+    }
+  }
+
+  .pl-dialog--sm {
+    --_dialog-width: #{tokens.$dialog-width-sm};
+  }
+
+  .pl-dialog--lg {
+    --_dialog-width: #{tokens.$dialog-width-lg};
+  }
+
+  // Padding lives on the inner wrapper, so a click on the <dialog> itself is a click on the backdrop.
+  .pl-dialog__inner {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$dialog-gap;
+    padding: tokens.$dialog-padding;
+  }
+
+  .pl-dialog__header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: tokens.$dialog-gap;
+  }
+
+  .pl-dialog__title {
+    font-size: tokens.$dialog-title-font-size;
+    font-weight: tokens.$dialog-title-font-weight;
+    line-height: tokens.$dialog-title-line-height;
+  }
+
+  .pl-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$dialog-gap;
+  }
+
+  // Stop the page behind scrolling while a modal dialog is open.
+  :root:has(.pl-dialog:modal) {
+    overflow: hidden;
+  }
+}

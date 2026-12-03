@@ -19,13 +19,13 @@ function parseGuidance(raw) {
   return { meta, body: m[2].trim() };
 }
 
-// Pull the first exported/own props interface out of the component source.
-function propsOf(source, name) {
-  const m =
-    source.match(new RegExp(`interface ${name}OwnProps[^{]*\\{[\\s\\S]*?\\n\\}`)) ??
-    source.match(new RegExp(`export interface ${name}Props[^{]*\\{[\\s\\S]*?\\n\\}`));
-  return m ? m[0].replace(/^export /, '') : '';
+// Pull every interface out of the component source (props, option shapes, group props).
+function propsOf(source) {
+  return [...source.matchAll(/^(?:export )?interface \w+[^{]*\{[\s\S]*?\n\}/gm)]
+    .map((m) => m[0].replace(/^export /, ''))
+    .join('\n\n');
 }
+const acceptsNativeAttributes = (source) => /(Omit<\s*|extends\s+)\w*HTMLAttributes/.test(source);
 
 const demote = (md) => md.replace(/^(#{2,5}) /gm, '#$1 ');
 
@@ -39,8 +39,13 @@ for (const name of dirs) {
   const guidance = parseGuidance(
     await readFile(`src/components/${name}/${name}.guidance.md`, 'utf8'),
   );
-  const props = propsOf(await readFile(`src/components/${name}/${name}.tsx`, 'utf8'), name);
-  components.push({ name, ...guidance, props });
+  const source = await readFile(`src/components/${name}/${name}.tsx`, 'utf8');
+  components.push({
+    name,
+    ...guidance,
+    props: propsOf(source),
+    native: acceptsNativeAttributes(source),
+  });
 }
 
 const list = (prefix) =>
@@ -132,9 +137,7 @@ ${c.meta.summary}
 \`\`\`ts
 ${c.props}
 \`\`\`
-
-Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
-
+${c.native ? "\nAlso accepts the native element's attributes (\\`className\\`, \\`onClick\\`, \\`aria-*\\` and so on).\n" : ''}
 ${demote(demote(c.body))}`,
   )
   .join('\n\n')}

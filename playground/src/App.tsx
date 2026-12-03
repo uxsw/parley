@@ -1,4 +1,107 @@
-import { Alert, Button, Card, Link, Stack, Textarea, TextInput } from '../../src';
+import { useState } from 'react';
+import {
+  Alert,
+  Button,
+  Card,
+  CheckboxGroup,
+  Dialog,
+  Link,
+  RadioGroup,
+  Select,
+  Stack,
+  Switch,
+  Tabs,
+  Textarea,
+  TextInput,
+} from '../../src';
+
+function Settings() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Stack as="section" gap={4}>
+      <h2>Settings</h2>
+      <Tabs
+        label="Settings"
+        items={[
+          {
+            value: 'notifications',
+            label: 'Notifications',
+            content: (
+              <Stack gap={4}>
+                <Switch label="Email notifications" defaultChecked />
+                <Switch label="Text messages" hint="Standard rates may apply" />
+                <CheckboxGroup
+                  legend="Tell me about"
+                  name="topics"
+                  options={[
+                    { value: 'deadlines', label: 'Deadlines' },
+                    { value: 'changes', label: 'Changes to my application' },
+                    { value: 'news', label: 'News and updates' },
+                  ]}
+                  defaultValue={['deadlines']}
+                />
+              </Stack>
+            ),
+          },
+          {
+            value: 'region',
+            label: 'Region',
+            content: (
+              <Stack gap={4}>
+                <Select
+                  label="Country"
+                  placeholder="Choose a country"
+                  options={[
+                    { value: 'england', label: 'England' },
+                    { value: 'scotland', label: 'Scotland' },
+                    { value: 'wales', label: 'Wales' },
+                    { value: 'northern-ireland', label: 'Northern Ireland' },
+                  ]}
+                />
+                <RadioGroup
+                  legend="Date format"
+                  name="date-format"
+                  inline
+                  options={[
+                    { value: 'dmy', label: '31/12/2026' },
+                    { value: 'long', label: '31 December 2026' },
+                  ]}
+                />
+              </Stack>
+            ),
+          },
+          {
+            value: 'account',
+            label: 'Account',
+            content: (
+              <Stack gap={4} direction="row">
+                <Button variant="secondary" onClick={() => setOpen(true)}>
+                  Delete account
+                </Button>
+              </Stack>
+            ),
+          },
+        ]}
+      />
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete your account?"
+        size="sm"
+        footer={
+          <Stack direction="row" gap={3}>
+            <Button onClick={() => setOpen(false)}>Delete account</Button>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+          </Stack>
+        }
+      >
+        <p>Your applications and saved answers will be removed. You can’t undo this.</p>
+      </Dialog>
+    </Stack>
+  );
+}
 
 export function App() {
   return (
@@ -48,6 +151,8 @@ export function App() {
           </Stack>
         </Stack>
       </form>
+
+      <Settings />
 
       <Stack data-surface="inverse" gap={6} className="playground__panel">
         <h2>Inverse surface</h2>

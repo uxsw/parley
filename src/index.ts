@@ -5,12 +5,30 @@ export { Button } from './components/Button/Button';
 export type { ButtonProps } from './components/Button/Button';
 export { Card } from './components/Card/Card';
 export type { CardProps } from './components/Card/Card';
+export { Checkbox, CheckboxGroup } from './components/Checkbox/Checkbox';
+export type {
+  CheckboxGroupProps,
+  CheckboxOption,
+  CheckboxProps,
+} from './components/Checkbox/Checkbox';
+export { Dialog } from './components/Dialog/Dialog';
+export type { DialogProps } from './components/Dialog/Dialog';
 export { Field } from './components/Field/Field';
 export type { FieldControlProps, FieldProps } from './components/Field/Field';
+export { Fieldset } from './components/Fieldset/Fieldset';
+export type { FieldsetProps } from './components/Fieldset/Fieldset';
 export { Link } from './components/Link/Link';
 export type { LinkProps } from './components/Link/Link';
+export { RadioGroup } from './components/RadioGroup/RadioGroup';
+export type { RadioGroupProps, RadioOption } from './components/RadioGroup/RadioGroup';
+export { Select } from './components/Select/Select';
+export type { SelectOption, SelectProps } from './components/Select/Select';
 export { Stack } from './components/Stack/Stack';
 export type { Space, StackProps } from './components/Stack/Stack';
+export { Switch } from './components/Switch/Switch';
+export type { SwitchProps } from './components/Switch/Switch';
+export { Tabs } from './components/Tabs/Tabs';
+export type { TabItem, TabsProps } from './components/Tabs/Tabs';
 export { Textarea } from './components/Textarea/Textarea';
 export type { TextareaProps } from './components/Textarea/Textarea';
 export { TextInput } from './components/TextInput/TextInput';
