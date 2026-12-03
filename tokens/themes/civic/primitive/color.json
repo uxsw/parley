@@ -176,6 +176,58 @@
       "950": {
         "$value": "#152019"
       }
+    },
+    "petrol": {
+      "50": {
+        "$value": "#e6f9ff"
+      },
+      "100": {
+        "$value": "#d5f0ff"
+      },
+      "200": {
+        "$value": "#b4dfff"
+      },
+      "300": {
+        "$value": "#83c7ff"
+      },
+      "400": {
+        "$value": "#4da6fb"
+      },
+      "500": {
+        "$value": "#1f86de"
+      },
+      "600": {
+        "$value": "#036ebd"
+      },
+      "700": {
+        "$value": "#055a9c"
+      },
+      "800": {
+        "$value": "#114777"
+      },
+      "900": {
+        "$value": "#19324b"
+      },
+      "950": {
+        "$value": "#161e26"
+      },
+      "$description": "Civic info colour: same blue as its brand."
+    },
+    "link": {
+      "on-light": {
+        "$value": "{color.brand.700}"
+      },
+      "on-dark": {
+        "$value": "{color.brand.300}"
+      }
+    },
+    "page": {
+      "default": {
+        "$value": "{color.white}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}"
+      }
     }
   }
 }

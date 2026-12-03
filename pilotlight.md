@@ -51,7 +51,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 
 | Token | Use |
 | ----- | --- |
-| `--pl-color-background-default` | Fill of the surface itself. |
+| `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |

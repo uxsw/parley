@@ -68,4 +68,5 @@ Work in five phases, getting one component through the whole loop before scaling
 - **User-guide site:** 11ty or Astro, decided when there's enough content. Astro can render the React components and plain HTML side by side.
 - **Plain HTML and 11ty use:** the shared CSS already supports it. Still to decide how to provide behaviour for the Radix components without React (native elements such as `<dialog>` and `popover`, plus a small JS file).
 - **Code Connect:** added once the Figma library moves to a Sparck or CGI org on a plan that supports it.
+- **Subtle link variant:** in the default theme links now use stone (body text colour) to keep the brand colour rare, so `pl-link--subtle` looks the same as a normal link. Left as is for now: decide during the design pass what a good subtle link looks like, or whether to remove the variant.
 - **Domain:** pilotlight.johncowen.co.uk for now. Move to a dedicated domain (e.g. pilotlight.dev) with a redirect if Sparck adopts it.

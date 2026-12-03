@@ -5,16 +5,16 @@
       "$description": "Status colours for alerts and messages. The same on every surface; components using them supply their own background.",
       "info": {
         "background": {
-          "$value": "{color.brand.50}"
+          "$value": "{color.petrol.50}"
         },
         "border": {
-          "$value": "{color.brand.600}"
+          "$value": "{color.petrol.600}"
         },
         "text": {
-          "$value": "{color.brand.900}"
+          "$value": "{color.petrol.900}"
         },
         "icon": {
-          "$value": "{color.brand.700}"
+          "$value": "{color.petrol.700}"
         }
       },
       "success": {

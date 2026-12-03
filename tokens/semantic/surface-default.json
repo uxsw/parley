@@ -1,14 +1,14 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Surface: default. The page. White background.",
+    "$description": "Surface: default. The page.",
     "background": {
       "default": {
-        "$value": "{color.white}",
-        "$description": "Fill of the surface itself."
+        "$value": "{color.page.default}",
+        "$description": "Fill of the surface itself. Off-white paper in the default theme."
       },
       "subtle": {
-        "$value": "{color.neutral.50}",
+        "$value": "{color.page.subtle}",
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       }
     },
@@ -21,7 +21,7 @@
         "$description": "Secondary text, hints. Still meets 4.5:1."
       },
       "link": {
-        "$value": "{color.brand.700}"
+        "$value": "{color.link.on-light}"
       },
       "error": {
         "$value": "{color.red.700}",

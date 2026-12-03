@@ -104,6 +104,29 @@ tokens/themes/<name>/foundation/*.json   optional
   starts as a default surface; set `data-surface` on it or inside it as usual.
 - In Figma, themes are modes of the Primitives collection, so the other collections follow.
 
+### Palette and switches
+
+The default palette is built in OKLCH, so the same step in any colour has about the same
+lightness and contrast. Ramp names in the tokens are roles; the default theme fills them with:
+
+| Token ramp | Default palette | Used for |
+| --- | --- | --- |
+| `neutral` | Stone, warm greys | Text, borders, backgrounds. 50 is the page paper. |
+| `brand` | Ember (600 `#c43d17`, 700 `#a3300f`) | Primary actions, focus, checked controls. Used sparingly. |
+| `petrol` | Deep blue-teal | Info messages, calm tinted areas |
+| `amber` | Ochre | Warnings, warm highlights |
+| `green` | Moss | Success |
+| `red` | Red, cooler than ember | Danger and errors only |
+| `damson` | Plum | Editorial or feature moments (no semantic role yet) |
+
+Two small primitive groups are switches, so a theme can change a choice that semantic tokens make
+on every surface without editing them (theme files may only override primitives):
+
+- `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
+  stays rare; civic points it at its blue.
+- `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
+  theme; white in civic and wireframe.
+
 | Theme | Character |
 | --- | --- |
 | `default` | Pilotlight's reference look. |

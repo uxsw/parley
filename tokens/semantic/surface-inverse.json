@@ -21,7 +21,7 @@
         "$description": "Secondary text, hints. Still meets 4.5:1."
       },
       "link": {
-        "$value": "{color.brand.300}"
+        "$value": "{color.link.on-dark}"
       },
       "error": {
         "$value": "{color.red.300}",

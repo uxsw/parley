@@ -12,188 +12,282 @@
       "$description": "Fully transparent. Used for fills that show the surface through."
     },
     "scrim": {
-      "$value": "#1a1d23b3",
+      "$value": "#1c1916b3",
       "$description": "Dark translucent wash behind modal dialogs."
     },
     "neutral": {
       "50": {
-        "$value": "#f5f7fa"
+        "$value": "#f3f0ee"
       },
       "100": {
-        "$value": "#ebedf0"
+        "$value": "#e9e5e3"
       },
       "200": {
-        "$value": "#d9dbde"
+        "$value": "#dbd6d4"
       },
       "300": {
-        "$value": "#bcc1c9"
+        "$value": "#c5c0bc"
       },
       "400": {
-        "$value": "#9da2a9"
+        "$value": "#a8a29e"
       },
       "500": {
-        "$value": "#7f838b"
+        "$value": "#8e8883"
       },
       "600": {
-        "$value": "#686c73"
+        "$value": "#76706c"
       },
       "700": {
-        "$value": "#54585f"
+        "$value": "#615b57"
       },
       "800": {
-        "$value": "#41454c"
+        "$value": "#4b4541"
       },
       "900": {
-        "$value": "#2d3137"
+        "$value": "#332e2b"
       },
       "950": {
-        "$value": "#1a1d23"
+        "$value": "#1c1916"
       },
-      "$description": "Greys for text, borders and backgrounds."
+      "$description": "Stone. Warm greys for text, borders and backgrounds. 50 is the page paper."
     },
     "brand": {
       "50": {
-        "$value": "#ebf8ff"
+        "$value": "#fef5f0"
       },
       "100": {
-        "$value": "#dceeff"
+        "$value": "#ffe7dc"
       },
       "200": {
-        "$value": "#c0dcff"
+        "$value": "#fed1bd"
       },
       "300": {
-        "$value": "#97c1ff"
+        "$value": "#ffae8b"
       },
       "400": {
-        "$value": "#639eff"
+        "$value": "#f28153"
       },
       "500": {
-        "$value": "#3b7bf9"
+        "$value": "#dd5d2a"
       },
       "600": {
-        "$value": "#2963d6"
+        "$value": "#c43d17"
       },
       "700": {
-        "$value": "#2051b0"
+        "$value": "#a3300f"
       },
       "800": {
-        "$value": "#1d4186"
+        "$value": "#821d00"
       },
       "900": {
-        "$value": "#1b2f55"
+        "$value": "#5c1002"
       },
       "950": {
-        "$value": "#151d2b"
+        "$value": "#340602"
       },
-      "$description": "Brand colour. Swap this palette to rebrand."
+      "$description": "Ember. The brand colour, used sparingly: primary actions, focus and checked controls. 600 and 700 are fixed to johncowen.co.uk. Swap this palette to rebrand."
+    },
+    "petrol": {
+      "50": {
+        "$value": "#f0f9fc"
+      },
+      "100": {
+        "$value": "#def0f7"
+      },
+      "200": {
+        "$value": "#c1e3f0"
+      },
+      "300": {
+        "$value": "#96cee3"
+      },
+      "400": {
+        "$value": "#61b1cf"
+      },
+      "500": {
+        "$value": "#3797ba"
+      },
+      "600": {
+        "$value": "#097ea2"
+      },
+      "700": {
+        "$value": "#056787"
+      },
+      "800": {
+        "$value": "#034f69"
+      },
+      "900": {
+        "$value": "#023549"
+      },
+      "950": {
+        "$value": "#001d2a"
+      },
+      "$description": "Petrol. Deep blue-teal, opposite ember. Info messages and calm tinted areas."
+    },
+    "damson": {
+      "50": {
+        "$value": "#fef3f9"
+      },
+      "100": {
+        "$value": "#fce6f1"
+      },
+      "200": {
+        "$value": "#f7cfe4"
+      },
+      "300": {
+        "$value": "#eeaed1"
+      },
+      "400": {
+        "$value": "#d985b6"
+      },
+      "500": {
+        "$value": "#c3669d"
+      },
+      "600": {
+        "$value": "#a94c85"
+      },
+      "700": {
+        "$value": "#8e3a6e"
+      },
+      "800": {
+        "$value": "#702a55"
+      },
+      "900": {
+        "$value": "#4d1b3a"
+      },
+      "950": {
+        "$value": "#2b0c20"
+      },
+      "$description": "Damson. Plum, for editorial or feature moments. Not used by any semantic role yet."
     },
     "red": {
       "50": {
-        "$value": "#ffefea"
+        "$value": "#fff4f3"
       },
       "100": {
-        "$value": "#ffe1db"
+        "$value": "#fee6e5"
       },
       "200": {
-        "$value": "#ffc7be"
+        "$value": "#ffcfcc"
       },
       "300": {
-        "$value": "#ff9e92"
+        "$value": "#ffaaa7"
       },
       "400": {
-        "$value": "#ff6459"
+        "$value": "#fd7273"
       },
       "500": {
-        "$value": "#e63935"
+        "$value": "#e94b52"
       },
       "600": {
-        "$value": "#c42223"
+        "$value": "#cd2738"
       },
       "700": {
-        "$value": "#a11c1c"
+        "$value": "#ae1229"
       },
       "800": {
-        "$value": "#7c1d1a"
+        "$value": "#8a021c"
       },
       "900": {
-        "$value": "#501f1b"
+        "$value": "#600110"
       },
       "950": {
-        "$value": "#2a1715"
+        "$value": "#370106"
       },
-      "$description": "Danger and errors."
+      "$description": "Danger and errors. Pinker and cooler than ember so the two don't read as one colour."
     },
     "amber": {
       "50": {
-        "$value": "#fff2d6"
+        "$value": "#fbf6ec"
       },
       "100": {
-        "$value": "#ffe6bf"
+        "$value": "#f6ecd7"
       },
       "200": {
-        "$value": "#ffd094"
+        "$value": "#f0d9b2"
       },
       "300": {
-        "$value": "#f9b054"
+        "$value": "#e4be7e"
       },
       "400": {
-        "$value": "#e38a00"
+        "$value": "#d1993a"
       },
       "500": {
-        "$value": "#bb6f00"
+        "$value": "#b97d02"
       },
       "600": {
-        "$value": "#9c5a00"
+        "$value": "#9c6500"
       },
       "700": {
-        "$value": "#814900"
+        "$value": "#815204"
       },
       "800": {
-        "$value": "#673800"
+        "$value": "#653d03"
       },
       "900": {
-        "$value": "#452900"
+        "$value": "#472800"
       },
       "950": {
-        "$value": "#261a0d"
+        "$value": "#291400"
       },
-      "$description": "Warnings."
+      "$description": "Ochre. Warnings and warm highlights."
     },
     "green": {
       "50": {
-        "$value": "#e3ffe7"
+        "$value": "#f4f8f0"
       },
       "100": {
-        "$value": "#d0f9d7"
+        "$value": "#e7f0e0"
       },
       "200": {
-        "$value": "#afedbb"
+        "$value": "#d2e3c5"
       },
       "300": {
-        "$value": "#7fd994"
+        "$value": "#b2cf9f"
       },
       "400": {
-        "$value": "#45bd69"
+        "$value": "#8bb273"
       },
       "500": {
-        "$value": "#009e47"
+        "$value": "#6c9a52"
       },
       "600": {
-        "$value": "#008434"
+        "$value": "#528139"
       },
       "700": {
-        "$value": "#006c29"
+        "$value": "#3f6b2b"
       },
       "800": {
-        "$value": "#005423"
+        "$value": "#2d531e"
       },
       "900": {
-        "$value": "#14391e"
+        "$value": "#1c3913"
       },
       "950": {
-        "$value": "#122115"
+        "$value": "#0c1f08"
       },
-      "$description": "Success."
+      "$description": "Moss. Success."
+    },
+    "link": {
+      "$description": "Which palette links use. A switch at primitive level so a theme can change it.",
+      "on-light": {
+        "$value": "{color.neutral.950}",
+        "$description": "Links on light surfaces. Stone, so the brand colour stays rare; links are underlined."
+      },
+      "on-dark": {
+        "$value": "{color.neutral.50}",
+        "$description": "Links on the inverse surface."
+      }
+    },
+    "page": {
+      "$description": "The page background of the default surface. A switch at primitive level so a theme can change it.",
+      "default": {
+        "$value": "{color.neutral.50}",
+        "$description": "Stone 50: an off-white paper. Fields stay white, so they sit slightly above it."
+      },
+      "subtle": {
+        "$value": "{color.neutral.100}",
+        "$description": "Areas inside the page, e.g. table stripes or code."
+      }
     }
   }
 }
