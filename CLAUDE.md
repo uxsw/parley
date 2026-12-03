@@ -69,7 +69,8 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
 3. `<Name>.tsx`: thin React wrapper that maps props to classes. Prop names match the Figma
    component properties. Export it from `src/index.ts`.
 4. `<Name>.stories.tsx`: one story per variant, size, state, plus "On every surface". Stories are
-   examples AI tools learn from: keep them clean and idiomatic.
+   examples AI tools learn from: keep them clean and idiomatic. Give interactive behaviour a
+   `play` function (open, choose, toggle, close, focus returns) so it is tested on every push.
 5. `<Name>.guidance.md`: frontmatter (`name`, `status`, `summary`, `css`, `react`, `figma`) and
    sections: When to use, When not to use, Accessibility, Examples, plus any others needed.
    `summary` is also the Figma component description.
@@ -91,8 +92,10 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run playground` — prototype playground app
 - `npm run build` — CSS, Storybook and playground
 - `npm run ai-docs` — regenerate `pilotlight.md`
+- `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
+  `play` function, and has no axe accessibility violations (`test:watch` to keep it running)
 - `npm run parity` — check every component has all its parts
 - `npm run prompts` — check AI-generated outputs in `tests/prompts/outputs/`
 - `npm run lint` / `npm run typecheck` / `npm run format`
 
-Run `npm run lint`, `npm run typecheck` and `npm run parity` before finishing any change.
+Run `npm run lint`, `npm run typecheck`, `npm run parity` and `npm test` before finishing any change.

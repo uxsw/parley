@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { useState } from 'react';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
@@ -45,6 +46,17 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => <DialogDemo trigger="Delete draft" size={args.size} title={args.title} />,
+  // Opens as a modal with focus inside, closes from the close button, and returns focus.
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Delete draft' });
+    await userEvent.click(trigger);
+    const dialog = await canvas.findByRole('dialog', { name: 'Delete this draft?' });
+    await expect(dialog.matches(':modal')).toBe(true);
+    await expect(dialog.contains(document.activeElement)).toBe(true);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
+    await expect(trigger).toHaveFocus();
+  },
 };
 
 export const WithForm: Story = {

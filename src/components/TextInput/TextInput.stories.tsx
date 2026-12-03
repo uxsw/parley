@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { TextInput } from './TextInput';
@@ -27,6 +28,12 @@ export const WithHint: Story = {
 
 export const WithError: Story = {
   name: 'With an error',
+  // The error is announced with the field and marks it invalid.
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox', { name: 'Email address' });
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(input).toHaveAccessibleDescription(/Error: Enter an email address/);
+  },
   args: {
     label: 'Email address',
     type: 'email',

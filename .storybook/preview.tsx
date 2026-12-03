@@ -19,7 +19,8 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { surface: 'default' },
+  // Tests set VITE_PL_SURFACE to run every story on each surface (see vitest.config.ts).
+  initialGlobals: { surface: import.meta.env.VITE_PL_SURFACE ?? 'default' },
   decorators: [
     (Story, { globals }) => (
       <div data-surface={globals.surface} className="sb-canvas">

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, waitFor, within } from 'storybook/test';
 import { Stack } from '../Stack/Stack';
 import { Select } from './Select';
 
@@ -36,7 +37,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Opens a labelled listbox, chooses an option and shows it in the trigger.
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Where do you live?' });
+    await userEvent.click(trigger);
+    const listbox = await within(document.body).findByRole('listbox');
+    await userEvent.click(within(listbox).getByRole('option', { name: 'Wales' }));
+    await waitFor(() => expect(trigger).toHaveTextContent('Wales'));
+  },
+};
 
 export const WithValue: Story = { name: 'With a value', args: { defaultValue: 'wales' } };
 

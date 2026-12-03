@@ -33,4 +33,8 @@ jobs:
         run: npm run prompts
       - run: npm run lint
       - run: npm run typecheck
+      - name: Install test browser
+        run: npx playwright install --with-deps chromium
+      - name: Story tests (render, interactions, accessibility on every surface)
+        run: npm test
       - run: npm run build

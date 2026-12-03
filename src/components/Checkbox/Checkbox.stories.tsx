@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { useState } from 'react';
 import { Stack } from '../Stack/Stack';
 import { Checkbox, CheckboxGroup } from './Checkbox';
@@ -12,7 +13,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // The label toggles the checkbox.
+  play: async ({ canvas, userEvent }) => {
+    const box = canvas.getByRole('checkbox', { name: 'I agree to the terms and conditions' });
+    await userEvent.click(canvas.getByText('I agree to the terms and conditions'));
+    await expect(box).toBeChecked();
+  },
+};
 
 export const WithHint: Story = {
   name: 'With a hint',

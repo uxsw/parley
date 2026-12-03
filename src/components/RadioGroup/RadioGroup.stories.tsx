@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { Stack } from '../Stack/Stack';
 import { RadioGroup } from './RadioGroup';
 
@@ -20,7 +21,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Radios are grouped under the legend, and choosing one is exclusive.
+  play: async ({ canvas, userEvent }) => {
+    const group = canvas.getByRole('group', { name: 'How would you like to be contacted?' });
+    await userEvent.click(within(group).getByLabelText('Phone'));
+    await expect(within(group).getByRole('radio', { name: 'Phone' })).toBeChecked();
+    await userEvent.click(within(group).getByLabelText('Email'));
+    await expect(within(group).getByRole('radio', { name: 'Phone' })).not.toBeChecked();
+  },
+};
 
 export const Inline: Story = {
   name: 'Inline (yes or no)',

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Stack } from '../Stack/Stack';
 import { Tabs } from './Tabs';
 
@@ -26,7 +27,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  // Arrow keys move between tabs and show the matching panel.
+  play: async ({ canvas, userEvent }) => {
+    const tabs = canvas.getAllByRole('tab');
+    await expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(tabs[0]);
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs[1]).toHaveFocus();
+    await expect(canvas.getByRole('tabpanel')).toHaveTextContent('Where you live');
+  },
+};
 
 export const ManyTabs: Story = {
   name: 'Many tabs (scrolls)',

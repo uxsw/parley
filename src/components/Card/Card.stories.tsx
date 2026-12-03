@@ -1,5 +1,6 @@
 import type React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { Card } from './Card';
@@ -49,6 +50,14 @@ export const WithFooter: Story = {
 
 export const Linked: Story = {
   name: 'Whole card as a link',
+  // A linked card is one link, named by its title.
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('link')).toHaveLength(1);
+    await expect(canvas.getByRole('link', { name: 'Renew a licence' })).toHaveAttribute(
+      'href',
+      '#renew',
+    );
+  },
   decorators: narrow,
   args: { href: '#renew' },
 };
