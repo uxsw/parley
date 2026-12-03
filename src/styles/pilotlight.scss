@@ -3,6 +3,7 @@
 
 @use 'layers';
 @use 'base/reset';
-@use 'base/tokens';
+@use 'generated/tokens';
 @use 'base/base';
+@use 'layout/stack';
 @use 'components/pipeline-check';

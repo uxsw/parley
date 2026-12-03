@@ -1,0 +1,11 @@
+/* Playground-only layout. Not part of Pilotlight. */
+.playground {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.playground__panel {
+  padding: 2rem;
+  border-radius: 0.5rem;
+}

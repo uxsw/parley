@@ -15,6 +15,10 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Build tokens (fails on contrast)
+        run: npm run tokens:report
+      - name: Generated token files are up to date
+        run: git diff --exit-code -- src/styles/generated src/generated || (echo "Run 'npm run tokens' and commit the result." && exit 1)
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build

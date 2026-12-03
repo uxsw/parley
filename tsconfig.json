@@ -12,7 +12,8 @@
     "verbatimModuleSyntax": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "resolveJsonModule": true
   },
-  "include": ["src", "playground", ".storybook"]
+  "include": ["src", "playground", ".storybook", "scripts"]
 }

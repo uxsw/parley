@@ -1,6 +1,76 @@
+// Document defaults. Spacing between elements is set by layout (Stack), not margins.
 @layer pl.base {
   body {
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
+    font-family: var(--pl-font-family-sans);
+    font-size: var(--pl-font-size-md);
+    line-height: var(--pl-line-height-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  // Any element can become a surface. Nested surfaces work because each one
+  // redefines the semantic colour tokens for everything inside it.
+  body,
+  [data-surface] {
+    background-color: var(--pl-color-background-default);
+    color: var(--pl-color-text-default);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--pl-font-weight-bold);
+    line-height: var(--pl-line-height-tight);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--pl-font-size-4xl);
+  }
+
+  h2 {
+    font-size: var(--pl-font-size-3xl);
+  }
+
+  h3 {
+    font-size: var(--pl-font-size-2xl);
+  }
+
+  h4 {
+    font-size: var(--pl-font-size-xl);
+  }
+
+  h5,
+  h6 {
+    font-size: var(--pl-font-size-lg);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--pl-color-text-link);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    text-decoration-thickness: var(--pl-border-width-thick);
+  }
+
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--pl-font-family-mono);
+  }
+
+  // One focus style everywhere. Colour comes from the surface so it always meets 3:1.
+  :focus-visible {
+    outline: var(--pl-focus-width) solid var(--pl-color-focus);
+    outline-offset: var(--pl-focus-offset);
   }
 }

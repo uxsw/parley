@@ -1,0 +1,55 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Surface: default. The page. White background.",
+    "background": {
+      "default": {
+        "$value": "{color.white}",
+        "$description": "Fill of the surface itself."
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}",
+        "$description": "A slightly different area inside the surface, e.g. table stripes or code."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.950}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.700}",
+        "$description": "Secondary text, hints. Still meets 4.5:1."
+      },
+      "link": {
+        "$value": "{color.brand.700}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.200}",
+        "$description": "Decorative dividers. No contrast requirement."
+      },
+      "strong": {
+        "$value": "{color.neutral.600}",
+        "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.brand.600}"
+        },
+        "background-hover": {
+          "$value": "{color.brand.700}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.brand.600}",
+      "$description": "Focus ring colour. Meets 3:1 against the surface."
+    }
+  }
+}

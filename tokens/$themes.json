@@ -1,0 +1,67 @@
+[
+  {
+    "id": "primitives",
+    "name": "Primitives",
+    "group": "Primitives",
+    "selectedTokenSets": {
+      "primitive/color": "enabled",
+      "primitive/dimension": "enabled",
+      "primitive/typography": "enabled"
+    }
+  },
+  {
+    "id": "feedback",
+    "name": "Feedback",
+    "group": "Feedback",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "semantic/feedback": "enabled"
+    }
+  },
+  {
+    "id": "surface-default",
+    "name": "default",
+    "group": "Surface",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "semantic/surface-default": "enabled"
+    }
+  },
+  {
+    "id": "surface-subtle",
+    "name": "subtle",
+    "group": "Surface",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "semantic/surface-subtle": "enabled"
+    }
+  },
+  {
+    "id": "surface-inverse",
+    "name": "inverse",
+    "group": "Surface",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "semantic/surface-inverse": "enabled"
+    }
+  },
+  {
+    "id": "surface-brand",
+    "name": "brand",
+    "group": "Surface",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "semantic/surface-brand": "enabled"
+    }
+  }
+]

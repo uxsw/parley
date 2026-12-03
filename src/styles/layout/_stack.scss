@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use '../generated/maps';
+
+// Stack: lays out children in a column (or a wrapping row) with even gaps.
+// Gap defaults to space-4; set it with .pl-stack--gap-{n} using the space scale.
+@layer pl.layout {
+  .pl-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pl-stack-gap, var(--pl-space-4));
+  }
+
+  .pl-stack--row {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  @each $key, $value in maps.$space {
+    .pl-stack--gap-#{$key} {
+      --pl-stack-gap: #{$value};
+    }
+  }
+}

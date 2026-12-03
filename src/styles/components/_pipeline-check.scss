@@ -2,14 +2,13 @@
 // Delete it once Button exists.
 @layer pl.components {
   .pl-pipeline-check {
-    padding: 1rem 1.5rem;
-    border-radius: 0.5rem;
-    background: var(--pl-color-pipeline-check);
-    color: #fff;
+    padding: var(--pl-space-4) var(--pl-space-6);
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-action-primary-background);
+    color: var(--pl-color-action-primary-text);
   }
 
   .pl-pipeline-check__title {
-    margin: 0;
-    font-size: 1.25rem;
+    font-size: var(--pl-font-size-xl);
   }
 }

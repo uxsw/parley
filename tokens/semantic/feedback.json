@@ -1,0 +1,64 @@
+{
+  "color": {
+    "$type": "color",
+    "feedback": {
+      "$description": "Status colours for alerts and messages. The same on every surface; components using them supply their own background.",
+      "info": {
+        "background": {
+          "$value": "{color.brand.50}"
+        },
+        "border": {
+          "$value": "{color.brand.600}"
+        },
+        "text": {
+          "$value": "{color.brand.900}"
+        },
+        "icon": {
+          "$value": "{color.brand.700}"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{color.green.50}"
+        },
+        "border": {
+          "$value": "{color.green.600}"
+        },
+        "text": {
+          "$value": "{color.green.900}"
+        },
+        "icon": {
+          "$value": "{color.green.700}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{color.amber.50}"
+        },
+        "border": {
+          "$value": "{color.amber.600}"
+        },
+        "text": {
+          "$value": "{color.amber.900}"
+        },
+        "icon": {
+          "$value": "{color.amber.700}"
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.50}"
+        },
+        "border": {
+          "$value": "{color.red.600}"
+        },
+        "text": {
+          "$value": "{color.red.900}"
+        },
+        "icon": {
+          "$value": "{color.red.700}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Surface: inverse. Dark section, e.g. a footer or hero.",
+    "background": {
+      "default": {
+        "$value": "{color.neutral.950}",
+        "$description": "Fill of the surface itself."
+      },
+      "subtle": {
+        "$value": "{color.neutral.900}",
+        "$description": "A slightly different area inside the surface, e.g. table stripes or code."
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.300}",
+        "$description": "Secondary text, hints. Still meets 4.5:1."
+      },
+      "link": {
+        "$value": "{color.brand.300}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.800}",
+        "$description": "Decorative dividers. No contrast requirement."
+      },
+      "strong": {
+        "$value": "{color.neutral.400}",
+        "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "$value": "{color.brand.300}"
+        },
+        "background-hover": {
+          "$value": "{color.brand.200}"
+        },
+        "text": {
+          "$value": "{color.neutral.950}"
+        }
+      }
+    },
+    "focus": {
+      "$value": "{color.brand.300}",
+      "$description": "Focus ring colour. Meets 3:1 against the surface."
+    }
+  }
+}

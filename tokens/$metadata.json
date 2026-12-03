@@ -1,0 +1,12 @@
+{
+  "tokenSetOrder": [
+    "primitive/color",
+    "primitive/dimension",
+    "primitive/typography",
+    "semantic/feedback",
+    "semantic/surface-default",
+    "semantic/surface-subtle",
+    "semantic/surface-inverse",
+    "semantic/surface-brand"
+  ]
+}
