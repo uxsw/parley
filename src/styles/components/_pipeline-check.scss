@@ -1,0 +1,15 @@
+// Temporary component that proves the build → Storybook → Vercel pipeline.
+// Delete it once Button exists.
+@layer pl.components {
+  .pl-pipeline-check {
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    background: var(--pl-color-pipeline-check);
+    color: #fff;
+  }
+
+  .pl-pipeline-check__title {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}

@@ -1,0 +1,4 @@
+// Cascade layer order. This must be the first thing in the compiled CSS:
+// layers listed later win, regardless of selector specificity.
+// Project CSS written outside these layers always beats Pilotlight.
+@layer pl.reset, pl.tokens, pl.base, pl.layout, pl.components, pl.utilities;
