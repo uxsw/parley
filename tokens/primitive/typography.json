@@ -2,37 +2,95 @@
   "font-family": {
     "$type": "fontFamily",
     "sans": {
-      "$value": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-      "$description": "Neutral system stack. Swap for a brand typeface when rebranding."
+      "$value": "'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "$description": "Default theme: Atkinson Hyperlegible Next (variable, 200–800, italics), then the system stack. Both the Google Fonts and Fontsource family names are listed, so either loading method works."
     },
     "mono": {
-      "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+      "$value": "'Atkinson Hyperlegible Mono', 'Atkinson Hyperlegible Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "$description": "Atkinson Hyperlegible Mono, the monospace companion to Next, then the system monospace stack."
     }
   },
   "font-size": {
     "$type": "dimension",
-    "$description": "Type scale. md is the body size.",
-    "xs": { "$value": "0.75rem" },
-    "sm": { "$value": "0.875rem" },
-    "md": { "$value": "1rem" },
-    "lg": { "$value": "1.125rem" },
-    "xl": { "$value": "1.25rem" },
-    "2xl": { "$value": "1.5rem" },
-    "3xl": { "$value": "1.875rem" },
-    "4xl": { "$value": "2.25rem" },
-    "5xl": { "$value": "3rem" }
+    "$description": "Type scale. xs–lg are fixed: body (md) and control text. xl–5xl are fluid: this is their size on large screens, and font-size-min holds their size on small screens. The build makes each one a clamp() between the two (viewport range in pilotlight.config.json).",
+    "xs": {
+      "$value": "0.75rem"
+    },
+    "sm": {
+      "$value": "0.875rem"
+    },
+    "md": {
+      "$value": "1rem",
+      "$description": "Body text."
+    },
+    "lg": {
+      "$value": "1.125rem"
+    },
+    "xl": {
+      "$value": "1.25rem",
+      "$description": "Fluid: 19px on small screens to 20px on large."
+    },
+    "2xl": {
+      "$value": "1.5625rem",
+      "$description": "Fluid: 23px on small screens to 25px on large."
+    },
+    "3xl": {
+      "$value": "1.9375rem",
+      "$description": "Fluid: 28px on small screens to 31px on large."
+    },
+    "4xl": {
+      "$value": "2.4375rem",
+      "$description": "Fluid: 33px on small screens to 39px on large."
+    },
+    "5xl": {
+      "$value": "3.0625rem",
+      "$description": "Fluid: 40px on small screens to 49px on large."
+    }
+  },
+  "font-size-min": {
+    "$type": "dimension",
+    "$description": "Smallest size of each fluid step (xl–5xl), reached at the minimum viewport width. Not for direct use: use font-size.*, which scales between this and its large size.",
+    "xl": {
+      "$value": "1.1875rem"
+    },
+    "2xl": {
+      "$value": "1.4375rem"
+    },
+    "3xl": {
+      "$value": "1.75rem"
+    },
+    "4xl": {
+      "$value": "2.0625rem"
+    },
+    "5xl": {
+      "$value": "2.5rem"
+    }
   },
   "font-weight": {
     "$type": "fontWeight",
-    "regular": { "$value": 400 },
-    "medium": { "$value": 500 },
-    "semibold": { "$value": 600 },
-    "bold": { "$value": 700 }
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "semibold": {
+      "$value": 600
+    },
+    "bold": {
+      "$value": 700
+    }
   },
   "line-height": {
     "$type": "number",
-    "tight": { "$value": 1.2 },
-    "snug": { "$value": 1.35 },
-    "normal": { "$value": 1.5 }
+    "tight": {
+      "$value": 1.2
+    },
+    "snug": {
+      "$value": 1.35
+    },
+    "normal": {
+      "$value": 1.5
+    }
   }
 }

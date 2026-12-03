@@ -10,7 +10,8 @@ export default meta;
 const groupInfo = primitiveColour.color as Record<string, { $description?: string }>;
 const primitiveColours = tokens.filter((t) => t.tier === 'primitive' && t.type === 'color');
 const groups = [...new Set(primitiveColours.map((t) => t.path.split('.')[1]))];
-const isRamp = (g: string) => byPrefix(`color.${g}.`).some((t) => /^\d+$/.test(t.path.split('.')[2]));
+const isRamp = (g: string) =>
+  byPrefix(`color.${g}.`).some((t) => /^\d+$/.test(t.path.split('.')[2]));
 const palettes = groups.filter(isRamp);
 const switches = groups.filter((g) => !isRamp(g) && byPrefix(`color.${g}.`).length > 1);
 
@@ -45,8 +46,8 @@ export const Primitives: StoryObj = {
       ))}
       <h2>Switches</h2>
       <p className="sb-intro">
-        Primitive tokens that point at a palette step. Semantic tokens use them so a theme can change
-        a choice, such as link colour or the page background, by overriding primitives only.
+        Primitive tokens that point at a palette step. Semantic tokens use them so a theme can
+        change a choice, such as link colour or the page background, by overriding primitives only.
       </p>
       {switches.map((g) => (
         <section key={g} className="pl-stack pl-stack--gap-2">

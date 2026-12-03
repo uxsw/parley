@@ -48,5 +48,24 @@
     "normal": {
       "$value": 1.4
     }
+  },
+  "font-size-min": {
+    "$type": "dimension",
+    "$description": "Civic: headings shrink on small screens, in the spirit of GOV.UK's responsive type.",
+    "xl": {
+      "$value": "1.375rem"
+    },
+    "2xl": {
+      "$value": "1.5rem"
+    },
+    "3xl": {
+      "$value": "1.6875rem"
+    },
+    "4xl": {
+      "$value": "2rem"
+    },
+    "5xl": {
+      "$value": "2.5rem"
+    }
   }
 }

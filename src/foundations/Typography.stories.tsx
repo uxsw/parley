@@ -9,7 +9,10 @@ export const Scale: StoryObj = {
     <div className="sb-page">
       <p className="sb-intro">
         Type scale. Body text is <code>md</code>. Headings use the base styles: h1 is{' '}
-        <code>4xl</code> down to h5/h6 at <code>lg</code>.
+        <code>4xl</code> down to h5/h6 at <code>lg</code>. <code>xs</code> to <code>lg</code> are
+        fixed, so controls keep their height. <code>xl</code> to <code>5xl</code> are fluid: they
+        grow from their small-screen size to their large-screen size as the viewport widens. Resize
+        the window to see them change.
       </p>
       <table className="sb-table">
         <tbody>
@@ -18,7 +21,7 @@ export const Scale: StoryObj = {
               <td>
                 <code>{t.name}</code>
                 <br />
-                <code>{String(t.value)}</code>
+                <code>{t.min ? `${t.min} → ${String(t.value)} (fluid)` : String(t.value)}</code>
               </td>
               <td style={{ fontSize: `var(${t.name})`, lineHeight: 'var(--pl-line-height-tight)' }}>
                 The quick brown fox

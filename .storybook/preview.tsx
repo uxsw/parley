@@ -1,4 +1,9 @@
 import type { Preview } from '@storybook/react-vite';
+// Default theme typefaces, self-hosted from Fontsource (variable, 200–800, with italics).
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
+import '@fontsource-variable/atkinson-hyperlegible-mono/wght-italic.css';
 import '../src/styles/pilotlight.scss';
 import './docs.css';
 import tokens from '../src/generated/tokens.json';

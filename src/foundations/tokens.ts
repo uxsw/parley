@@ -11,6 +11,9 @@ export interface Token {
   reference?: string;
   values?: Record<string, string>;
   references?: Record<string, string>;
+  /** Fluid font sizes: the small-screen size, and the clamp() the CSS uses. */
+  min?: string;
+  css?: string;
 }
 
 export const surfaces = data.surfaces;

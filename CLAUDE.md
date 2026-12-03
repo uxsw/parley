@@ -35,6 +35,9 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - Sass modules: `fd.` (foundation: every non-colour token, e.g. `fd.$space-md`), `sem.` (semantic
   colours, e.g. `sem.$color-text-default`), `scales.` (maps for loops), and each component's
   own `tokens.` module.
+- **Fluid type:** `font-size.xl`–`5xl` are `clamp()`s built from `font-size-min.<step>` (small
+  screens) and `font-size.<step>` (large). `xs`–`lg` stay fixed for body and control text. See
+  the Fluid type section of `docs/token-architecture.md`.
 - **Explicit colours only.** No `oklch(from …)`, `color-mix()` or other derived colours. If a
   state needs a colour, it gets a token.
 - The build fails on raw values in foundation, semantic or component tokens, on palette colours

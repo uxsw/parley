@@ -84,6 +84,21 @@ The build, Stylelint and `npm run parity` enforce these.
 - If a component needs a colour role that doesn't exist, add it to every
   `tokens/semantic/surface-*.json` and add a contrast pair in `scripts/build-tokens.js`.
 
+## Fluid type
+
+`font-size.xs`–`lg` are fixed: body text and the text inside controls, so control heights stay
+on the touch-size scale. `font-size.xl`–`5xl` (headings, titles, display) are fluid.
+
+- `font-size.<step>` holds the size on large screens; `font-size-min.<step>` holds the size on
+  small screens. Both are in rem and both sync to Figma as variables, so designers set either.
+- The build writes `--pl-font-size-<step>` as `clamp(min, rem + vw, max)`, growing between the
+  viewport widths in `pilotlight.config.json` (`fluidType`, 360px to 1280px by default). The rem
+  part of the middle term keeps text resizable with browser zoom (WCAG 1.4.4).
+- A step is fluid only if it has a `font-size-min`. Give a step the same min and max to fix it.
+- The default theme steps from a 1.2 ratio on small screens to 1.25 on large, off a 16px base,
+  rounded to whole pixels. Themes override either end like any other primitive.
+- Use `fd.$font-size-<step>` in components. Never use `font-size-min` directly.
+
 ## Themes
 
 A theme restyles everything by overriding **primitive and foundation tokens only**: palettes,

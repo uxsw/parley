@@ -1,1 +1,7 @@
-{ "defaultTheme": "default" }
+{
+  "defaultTheme": "default",
+  "fluidType": {
+    "minViewport": 360,
+    "maxViewport": 1280
+  }
+}

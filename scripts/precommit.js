@@ -1,6 +1,7 @@
 // Pre-commit hook (installed by simple-git-hooks on npm install).
 // 1. Refuses commits that edit generated files by hand: change the source instead.
 // 2. Rebuilds tokens and pilotlight.md and adds them to the commit.
+// 3. Formats the staged files with Prettier, so CI's format check doesn't fail on push.
 
 import { execSync } from 'node:child_process';
 
@@ -35,3 +36,31 @@ if (generatedEdits && !changed(SOURCES)) {
 
 execSync('npm run --silent tokens && npm run --silent ai-docs', { stdio: 'inherit' });
 execSync(`git add -- ${GENERATED.map((p) => `'${p}'`).join(' ')}`, { stdio: 'inherit' });
+
+// Format staged files. A file with unstaged changes too is only checked, not rewritten, so
+// work you haven't staged never slips into the commit.
+const lines = (out) => (out ? out.split('\n') : []);
+const staged = lines(sh('git diff --cached --name-only --diff-filter=ACMR'));
+const unstaged = new Set(lines(sh('git diff --name-only')));
+const quote = (files) => files.map((f) => `'${f.replace(/'/g, `'\\''`)}'`).join(' ');
+const toFormat = staged.filter((f) => !unstaged.has(f));
+const toCheck = staged.filter((f) => unstaged.has(f));
+if (toFormat.length) {
+  execSync(`npx prettier --write --ignore-unknown --log-level warn ${quote(toFormat)}`, {
+    stdio: 'inherit',
+  });
+  execSync(`git add -- ${quote(toFormat)}`, { stdio: 'inherit' });
+}
+if (toCheck.length) {
+  try {
+    execSync(`npx prettier --check --ignore-unknown --log-level warn ${quote(toCheck)}`, {
+      stdio: 'inherit',
+    });
+  } catch {
+    console.error(
+      '\nThese files are partly staged and need formatting. Run `npm run format`, stage them, ' +
+        'and commit again.\n',
+    );
+    process.exit(1);
+  }
+}

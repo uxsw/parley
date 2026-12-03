@@ -20,12 +20,17 @@
 //   src/components/<Name>/_<name>-tokens.scss  Sass aliases for each component's tokens
 //   src/generated/tokens.json              flat token list for Storybook docs and AI tools
 //
+// Fluid type: a font-size.<step> with a matching font-size-min.<step> becomes a clamp() that
+// grows from the min size to the font-size value between the viewport widths set in
+// pilotlight.config.json (fluidType). Figma gets both sizes as variables.
+//
 // The build fails if:
 //   - a semantic or foundation token holds a raw value instead of referencing a primitive
 //   - a component token holds a raw value or references a palette colour directly
 //   - surfaces don't all define the same tokens
 //   - a theme adds tokens, or overrides anything other than primitives and foundation
 //   - any colour pairing, on any surface, misses its WCAG 2.2 contrast target
+//   - a font-size-min has no matching font-size, isn't in rem, or is larger than it
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -47,6 +52,7 @@ const config = existsSync('pilotlight.config.json')
   : {};
 const DEFAULT_THEME = config.defaultTheme ?? 'default';
 const INCLUDED = config.themes ?? THEMES;
+const FLUID = { minViewport: 360, maxViewport: 1280, ...config.fluidType };
 for (const t of [DEFAULT_THEME, ...INCLUDED]) {
   if (!THEMES.includes(t)) {
     console.error(
@@ -209,6 +215,25 @@ function problemsFor(t, byPath) {
   }
   return out;
 }
+// --- Fluid type rules (every theme) ----------------------------------------------------------
+const remOf = (v) => (/^-?[\d.]+rem$/.test(String(v)) ? parseFloat(v) : NaN);
+for (const theme of THEMES) {
+  const label = theme === 'default' ? '' : ` [theme ${theme}]`;
+  const map = new Map(all[theme].default.map((t) => [pathKey(t), t]));
+  for (const t of all[theme].default.filter((x) => x.path[0] === 'font-size-min')) {
+    const max = map.get(['font-size', ...t.path.slice(1)].join('.'));
+    if (!max) {
+      problems.push(`${pathKey(t)} has no matching font-size.${t.path.slice(1).join('.')}${label}`);
+    } else if (Number.isNaN(remOf(t.$value)) || Number.isNaN(remOf(max.$value))) {
+      problems.push(`${pathKey(t)} and ${pathKey(max)} must both be in rem${label}`);
+    } else if (remOf(t.$value) > remOf(max.$value)) {
+      problems.push(
+        `${pathKey(t)} (${t.$value}) is larger than ${pathKey(max)} (${max.$value})${label}`,
+      );
+    }
+  }
+}
+
 const expected = base.filter(isSurface).map(pathKey).sort().join();
 for (const s of SURFACES) {
   if (surfaces[s].filter(isSurface).map(pathKey).sort().join() !== expected) {
@@ -258,7 +283,20 @@ if (failures.length) {
 }
 
 // --- CSS custom properties -------------------------------------------------------------------
+// Fluid steps: clamp(min, intercept + slope·vw, max). The rem part keeps text zoomable (WCAG 1.4.4).
+const minOf = (t, map) =>
+  t.path[0] === 'font-size' ? map.get(['font-size-min', ...t.path.slice(1)].join('.')) : undefined;
+const round = (n) => Number(n.toFixed(4));
+const fluid = (min, max) => {
+  const [a, b] = [remOf(min), remOf(max)];
+  if (a === b) return max;
+  const slope = (b - a) / ((FLUID.maxViewport - FLUID.minViewport) / 16);
+  const intercept = a - (slope * FLUID.minViewport) / 16;
+  return `clamp(${a}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${b}rem)`;
+};
 const cssValue = (t, map) => {
+  const min = minOf(t, map);
+  if (min) return fluid(min.$value, t.$value);
   const ref = refOf(t);
   return ref && map.has(ref) ? `var(--${map.get(ref).name})` : String(t.$value);
 };
@@ -386,6 +424,7 @@ const docs = {
     tier: tierOf(t),
     description: t.$description ?? '',
     reference: refOf(t),
+    ...(minOf(t, byPath) && { min: minOf(t, byPath).$value, css: cssValue(t, byPath) }),
     ...(isColour(t) && (isSurface(t) || tierOf(t) === 'component')
       ? { values: perSurface(t, (x) => x.$value), references: perSurface(t, (x) => refOf(x)) }
       : { value: t.$value }),
