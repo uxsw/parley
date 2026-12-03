@@ -2,3 +2,5 @@ dist
 storybook-static
 playground/dist
 package-lock.json
+# Prose docs: Prettier pads markdown tables, which makes them harder to edit
+docs
