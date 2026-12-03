@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as FieldStories from './Field.stories';
+import raw from './Field.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={FieldStories} />
+
+# Field
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={FieldStories.Default} />
+<Controls of={FieldStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Field uses. Edit them in `tokens/component/field.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="field" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

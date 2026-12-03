@@ -1,0 +1,38 @@
+// Textarea. See Textarea.guidance.md. Use inside a Field for its label, hint and error.
+@use 'textarea-tokens' as tokens;
+
+@layer pl.components {
+  .pl-textarea {
+    --_textarea-border: #{tokens.$textarea-border};
+    --_textarea-border-width: #{tokens.$textarea-border-width};
+
+    display: block;
+    width: 100%;
+    padding-block: tokens.$textarea-padding-block;
+    padding-inline: tokens.$textarea-padding-inline;
+    border: var(--_textarea-border-width) solid var(--_textarea-border);
+    border-radius: tokens.$textarea-radius;
+    background-color: tokens.$textarea-bg;
+    color: tokens.$textarea-fg;
+    font-size: tokens.$textarea-font-size;
+    line-height: tokens.$textarea-line-height;
+    resize: vertical;
+
+    &::placeholder {
+      color: tokens.$textarea-placeholder;
+      opacity: 1;
+    }
+
+    &:disabled {
+      background-color: tokens.$textarea-bg-disabled;
+      color: tokens.$textarea-fg-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  .pl-textarea--error,
+  .pl-textarea[aria-invalid='true'] {
+    --_textarea-border: #{tokens.$textarea-border-error};
+    --_textarea-border-width: #{tokens.$textarea-border-width-error};
+  }
+}

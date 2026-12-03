@@ -66,13 +66,17 @@ The build, Stylelint and `npm run parity` enforce these.
 .pl-button {
   --_button-bg: #{tokens.$button-bg-primary};   // private property, set from a token
   background-color: var(--_button-bg);          // the base rule reads private properties
+
+  &:hover { … }                                 // states nest inside the block
 }
 
-.pl-button--secondary {
+.pl-button--secondary {                         // modifiers are full class names, never &--
   --_button-bg: #{tokens.$button-bg-secondary}; // variants only change private properties
 }
 ```
 
+- Every block, element and modifier is a full class name so it can be searched for; only states,
+  pseudo-elements and media queries are nested (see `CLAUDE.md`).
 - Private properties start with `--_<component>-` and are never used outside the component.
 - Public custom properties start with `--pl-` and only come from the token build.
 - To give a component a new value, add it to `tokens/component/<name>.json` (referencing a

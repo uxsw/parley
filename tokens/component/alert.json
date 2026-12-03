@@ -1,0 +1,90 @@
+{
+  "alert": {
+    "$description": "Status messages: info, success, warning, danger.",
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "accent-width": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Thick border on the leading edge."
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "info": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.info.background}"
+      },
+      "fg": {
+        "$value": "{color.feedback.info.text}"
+      },
+      "border": {
+        "$value": "{color.feedback.info.border}"
+      },
+      "icon": {
+        "$value": "{color.feedback.info.icon}"
+      }
+    },
+    "success": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.success.background}"
+      },
+      "fg": {
+        "$value": "{color.feedback.success.text}"
+      },
+      "border": {
+        "$value": "{color.feedback.success.border}"
+      },
+      "icon": {
+        "$value": "{color.feedback.success.icon}"
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.warning.background}"
+      },
+      "fg": {
+        "$value": "{color.feedback.warning.text}"
+      },
+      "border": {
+        "$value": "{color.feedback.warning.border}"
+      },
+      "icon": {
+        "$value": "{color.feedback.warning.icon}"
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.danger.background}"
+      },
+      "fg": {
+        "$value": "{color.feedback.danger.text}"
+      },
+      "border": {
+        "$value": "{color.feedback.danger.border}"
+      },
+      "icon": {
+        "$value": "{color.feedback.danger.icon}"
+      }
+    }
+  }
+}

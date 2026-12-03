@@ -1,0 +1,20 @@
+{
+  "id": "cards-html",
+  "target": "html",
+  "prompt": "Using Pilotlight's CSS classes only (read pilotlight.md), write plain HTML for a light grey section headed 'Popular services' containing a list of three white cards. Each whole card should be a link to its service, with a title and one sentence.",
+  "expect": [
+    { "pattern": "data-surface=\"subtle\"", "description": "section uses the subtle surface" },
+    {
+      "pattern": "<ulATTRS>[\\s\\S]*<liATTRSclass=\"[^\"]*pl-card",
+      "description": "cards are list items"
+    },
+    {
+      "pattern": "class=\"[^\"]*pl-card[^\"]*\"ATTRSdata-surface=\"default\"|data-surface=\"default\"ATTRSclass=\"[^\"]*pl-card",
+      "description": "cards use the default (white) surface"
+    },
+    {
+      "pattern": "<h[2-6]ATTRSclass=\"pl-card__title\"ATTRS>\\s*<aATTRSclass=\"pl-card__link\"",
+      "description": "title is a heading containing the card link"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 // 1. Class names must be prefixed BEM: pl-block, pl-block__element, pl-block--modifier.
 // 2. Custom properties are public (--pl-*) or private to a component (--_button-*).
 // 3. No hard-coded colours, spacing, radius, border widths or type values: use tokens.
-// 4. Components never read runtime variables directly: they go through Sass token modules
+// 4. Nest states, pseudo-elements and media queries; never build class names with & (&__x, &--x),
+//    so every class name can be found by searching for it.
+// 5. Components never read runtime variables directly: they go through Sass token modules
 //    (fd., sem., or their own generated _<name>-tokens.scss). See docs/token-architecture.md.
 const kebab = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const lengthUnits = ['px', 'rem', 'em'];
@@ -16,6 +18,14 @@ export default {
       `^pl-${kebab}(?:__${kebab})?(?:--${kebab})?$`,
       { message: (name) => `"${name}" must be prefixed BEM, e.g. pl-card__title--large` },
     ],
+    'selector-disallowed-list': [
+      ['/&[_-]/'],
+      {
+        message: () =>
+          'Write BEM elements and modifiers as full class names (.pl-card__title), not &__title: it keeps them searchable',
+      },
+    ],
+    'max-nesting-depth': [3, { ignoreAtRules: ['layer', 'media', 'supports', 'container'] }],
     'custom-property-pattern': [
       `^(pl-|_)${kebab}$`,
       { message: (name) => `"${name}" must be public (--pl-…) or private (--_component-…)` },

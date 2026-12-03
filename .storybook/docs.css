@@ -133,3 +133,11 @@
 .sb-lede {
   font-size: 1.125rem;
 }
+
+.sb-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}

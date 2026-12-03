@@ -22,6 +22,10 @@
       },
       "link": {
         "$value": "{color.brand.700}"
+      },
+      "error": {
+        "$value": "{color.red.700}",
+        "$description": "Error messages. Meets 4.5:1 on the surface."
       }
     },
     "border": {
@@ -32,6 +36,24 @@
       "strong": {
         "$value": "{color.neutral.600}",
         "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
+      },
+      "error": {
+        "$value": "{color.red.600}",
+        "$description": "Border of a field with an error. Meets 3:1."
+      }
+    },
+    "field": {
+      "background": {
+        "$value": "{color.white}",
+        "$description": "Fill of text inputs, textareas and selects."
+      },
+      "text": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text typed into a field."
+      },
+      "placeholder": {
+        "$value": "{color.neutral.600}",
+        "$description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
       }
     },
     "action": {

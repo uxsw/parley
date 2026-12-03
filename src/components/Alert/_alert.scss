@@ -1,0 +1,71 @@
+// Alert. See Alert.guidance.md.
+@use 'alert-tokens' as tokens;
+
+@layer pl.components {
+  .pl-alert {
+    --_alert-bg: #{tokens.$alert-info-bg};
+    --_alert-fg: #{tokens.$alert-info-fg};
+    --_alert-border: #{tokens.$alert-info-border};
+    --_alert-icon: #{tokens.$alert-info-icon};
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: tokens.$alert-gap;
+    padding: tokens.$alert-padding;
+    border: tokens.$alert-border-width solid var(--_alert-border);
+    border-inline-start-width: tokens.$alert-accent-width;
+    border-radius: tokens.$alert-radius;
+    background-color: var(--_alert-bg);
+    color: var(--_alert-fg);
+
+    // Links inside an alert take its text colour so they always meet contrast.
+    a {
+      color: inherit;
+    }
+  }
+
+  .pl-alert--success {
+    --_alert-bg: #{tokens.$alert-success-bg};
+    --_alert-fg: #{tokens.$alert-success-fg};
+    --_alert-border: #{tokens.$alert-success-border};
+    --_alert-icon: #{tokens.$alert-success-icon};
+  }
+
+  .pl-alert--warning {
+    --_alert-bg: #{tokens.$alert-warning-bg};
+    --_alert-fg: #{tokens.$alert-warning-fg};
+    --_alert-border: #{tokens.$alert-warning-border};
+    --_alert-icon: #{tokens.$alert-warning-icon};
+  }
+
+  .pl-alert--danger {
+    --_alert-bg: #{tokens.$alert-danger-bg};
+    --_alert-fg: #{tokens.$alert-danger-fg};
+    --_alert-border: #{tokens.$alert-danger-border};
+    --_alert-icon: #{tokens.$alert-danger-icon};
+  }
+
+  // 1lh: the icon box is one line of text tall, so it centres on the first line.
+  .pl-alert__icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+    color: var(--_alert-icon);
+
+    > svg {
+      width: 1.25em;
+      height: 1.25em;
+    }
+  }
+
+  .pl-alert__content {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$alert-gap;
+  }
+
+  .pl-alert__title {
+    font-size: inherit;
+    font-weight: tokens.$alert-title-font-weight;
+  }
+}

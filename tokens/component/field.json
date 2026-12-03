@@ -1,0 +1,34 @@
+{
+  "field": {
+    "$description": "Label, hint and error message around a form control.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Space between label, hint, error and control."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "label-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    },
+    "hint-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "hint-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "error-fg": {
+      "$type": "color",
+      "$value": "{color.text.error}"
+    },
+    "error-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    }
+  }
+}

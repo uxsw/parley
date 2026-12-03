@@ -1,0 +1,30 @@
+// Link. See Link.guidance.md. Plain <a> elements already get the default link style from
+// base; this class adds variants and the external-link icon.
+@use 'link-tokens' as tokens;
+
+@layer pl.components {
+  .pl-link {
+    --_link-fg: #{tokens.$link-fg-default};
+
+    color: var(--_link-fg);
+    text-decoration-line: underline;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      text-decoration-thickness: tokens.$link-underline-hover;
+    }
+  }
+
+  .pl-link--subtle {
+    --_link-fg: #{tokens.$link-fg-subtle};
+  }
+
+  .pl-link__icon {
+    display: inline-block;
+    width: 0.875em;
+    height: 0.875em;
+    margin-inline-start: tokens.$link-icon-gap;
+    vertical-align: -0.05em;
+  }
+}

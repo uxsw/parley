@@ -72,6 +72,24 @@ for (const name of names) {
   for (const p of problems) rows.push(`    ${p}`);
 }
 
+// Tokens Studio must know about every token file, or Figma won't get its variables.
+const metadata = JSON.parse(await readFile('tokens/$metadata.json', 'utf8')).tokenSetOrder;
+const themes = JSON.parse(await readFile('tokens/$themes.json', 'utf8'));
+const componentTheme = themes.find((t) => t.id === 'components')?.selectedTokenSets ?? {};
+for (const file of (await readdir('tokens', { recursive: true })).filter(
+  (f) => f.endsWith('.json') && !f.includes('$'),
+)) {
+  const set = file.replace(/\.json$/, '');
+  if (!metadata.includes(set)) {
+    rows.push(`✖ tokens/${file} is missing from tokens/$metadata.json tokenSetOrder`);
+    errors++;
+  }
+  if (set.startsWith('component/') && componentTheme[set] !== 'enabled') {
+    rows.push(`✖ tokens/${file} is not enabled in the Components theme in tokens/$themes.json`);
+    errors++;
+  }
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${names.length} components, ${errors} problems.`);
 process.exit(errors ? 1 : 0);

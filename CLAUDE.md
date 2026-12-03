@@ -9,6 +9,11 @@ Full plan: `docs/Pilotlight — design system outline.md`. Read it before struct
   No Tailwind, no CSS Modules, no CSS-in-JS, no inline styles in components.
 - **Class names are prefixed BEM**: `pl-block`, `pl-block__element`, `pl-block--modifier`.
   Stylelint enforces this.
+- **Sass nesting:** every block, element and modifier is written as its own full class name
+  (`.pl-card__title`, `.pl-button--secondary`), never built with `&__` or `&--`, so it can be
+  found by searching. Nest only states, pseudo-elements, attribute states, child selectors and
+  media queries inside it (`&:hover`, `&::after`, `&[aria-invalid='true']`, `> svg`,
+  `@media`), at most 3 levels deep. Stylelint enforces both.
 - **Every rule sits in a cascade layer** declared in `src/styles/_layers.scss`
   (`pl.reset`, `pl.tokens`, `pl.base`, `pl.layout`, `pl.components`, `pl.utilities`).
   Component styles go in `@layer pl.components`.

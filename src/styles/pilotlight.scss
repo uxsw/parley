@@ -12,3 +12,12 @@
 
 // Components
 @use '../components/Button/button';
+@use '../components/Link/link';
+@use '../components/Field/field';
+@use '../components/TextInput/text-input';
+@use '../components/Textarea/textarea';
+@use '../components/Card/card';
+@use '../components/Alert/alert';
+
+// Utilities (last, so they win)
+@use 'base/utilities';

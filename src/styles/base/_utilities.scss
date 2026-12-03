@@ -1,0 +1,16 @@
+// Utilities: single-purpose classes that win over components (last layer).
+@layer pl.utilities {
+  // Hidden visually, still read by screen readers.
+  .pl-visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    // stylelint-disable-next-line declaration-property-unit-disallowed-list -- standard visually-hidden technique
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}

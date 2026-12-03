@@ -1,0 +1,65 @@
+// Card. See Card.guidance.md. Add data-surface to the card to give it its own surface.
+@use 'card-tokens' as tokens;
+
+@layer pl.components {
+  .pl-card {
+    --_card-border: #{tokens.$card-border};
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$card-gap;
+    padding: tokens.$card-padding;
+    border: tokens.$card-border-width solid var(--_card-border);
+    border-radius: tokens.$card-radius;
+    background-color: tokens.$card-bg;
+
+    &:has(.pl-card__link:hover) {
+      --_card-border: #{tokens.$card-border-hover};
+    }
+
+    // The link's outline is hidden; the ring goes round the whole card instead.
+    &:has(.pl-card__link:focus-visible) {
+      outline: tokens.$card-focus-width solid tokens.$card-focus;
+      outline-offset: tokens.$card-focus-offset;
+    }
+  }
+
+  .pl-card__title {
+    color: tokens.$card-title-fg;
+    font-size: tokens.$card-title-font-size;
+    font-weight: tokens.$card-title-font-weight;
+    line-height: tokens.$card-title-line-height;
+  }
+
+  .pl-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$card-gap;
+  }
+
+  .pl-card__footer {
+    margin-block-start: auto;
+  }
+
+  // Linked card: the title link's hit area covers the whole card.
+  .pl-card__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}

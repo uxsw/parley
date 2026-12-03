@@ -1,0 +1,64 @@
+{
+  "card": {
+    "$description": "A container that groups related content and actions.",
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xl}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "title-line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "The surface fill. Set the surface prop to change it."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "Border of a linked card on hover."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}"
+    },
+    "focus-offset": {
+      "$type": "dimension",
+      "$value": "{focus.offset}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}",
+      "$description": "Focus ring drawn around a linked card."
+    }
+  }
+}

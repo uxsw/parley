@@ -9,6 +9,12 @@
     "semantic/surface-subtle",
     "semantic/surface-inverse",
     "semantic/surface-brand",
-    "component/button"
+    "component/alert",
+    "component/button",
+    "component/card",
+    "component/field",
+    "component/link",
+    "component/text-input",
+    "component/textarea"
   ]
 }

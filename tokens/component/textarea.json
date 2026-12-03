@@ -1,0 +1,62 @@
+{
+  "textarea": {
+    "$description": "Multi-line text input.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "border-width-error": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "Thicker border on error, so it is not shown by colour alone."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.normal}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.field.background}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.field.text}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.field.placeholder}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}"
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.border.error}"
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.background}"
+    },
+    "fg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.text}"
+    }
+  }
+}

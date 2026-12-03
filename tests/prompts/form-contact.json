@@ -1,0 +1,21 @@
+{
+  "id": "form-contact",
+  "target": "tsx",
+  "prompt": "Using Pilotlight (read pilotlight.md), build a React ContactForm component: full name, email address (with a hint that it's only used to reply), and a message box. Show an error summary at the top and an inline error on the email field, as if the email was invalid. End with a primary Send button and a tertiary Cancel button.",
+  "expect": [
+    { "pattern": "from ['\"](pilotlight|[./]+src)['\"]", "description": "imports from Pilotlight" },
+    { "pattern": "<TextInputATTRSlabel=", "description": "uses TextInput with a label" },
+    {
+      "pattern": "<TextInputATTRStype=\"email\"|<TextInputATTRSautoComplete=\"email\"",
+      "description": "email input has type or autoComplete email"
+    },
+    { "pattern": "<TextInputATTRSerror=", "description": "inline error on a TextInput" },
+    { "pattern": "<TextareaATTRSlabel=", "description": "uses Textarea with a label" },
+    {
+      "pattern": "<AlertATTRSvariant=\"danger\"",
+      "description": "error summary uses a danger Alert"
+    },
+    { "pattern": "<a\\s[^>]*href=\"#", "description": "error summary links to the field" },
+    { "pattern": "<ButtonATTRSvariant=\"tertiary\"", "description": "tertiary Cancel button" }
+  ]
+}

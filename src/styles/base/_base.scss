@@ -58,10 +58,10 @@
     color: sem.$color-text-link;
     text-decoration-thickness: from-font;
     text-underline-offset: 0.15em;
-  }
 
-  a:hover {
-    text-decoration-thickness: fd.$border-width-thick;
+    &:hover {
+      text-decoration-thickness: fd.$border-width-thick;
+    }
   }
 
   code,

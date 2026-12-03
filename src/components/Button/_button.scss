@@ -34,10 +34,32 @@
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-  }
 
-  .pl-button:hover {
-    background-color: var(--_button-bg-hover);
+    &:hover {
+      background-color: var(--_button-bg-hover);
+    }
+
+    // Disabled. Use sparingly: see guidance.
+    &:disabled,
+    &[aria-disabled='true'] {
+      --_button-bg: #{tokens.$button-bg-disabled};
+      --_button-bg-hover: #{tokens.$button-bg-disabled};
+      --_button-fg: #{tokens.$button-fg-disabled};
+      --_button-border: #{tokens.$button-border-disabled};
+
+      cursor: not-allowed;
+    }
+
+    // Windows high contrast and other forced-colour modes.
+    @media (forced-colors: active) {
+      border-color: ButtonText;
+
+      &:disabled,
+      &[aria-disabled='true'] {
+        border-color: GrayText;
+        color: GrayText;
+      }
+    }
   }
 
   // Variants
@@ -53,6 +75,12 @@
     --_button-bg-hover: #{tokens.$button-bg-tertiary-hover};
     --_button-fg: #{tokens.$button-fg-tertiary};
     --_button-border: #{tokens.$button-border-tertiary};
+
+    &:disabled,
+    &[aria-disabled='true'] {
+      --_button-bg: #{tokens.$button-bg-tertiary};
+      --_button-bg-hover: #{tokens.$button-bg-tertiary};
+    }
   }
 
   // Sizes
@@ -85,40 +113,10 @@
   .pl-button__icon {
     display: inline-flex;
     flex-shrink: 0;
-  }
 
-  .pl-button__icon > svg {
-    width: 1.25em;
-    height: 1.25em;
-  }
-
-  // Disabled. Use sparingly: see guidance.
-  .pl-button:disabled,
-  .pl-button[aria-disabled='true'] {
-    --_button-bg: #{tokens.$button-bg-disabled};
-    --_button-bg-hover: #{tokens.$button-bg-disabled};
-    --_button-fg: #{tokens.$button-fg-disabled};
-    --_button-border: #{tokens.$button-border-disabled};
-
-    cursor: not-allowed;
-  }
-
-  .pl-button--tertiary:disabled,
-  .pl-button--tertiary[aria-disabled='true'] {
-    --_button-bg: #{tokens.$button-bg-tertiary};
-    --_button-bg-hover: #{tokens.$button-bg-tertiary};
-  }
-
-  // Windows high contrast and other forced-colour modes.
-  @media (forced-colors: active) {
-    .pl-button {
-      border-color: ButtonText;
-    }
-
-    .pl-button:disabled,
-    .pl-button[aria-disabled='true'] {
-      border-color: GrayText;
-      color: GrayText;
+    > svg {
+      width: 1.25em;
+      height: 1.25em;
     }
   }
 }

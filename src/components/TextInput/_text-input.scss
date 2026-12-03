@@ -1,0 +1,52 @@
+// Text input. See TextInput.guidance.md. Use inside a Field for its label, hint and error.
+@use 'text-input-tokens' as tokens;
+
+@layer pl.components {
+  .pl-text-input {
+    --_text-input-height: #{tokens.$text-input-height-md};
+    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-md};
+    --_text-input-font-size: #{tokens.$text-input-font-size-md};
+    --_text-input-border: #{tokens.$text-input-border};
+    --_text-input-border-width: #{tokens.$text-input-border-width};
+
+    width: 100%;
+    min-height: var(--_text-input-height);
+    padding-block: 0;
+    padding-inline: var(--_text-input-padding-inline);
+    border: var(--_text-input-border-width) solid var(--_text-input-border);
+    border-radius: tokens.$text-input-radius;
+    background-color: tokens.$text-input-bg;
+    color: tokens.$text-input-fg;
+    font-size: var(--_text-input-font-size);
+    line-height: tokens.$text-input-line-height;
+
+    &::placeholder {
+      color: tokens.$text-input-placeholder;
+      opacity: 1;
+    }
+
+    &:disabled {
+      background-color: tokens.$text-input-bg-disabled;
+      color: tokens.$text-input-fg-disabled;
+      cursor: not-allowed;
+    }
+  }
+
+  .pl-text-input--sm {
+    --_text-input-height: #{tokens.$text-input-height-sm};
+    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-sm};
+    --_text-input-font-size: #{tokens.$text-input-font-size-sm};
+  }
+
+  .pl-text-input--lg {
+    --_text-input-height: #{tokens.$text-input-height-lg};
+    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-lg};
+    --_text-input-font-size: #{tokens.$text-input-font-size-lg};
+  }
+
+  .pl-text-input--error,
+  .pl-text-input[aria-invalid='true'] {
+    --_text-input-border: #{tokens.$text-input-border-error};
+    --_text-input-border-width: #{tokens.$text-input-border-width-error};
+  }
+}

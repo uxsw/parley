@@ -1,0 +1,24 @@
+{
+  "link": {
+    "$description": "Inline and standalone links.",
+    "fg": {
+      "$type": "color",
+      "default": {
+        "$value": "{color.text.link}"
+      },
+      "subtle": {
+        "$value": "{color.text.default}",
+        "$description": "Low-emphasis links, e.g. in footers. Underlined, so not identified by colour alone."
+      }
+    },
+    "underline-hover": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "Underline thickness on hover."
+    },
+    "icon-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    }
+  }
+}

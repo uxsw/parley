@@ -1,0 +1,56 @@
+import { useId, type ReactNode } from 'react';
+import { cx } from '../../utils/cx';
+
+/** Props a Field passes to its control so the label, hint and error are announced. */
+export interface FieldControlProps {
+  id: string;
+  'aria-describedby'?: string;
+  'aria-invalid'?: true;
+}
+
+export interface FieldProps {
+  /** Visible label. Always required: placeholders are not labels. */
+  label: ReactNode;
+  /** Help text shown under the label. */
+  hint?: ReactNode;
+  /** Error message. Also marks the control as invalid. */
+  error?: ReactNode;
+  /** id for the control. Generated if not given. */
+  id?: string;
+  className?: string;
+  /** Render the control, spreading the props given: {(props) => <input {...props} />} */
+  children: (control: FieldControlProps) => ReactNode;
+}
+
+/** Label, hint and error message around a form control. TextInput and Textarea use it. */
+export function Field({ label, hint, error, id, className, children }: FieldProps) {
+  const generated = useId();
+  const controlId = id ?? `pl-${generated}`;
+  const hintId = hint ? `${controlId}-hint` : undefined;
+  const errorId = error ? `${controlId}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+
+  return (
+    <div className={cx('pl-field', className)}>
+      <label className="pl-field__label" htmlFor={controlId}>
+        {label}
+      </label>
+      {hint && (
+        <p className="pl-field__hint" id={hintId}>
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p className="pl-field__error" id={errorId}>
+          <span className="pl-visually-hidden">Error: </span>
+          {error}
+        </p>
+      )}
+      {children({
+        id: controlId,
+        'aria-describedby': describedBy,
+        ...(error ? { 'aria-invalid': true as const } : {}),
+      })}
+    </div>
+  );
+}

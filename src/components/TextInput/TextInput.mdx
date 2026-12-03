@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as TextInputStories from './TextInput.stories';
+import raw from './TextInput.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={TextInputStories} />
+
+# TextInput
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={TextInputStories.Default} />
+<Controls of={TextInputStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value TextInput uses. Edit them in `tokens/component/text-input.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="text-input" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

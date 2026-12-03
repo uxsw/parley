@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as LinkStories from './Link.stories';
+import raw from './Link.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={LinkStories} />
+
+# Link
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={LinkStories.Default} />
+<Controls of={LinkStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Link uses. Edit them in `tokens/component/link.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="link" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

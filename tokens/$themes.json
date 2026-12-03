@@ -86,7 +86,13 @@
       "foundation/aliases": "source",
       "semantic/feedback": "source",
       "semantic/surface-default": "source",
-      "component/button": "enabled"
+      "component/alert": "enabled",
+      "component/button": "enabled",
+      "component/card": "enabled",
+      "component/field": "enabled",
+      "component/link": "enabled",
+      "component/text-input": "enabled",
+      "component/textarea": "enabled"
     }
   }
 ]

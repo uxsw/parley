@@ -1,0 +1,25 @@
+// Field: label, hint and error message around a form control. See Field.guidance.md.
+@use 'field-tokens' as tokens;
+
+@layer pl.components {
+  .pl-field {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$field-gap;
+  }
+
+  .pl-field__label {
+    font-size: tokens.$field-label-font-size;
+    font-weight: tokens.$field-label-font-weight;
+  }
+
+  .pl-field__hint {
+    color: tokens.$field-hint-fg;
+    font-size: tokens.$field-hint-font-size;
+  }
+
+  .pl-field__error {
+    color: tokens.$field-error-fg;
+    font-weight: tokens.$field-error-font-weight;
+  }
+}

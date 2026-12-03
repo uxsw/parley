@@ -8,7 +8,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 ## Rules
 
 1. **Use Pilotlight components first.** In React, import from Pilotlight:
-   `import { Button, Stack } from 'pilotlight'`. In plain HTML, use the
+   `import { Alert, Button, Card, Field, Link, Stack, TextInput, Textarea } from 'pilotlight'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Pilotlight covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -54,8 +54,13 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
 | `--pl-color-text-link` |  |
+| `--pl-color-text-error` | Error messages. Meets 4.5:1 on the surface. |
 | `--pl-color-border-default` | Decorative dividers. No contrast requirement. |
 | `--pl-color-border-strong` | Boundaries users must see, e.g. form fields. Meets 3:1. |
+| `--pl-color-border-error` | Border of a field with an error. Meets 3:1. |
+| `--pl-color-field-background` | Fill of text inputs, textareas and selects. |
+| `--pl-color-field-text` | Text typed into a field. |
+| `--pl-color-field-placeholder` | Placeholder text. Meets 4.5:1, but never use it instead of a label. |
 | `--pl-color-action-primary-background` |  |
 | `--pl-color-action-primary-background-hover` |  |
 | `--pl-color-action-primary-text` |  |
@@ -84,6 +89,89 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
 
 ## Components
+
+### Alert
+
+Tells people something important about the page or what just happened: information, success, a warning or an error.
+
+- React: `<Alert>` · CSS: `.pl-alert` · Status: alpha
+
+```ts
+interface AlertOwnProps {
+  variant?: Variant;
+  /** Short summary in bold. Optional. */
+  title?: ReactNode;
+  /** Renders the title as a heading at this level, e.g. for an error summary at the top of a page. */
+  headingLevel?: 2 | 3 | 4;
+  /**
+   * For alerts that appear after the page loads. polite: announced when the user is idle
+   * (role=status). assertive: interrupts (role=alert), for errors only. Leave off for alerts
+   * present on page load.
+   */
+  live?: 'polite' | 'assertive';
+  children?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- To confirm something worked (`success`), warn about consequences (`warning`), report a problem
+  (`danger`), or point out something people need to know (`info`).
+- As an error summary at the top of a form, linking to each field with a problem.
+
+#### When not to use
+
+- For content that's always relevant. Make it part of the page instead.
+- Several at once. If everything is highlighted, nothing is.
+- For small, inline field errors. Field handles those.
+
+#### Variants
+
+| Variant   | Use for                                    |
+| --------- | ------------------------------------------ |
+| `info`    | Something people should know.              |
+| `success` | Something worked.                          |
+| `warning` | Something could go wrong if they carry on. |
+| `danger`  | Something has gone wrong and needs fixing. |
+
+#### Content
+
+- Lead with what happened or what to do, in a short `title`. Add detail in the body only if needed.
+- Error summaries: title "There is a problem", then a list of links to each field, using the same
+  words as the field's error message.
+
+#### Accessibility
+
+- Each variant has its own icon and a visually hidden prefix ("Warning:"), so meaning is not
+  carried by colour alone.
+- Alerts present when the page loads need no role. For alerts that appear later, set
+  `live="polite"` (announced when convenient) or `live="assertive"` (interrupts: errors only).
+- Move focus to an error summary when a form submission fails, so it is read first.
+- Use `headingLevel` when the title should be a heading, such as an error summary.
+
+#### Examples
+
+```tsx
+<Alert variant="success" title="Application sent" live="polite">We’ve emailed you a confirmation.</Alert>
+
+<Alert variant="danger" title="There is a problem" headingLevel={2} tabIndex={-1}>
+  <ul><li><a href="#email">Enter an email address</a></li></ul>
+</Alert>
+```
+
+```html
+<div class="pl-alert pl-alert--warning">
+  <span class="pl-alert__icon" aria-hidden="true"><svg>…</svg></span>
+  <div class="pl-alert__content">
+    <p class="pl-alert__title">
+      <span class="pl-visually-hidden">Warning: </span>Your session will end soon
+    </p>
+    <div>Save your answers to keep them.</div>
+  </div>
+</div>
+```
 
 ### Button
 
@@ -197,6 +285,230 @@ Also accepts the native element's attributes (`className`, `onClick`, `aria-*` a
 | `pl-button--full-width`  | Fills its container                 |
 | `pl-button__icon`        | Wrapper for an icon, `aria-hidden`  |
 
+### Card
+
+Groups related content and actions in a bordered container. Can make the whole card one link.
+
+- React: `<Card>` · CSS: `.pl-card` · Status: alpha
+
+```ts
+interface CardOwnProps {
+  /** Card heading. */
+  title?: ReactNode;
+  /** Heading level for the title, to fit the page outline. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Makes the whole card a link to this URL, through its title. Needs a title. */
+  href?: string;
+  /** Gives the card its own surface, e.g. "default" for a white card on a subtle page. */
+  surface?: 'default' | 'subtle' | 'inverse' | 'brand';
+  /** Actions or metadata at the bottom of the card. Not allowed with href. */
+  footer?: ReactNode;
+  /** Element to render. Use article for self-contained items such as posts. */
+  as?: 'div' | 'article' | 'section' | 'li';
+  children?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- For a collection of similar items people scan and choose from: services, articles, products.
+- To group a short piece of content with its actions.
+
+#### When not to use
+
+- To put a border around a page section. Use a surface (`data-surface`) instead.
+- For a single block of content with nothing to compare it to.
+- Inside another card.
+
+#### Linked cards
+
+- With `href`, the title becomes a link whose hit area covers the whole card.
+- A linked card can't also have buttons or links inside it (two things to click in one place is
+  confusing, and invalid when nested). Use a footer with actions, or a linked card, not both.
+
+#### Surfaces
+
+- A card takes the colour of the surface it sits on. Set `surface="default"` for a white card on
+  a `subtle` page, or `surface="inverse"` to make a card stand out. Everything inside adapts.
+
+#### Layout
+
+- Put cards in a grid or a Stack. Use `as="li"` inside a `<ul>` for a list of cards, and
+  `as="article"` for self-contained items such as posts.
+- Set `headingLevel` so card titles fit the page outline (default h3).
+
+#### Accessibility
+
+- Titles are real headings, so screen reader users can jump between cards.
+- A linked card is a single link named by its title, not a click handler on a `div`.
+- The focus ring goes around the whole linked card.
+
+#### Examples
+
+```tsx
+<ul className="my-card-grid">
+  <Card as="li" title="Renew a licence" href="/renew">
+    <p>Renew online in about 10 minutes.</p>
+  </Card>
+</ul>
+
+<Card title="Your application" footer={<Button size="sm">Continue</Button>}>
+  <p>Last saved 3 December.</p>
+</Card>
+```
+
+```html
+<div class="pl-card" data-surface="default">
+  <h3 class="pl-card__title"><a class="pl-card__link" href="/renew">Renew a licence</a></h3>
+  <div class="pl-card__body"><p>Renew online in about 10 minutes.</p></div>
+</div>
+```
+
+### Field
+
+The label, hint and error message around a form control, connected so they are announced together.
+
+- React: `<Field>` · CSS: `.pl-field` · Status: alpha
+
+```ts
+interface FieldProps {
+  /** Visible label. Always required: placeholders are not labels. */
+  label: ReactNode;
+  /** Help text shown under the label. */
+  hint?: ReactNode;
+  /** Error message. Also marks the control as invalid. */
+  error?: ReactNode;
+  /** id for the control. Generated if not given. */
+  id?: string;
+  className?: string;
+  /** Render the control, spreading the props given: {(props) => <input {...props} />} */
+  children: (control: FieldControlProps) => ReactNode;
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- You don't usually use Field directly: TextInput and Textarea include it.
+- Use it to wrap a control Pilotlight doesn't have yet, such as a date or file input, so it gets
+  the same label, hint and error treatment.
+
+#### When not to use
+
+- For groups of radios or checkboxes. Those use a fieldset and legend (coming with Radio group
+  and Checkbox).
+
+#### Content
+
+- **Label:** short and specific: "Email address", not "Email" or "Please enter your email".
+- **Hint:** only when it helps, such as the format expected: "For example, 27 3 1985".
+- **Error message:** say what went wrong and how to fix it: "Enter an email address in the
+  correct format, like name@example.com". Not "Invalid input".
+
+#### Accessibility
+
+- Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.
+- The hint and error are linked to the control with `aria-describedby`, so they are read with it.
+- An error sets `aria-invalid="true"`, thickens the border and adds "Error:" for screen reader
+  users, so it is not shown by colour alone.
+- The error message sits above the control, so it is seen before typing.
+
+#### Examples
+
+```tsx
+<Field label="Date of birth" hint="For example, 27 3 1985" error={error}>
+  {(control) => <input type="date" className="pl-text-input" {...control} />}
+</Field>
+```
+
+```html
+<div class="pl-field">
+  <label class="pl-field__label" for="dob">Date of birth</label>
+  <p class="pl-field__hint" id="dob-hint">For example, 27 3 1985</p>
+  <p class="pl-field__error" id="dob-error">
+    <span class="pl-visually-hidden">Error: </span>Enter your date of birth
+  </p>
+  <input
+    class="pl-text-input"
+    type="date"
+    id="dob"
+    aria-describedby="dob-hint dob-error"
+    aria-invalid="true"
+  />
+</div>
+```
+
+### Link
+
+Takes people to another page, or another place on the same page.
+
+- React: `<Link>` · CSS: `.pl-link` · Status: alpha
+
+```ts
+interface LinkOwnProps {
+  href: string;
+  /** default: link colour. subtle: text colour, for low-emphasis links such as footers. */
+  variant?: 'default' | 'subtle';
+  /** Opens in a new tab, shows an icon and tells screen reader users. Use sparingly. */
+  external?: boolean;
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- To navigate: to another page, a section of this page, a file or another site.
+- Inside sentences, lists of links, footers and navigation.
+
+#### When not to use
+
+- To do something (save, submit, open a dialog). Use a Button.
+- For a prominent call to action that navigates, such as "Start now". Use a Button with `href`.
+
+#### Variants
+
+| Variant   | Use for                                                        |
+| --------- | -------------------------------------------------------------- |
+| `default` | Almost everything.                                             |
+| `subtle`  | Low-emphasis links that use the text colour, such as a footer. |
+
+`external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it
+when leaving the page would lose the user's work, such as a link from a form to guidance.
+
+#### Content
+
+- Link text says where it goes: "Read the eligibility guidance", not "click here" or "more".
+- Link text makes sense on its own, because screen reader users often list links out of context.
+- Don't link the same text to different places on one page.
+
+#### Accessibility
+
+- Links are always underlined, so they are not identified by colour alone (WCAG 1.4.1).
+- `subtle` links still meet 4.5:1 contrast and keep their underline.
+- New-tab links say "(opens in new tab)" to screen reader users.
+- Plain `<a>` elements get the default link style without the class.
+
+#### Examples
+
+```tsx
+<p>You can <Link href="/change">change your answers</Link> before you submit.</p>
+<Link href="https://www.w3.org/WAI/" external>Web accessibility guidance</Link>
+<Link href="/privacy" variant="subtle">Privacy policy</Link>
+```
+
+```html
+<a href="/change">change your answers</a>
+<a href="/privacy" class="pl-link pl-link--subtle">Privacy policy</a>
+<a href="https://www.w3.org/WAI/" class="pl-link" target="_blank" rel="noopener noreferrer">
+  Web accessibility guidance<svg class="pl-link__icon" aria-hidden="true">…</svg>
+  <span class="pl-visually-hidden"> (opens in new tab)</span>
+</a>
+```
+
 ### Stack
 
 Spaces a group of elements evenly in a column or a wrapping row, using the space scale.
@@ -254,4 +566,129 @@ Also accepts the native element's attributes (`className`, `onClick`, `aria-*` a
 ```html
 <div class="pl-stack pl-stack--gap-6">…</div>
 <div class="pl-stack pl-stack--row pl-stack--gap-3">…</div>
+```
+
+### TextInput
+
+Lets people enter a single line of text, such as a name, email address or reference number.
+
+- React: `<TextInput>` · CSS: `.pl-text-input` · Status: alpha
+
+```ts
+interface TextInputOwnProps {
+  /** Visible label. Required. */
+  label: ReactNode;
+  /** Help text under the label, e.g. the format expected. */
+  hint?: ReactNode;
+  /** Error message. Shows the error style and is announced with the field. */
+  error?: ReactNode;
+  /** Height and text size. Match the size of nearby buttons. */
+  size?: 'sm' | 'md' | 'lg';
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- For short answers that fit on one line: names, emails, phone numbers, postcodes, references.
+
+#### When not to use
+
+- For longer answers. Use a Textarea.
+- When there is a small set of answers to choose from. Use radios, checkboxes or a select.
+
+#### Size
+
+- `md` is the default. Use `sm` or `lg` to match the size of buttons next to the input.
+- The input fills its container. Control its width with the layout, sized to the answer
+  expected: a postcode field should be narrower than an email field.
+
+#### Content
+
+- See Field for labels, hints and error messages.
+- Set `type` and `autoComplete` where they apply (`email`, `tel`, `postal-code`, `name`), so
+  phones show the right keyboard and browsers can fill the answer in.
+- Use `inputMode="numeric"` rather than `type="number"` for numbers that aren't quantities, such
+  as card or account numbers.
+
+#### Accessibility
+
+- Always has a visible label (the `label` prop is required).
+- Placeholder text meets contrast but is never a substitute for a label or hint.
+- Errors are announced with the field and shown with a thicker border as well as colour.
+- Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
+
+#### Examples
+
+```tsx
+<TextInput label="Email address" type="email" autoComplete="email" hint="We’ll send your receipt here" />
+<TextInput label="Postcode" autoComplete="postal-code" error="Enter a real postcode" />
+```
+
+```html
+<div class="pl-field">
+  <label class="pl-field__label" for="email">Email address</label>
+  <input class="pl-text-input" id="email" type="email" autocomplete="email" />
+</div>
+```
+
+| Class                        | Effect                          |
+| ---------------------------- | ------------------------------- |
+| `pl-text-input`              | Base input (md)                 |
+| `pl-text-input--sm` / `--lg` | Size                            |
+| `pl-text-input--error`       | Error style (or `aria-invalid`) |
+
+### Textarea
+
+Lets people enter longer answers that can run over several lines.
+
+- React: `<Textarea>` · CSS: `.pl-textarea` · Status: alpha
+
+```ts
+interface TextareaOwnProps {
+  /** Visible label. Required. */
+  label: ReactNode;
+  /** Help text under the label, e.g. how much detail to give. */
+  hint?: ReactNode;
+  /** Error message. Shows the error style and is announced with the field. */
+  error?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (`className`, `onClick`, `aria-*` and so on).
+
+#### When to use
+
+- For answers that may be a sentence or more: descriptions, comments, explanations.
+
+#### When not to use
+
+- For short answers. Use a TextInput.
+
+#### Size
+
+- Set `rows` to fit the answer you expect (default 5). People can drag it taller.
+
+#### Content
+
+- See Field for labels, hints and error messages.
+- If there's a limit on length, say so in the hint.
+
+#### Accessibility
+
+- Always has a visible label (the `label` prop is required).
+- Errors are announced with the field and shown with a thicker border as well as colour.
+
+#### Examples
+
+```tsx
+<Textarea label="What happened?" hint="Include dates and places if you know them" rows={6} />
+```
+
+```html
+<div class="pl-field">
+  <label class="pl-field__label" for="what">What happened?</label>
+  <textarea class="pl-textarea" id="what" rows="6"></textarea>
+</div>
 ```

@@ -45,6 +45,10 @@ const CONTRAST_PAIRS = [
   ['color.feedback.success.border', 'color.feedback.success.background', 3, 'success border'],
   ['color.feedback.warning.border', 'color.feedback.warning.background', 3, 'warning border'],
   ['color.feedback.danger.border', 'color.feedback.danger.background', 3, 'danger border'],
+  ['color.text.error', 'color.background.default', 4.5, 'error message'],
+  ['color.border.error', 'color.background.default', 3, 'error field border (1.4.11)'],
+  ['color.field.text', 'color.field.background', 4.5, 'text typed into a field'],
+  ['color.field.placeholder', 'color.field.background', 4.5, 'placeholder text'],
   // Button. Checked on the component tokens, so a change made in Figma is checked too.
   ['button.fg.primary', 'button.bg.primary', 4.5, 'primary button label'],
   ['button.fg.primary', 'button.bg.primary-hover', 4.5, 'primary button label on hover'],
@@ -54,6 +58,17 @@ const CONTRAST_PAIRS = [
   ['button.border.secondary', 'color.background.default', 3, 'secondary button boundary (1.4.11)'],
   ['button.fg.tertiary', 'color.background.default', 4.5, 'tertiary button label'],
   ['button.fg.tertiary', 'button.bg.tertiary-hover', 4.5, 'tertiary button label on hover'],
+  // Alert
+  ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
+    [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],
+    [`alert.${v}.border`, `alert.${v}.bg`, 3, `${v} alert border`],
+  ]),
+  // Fields
+  ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
+  ['text-input.border', 'color.background.default', 3, 'text input boundary (1.4.11)'],
+  ['text-input.border-error', 'color.background.default', 3, 'text input error boundary'],
+  ['field.error-fg', 'color.background.default', 4.5, 'field error message'],
+  ['field.hint-fg', 'color.background.default', 4.5, 'field hint'],
 ];
 
 const tierOf = (t) => t.filePath.match(/tokens\/(primitive|foundation|semantic|component)\//)[1];
