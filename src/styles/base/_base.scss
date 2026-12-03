@@ -3,7 +3,9 @@
 
 // Document defaults. Spacing between elements is set by layout (Stack), not margins.
 @layer pl.base {
-  body {
+  // [data-theme]: a themed section re-applies its theme's type, rather than inheriting the page's.
+  body,
+  [data-theme] {
     font-family: fd.$font-family-sans;
     font-size: fd.$font-size-md;
     line-height: fd.$line-height-normal;
@@ -13,6 +15,7 @@
   // Any element can become a surface. Nested surfaces work because each one
   // redefines the semantic colour tokens for everything inside it.
   body,
+  [data-theme],
   [data-surface] {
     background-color: sem.$color-background-default;
     color: sem.$color-text-default;

@@ -40,6 +40,14 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - The build fails on raw values in foundation, semantic or component tokens, on palette colours
   in component tokens, and on any contrast failure. Fix the mapping; never lower the target.
 
+## Themes
+
+- Themes live in `tokens/themes/<name>/` and override **primitive and foundation tokens only**.
+  Never write theme-specific CSS or selectors in components: if a theme needs something a token
+  can't express, add a token.
+- `pilotlight.config.json` sets the default theme; `data-theme` applies another to part of a page.
+  Every story is tested in every theme.
+
 ## Surfaces
 
 - `data-surface="default | subtle | inverse | brand"` on any element redefines the semantic

@@ -77,13 +77,17 @@ export function Select({
   id,
 }: SelectProps) {
   const trigger = useRef<HTMLButtonElement>(null);
-  // The list opens in a portal at the end of the page, so carry the trigger's surface over to it.
-  const [surface, setSurface] = useState<string>('default');
+  // The list opens in a portal at the end of the page, so carry the trigger's theme and
+  // surface over to it.
+  const [context, setContext] = useState<{ theme?: string; surface: string }>({
+    surface: 'default',
+  });
   const onOpenChange = (open: boolean) => {
-    if (open)
-      setSurface(
-        trigger.current?.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
-      );
+    if (!open || !trigger.current) return;
+    setContext({
+      theme: trigger.current.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined,
+      surface: trigger.current.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
+    });
   };
 
   return (
@@ -113,7 +117,8 @@ export function Select({
               className="pl-select__menu"
               position="popper"
               sideOffset={4}
-              data-surface={surface}
+              data-theme={context.theme}
+              data-surface={context.surface}
             >
               <RadixSelect.Viewport>
                 {options.map((o) => (

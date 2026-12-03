@@ -84,10 +84,37 @@ The build, Stylelint and `npm run parity` enforce these.
 - If a component needs a colour role that doesn't exist, add it to every
   `tokens/semantic/surface-*.json` and add a contrast pair in `scripts/build-tokens.js`.
 
+## Themes
+
+A theme restyles everything by overriding **primitive and foundation tokens only**: palettes,
+typefaces, radius, sizes. Semantic and component tokens are shared, so every component works in
+every theme with no extra CSS.
+
+```text
+tokens/themes/<name>/primitive/*.json    e.g. wireframe: greys, monospace, square corners
+tokens/themes/<name>/foundation/*.json   optional
+```
+
+- Theme files only override tokens that exist in the base. The build refuses new tokens, and any
+  folder other than `primitive/` and `foundation/`.
+- Every theme is checked for contrast on every surface, and every story is tested in every theme.
+- `pilotlight.config.json` sets the default theme (compiled onto `:root`) and, optionally, which
+  themes are compiled in. `npm run theme -- <name> [--only]` changes it.
+- Other themes apply with `data-theme="<name>"` on any element. An element with `data-theme`
+  starts as a default surface; set `data-surface` on it or inside it as usual.
+- In Figma, themes are modes of the Primitives collection, so the other collections follow.
+
+| Theme | Character |
+| --- | --- |
+| `default` | Pilotlight's reference look. |
+| `wireframe` | Greys only, a monospace face and square corners, so reviews focus on structure and content. |
+| `civic` | A public-service look loosely aligned with GOV.UK conventions: Arial, 19px body text, square corners, heavier borders. Not GOV.UK branding, and not for live government services, which should use GOV.UK Frontend. |
+
 ## Surfaces, colour schemes and density
 
 | Attribute | Purpose | Status |
 | --- | --- | --- |
+| `data-theme="<theme>"` | Restyles everything inside it. See Themes. | Built |
 | `data-surface="default \| subtle \| inverse \| brand"` | Contextual sections. Redefines semantic colours; nests. | Built |
 | `data-color-scheme="light \| dark"` | Light and dark mode. Will swap the semantic mappings, not the surfaces. | Reserved |
 | `data-density="compact"` | A global compact mode, only if a project needs one. See Density below. | Reserved |

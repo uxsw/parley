@@ -10,7 +10,13 @@ const GENERATED = [
   'pilotlight.md',
   'src/components/*/_*-tokens.scss',
 ];
-const SOURCES = ['tokens', 'scripts', 'src/components/*/*.guidance.md', 'src/components/*/*.tsx'];
+const SOURCES = [
+  'tokens',
+  'pilotlight.config.json',
+  'scripts',
+  'src/components/*/*.guidance.md',
+  'src/components/*/*.tsx',
+];
 
 const sh = (cmd) =>
   execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();

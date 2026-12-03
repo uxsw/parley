@@ -90,6 +90,17 @@ for (const file of (await readdir('tokens', { recursive: true })).filter(
   }
 }
 
+// Every theme needs a mode in the Primitives group, so Figma gets it too.
+const themeFolders = (await readdir('tokens/themes', { withFileTypes: true }))
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+for (const theme of themeFolders) {
+  if (!themes.some((t) => t.group === 'Primitives' && t.name === theme)) {
+    rows.push(`✖ theme "${theme}" has no mode in the Primitives group of tokens/$themes.json`);
+    errors++;
+  }
+}
+
 console.log(rows.join('\n'));
 console.log(`\n${names.length} components, ${errors} problems.`);
 process.exit(errors ? 1 : 0);

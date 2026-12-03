@@ -34,7 +34,8 @@
     "parity": "node scripts/check-parity.js",
     "prepare": "simple-git-hooks || true",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "theme": "node scripts/set-theme.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

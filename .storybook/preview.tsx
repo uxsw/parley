@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/react-vite';
 import '../src/styles/pilotlight.scss';
 import './docs.css';
+import tokens from '../src/generated/tokens.json';
 
 const preview: Preview = {
   parameters: {
@@ -9,6 +10,15 @@ const preview: Preview = {
     a11y: { test: 'error' },
   },
   globalTypes: {
+    theme: {
+      description: 'Theme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: tokens.themes,
+        dynamicTitle: true,
+      },
+    },
     surface: {
       description: 'Surface the story sits on',
       toolbar: {
@@ -19,11 +29,14 @@ const preview: Preview = {
       },
     },
   },
-  // Tests set VITE_PL_SURFACE to run every story on each surface (see vitest.config.ts).
-  initialGlobals: { surface: import.meta.env.VITE_PL_SURFACE ?? 'default' },
+  // Tests set VITE_PL_THEME and VITE_PL_SURFACE to run every story on each (see vitest.config.ts).
+  initialGlobals: {
+    theme: import.meta.env.VITE_PL_THEME ?? tokens.defaultTheme,
+    surface: import.meta.env.VITE_PL_SURFACE ?? 'default',
+  },
   decorators: [
     (Story, { globals }) => (
-      <div data-surface={globals.surface} className="sb-canvas">
+      <div data-theme={globals.theme} data-surface={globals.surface} className="sb-canvas">
         <Story />
       </div>
     ),

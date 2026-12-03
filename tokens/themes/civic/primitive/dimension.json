@@ -1,0 +1,28 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "$description": "Civic: square corners.",
+    "sm": {
+      "$value": "0rem"
+    },
+    "md": {
+      "$value": "0rem"
+    },
+    "lg": {
+      "$value": "0rem"
+    },
+    "xl": {
+      "$value": "0rem"
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$description": "Civic: heavier borders, so fields and controls read clearly.",
+    "thin": {
+      "$value": "2px"
+    },
+    "thick": {
+      "$value": "3px"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "font-family": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
+      "$description": "Wireframe: a monospace face signals \"not final design\", so feedback stays on structure."
+    }
+  }
+}

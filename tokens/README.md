@@ -21,6 +21,7 @@ shape). Figma and the code both come from it:
 | `semantic/feedback.json`         | Status colours, the same everywhere                               | Feedback collection                      |
 | `semantic/surface-*.json`        | Colour roles, one file per surface                                | Surface collection, one mode per surface |
 | `component/<name>.json`          | Every value one component uses: `button.bg.primary`               | Components collection                    |
+| `themes/<name>/`                 | A theme: overrides for primitives (and foundation) only           | A mode of the Primitives collection      |
 | `$themes.json`, `$metadata.json` | Tokens Studio's map of the above                                  |                                          |
 
 How the layers relate, and the rules between them: [docs/token-architecture.md](../docs/token-architecture.md).
@@ -47,6 +48,21 @@ against the new values.
 
 **Editing generated files by hand:** the hook refuses the commit and leaves your edit in place,
 so you can move the change into the JSON. CI catches it too.
+
+## Themes
+
+Each folder in `themes/` is a theme: a few files that override primitive (and foundation)
+tokens, such as the palette, typeface and radius. Everything else is shared, so every component
+works in every theme.
+
+- **Use a theme for a project:** `npm run theme -- wireframe`. Add `--only` to compile just that
+  theme. This writes `pilotlight.config.json` and rebuilds.
+- **Use a theme for part of a page:** `data-theme="wireframe"` on any element.
+- **Compare themes:** use the Theme switcher in the Storybook toolbar.
+- **Make a theme:** copy `themes/wireframe/`, change the values, and add a mode for it to the
+  Primitives group in `$themes.json` (or create it in Tokens Studio). `npm run tokens` checks
+  contrast for the new theme on every surface; `npm run parity` checks Tokens Studio knows it.
+- In Figma, switch the Primitives collection's mode to see a file in another theme.
 
 ## Names
 

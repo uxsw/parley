@@ -1,0 +1,17 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": "0rem"
+    },
+    "md": {
+      "$value": "0rem"
+    },
+    "lg": {
+      "$value": "0rem"
+    },
+    "xl": {
+      "$value": "0rem"
+    }
+  }
+}
