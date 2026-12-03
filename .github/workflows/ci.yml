@@ -17,8 +17,20 @@ jobs:
       - run: npm ci
       - name: Build tokens (fails on contrast)
         run: npm run tokens:report
-      - name: Generated token files are up to date
-        run: git diff --exit-code -- src/styles/generated src/generated || (echo "Run 'npm run tokens' and commit the result." && exit 1)
+      - name: Build AI guidelines
+        run: npm run ai-docs
+      - name: Generated files are up to date
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "Generated files are out of date. Run 'npm run tokens && npm run ai-docs' and commit the result."
+            echo "(If this is a Tokens Studio change from Figma, that commit is the review step.)"
+            exit 1
+          fi
+      - name: Parity (every component has code, CSS, stories, docs and guidance)
+        run: npm run parity
+      - name: Prompt test set
+        run: npm run prompts
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build

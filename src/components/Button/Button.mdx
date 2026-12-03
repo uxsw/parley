@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+import raw from './Button.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={ButtonStories} />
+
+# Button
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Button uses. Edit them in `tokens/component/button.json`, or in Figma through Tokens
+Studio. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="button" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

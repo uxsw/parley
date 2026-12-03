@@ -1,21 +1,24 @@
 // Pilotlight Stylelint config.
 // 1. Class names must be prefixed BEM: pl-block, pl-block__element, pl-block--modifier.
-// 2. No hard-coded colours, spacing, radius, border widths or type values: use tokens.
+// 2. Custom properties are public (--pl-*) or private to a component (--_button-*).
+// 3. No hard-coded colours, spacing, radius, border widths or type values: use tokens.
+// 4. Components never read runtime variables directly: they go through Sass token modules
+//    (fd., sem., or their own generated _<name>-tokens.scss). See docs/token-architecture.md.
 const kebab = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const lengthUnits = ['px', 'rem', 'em'];
 
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard-scss'],
-  ignoreFiles: ['src/styles/generated/**'],
+  ignoreFiles: ['src/styles/abstracts/**', 'src/components/**/_*-tokens.scss'],
   rules: {
     'selector-class-pattern': [
       `^pl-${kebab}(?:__${kebab})?(?:--${kebab})?$`,
       { message: (name) => `"${name}" must be prefixed BEM, e.g. pl-card__title--large` },
     ],
     'custom-property-pattern': [
-      `^pl-${kebab}$`,
-      { message: (name) => `"--${name}" must start with --pl-` },
+      `^(pl-|_)${kebab}$`,
+      { message: (name) => `"${name}" must be public (--pl-…) or private (--_component-…)` },
     ],
 
     // Colours come from tokens only.
@@ -45,4 +48,22 @@ export default {
       { message: 'Use a token, e.g. var(--pl-font-weight-bold), var(--pl-line-height-normal)' },
     ],
   },
+  overrides: [
+    {
+      files: ['src/components/**/*.scss', 'src/styles/base/**/*.scss'],
+      rules: {
+        'declaration-property-value-disallowed-list': [
+          {
+            '/.*/': ['/var\\(--pl-/'],
+            'font-weight': ['/^\\d+$/', 'bold', 'normal'],
+            'line-height': ['/^[\\d.]+$/'],
+          },
+          {
+            message:
+              'Use a Sass token (tokens.$button-…, fd.$…, sem.$…), not a runtime var(--pl-…) or raw value',
+          },
+        ],
+      },
+    },
+  ],
 };

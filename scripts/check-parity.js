@@ -1,0 +1,77 @@
+// Parity check: every component has all its parts, so design, code and docs stay in step.
+// For each folder in src/components/<Name>/ it checks for:
+//   <Name>.tsx, <Name>.stories.tsx, <Name>.mdx, <Name>.guidance.md (with required fields and sections),
+//   _<name>.scss, @use'd in pilotlight.scss, and an export in src/index.ts.
+// If tokens/component/<name>.json exists, _<name>.scss must take every value from its generated
+// _<name>-tokens.scss (no fd./sem. imports), so everything it uses is also a Figma variable.
+// The guidance figma field becomes a URL once the Figma component exists.
+
+import { existsSync } from 'node:fs';
+import { readdir, readFile } from 'node:fs/promises';
+
+const REQUIRED_FIELDS = ['name', 'status', 'summary', 'css', 'react', 'figma'];
+const REQUIRED_SECTIONS = ['When to use', 'When not to use', 'Accessibility', 'Examples'];
+
+const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+const entry = await readFile('src/styles/pilotlight.scss', 'utf8');
+const index = await readFile('src/index.ts', 'utf8');
+const names = (await readdir('src/components', { withFileTypes: true }))
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort();
+
+let errors = 0;
+const rows = [];
+for (const name of names) {
+  const dir = `src/components/${name}`;
+  const problems = [];
+  const notes = [];
+  for (const f of [`${name}.tsx`, `${name}.stories.tsx`, `${name}.mdx`, `${name}.guidance.md`]) {
+    if (!existsSync(`${dir}/${f}`)) problems.push(`missing ${f}`);
+  }
+  const slug = kebab(name);
+  const partialPath = `${dir}/_${slug}.scss`;
+  if (!existsSync(partialPath)) problems.push(`missing _${slug}.scss`);
+  else {
+    if (!entry.includes(`@use '../components/${name}/${slug}'`)) {
+      problems.push(`_${slug}.scss not @use'd in src/styles/pilotlight.scss`);
+    }
+    if (existsSync(`tokens/component/${slug}.json`)) {
+      const scss = await readFile(partialPath, 'utf8');
+      if (!scss.includes(`@use '${slug}-tokens'`))
+        problems.push(`_${slug}.scss does not use _${slug}-tokens.scss`);
+      if (/@use '[^']*abstracts\//.test(scss)) {
+        problems.push(
+          `_${slug}.scss imports abstracts directly: add the value to tokens/component/${slug}.json`,
+        );
+      }
+    }
+  }
+  if (!new RegExp(`export \\{[^}]*\\b${name}\\b[^}]*\\} from`).test(index))
+    problems.push('not exported from src/index.ts');
+
+  if (existsSync(`${dir}/${name}.guidance.md`)) {
+    const raw = await readFile(`${dir}/${name}.guidance.md`, 'utf8');
+    const front = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+    const fields = Object.fromEntries(
+      front.split('\n').map((l) => [l.split(':')[0].trim(), l.slice(l.indexOf(':') + 1).trim()]),
+    );
+    for (const f of REQUIRED_FIELDS) if (!fields[f]) problems.push(`guidance missing "${f}"`);
+    if (fields.name && fields.name !== name)
+      problems.push(`guidance name "${fields.name}" ≠ folder "${name}"`);
+    for (const s of REQUIRED_SECTIONS)
+      if (!raw.includes(`## ${s}`)) problems.push(`guidance missing "## ${s}"`);
+    if (fields.figma && !fields.figma.startsWith('https://'))
+      notes.push('Figma component not linked yet');
+  }
+
+  errors += problems.length;
+  rows.push(
+    `${problems.length ? '✖' : '✔'} ${name}${notes.length ? `  (${notes.join('; ')})` : ''}`,
+  );
+  for (const p of problems) rows.push(`    ${p}`);
+}
+
+console.log(rows.join('\n'));
+console.log(`\n${names.length} components, ${errors} problems.`);
+process.exit(errors ? 1 : 0);

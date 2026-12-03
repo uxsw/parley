@@ -1,9 +1,12 @@
+@use '../abstracts/foundation' as fd;
+@use '../abstracts/semantic' as sem;
+
 // Document defaults. Spacing between elements is set by layout (Stack), not margins.
 @layer pl.base {
   body {
-    font-family: var(--pl-font-family-sans);
-    font-size: var(--pl-font-size-md);
-    line-height: var(--pl-line-height-normal);
+    font-family: fd.$font-family-sans;
+    font-size: fd.$font-size-md;
+    line-height: fd.$line-height-normal;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -11,8 +14,8 @@
   // redefines the semantic colour tokens for everything inside it.
   body,
   [data-surface] {
-    background-color: var(--pl-color-background-default);
-    color: var(--pl-color-text-default);
+    background-color: sem.$color-background-default;
+    color: sem.$color-text-default;
   }
 
   h1,
@@ -21,30 +24,30 @@
   h4,
   h5,
   h6 {
-    font-weight: var(--pl-font-weight-bold);
-    line-height: var(--pl-line-height-tight);
+    font-weight: fd.$font-weight-bold;
+    line-height: fd.$line-height-tight;
     text-wrap: balance;
   }
 
   h1 {
-    font-size: var(--pl-font-size-4xl);
+    font-size: fd.$font-size-4xl;
   }
 
   h2 {
-    font-size: var(--pl-font-size-3xl);
+    font-size: fd.$font-size-3xl;
   }
 
   h3 {
-    font-size: var(--pl-font-size-2xl);
+    font-size: fd.$font-size-2xl;
   }
 
   h4 {
-    font-size: var(--pl-font-size-xl);
+    font-size: fd.$font-size-xl;
   }
 
   h5,
   h6 {
-    font-size: var(--pl-font-size-lg);
+    font-size: fd.$font-size-lg;
   }
 
   p {
@@ -52,25 +55,25 @@
   }
 
   a {
-    color: var(--pl-color-text-link);
+    color: sem.$color-text-link;
     text-decoration-thickness: from-font;
     text-underline-offset: 0.15em;
   }
 
   a:hover {
-    text-decoration-thickness: var(--pl-border-width-thick);
+    text-decoration-thickness: fd.$border-width-thick;
   }
 
   code,
   kbd,
   pre,
   samp {
-    font-family: var(--pl-font-family-mono);
+    font-family: fd.$font-family-mono;
   }
 
   // One focus style everywhere. Colour comes from the surface so it always meets 3:1.
   :focus-visible {
-    outline: var(--pl-focus-width) solid var(--pl-color-focus);
-    outline-offset: var(--pl-focus-offset);
+    outline: fd.$focus-width solid sem.$color-focus;
+    outline-offset: fd.$focus-offset;
   }
 }

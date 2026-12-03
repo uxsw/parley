@@ -32,7 +32,7 @@ export const Primitives: StoryObj = {
   ),
 };
 
-const semanticColours = tokens.filter((t) => t.values && t.type === 'color');
+const semanticColours = tokens.filter((t) => t.tier === 'semantic' && t.values);
 
 export const Semantic: StoryObj = {
   render: () => (

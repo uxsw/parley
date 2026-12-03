@@ -1,9 +1,14 @@
-// Pilotlight — single CSS entry point. Compiles to dist/pilotlight.css.
+// Pilotlight: single CSS entry point. Compiles to dist/pilotlight.css.
 // Every rule lives in a named cascade layer; see _layers.scss for the order.
+// See docs/token-architecture.md for how tokens reach components.
 
 @use 'layers';
+@use 'abstracts/vars';
 @use 'base/reset';
-@use 'generated/tokens';
 @use 'base/base';
-@use 'layout/stack';
-@use 'components/pipeline-check';
+
+// Layout
+@use '../components/Stack/stack';
+
+// Components
+@use '../components/Button/button';

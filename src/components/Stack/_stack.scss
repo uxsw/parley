@@ -1,0 +1,25 @@
+@use '../../styles/abstracts/foundation' as fd;
+@use '../../styles/abstracts/scales';
+
+// Stack: lays out children in a column (or a wrapping row) with even gaps.
+// Gap defaults to space-md; set it with .pl-stack--gap-{n} using the space scale.
+@layer pl.layout {
+  .pl-stack {
+    --_stack-gap: #{fd.$space-md};
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--_stack-gap);
+  }
+
+  .pl-stack--row {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  @each $key, $value in scales.$space {
+    .pl-stack--gap-#{$key} {
+      --_stack-gap: #{$value};
+    }
+  }
+}

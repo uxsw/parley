@@ -1,0 +1,123 @@
+{
+  "button": {
+    "$description": "Every value Button uses. Each one references a foundation, scale or semantic token, so buttons adapt to every surface and Figma can change them.",
+    "radius": {
+      "$type": "dimension",
+      "default": {
+        "$value": "{radius.sm}",
+        "$description": "Small corners."
+      },
+      "round": {
+        "$value": "{radius.full}",
+        "$description": "shape=round: a pill, or a circle when icon-only."
+      }
+    },
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{touch-size.md}"
+      },
+      "md": {
+        "$value": "{touch-size.default}"
+      },
+      "lg": {
+        "$value": "{touch-size.lg}"
+      }
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{space.3}"
+      },
+      "md": {
+        "$value": "{space.md}"
+      },
+      "lg": {
+        "$value": "{space.lg}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{font-size.sm}"
+      },
+      "md": {
+        "$value": "{font-size.md}"
+      },
+      "lg": {
+        "$value": "{font-size.lg}"
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Space between icon and label."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "bg": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.action.primary.background}"
+      },
+      "primary-hover": {
+        "$value": "{color.action.primary.background-hover}"
+      },
+      "secondary": {
+        "$value": "{color.action.secondary.background}"
+      },
+      "secondary-hover": {
+        "$value": "{color.action.secondary.background-hover}"
+      },
+      "tertiary": {
+        "$value": "{color.action.tertiary.background}"
+      },
+      "tertiary-hover": {
+        "$value": "{color.action.tertiary.background-hover}"
+      },
+      "disabled": {
+        "$value": "{color.action.disabled.background}"
+      }
+    },
+    "fg": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.action.primary.text}"
+      },
+      "secondary": {
+        "$value": "{color.action.secondary.text}"
+      },
+      "tertiary": {
+        "$value": "{color.action.tertiary.text}"
+      },
+      "disabled": {
+        "$value": "{color.action.disabled.text}"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.action.primary.background}"
+      },
+      "secondary": {
+        "$value": "{color.action.secondary.border}"
+      },
+      "tertiary": {
+        "$value": "{color.action.tertiary.background}"
+      },
+      "disabled": {
+        "$value": "{color.action.disabled.border}"
+      }
+    }
+  }
+}

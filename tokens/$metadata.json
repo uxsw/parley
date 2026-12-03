@@ -3,10 +3,12 @@
     "primitive/color",
     "primitive/dimension",
     "primitive/typography",
+    "foundation/aliases",
     "semantic/feedback",
     "semantic/surface-default",
     "semantic/surface-subtle",
     "semantic/surface-inverse",
-    "semantic/surface-brand"
+    "semantic/surface-brand",
+    "component/button"
   ]
 }

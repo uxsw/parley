@@ -1,0 +1,31 @@
+{
+  "id": "button-form-actions",
+  "target": "tsx",
+  "prompt": "Using Pilotlight (read pilotlight.md), build a React component called FormActions for the bottom of a multi-step form. It needs a primary 'Save and continue' button, a secondary 'Cancel' button, and a round icon-only button that adds another item (use any plus icon). Put the whole bar on the subtle surface.",
+  "expect": [
+    {
+      "pattern": "from ['\"](pilotlight|[./]+src)['\"]",
+      "description": "imports from Pilotlight"
+    },
+    {
+      "pattern": "<ButtonATTRS>\\s*Save and continue",
+      "description": "primary Save and continue button"
+    },
+    {
+      "pattern": "<ButtonATTRSvariant=\"secondary\"ATTRS>\\s*Cancel",
+      "description": "secondary Cancel button"
+    },
+    {
+      "pattern": "<ButtonATTRSshape=\"round\"ATTRSaria-label=ATTRS/>",
+      "description": "round icon-only button with aria-label"
+    },
+    {
+      "pattern": "data-surface=\"subtle\"",
+      "description": "uses the subtle surface"
+    },
+    {
+      "pattern": "<StackATTRSdirection=\"row\"",
+      "description": "lays buttons out with a row Stack"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+---
+name: Button
+status: alpha
+summary: Lets people take an action, such as saving, submitting or starting a task. Can also navigate when given an href.
+css: pl-button
+react: Button
+figma: Button
+---
+
+## When to use
+
+- To let someone do something: save, submit, continue, add, delete, open a dialog.
+- For the main call to action on a page, such as "Start now", even though it navigates.
+
+## When not to use
+
+- For navigation inside a sentence or a list of links. Use a link.
+- For choosing between options. Use radios, checkboxes, a switch or tabs.
+- To show status. Buttons look clickable; use a tag or alert instead.
+
+## Variants
+
+| Variant     | Use for                                                       |
+| ----------- | ------------------------------------------------------------- |
+| `primary`   | The single most important action in a view. Usually only one. |
+| `secondary` | Alternative actions next to a primary, such as Cancel.        |
+| `tertiary`  | Low-emphasis actions, such as Skip or Show more.              |
+
+## Size and shape
+
+- `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
+  call to action.
+- `shape="default"` has small corners and is the standard button.
+- `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
+  floating actions and icon buttons, and keep shapes consistent within a group.
+
+## Content
+
+- Start with a verb and say what happens: "Save and continue", not "OK" or "Submit".
+- Use sentence case. Keep it to a few words, with no full stop.
+- Icons support the label; they do not replace it. Only use an icon on its own when its meaning
+  is widely understood (close, add, menu, search).
+
+## Layout
+
+- Put related buttons in a row with `Stack direction="row" gap={3}`.
+- Order: primary first, then secondary, then tertiary.
+- Use `fullWidth` on narrow screens or in narrow containers only.
+
+## Accessibility
+
+- Use a real `<button>` for actions and the `href` prop (an `<a>`) for navigation. Never put a
+  click handler on a `div`.
+- Icon-only buttons must have an `aria-label` that describes the action, such as "Close dialog".
+  Icons inside buttons are hidden from assistive technology.
+- Avoid disabling buttons. A disabled button gives no reason and is skipped by keyboard users.
+  Prefer letting people press it and explaining what is missing. If you must disable it, say
+  why nearby.
+- Every size meets the 24 × 24px minimum target size (WCAG 2.5.8). Colours meet contrast on every
+  surface; the token build checks this.
+
+## Examples
+
+```tsx
+<Stack direction="row" gap={3}>
+  <Button>Save and continue</Button>
+  <Button variant="secondary">Cancel</Button>
+</Stack>
+
+<Button href="/apply" size="lg" iconEnd={<ArrowRightIcon />}>Start now</Button>
+
+<Button shape="round" iconStart={<PlusIcon />} aria-label="Add item" />
+```
+
+```html
+<div class="pl-stack pl-stack--row pl-stack--gap-3">
+  <button type="button" class="pl-button">Save and continue</button>
+  <button type="button" class="pl-button pl-button--secondary">Cancel</button>
+</div>
+
+<button type="button" class="pl-button pl-button--round pl-button--icon-only" aria-label="Add item">
+  <span class="pl-button__icon" aria-hidden="true"><svg>…</svg></span>
+</button>
+```
+
+| Class                    | Effect                              |
+| ------------------------ | ----------------------------------- |
+| `pl-button`              | Base, primary by default            |
+| `pl-button--secondary`   | Secondary variant                   |
+| `pl-button--tertiary`    | Tertiary variant                    |
+| `pl-button--sm` / `--lg` | Size (md has no modifier)           |
+| `pl-button--round`       | Pill, or circle with `--icon-only`  |
+| `pl-button--icon-only`   | Square (or circle) icon-only button |
+| `pl-button--full-width`  | Fills its container                 |
+| `pl-button__icon`        | Wrapper for an icon, `aria-hidden`  |

@@ -45,6 +45,48 @@
         "text": {
           "$value": "{color.brand.800}"
         }
+      },
+      "secondary": {
+        "background": {
+          "$value": "{color.transparent}",
+          "$description": "Fill of secondary actions: the surface shows through."
+        },
+        "background-hover": {
+          "$value": "{color.brand.800}",
+          "$description": "Hover fill for secondary actions."
+        },
+        "text": {
+          "$value": "{color.white}",
+          "$description": "Label of secondary actions."
+        },
+        "border": {
+          "$value": "{color.white}",
+          "$description": "Outline of secondary actions. Meets 3:1."
+        }
+      },
+      "tertiary": {
+        "background": {
+          "$value": "{color.transparent}"
+        },
+        "background-hover": {
+          "$value": "{color.brand.800}"
+        },
+        "text": {
+          "$value": "{color.white}",
+          "$description": "Label of tertiary (text-only) actions."
+        }
+      },
+      "disabled": {
+        "background": {
+          "$value": "{color.brand.600}",
+          "$description": "Disabled controls. Exempt from contrast rules, so deliberately muted."
+        },
+        "text": {
+          "$value": "{color.brand.300}"
+        },
+        "border": {
+          "$value": "{color.transparent}"
+        }
       }
     },
     "focus": {

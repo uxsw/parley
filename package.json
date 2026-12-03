@@ -14,7 +14,7 @@
     "prebuild:css": "npm run tokens",
     "build:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --no-source-map",
     "watch:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --watch",
-    "prestorybook": "npm run tokens",
+    "prestorybook": "npm run tokens && npm run ai-docs",
     "storybook": "storybook dev -p 6006",
     "prebuild:storybook": "npm run tokens",
     "build:storybook": "storybook build",
@@ -28,10 +28,16 @@
     "lint:js": "eslint .",
     "lint:css": "stylelint \"src/**/*.scss\"",
     "lint:format": "prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "ai-docs": "node scripts/build-ai-docs.js",
+    "prompts": "node scripts/check-prompts.js",
+    "parity": "node scripts/check-parity.js",
+    "prepare": "simple-git-hooks || true"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",
@@ -43,6 +49,7 @@
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
     "sass": "^1.108.2",
+    "simple-git-hooks": "^2.14.0",
     "storybook": "^11.0.2",
     "style-dictionary": "^5.8.0",
     "stylelint": "^18.2.0",
@@ -54,5 +61,8 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "node scripts/precommit.js"
   }
 }

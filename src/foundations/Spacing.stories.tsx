@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { byPrefix } from './tokens';
+import { byPrefix, tokens } from './tokens';
 
 const meta: Meta = { title: 'Foundations/Spacing and radius' };
 export default meta;
@@ -12,19 +12,41 @@ export const Spacing: StoryObj = {
       </p>
       <table className="sb-table">
         <tbody>
-          {byPrefix('space.').map((t) => (
-            <tr key={t.name}>
-              <td style={{ width: '12rem' }}>
-                <code>{t.name}</code>
-              </td>
-              <td style={{ width: '6rem' }}>
-                <code>{String(t.value)}</code>
-              </td>
-              <td>
-                <div className="sb-bar" style={{ width: `var(${t.name})` }} />
-              </td>
-            </tr>
-          ))}
+          {byPrefix('space.')
+            .filter((t) => t.tier === 'primitive')
+            .map((t) => (
+              <tr key={t.name}>
+                <td style={{ width: '12rem' }}>
+                  <code>{t.name}</code>
+                </td>
+                <td style={{ width: '6rem' }}>
+                  <code>{String(t.value)}</code>
+                </td>
+                <td>
+                  <div className="sb-bar" style={{ width: `var(${t.name})` }} />
+                </td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+      <p className="sb-intro">
+        Foundation aliases name the steps used most. Prefer these where one fits.
+      </p>
+      <table className="sb-table">
+        <tbody>
+          {tokens
+            .filter((t) => t.tier === 'foundation')
+            .map((t) => (
+              <tr key={t.name}>
+                <td style={{ width: '14rem' }}>
+                  <code>{t.sass}</code>
+                </td>
+                <td style={{ width: '8rem' }}>
+                  <code>{t.reference}</code>
+                </td>
+                <td>{t.description}</td>
+              </tr>
+            ))}
         </tbody>
       </table>
     </div>

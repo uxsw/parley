@@ -7,6 +7,10 @@
     "black": {
       "$value": "#000000"
     },
+    "transparent": {
+      "$value": "#ffffff00",
+      "$description": "Fully transparent. Used for fills that show the surface through."
+    },
     "neutral": {
       "50": {
         "$value": "#f5f7fa"

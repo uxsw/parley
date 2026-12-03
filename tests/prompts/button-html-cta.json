@@ -1,0 +1,27 @@
+{
+  "id": "button-html-cta",
+  "target": "html",
+  "prompt": "Using Pilotlight's CSS classes only (read pilotlight.md), write plain HTML for a dark call-to-action section at the end of a page: a heading, one sentence of text, a pill-shaped primary 'Get started' link that goes to /signup, and a pill-shaped secondary 'Contact us' link to /contact.",
+  "expect": [
+    {
+      "pattern": "data-surface=\"inverse\"",
+      "description": "uses the inverse surface"
+    },
+    {
+      "pattern": "<aATTRShref=\"/signup\"ATTRSclass=\"[^\"]*pl-button[^\"]*pl-button--round",
+      "description": "Get started is a round pl-button link"
+    },
+    {
+      "pattern": "<aATTRShref=\"/contact\"ATTRSclass=\"[^\"]*pl-button--secondary",
+      "description": "Contact us is a secondary pl-button link"
+    },
+    {
+      "pattern": "class=\"[^\"]*pl-stack",
+      "description": "spaced with pl-stack"
+    },
+    {
+      "pattern": "<h[1-6]",
+      "description": "has a heading"
+    }
+  ]
+}

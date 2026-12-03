@@ -1,0 +1,18 @@
+{
+  "space": {
+    "$type": "dimension",
+    "xs": { "$value": "{space.1}", "$description": "4px. Tight gaps, e.g. icon to text." },
+    "sm": { "$value": "{space.2}", "$description": "8px. Gaps inside controls." },
+    "md": { "$value": "{space.4}", "$description": "16px. The default gap." },
+    "lg": { "$value": "{space.6}", "$description": "24px. Between groups." },
+    "xl": { "$value": "{space.8}", "$description": "32px. Between sections." }
+  },
+  "touch-size": {
+    "$type": "dimension",
+    "$description": "Heights for interactive controls. All meet the 24px minimum target size (WCAG 2.5.8).",
+    "sm": { "$value": "{space.6}", "$description": "24px. The minimum. Dense UI only." },
+    "md": { "$value": "{space.8}", "$description": "32px." },
+    "default": { "$value": "{space.10}", "$description": "40px. Standard controls." },
+    "lg": { "$value": "{space.12}", "$description": "48px. Prominent controls." }
+  }
+}

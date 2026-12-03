@@ -1,0 +1,17 @@
+import { Canvas, Controls, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as StackStories from './Stack.stories';
+import raw from './Stack.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={StackStories} />
+
+# Stack
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={StackStories.Column} />
+<Controls of={StackStories.Column} />
+
+<Markdown>{guidance.body}</Markdown>

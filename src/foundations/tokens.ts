@@ -2,9 +2,10 @@ import data from '../generated/tokens.json';
 
 export interface Token {
   name: string;
+  sass: string;
   path: string;
   type: string;
-  tier: 'primitive' | 'semantic';
+  tier: 'primitive' | 'foundation' | 'semantic' | 'component';
   description: string;
   value?: string | number;
   reference?: string;

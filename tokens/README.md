@@ -1,34 +1,94 @@
-# Tokens
+# Design tokens
 
-The source of truth for Pilotlight's design decisions, in W3C Design Tokens (DTCG) JSON.
+**The JSON in this folder is the source of truth for every visual value** (colour, type, space,
+shape). Figma and the code both come from it:
 
-| Folder                    | Tier      | What it holds                                                      |
-| ------------------------- | --------- | ------------------------------------------------------------------ |
-| `primitive/`              | Primitive | Raw values: colour palettes, space, radius, type scales            |
-| `semantic/surface-*.json` | Semantic  | Colour roles (text, background, border, action, focus) per surface |
-| `semantic/feedback.json`  | Semantic  | Status colours (info, success, warning, danger), same everywhere   |
-| `component/` (not yet)    | Component | Component-specific decisions, added with each component            |
+```
+                    Tokens Studio (push / pull)
+   Figma variables  ◀──────────────────────────▶  tokens/*.json
+                                                        │
+                                  npm run tokens (automatic on commit)
+                                                        ▼
+                              src/styles/abstracts/*.scss, src/components/*/_*-tokens.scss
+                                                        ▼
+                                            pilotlight.css ──▶ Storybook, apps
+```
 
-## Rules
+| Folder                           | Holds                                                             | Becomes in Figma                         |
+| -------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- |
+| `primitive/`                     | Palettes and scales: `color.brand.600`, `space.4`, `font-size.md` | Primitives collection                    |
+| `foundation/`                    | Reusable aliases: `space.md`, `touch-size.default`                | Foundation collection                    |
+| `semantic/feedback.json`         | Status colours, the same everywhere                               | Feedback collection                      |
+| `semantic/surface-*.json`        | Colour roles, one file per surface                                | Surface collection, one mode per surface |
+| `component/<name>.json`          | Every value one component uses: `button.bg.primary`               | Components collection                    |
+| `$themes.json`, `$metadata.json` | Tokens Studio's map of the above                                  |                                          |
 
-- Primitives hold values. Semantic tokens only reference primitives (`{color.brand.600}`).
-- Components use semantic colour tokens, never primitive colours. Space, radius, type and
-  border width are used straight from the primitive scales.
-- Every `surface-*.json` must define exactly the same tokens. The build checks this.
-- `npm run tokens` builds the CSS and checks WCAG contrast for every surface. It fails if any
-  pairing misses its target. `npm run tokens:report` prints every ratio.
+How the layers relate, and the rules between them: [docs/token-architecture.md](../docs/token-architecture.md).
 
-## Surfaces
+## Changing a token
 
-`data-surface="default | subtle | inverse | brand"` on any element redefines the semantic
-colour tokens for everything inside it. Surfaces nest.
+**In code:** edit the JSON and commit. The pre-commit hook runs `npm run tokens` and
+`npm run ai-docs` and adds the results to the same commit. Run `npm run tokens` first to see the
+result, or `npm run tokens:report` for every contrast ratio.
 
-## Rebranding
+**In Figma:** change the variable through Tokens Studio and push to the repo, on a branch with a
+pull request. Tokens Studio commits on GitHub, so the hook doesn't run: CI fails until someone
+runs `npm run tokens` on the branch and commits the result. That commit is the review point for
+the design change. Either way, CI then runs the contrast checks and the accessibility tests
+against the new values.
 
-Change `primitive/color.json` → `brand` (and `primitive/typography.json` → `font-family` for a
-new typeface), run `npm run tokens`, and fix anything the contrast check reports.
+**What a designer can change from Figma:**
 
-## Figma (Tokens Studio)
+- A primitive, such as `color/brand/600`: changes everything that uses it.
+- A semantic role, such as `color/action/primary/background` in a Surface mode: changes every
+  primary action on that surface.
+- A component token, such as `button/bg/primary`: changes only Button. Point it at another
+  semantic variable, not at a primitive (the build refuses palette colours here).
 
-`$themes.json` and `$metadata.json` are for Tokens Studio. They map the files to three Figma
-variable collections: Primitives, Feedback, and Surface (with a mode per surface).
+**Editing generated files by hand:** the hook refuses the commit and leaves your edit in place,
+so you can move the change into the JSON. CI catches it too.
+
+## Names
+
+A token's path is its name everywhere. `semantic/surface-default.json` → `color` → `action` →
+`primary` → `background` is:
+
+- `color/action/primary/background` in Figma
+- `--pl-color-action-primary-background` in CSS
+- `sem.$color-action-primary-background` in Sass
+
+and `component/button.json` → `button` → `bg` → `primary` is `button/bg/primary` in Figma and
+`tokens.$button-bg-primary` in Button's Sass.
+
+**Don't rename variables in Figma.** Renaming changes the CSS and Sass names and breaks every
+component that uses them. Treat a rename as a code change, done in a pull request.
+
+## Rules the build enforces
+
+- Every surface file defines exactly the same tokens.
+- Foundation and semantic tokens reference primitives; they never hold raw values.
+- Component tokens reference foundation, scale or semantic tokens. Never a raw value, a palette
+  colour or another component's token.
+- Text, links, focus rings, field borders and button labels meet WCAG 2.2 contrast on every
+  surface. Disabled states are exempt.
+
+## Setting up Tokens Studio in Figma
+
+1. In the Figma file, open the **Tokens Studio for Figma** plugin.
+2. In the plugin settings, set the token format to **W3C DTCG**.
+3. Add a **GitHub sync provider**: repository `uxsw/pilotlight`, branch `main`, file path
+   `tokens` (the folder). You'll need a fine-grained personal access token with Contents read and
+   write access on this repository.
+4. Pull. You should see the sets listed in `$metadata.json` and the themes from `$themes.json`.
+5. Open **Styles & Variables → Export to Figma**, choose themes, and export. You should get
+   Primitives, Foundation, Feedback, Surface (four modes) and Components collections.
+6. Build components using **component** variables (`button/…`) where the component has them, and
+   semantic variables otherwise. Never bind a component to a primitive.
+7. For changes, work on a branch: Tokens Studio can create one when you push.
+
+Menu names move around between plugin versions. If a step doesn't match what you see, the
+important parts are DTCG format, folder sync, and exporting themes as variables.
+
+**Not yet tested end to end.** The Components collection relies on Figma aliasing variables
+across collections (Components → Surface). If Tokens Studio exports those as plain values instead
+of aliases, tell Claude and we'll adjust `$themes.json`.

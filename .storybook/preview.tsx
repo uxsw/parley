@@ -5,6 +5,8 @@ import './docs.css';
 const preview: Preview = {
   parameters: {
     layout: 'fullscreen',
+    // Accessibility checks run on every story. 'error' fails Storybook tests on violations.
+    a11y: { test: 'error' },
   },
   globalTypes: {
     surface: {

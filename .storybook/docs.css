@@ -4,6 +4,11 @@
   padding: 2rem;
 }
 
+/* Inside docs pages, examples should only be as tall as their content. */
+.docs-story .sb-canvas {
+  min-height: 0;
+}
+
 .sb-page {
   display: flex;
   flex-direction: column;
@@ -123,4 +128,8 @@
   padding: 0.75rem 1rem;
   border-left: 4px solid;
   border-radius: 0.25rem;
+}
+
+.sb-lede {
+  font-size: 1.125rem;
 }

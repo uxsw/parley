@@ -10,6 +10,17 @@
     }
   },
   {
+    "id": "foundation",
+    "name": "Foundation",
+    "group": "Foundation",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "foundation/aliases": "enabled"
+    }
+  },
+  {
     "id": "feedback",
     "name": "Feedback",
     "group": "Feedback",
@@ -62,6 +73,20 @@
       "primitive/dimension": "source",
       "primitive/typography": "source",
       "semantic/surface-brand": "enabled"
+    }
+  },
+  {
+    "id": "components",
+    "name": "Components",
+    "group": "Components",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "foundation/aliases": "source",
+      "semantic/feedback": "source",
+      "semantic/surface-default": "source",
+      "component/button": "enabled"
     }
   }
 ]

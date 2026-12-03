@@ -1,0 +1,124 @@
+// Button. See Button.guidance.md.
+// Every value comes from _button-tokens.scss (generated from tokens/component/button.json).
+// The base rule reads private --_button-* properties; variants, sizes and states only
+// change those properties. Colours resolve against the nearest data-surface.
+@use 'button-tokens' as tokens;
+
+@layer pl.components {
+  .pl-button {
+    --_button-bg: #{tokens.$button-bg-primary};
+    --_button-bg-hover: #{tokens.$button-bg-primary-hover};
+    --_button-fg: #{tokens.$button-fg-primary};
+    --_button-border: #{tokens.$button-border-primary};
+    --_button-height: #{tokens.$button-height-md};
+    --_button-padding-inline: #{tokens.$button-padding-inline-md};
+    --_button-font-size: #{tokens.$button-font-size-md};
+    --_button-radius: #{tokens.$button-radius-default};
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: tokens.$button-gap;
+    min-height: var(--_button-height);
+    padding-block: 0;
+    padding-inline: var(--_button-padding-inline);
+    border: tokens.$button-border-width solid var(--_button-border);
+    border-radius: var(--_button-radius);
+    background-color: var(--_button-bg);
+    color: var(--_button-fg);
+    font-family: inherit;
+    font-size: var(--_button-font-size);
+    font-weight: tokens.$button-font-weight;
+    line-height: tokens.$button-line-height;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pl-button:hover {
+    background-color: var(--_button-bg-hover);
+  }
+
+  // Variants
+  .pl-button--secondary {
+    --_button-bg: #{tokens.$button-bg-secondary};
+    --_button-bg-hover: #{tokens.$button-bg-secondary-hover};
+    --_button-fg: #{tokens.$button-fg-secondary};
+    --_button-border: #{tokens.$button-border-secondary};
+  }
+
+  .pl-button--tertiary {
+    --_button-bg: #{tokens.$button-bg-tertiary};
+    --_button-bg-hover: #{tokens.$button-bg-tertiary-hover};
+    --_button-fg: #{tokens.$button-fg-tertiary};
+    --_button-border: #{tokens.$button-border-tertiary};
+  }
+
+  // Sizes
+  .pl-button--sm {
+    --_button-height: #{tokens.$button-height-sm};
+    --_button-padding-inline: #{tokens.$button-padding-inline-sm};
+    --_button-font-size: #{tokens.$button-font-size-sm};
+  }
+
+  .pl-button--lg {
+    --_button-height: #{tokens.$button-height-lg};
+    --_button-padding-inline: #{tokens.$button-padding-inline-lg};
+    --_button-font-size: #{tokens.$button-font-size-lg};
+  }
+
+  // Shape and layout
+  .pl-button--round {
+    --_button-radius: #{tokens.$button-radius-round};
+  }
+
+  .pl-button--icon-only {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+
+  .pl-button--full-width {
+    width: 100%;
+  }
+
+  .pl-button__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .pl-button__icon > svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  // Disabled. Use sparingly: see guidance.
+  .pl-button:disabled,
+  .pl-button[aria-disabled='true'] {
+    --_button-bg: #{tokens.$button-bg-disabled};
+    --_button-bg-hover: #{tokens.$button-bg-disabled};
+    --_button-fg: #{tokens.$button-fg-disabled};
+    --_button-border: #{tokens.$button-border-disabled};
+
+    cursor: not-allowed;
+  }
+
+  .pl-button--tertiary:disabled,
+  .pl-button--tertiary[aria-disabled='true'] {
+    --_button-bg: #{tokens.$button-bg-tertiary};
+    --_button-bg-hover: #{tokens.$button-bg-tertiary};
+  }
+
+  // Windows high contrast and other forced-colour modes.
+  @media (forced-colors: active) {
+    .pl-button {
+      border-color: ButtonText;
+    }
+
+    .pl-button:disabled,
+    .pl-button[aria-disabled='true'] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+  }
+}
