@@ -95,7 +95,7 @@ on the touch-size scale. `font-size.xl`–`5xl` (headings, titles, display) are 
   viewport widths in `pilotlight.config.json` (`fluidType`, 360px to 1280px by default). The rem
   part of the middle term keeps text resizable with browser zoom (WCAG 1.4.4).
 - A step is fluid only if it has a `font-size-min`. Give a step the same min and max to fix it.
-- The default theme steps from a 1.2 ratio on small screens to 1.25 on large, off a 16px base,
+- The default theme steps from a 1.2 ratio on small screens to 1.333 (a perfect fourth) on large, off a 16px base,
   rounded to whole pixels. Themes override either end like any other primitive.
 - Use `fd.$font-size-<step>` in components. Never use `font-size-min` directly.
 

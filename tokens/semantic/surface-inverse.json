@@ -10,6 +10,10 @@
       "subtle": {
         "$value": "{color.neutral.900}",
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
+      },
+      "raised": {
+        "$value": "{color.neutral.900}",
+        "$description": "Fill of cards and panels that sit on this surface."
       }
     },
     "text": {

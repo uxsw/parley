@@ -123,11 +123,11 @@
     --pl-font-size-sm: 0.875rem;
     --pl-font-size-md: 1rem;
     --pl-font-size-lg: 1.125rem;
-    --pl-font-size-xl: clamp(1.1875rem, 1.163rem + 0.1087vw, 1.25rem);
-    --pl-font-size-2xl: clamp(1.4375rem, 1.3886rem + 0.2174vw, 1.5625rem);
-    --pl-font-size-3xl: clamp(1.75rem, 1.6766rem + 0.3261vw, 1.9375rem);
-    --pl-font-size-4xl: clamp(2.0625rem, 1.9158rem + 0.6522vw, 2.4375rem);
-    --pl-font-size-5xl: clamp(2.5rem, 2.2799rem + 0.9783vw, 3.0625rem);
+    --pl-font-size-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
+    --pl-font-size-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
+    --pl-font-size-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
+    --pl-font-size-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
+    --pl-font-size-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
     --pl-font-size-min-xl: 1.1875rem;
     --pl-font-size-min-2xl: 1.4375rem;
     --pl-font-size-min-3xl: 1.75rem;
@@ -235,11 +235,11 @@
     --pl-font-size-sm: 0.875rem;
     --pl-font-size-md: 1rem;
     --pl-font-size-lg: 1.125rem;
-    --pl-font-size-xl: clamp(1.1875rem, 1.163rem + 0.1087vw, 1.25rem);
-    --pl-font-size-2xl: clamp(1.4375rem, 1.3886rem + 0.2174vw, 1.5625rem);
-    --pl-font-size-3xl: clamp(1.75rem, 1.6766rem + 0.3261vw, 1.9375rem);
-    --pl-font-size-4xl: clamp(2.0625rem, 1.9158rem + 0.6522vw, 2.4375rem);
-    --pl-font-size-5xl: clamp(2.5rem, 2.2799rem + 0.9783vw, 3.0625rem);
+    --pl-font-size-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
+    --pl-font-size-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
+    --pl-font-size-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
+    --pl-font-size-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
+    --pl-font-size-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
     --pl-font-size-min-xl: 1.1875rem;
     --pl-font-size-min-2xl: 1.4375rem;
     --pl-font-size-min-3xl: 1.75rem;
@@ -466,6 +466,7 @@
   [data-surface='default'] {
     --pl-color-background-default: var(--pl-color-page-default);
     --pl-color-background-subtle: var(--pl-color-page-subtle);
+    --pl-color-background-raised: var(--pl-color-white);
     --pl-color-text-default: var(--pl-color-neutral-950);
     --pl-color-text-subtle: var(--pl-color-neutral-700);
     --pl-color-text-link: var(--pl-color-link-on-light);
@@ -502,6 +503,7 @@
   [data-surface='subtle'] {
     --pl-color-background-default: var(--pl-color-neutral-100);
     --pl-color-background-subtle: var(--pl-color-neutral-200);
+    --pl-color-background-raised: var(--pl-color-white);
     --pl-color-text-default: var(--pl-color-neutral-950);
     --pl-color-text-subtle: var(--pl-color-neutral-700);
     --pl-color-text-link: var(--pl-color-link-on-light);
@@ -538,6 +540,7 @@
   [data-surface='inverse'] {
     --pl-color-background-default: var(--pl-color-neutral-950);
     --pl-color-background-subtle: var(--pl-color-neutral-900);
+    --pl-color-background-raised: var(--pl-color-neutral-900);
     --pl-color-text-default: var(--pl-color-neutral-50);
     --pl-color-text-subtle: var(--pl-color-neutral-300);
     --pl-color-text-link: var(--pl-color-link-on-dark);
@@ -574,6 +577,7 @@
   [data-surface='brand'] {
     --pl-color-background-default: var(--pl-color-brand-700);
     --pl-color-background-subtle: var(--pl-color-brand-800);
+    --pl-color-background-raised: var(--pl-color-brand-800);
     --pl-color-text-default: var(--pl-color-white);
     --pl-color-text-subtle: var(--pl-color-brand-100);
     --pl-color-text-link: var(--pl-color-white);

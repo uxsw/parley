@@ -27,24 +27,24 @@
       "$value": "1.125rem"
     },
     "xl": {
-      "$value": "1.25rem",
-      "$description": "Fluid: 19px on small screens to 20px on large."
+      "$value": "1.3125rem",
+      "$description": "Fluid: 19px on small screens to 21px on large."
     },
     "2xl": {
-      "$value": "1.5625rem",
-      "$description": "Fluid: 23px on small screens to 25px on large."
+      "$value": "1.75rem",
+      "$description": "Fluid: 23px on small screens to 28px on large."
     },
     "3xl": {
-      "$value": "1.9375rem",
-      "$description": "Fluid: 28px on small screens to 31px on large."
+      "$value": "2.375rem",
+      "$description": "Fluid: 28px on small screens to 38px on large."
     },
     "4xl": {
-      "$value": "2.4375rem",
-      "$description": "Fluid: 33px on small screens to 39px on large."
+      "$value": "3.1875rem",
+      "$description": "Fluid: 33px on small screens to 51px on large."
     },
     "5xl": {
-      "$value": "3.0625rem",
-      "$description": "Fluid: 40px on small screens to 49px on large."
+      "$value": "4.1875rem",
+      "$description": "Fluid: 40px on small screens to 67px on large."
     }
   },
   "font-size-min": {

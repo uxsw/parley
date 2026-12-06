@@ -8,7 +8,7 @@ interface CardOwnProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Makes the whole card a link to this URL, through its title. Needs a title. */
   href?: string;
-  /** Gives the card its own surface, e.g. "default" for a white card on a subtle page. */
+  /** Gives the card its own surface and that surface's fill, e.g. "inverse" to make it stand out. */
   surface?: 'default' | 'subtle' | 'inverse' | 'brand';
   /** Actions or metadata at the bottom of the card. Not allowed with href. */
   footer?: ReactNode;
