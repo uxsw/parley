@@ -20,7 +20,7 @@ the layers. This is the reference for people and for AI tools working on Pilotli
 ```text
 Primitives        tokens/primitive/*.json      palettes and scales (brand.600, space.4)
 ↓
-Foundation        tokens/foundation/*.json     reusable aliases (space.md, touch-size.default)
+Foundation        tokens/foundation/*.json     reusable aliases (space.md, font-size.md)
 ↓
 Semantic          tokens/semantic/*.json       colour roles per surface (color.action.primary.background)
 ↓
@@ -84,20 +84,54 @@ The build, Stylelint and `npm run parity` enforce these.
 - If a component needs a colour role that doesn't exist, add it to every
   `tokens/semantic/surface-*.json` and add a contrast pair in `scripts/build-tokens.js`.
 
-## Fluid type
+## Type scales
 
-`font-size.xs`–`lg` are fixed: body text and the text inside controls, so control heights stay
-on the touch-size scale. `font-size.xl`–`5xl` (headings, titles, display) are fluid.
+Pilotlight is dense by default. There are two type scales, both primitives:
 
-- `font-size.<step>` holds the size on large screens; `font-size-min.<step>` holds the size on
-  small screens. Both are in rem and both sync to Figma as variables, so designers set either.
-- The build writes `--pl-font-size-<step>` as `clamp(min, rem + vw, max)`, growing between the
-  viewport widths in `pilotlight.config.json` (`fluidType`, 360px to 1280px by default). The rem
-  part of the middle term keeps text resizable with browser zoom (WCAG 1.4.4).
-- A step is fluid only if it has a `font-size-min`. Give a step the same min and max to fix it.
-- The default theme steps from a 1.2 ratio on small screens to 1.333 (a perfect fourth) on large, off a 16px base,
-  rounded to whole pixels. Themes override either end like any other primitive.
-- Use `fd.$font-size-<step>` in components. Never use `font-size-min` directly.
+| Scale | Primitive group | Base | Headings | For |
+| --- | --- | --- | --- | --- |
+| UI (standard) | `font-size-ui` | 14px | Fixed: 12, 13, 14, 16, 18, 21, 24, 28, 32px | Components and app screens |
+| Content | `font-size-content` (+ `font-size-content-min`) | 16px | Fluid, up to 67px | Long-form and article pages |
+
+- Components and base styles only use the foundation aliases `font-size.xs`–`5xl` (`fd.$font-size-md`).
+  They point at the UI scale.
+- `data-type-scale="content"` on a page or section points them at the content scale instead,
+  for everything inside, controls included. `data-type-scale="ui"` switches a section back.
+  This is a mode (see Modes below).
+- The UI steps are hand-tuned (14 → 16 → 18 → 21…), not a ratio.
+- Never use `font-size-ui` or `font-size-content` directly.
+
+### Fluid steps
+
+The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`lg` are fixed.
+
+- `font-size-content.<step>` holds the size on large screens; `font-size-content-min.<step>`
+  holds the size on small screens. Both are in rem and both sync to Figma as variables.
+- The build writes the step as `clamp(min, rem + vw, max)`, growing between the viewport widths
+  in `pilotlight.config.json` (`fluidType`, 360px to 1280px by default). The rem part of the
+  middle term keeps text resizable with browser zoom (WCAG 1.4.4).
+- Any `<group>.<step>` with a matching `<group>-min.<step>` is fluid. Give a step the same min
+  and max to fix it.
+- The content scale steps from a 1.2 ratio on small screens to 1.333 (a perfect fourth) on
+  large, off a 16px base, rounded to whole pixels. Themes override either end like any other
+  primitive.
+
+## Modes
+
+A mode remaps foundation tokens for everything inside an attribute, without touching
+components or themes.
+
+```text
+tokens/modes/<attribute>/<value>/foundation/*.json   e.g. modes/type-scale/content/foundation/font-size.json
+```
+
+- It applies with `data-<attribute>="<value>"` on any element, and works inside any theme.
+- Modes override foundation tokens only, and only tokens that already exist. The build checks.
+- Any element with the attribute starts from the base values, so modes nest.
+- In Figma, a mode is a mode of the Foundation collection (Tokens Studio: the Foundation group
+  in `$themes.json`).
+
+The content type scale is the first mode. A compact density mode would be the second.
 
 ## Themes
 
@@ -155,15 +189,33 @@ on every surface without editing them (theme files may only override primitives)
 | `data-theme="<theme>"` | Restyles everything inside it. See Themes. | Built |
 | `data-surface="default \| subtle \| inverse \| brand"` | Contextual sections. Redefines semantic colours; nests. | Built |
 | `data-color-scheme="light \| dark"` | Light and dark mode. Will swap the semantic mappings, not the surfaces. | Reserved |
+| `data-type-scale="ui \| content"` | The type scale. UI (14px) is the default; content (16px, fluid headings) is for long-form pages. See Type scales. | Built |
 | `data-density="compact"` | A global compact mode, only if a project needs one. See Density below. | Reserved |
 
 Keep these separate: dark mode is a colour scheme, not a surface or a theme name.
 
 ## Density
 
-**Density is handled by component size, not a global multiplier.** Components that need it get
-a `size` prop (`sm | md | lg`, matching a Figma variant property), and a dense screen uses the
-smaller sizes throughout. This is the approach Carbon, Material and Maersk take.
+**Pilotlight is dense by default:** 14px text (see Type scales) and 32px controls. Control
+heights come from the `touch-size` primitive scale:
+
+| Token | Size | Used for |
+| --- | --- | --- |
+| `touch-size.sm` | 24px | `size="sm"` controls, the switch, and the target around checkbox and radio boxes. The WCAG 2.5.8 minimum. |
+| `touch-size.md` | 32px | `size="md"`, the default |
+| `touch-size.lg` | 40px | `size="lg"` |
+| `touch-size.xl` | 48px | Not used by components; themes with roomier controls use it |
+
+It is a primitive scale, not foundation aliases of `space`, so a theme can change it: civic sets
+32, 40, 48 and 56px to suit its 19px text.
+
+Checkbox and radio boxes are drawn smaller than their target, from the `selection-control`
+primitives: a 16px box with a 6px radio dot, centred in a 24px target. Civic sets 24px and 10px.
+Keep both even, so the dot centres on whole pixels.
+
+**Beyond that, density is handled by component size, not a global multiplier.** Components that
+need it get a `size` prop (`sm | md | lg`, matching a Figma variant property), and a denser or
+roomier screen uses other sizes throughout. This is the approach Carbon, Material and Maersk take.
 
 There is deliberately no base spacing unit that everything multiplies. Explicit steps are what
 Figma holds natively, and a single multiplier breaks things that must not shrink.
@@ -171,8 +223,9 @@ Figma holds natively, and a single multiplier breaks things that must not shrink
 **If a project needs a global compact mode** (a user setting, as in Cloudscape or SAP Fiori),
 add it at the foundation tier:
 
-- a Compact mode on the Foundation collection that remaps a few aliases (`space.sm`,
-  `space.md`, `touch-size.*`) to smaller steps, switched by `data-density="compact"`
+- a mode (see Modes) in `tokens/modes/density/compact/` that remaps a few foundation aliases
+  (`space.sm`, `space.md`) to smaller steps, switched by `data-density="compact"`. Control
+  heights would first need foundation aliases of their own, since `touch-size` is a primitive.
 - touch sizes never below 24px (WCAG 2.5.8)
 - text, border widths, focus rings and radius unchanged
 - components follow automatically, because they read sizes through their tokens

@@ -6,12 +6,12 @@
 
 $button-radius-default: fd.$radius-sm; // Small corners.
 $button-radius-round: fd.$radius-full; // shape=round: a pill, or a circle when icon-only.
-$button-height-sm: fd.$touch-size-md;
-$button-height-md: fd.$touch-size-default;
+$button-height-sm: fd.$touch-size-sm;
+$button-height-md: fd.$touch-size-md;
 $button-height-lg: fd.$touch-size-lg;
-$button-padding-inline-sm: fd.$space-3;
-$button-padding-inline-md: fd.$space-md;
-$button-padding-inline-lg: fd.$space-lg;
+$button-padding-inline-sm: fd.$space-sm;
+$button-padding-inline-md: fd.$space-3;
+$button-padding-inline-lg: fd.$space-md;
 $button-font-size-sm: fd.$font-size-sm;
 $button-font-size-md: fd.$font-size-md;
 $button-font-size-lg: fd.$font-size-lg;

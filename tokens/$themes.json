@@ -37,13 +37,25 @@
   },
   {
     "id": "foundation",
-    "name": "Foundation",
+    "name": "ui type",
     "group": "Foundation",
     "selectedTokenSets": {
       "primitive/color": "source",
       "primitive/dimension": "source",
       "primitive/typography": "source",
       "foundation/aliases": "enabled"
+    }
+  },
+  {
+    "id": "foundation-content-type",
+    "name": "content type",
+    "group": "Foundation",
+    "selectedTokenSets": {
+      "primitive/color": "source",
+      "primitive/dimension": "source",
+      "primitive/typography": "source",
+      "foundation/aliases": "enabled",
+      "modes/type-scale/content/foundation/font-size": "enabled"
     }
   },
   {

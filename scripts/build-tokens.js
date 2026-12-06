@@ -21,9 +21,13 @@
 //   src/generated/tokens.json              flat token list for Storybook docs and AI tools
 //   proposals/<slug>/_tokens.scss          Sass aliases for a design proposal's tokens
 //
-// Fluid type: a font-size.<step> with a matching font-size-min.<step> becomes a clamp() that
-// grows from the min size to the font-size value between the viewport widths set in
-// pilotlight.config.json (fluidType). Figma gets both sizes as variables.
+// Modes: tokens/modes/<attribute>/<value>/foundation/*.json remaps foundation tokens under
+// data-<attribute>="<value>", e.g. data-type-scale="content" points font-size.* at the content
+// scale. Modes override foundation tokens only. In Figma they are modes of the Foundation collection.
+//
+// Fluid type: a token in any <group> with a matching <group>-min token (font-size-content.xl and
+// font-size-content-min.xl) becomes a clamp() that grows from the min size to the group's value
+// between the viewport widths set in pilotlight.config.json (fluidType). Figma gets both sizes.
 //
 // The build fails if:
 //   - a semantic or foundation token holds a raw value instead of referencing a primitive
@@ -31,7 +35,8 @@
 //   - surfaces don't all define the same tokens
 //   - a theme adds tokens, or overrides anything other than primitives and foundation
 //   - any colour pairing, on any surface, misses its WCAG 2.2 contrast target
-//   - a font-size-min has no matching font-size, isn't in rem, or is larger than it
+//   - a mode adds tokens, or overrides anything other than foundation
+//   - a <group>-min token has no matching <group> token, isn't in rem, or is larger than it
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
@@ -133,7 +138,9 @@ const CONTRAST_PAIRS = [
 ];
 
 const tierOf = (t) =>
-  t.filePath.match(/tokens\/(?:themes\/[^/]+\/)?(primitive|foundation|semantic|component)\//)[1];
+  t.filePath.match(
+    /tokens\/(?:themes\/[^/]+\/|modes\/[^/]+\/[^/]+\/)?(primitive|foundation|semantic|component)\//,
+  )[1];
 const isSurface = (t) => t.filePath.includes('/semantic/surface-');
 const isColour = (t) => t.$type === 'color';
 const pathKey = (t) => t.path.join('.');
@@ -141,7 +148,7 @@ const refOf = (t) =>
   typeof t.original.$value === 'string' ? t.original.$value.match(/^\{([^}]+)\}$/)?.[1] : undefined;
 const sassName = (t) => t.name.replace(`${PREFIX}-`, '');
 
-async function loadSurface(surface, theme) {
+async function loadSurface(surface, theme, mode) {
   // Theme files come after the base files of the same tier, so they override them.
   const themed = (tier) =>
     theme === 'default' ? [] : [`tokens/themes/${theme}/${tier}/**/*.json`];
@@ -151,6 +158,7 @@ async function loadSurface(surface, theme) {
       ...themed('primitive'),
       'tokens/foundation/**/*.json',
       ...themed('foundation'),
+      ...(mode ? [`tokens/modes/${mode}/foundation/**/*.json`] : []),
       'tokens/semantic/feedback.json',
       `tokens/semantic/surface-${surface}.json`,
       'tokens/component/**/*.json',
@@ -161,6 +169,18 @@ async function loadSurface(surface, theme) {
   return (await sd.getPlatformTokens('css')).allTokens;
 }
 
+// Modes: every tokens/modes/<attribute>/<value> folder, as 'attribute/value'.
+const MODES = existsSync('tokens/modes')
+  ? readdirSync('tokens/modes', { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((a) =>
+        readdirSync(`tokens/modes/${a.name}`, { withFileTypes: true })
+          .filter((d) => d.isDirectory())
+          .map((v) => `${a.name}/${v.name}`),
+      )
+      .sort()
+  : [];
+
 const all = {};
 for (const theme of THEMES) {
   all[theme] = {};
@@ -169,6 +189,11 @@ for (const theme of THEMES) {
 const surfaces = all[DEFAULT_THEME];
 const base = surfaces.default;
 const byPath = new Map(base.map((t) => [pathKey(t), t]));
+
+// Modes are loaded on the default theme and surface: they remap foundation tokens to other
+// primitives, so the CSS they produce is the same in every theme.
+const modes = {};
+for (const mode of MODES) modes[mode] = await loadSurface('default', DEFAULT_THEME, mode);
 
 // --- Theme rules -----------------------------------------------------------------------------
 const problems = [];
@@ -186,6 +211,24 @@ for (const theme of THEMES.filter((t) => t !== 'default')) {
     problems.push(
       `theme "${theme}" adds tokens that don't exist in the base: themes may only override`,
     );
+  }
+}
+
+// --- Mode rules ------------------------------------------------------------------------------
+for (const mode of MODES) {
+  for (const d of readdirSync(`tokens/modes/${mode}`, { withFileTypes: true })) {
+    if (!d.isDirectory() || d.name !== 'foundation') {
+      problems.push(`tokens/modes/${mode}/${d.name}: modes may only contain a foundation/ folder`);
+    }
+  }
+  if (modes[mode].map(pathKey).sort().join() !== basePaths) {
+    problems.push(
+      `mode "${mode}" adds tokens that don't exist in the base: modes may only override`,
+    );
+  }
+  const map = new Map(modes[mode].map((t) => [pathKey(t), t]));
+  for (const t of modes[mode].filter((x) => x.filePath.includes('/modes/'))) {
+    problemsFor(t, map).forEach((p) => problems.push(`${p} [mode ${mode}]`));
   }
 }
 
@@ -224,10 +267,11 @@ const remOf = (v) => (/^-?[\d.]+rem$/.test(String(v)) ? parseFloat(v) : NaN);
 for (const theme of THEMES) {
   const label = theme === 'default' ? '' : ` [theme ${theme}]`;
   const map = new Map(all[theme].default.map((t) => [pathKey(t), t]));
-  for (const t of all[theme].default.filter((x) => x.path[0] === 'font-size-min')) {
-    const max = map.get(['font-size', ...t.path.slice(1)].join('.'));
+  for (const t of all[theme].default.filter((x) => x.path[0].endsWith('-min'))) {
+    const group = t.path[0].slice(0, -'-min'.length);
+    const max = map.get([group, ...t.path.slice(1)].join('.'));
     if (!max) {
-      problems.push(`${pathKey(t)} has no matching font-size.${t.path.slice(1).join('.')}${label}`);
+      problems.push(`${pathKey(t)} has no matching ${group}.${t.path.slice(1).join('.')}${label}`);
     } else if (Number.isNaN(remOf(t.$value)) || Number.isNaN(remOf(max.$value))) {
       problems.push(`${pathKey(t)} and ${pathKey(max)} must both be in rem${label}`);
     } else if (remOf(t.$value) > remOf(max.$value)) {
@@ -289,7 +333,9 @@ if (failures.length) {
 // --- CSS custom properties -------------------------------------------------------------------
 // Fluid steps: clamp(min, intercept + slope·vw, max). The rem part keeps text zoomable (WCAG 1.4.4).
 const minOf = (t, map) =>
-  t.path[0] === 'font-size' ? map.get(['font-size-min', ...t.path.slice(1)].join('.')) : undefined;
+  t.path[0].endsWith('-min')
+    ? undefined
+    : map.get([`${t.path[0]}-min`, ...t.path.slice(1)].join('.'));
 const round = (n) => Number(n.toFixed(4));
 const fluid = (min, max) => {
   const [a, b] = [remOf(min), remOf(max)];
@@ -336,10 +382,44 @@ if (otherThemes.length) {
   );
 }
 
+// Mode blocks. Any element with the attribute starts from the base values (so a "ui" section
+// can sit inside a "content" one); then each mode remaps the foundation tokens it changes. The
+// descendant [data-theme] selector stops a themed section inside a mode from resetting it.
+const modeBlocks = [];
+for (const attr of [...new Set(MODES.map((m) => m.split('/')[0]))]) {
+  const ofAttr = MODES.filter((m) => m.startsWith(`${attr}/`));
+  const diffs = Object.fromEntries(
+    ofAttr.map((m) => {
+      const map = new Map(modes[m].map((t) => [pathKey(t), t]));
+      return [
+        m,
+        ofTier(modes[m], 'foundation').filter(
+          (t) => cssValue(t, map) !== cssValue(byPath.get(pathKey(t)), byPath),
+        ),
+      ];
+    }),
+  );
+  const touched = new Set(Object.values(diffs).flatMap((ts) => ts.map(pathKey)));
+  modeBlocks.push(
+    `  [data-${attr}] {\n${decls(
+      base.filter((t) => touched.has(pathKey(t))),
+      byPath,
+    )}\n  }`,
+  );
+  for (const m of ofAttr) {
+    const value = m.split('/')[1];
+    const map = new Map(modes[m].map((t) => [pathKey(t), t]));
+    modeBlocks.push(
+      `  [data-${attr}='${value}'],\n  [data-${attr}='${value}'] [data-theme] {\n${decls(diffs[m], map)}\n  }`,
+    );
+  }
+}
+
 const vars = `${HEADER}// Runtime layer: every primitive, foundation and semantic token as a CSS custom property.
 // Default theme: ${DEFAULT_THEME}. Themes: ${INCLUDED.join(', ')}. Set data-theme on any element.
 // Surfaces redefine the semantic colour roles for everything inside them. An element with
-// data-theme starts as a default surface.
+// data-theme starts as a default surface. Modes (${MODES.map((m) => `data-${m.replace('/', '="')}"`).join(', ') || 'none'}) remap
+// foundation tokens for everything inside them.
 
 @layer pl.tokens {
   :root {
@@ -351,7 +431,7 @@ ${themeBlocks.join('\n\n')}${themeBlocks.length ? '\n\n' : ''}  :root,
 ${decls(derived, byPath)}
   }
 
-${SURFACES.map((s) => {
+${modeBlocks.join('\n\n')}${modeBlocks.length ? '\n\n' : ''}${SURFACES.map((s) => {
   const map = new Map(surfaces[s].map((t) => [pathKey(t), t]));
   const sel =
     s === 'default'
@@ -489,6 +569,7 @@ const docs = {
   surfaces: SURFACES,
   themes: INCLUDED,
   defaultTheme: DEFAULT_THEME,
+  modes: MODES,
   tokens: base.map((t) => ({
     name: `--${t.name}`,
     sass: `$${sassName(t)}`,

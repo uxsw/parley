@@ -8,8 +8,8 @@ $text-input-radius: fd.$radius-sm;
 $text-input-border-width: fd.$border-width-thin;
 $text-input-border-width-error: fd.$border-width-thick; // Thicker border on error, so it is not shown by colour alone.
 $text-input-line-height: fd.$line-height-normal;
-$text-input-height-sm: fd.$touch-size-md;
-$text-input-height-md: fd.$touch-size-default;
+$text-input-height-sm: fd.$touch-size-sm;
+$text-input-height-md: fd.$touch-size-md;
 $text-input-height-lg: fd.$touch-size-lg;
 $text-input-padding-inline-sm: fd.$space-sm;
 $text-input-padding-inline-md: fd.$space-3;

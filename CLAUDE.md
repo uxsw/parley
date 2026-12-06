@@ -38,9 +38,13 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - Sass modules: `fd.` (foundation: every non-colour token, e.g. `fd.$space-md`), `sem.` (semantic
   colours, e.g. `sem.$color-text-default`), `scales.` (maps for loops), and each component's
   own `tokens.` module.
-- **Fluid type:** `font-size.xl`–`5xl` are `clamp()`s built from `font-size-min.<step>` (small
-  screens) and `font-size.<step>` (large). `xs`–`lg` stay fixed for body and control text. See
-  the Fluid type section of `docs/token-architecture.md`.
+- **Dense by default:** 14px text and 32px controls. Components use the `font-size.*` aliases,
+  which point at the fixed UI scale (`font-size-ui`). `data-type-scale="content"` switches a page
+  or section to the 16px content scale with fluid headings (`font-size-content`). Never use
+  either scale directly. Control heights are the `touch-size` primitive scale (24, 32, 40, 48px).
+  See Type scales and Density in `docs/token-architecture.md`.
+- **Modes** (`tokens/modes/<attribute>/<value>/foundation/`) remap foundation tokens under
+  `data-<attribute>="<value>"`. They override foundation tokens only.
 - **Explicit colours only.** No `oklch(from …)`, `color-mix()` or other derived colours. If a
   state needs a colour, it gets a token.
 - The build fails on raw values in foundation, semantic or component tokens, on palette colours

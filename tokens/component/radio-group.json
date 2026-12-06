@@ -3,8 +3,18 @@
     "$description": "Radio buttons in a group, each with its label and optional hint.",
     "size": {
       "$type": "dimension",
+      "$value": "{selection-control.size}",
+      "$description": "Box size: 16px in the default theme."
+    },
+    "target": {
+      "$type": "dimension",
       "$value": "{touch-size.sm}",
-      "$description": "Box size: 24px, the minimum target size."
+      "$description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+    },
+    "dot": {
+      "$type": "dimension",
+      "$value": "{selection-control.dot}",
+      "$description": "The dot when selected."
     },
     "gap": {
       "$type": "dimension",

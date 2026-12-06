@@ -17,7 +17,8 @@ shape). Figma and the code both come from it:
 | Folder                           | Holds                                                             | Becomes in Figma                         |
 | -------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- |
 | `primitive/`                     | Palettes and scales: `color.brand.600`, `space.4`, `font-size.md` | Primitives collection                    |
-| `foundation/`                    | Reusable aliases: `space.md`, `touch-size.default`                | Foundation collection                    |
+| `foundation/`                    | Reusable aliases: `space.md`, `font-size.md`                      | Foundation collection                    |
+| `modes/<attribute>/<value>/`     | A mode: foundation overrides under `data-<attribute>="<value>"`   | A mode of the Foundation collection      |
 | `semantic/feedback.json`         | Status colours, the same everywhere                               | Feedback collection                      |
 | `semantic/surface-*.json`        | Colour roles, one file per surface                                | Surface collection, one mode per surface |
 | `component/<name>.json`          | Every value one component uses: `button.bg.primary`               | Components collection                    |

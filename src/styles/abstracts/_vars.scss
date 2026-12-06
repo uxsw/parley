@@ -2,7 +2,8 @@
 // Runtime layer: every primitive, foundation and semantic token as a CSS custom property.
 // Default theme: default. Themes: default, civic, wireframe. Set data-theme on any element.
 // Surfaces redefine the semantic colour roles for everything inside them. An element with
-// data-theme starts as a default surface.
+// data-theme starts as a default surface. Modes (data-type-scale="content") remap
+// foundation tokens for everything inside them.
 
 @layer pl.tokens {
   :root {
@@ -103,6 +104,12 @@
     --pl-space-12: 3rem;
     --pl-space-16: 4rem;
     --pl-space-20: 5rem;
+    --pl-touch-size-sm: 1.5rem;
+    --pl-touch-size-md: 2rem;
+    --pl-touch-size-lg: 2.5rem;
+    --pl-touch-size-xl: 3rem;
+    --pl-selection-control-size: 1rem;
+    --pl-selection-control-dot: 0.375rem;
     --pl-radius-none: 0rem;
     --pl-radius-sm: 0.125rem;
     --pl-radius-md: 0.25rem;
@@ -119,20 +126,29 @@
     --pl-size-lg: 48rem;
     --pl-font-family-sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --pl-font-family-mono: 'Atkinson Hyperlegible Mono', 'Atkinson Hyperlegible Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    --pl-font-size-xs: 0.75rem;
-    --pl-font-size-sm: 0.875rem;
-    --pl-font-size-md: 1rem;
-    --pl-font-size-lg: 1.125rem;
-    --pl-font-size-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
-    --pl-font-size-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
-    --pl-font-size-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
-    --pl-font-size-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
-    --pl-font-size-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
-    --pl-font-size-min-xl: 1.1875rem;
-    --pl-font-size-min-2xl: 1.4375rem;
-    --pl-font-size-min-3xl: 1.75rem;
-    --pl-font-size-min-4xl: 2.0625rem;
-    --pl-font-size-min-5xl: 2.5rem;
+    --pl-font-size-ui-xs: 0.75rem;
+    --pl-font-size-ui-sm: 0.8125rem;
+    --pl-font-size-ui-md: 0.875rem;
+    --pl-font-size-ui-lg: 1rem;
+    --pl-font-size-ui-xl: 1.125rem;
+    --pl-font-size-ui-2xl: 1.3125rem;
+    --pl-font-size-ui-3xl: 1.5rem;
+    --pl-font-size-ui-4xl: 1.75rem;
+    --pl-font-size-ui-5xl: 2rem;
+    --pl-font-size-content-xs: 0.75rem;
+    --pl-font-size-content-sm: 0.875rem;
+    --pl-font-size-content-md: 1rem;
+    --pl-font-size-content-lg: 1.125rem;
+    --pl-font-size-content-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
+    --pl-font-size-content-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
+    --pl-font-size-content-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
+    --pl-font-size-content-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
+    --pl-font-size-content-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
+    --pl-font-size-content-min-xl: 1.1875rem;
+    --pl-font-size-content-min-2xl: 1.4375rem;
+    --pl-font-size-content-min-3xl: 1.75rem;
+    --pl-font-size-content-min-4xl: 2.0625rem;
+    --pl-font-size-content-min-5xl: 2.5rem;
     --pl-font-weight-regular: 400;
     --pl-font-weight-medium: 500;
     --pl-font-weight-semibold: 600;
@@ -224,6 +240,12 @@
     --pl-color-link-on-dark: var(--pl-color-neutral-50);
     --pl-color-page-default: var(--pl-color-neutral-50);
     --pl-color-page-subtle: var(--pl-color-neutral-100);
+    --pl-touch-size-sm: 1.5rem;
+    --pl-touch-size-md: 2rem;
+    --pl-touch-size-lg: 2.5rem;
+    --pl-touch-size-xl: 3rem;
+    --pl-selection-control-size: 1rem;
+    --pl-selection-control-dot: 0.375rem;
     --pl-radius-sm: 0.125rem;
     --pl-radius-md: 0.25rem;
     --pl-radius-lg: 0.5rem;
@@ -231,19 +253,28 @@
     --pl-border-width-thin: 1px;
     --pl-border-width-thick: 2px;
     --pl-font-family-sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --pl-font-size-xs: 0.75rem;
-    --pl-font-size-sm: 0.875rem;
-    --pl-font-size-md: 1rem;
-    --pl-font-size-lg: 1.125rem;
-    --pl-font-size-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
-    --pl-font-size-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
-    --pl-font-size-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
-    --pl-font-size-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
-    --pl-font-size-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
-    --pl-font-size-min-xl: 1.1875rem;
-    --pl-font-size-min-2xl: 1.4375rem;
-    --pl-font-size-min-3xl: 1.75rem;
-    --pl-font-size-min-4xl: 2.0625rem;
+    --pl-font-size-ui-xs: 0.75rem;
+    --pl-font-size-ui-sm: 0.8125rem;
+    --pl-font-size-ui-md: 0.875rem;
+    --pl-font-size-ui-lg: 1rem;
+    --pl-font-size-ui-xl: 1.125rem;
+    --pl-font-size-ui-2xl: 1.3125rem;
+    --pl-font-size-ui-3xl: 1.5rem;
+    --pl-font-size-ui-4xl: 1.75rem;
+    --pl-font-size-ui-5xl: 2rem;
+    --pl-font-size-content-xs: 0.75rem;
+    --pl-font-size-content-sm: 0.875rem;
+    --pl-font-size-content-md: 1rem;
+    --pl-font-size-content-lg: 1.125rem;
+    --pl-font-size-content-xl: clamp(1.1875rem, 1.1386rem + 0.2174vw, 1.3125rem);
+    --pl-font-size-content-2xl: clamp(1.4375rem, 1.3152rem + 0.5435vw, 1.75rem);
+    --pl-font-size-content-3xl: clamp(1.75rem, 1.5054rem + 1.087vw, 2.375rem);
+    --pl-font-size-content-4xl: clamp(2.0625rem, 1.6223rem + 1.9565vw, 3.1875rem);
+    --pl-font-size-content-5xl: clamp(2.5rem, 1.8397rem + 2.9348vw, 4.1875rem);
+    --pl-font-size-content-min-xl: 1.1875rem;
+    --pl-font-size-content-min-2xl: 1.4375rem;
+    --pl-font-size-content-min-3xl: 1.75rem;
+    --pl-font-size-content-min-4xl: 2.0625rem;
     --pl-line-height-tight: 1.2;
     --pl-line-height-snug: 1.35;
     --pl-line-height-normal: 1.5;
@@ -320,6 +351,12 @@
     --pl-color-link-on-dark: var(--pl-color-brand-300);
     --pl-color-page-default: var(--pl-color-white);
     --pl-color-page-subtle: var(--pl-color-neutral-50);
+    --pl-touch-size-sm: 2rem;
+    --pl-touch-size-md: 2.5rem;
+    --pl-touch-size-lg: 3rem;
+    --pl-touch-size-xl: 3.5rem;
+    --pl-selection-control-size: 1.5rem;
+    --pl-selection-control-dot: 0.625rem;
     --pl-radius-sm: 0rem;
     --pl-radius-md: 0rem;
     --pl-radius-lg: 0rem;
@@ -327,19 +364,28 @@
     --pl-border-width-thin: 2px;
     --pl-border-width-thick: 3px;
     --pl-font-family-sans: Arial, 'Helvetica Neue', Helvetica, sans-serif;
-    --pl-font-size-xs: 0.875rem;
-    --pl-font-size-sm: 1rem;
-    --pl-font-size-md: 1.1875rem;
-    --pl-font-size-lg: 1.375rem;
-    --pl-font-size-xl: clamp(1.375rem, 1.3261rem + 0.2174vw, 1.5rem);
-    --pl-font-size-2xl: clamp(1.5rem, 1.4266rem + 0.3261vw, 1.6875rem);
-    --pl-font-size-3xl: clamp(1.6875rem, 1.4674rem + 0.9783vw, 2.25rem);
-    --pl-font-size-4xl: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
-    --pl-font-size-5xl: clamp(2.5rem, 2.0109rem + 2.1739vw, 3.75rem);
-    --pl-font-size-min-xl: 1.375rem;
-    --pl-font-size-min-2xl: 1.5rem;
-    --pl-font-size-min-3xl: 1.6875rem;
-    --pl-font-size-min-4xl: 2rem;
+    --pl-font-size-ui-xs: 0.875rem;
+    --pl-font-size-ui-sm: 1rem;
+    --pl-font-size-ui-md: 1.1875rem;
+    --pl-font-size-ui-lg: 1.375rem;
+    --pl-font-size-ui-xl: 1.5rem;
+    --pl-font-size-ui-2xl: 1.6875rem;
+    --pl-font-size-ui-3xl: 2.25rem;
+    --pl-font-size-ui-4xl: 3rem;
+    --pl-font-size-ui-5xl: 3.75rem;
+    --pl-font-size-content-xs: 0.875rem;
+    --pl-font-size-content-sm: 1rem;
+    --pl-font-size-content-md: 1.1875rem;
+    --pl-font-size-content-lg: 1.375rem;
+    --pl-font-size-content-xl: clamp(1.375rem, 1.3261rem + 0.2174vw, 1.5rem);
+    --pl-font-size-content-2xl: clamp(1.5rem, 1.4266rem + 0.3261vw, 1.6875rem);
+    --pl-font-size-content-3xl: clamp(1.6875rem, 1.4674rem + 0.9783vw, 2.25rem);
+    --pl-font-size-content-4xl: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
+    --pl-font-size-content-5xl: clamp(2.5rem, 2.0109rem + 2.1739vw, 3.75rem);
+    --pl-font-size-content-min-xl: 1.375rem;
+    --pl-font-size-content-min-2xl: 1.5rem;
+    --pl-font-size-content-min-3xl: 1.6875rem;
+    --pl-font-size-content-min-4xl: 2rem;
     --pl-line-height-tight: 1.15;
     --pl-line-height-snug: 1.3;
     --pl-line-height-normal: 1.4;
@@ -455,10 +501,40 @@
     --pl-space-md: var(--pl-space-4);
     --pl-space-lg: var(--pl-space-6);
     --pl-space-xl: var(--pl-space-8);
-    --pl-touch-size-sm: var(--pl-space-6);
-    --pl-touch-size-md: var(--pl-space-8);
-    --pl-touch-size-default: var(--pl-space-10);
-    --pl-touch-size-lg: var(--pl-space-12);
+    --pl-font-size-xs: var(--pl-font-size-ui-xs);
+    --pl-font-size-sm: var(--pl-font-size-ui-sm);
+    --pl-font-size-md: var(--pl-font-size-ui-md);
+    --pl-font-size-lg: var(--pl-font-size-ui-lg);
+    --pl-font-size-xl: var(--pl-font-size-ui-xl);
+    --pl-font-size-2xl: var(--pl-font-size-ui-2xl);
+    --pl-font-size-3xl: var(--pl-font-size-ui-3xl);
+    --pl-font-size-4xl: var(--pl-font-size-ui-4xl);
+    --pl-font-size-5xl: var(--pl-font-size-ui-5xl);
+  }
+
+  [data-type-scale] {
+    --pl-font-size-xs: var(--pl-font-size-ui-xs);
+    --pl-font-size-sm: var(--pl-font-size-ui-sm);
+    --pl-font-size-md: var(--pl-font-size-ui-md);
+    --pl-font-size-lg: var(--pl-font-size-ui-lg);
+    --pl-font-size-xl: var(--pl-font-size-ui-xl);
+    --pl-font-size-2xl: var(--pl-font-size-ui-2xl);
+    --pl-font-size-3xl: var(--pl-font-size-ui-3xl);
+    --pl-font-size-4xl: var(--pl-font-size-ui-4xl);
+    --pl-font-size-5xl: var(--pl-font-size-ui-5xl);
+  }
+
+  [data-type-scale='content'],
+  [data-type-scale='content'] [data-theme] {
+    --pl-font-size-xs: var(--pl-font-size-content-xs);
+    --pl-font-size-sm: var(--pl-font-size-content-sm);
+    --pl-font-size-md: var(--pl-font-size-content-md);
+    --pl-font-size-lg: var(--pl-font-size-content-lg);
+    --pl-font-size-xl: var(--pl-font-size-content-xl);
+    --pl-font-size-2xl: var(--pl-font-size-content-2xl);
+    --pl-font-size-3xl: var(--pl-font-size-content-3xl);
+    --pl-font-size-4xl: var(--pl-font-size-content-4xl);
+    --pl-font-size-5xl: var(--pl-font-size-content-5xl);
   }
 
   :root,

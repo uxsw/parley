@@ -15,10 +15,10 @@
     "height": {
       "$type": "dimension",
       "sm": {
-        "$value": "{touch-size.md}"
+        "$value": "{touch-size.sm}"
       },
       "md": {
-        "$value": "{touch-size.default}"
+        "$value": "{touch-size.md}"
       },
       "lg": {
         "$value": "{touch-size.lg}"
@@ -27,13 +27,13 @@
     "padding-inline": {
       "$type": "dimension",
       "sm": {
-        "$value": "{space.3}"
+        "$value": "{space.sm}"
       },
       "md": {
-        "$value": "{space.md}"
+        "$value": "{space.3}"
       },
       "lg": {
-        "$value": "{space.lg}"
+        "$value": "{space.md}"
       }
     },
     "font-size": {

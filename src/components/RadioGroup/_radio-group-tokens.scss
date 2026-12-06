@@ -4,7 +4,9 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$radio-group-size: fd.$touch-size-sm; // Box size: 24px, the minimum target size.
+$radio-group-size: fd.$selection-control-size; // Box size: 16px in the default theme.
+$radio-group-target: fd.$touch-size-sm; // Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too.
+$radio-group-dot: fd.$selection-control-dot; // The dot when selected.
 $radio-group-gap: fd.$space-sm; // Space between the control and its label.
 $radio-group-border-width: fd.$border-width-thick;
 $radio-group-hint-fg: sem.$color-text-subtle;
