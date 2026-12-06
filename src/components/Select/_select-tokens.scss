@@ -4,8 +4,8 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$select-height-sm: fd.$touch-size-md;
-$select-height-md: fd.$touch-size-default;
+$select-height-sm: fd.$touch-size-sm;
+$select-height-md: fd.$touch-size-md;
 $select-height-lg: fd.$touch-size-lg;
 $select-padding-inline-sm: fd.$space-sm;
 $select-padding-inline-md: fd.$space-3;

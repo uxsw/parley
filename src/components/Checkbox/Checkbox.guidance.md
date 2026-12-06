@@ -26,7 +26,7 @@ figma: Checkbox
 ## Accessibility
 
 - A native `<input type="checkbox">`, so it works without JavaScript, submits with the form and
-  is fully keyboard accessible. The 24px box and its label are both clickable.
+  is fully keyboard accessible. The 16px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
 - Groups use a fieldset and legend (CheckboxGroup does this).
 - Errors go on the group; every checkbox in it is marked `aria-invalid`.
 - `indeterminate` shows a dash, for a "select all" box when only some items are selected.

@@ -5,17 +5,20 @@
 @layer pl.components {
   .pl-checkbox {
     display: grid;
-    grid-template-columns: tokens.$checkbox-size 1fr;
+    grid-template-columns: tokens.$checkbox-target 1fr;
     column-gap: tokens.$checkbox-gap;
     align-items: start;
   }
 
+  // The box is drawn smaller than its target and centred in the first 24px row, so it lines
+  // up with the first line of the label.
   .pl-checkbox__input {
     display: grid;
     place-items: center;
+    place-self: start center;
     width: tokens.$checkbox-size;
     height: tokens.$checkbox-size;
-    margin: 0;
+    margin: calc((#{tokens.$checkbox-target} - #{tokens.$checkbox-size}) / 2) 0;
     border: tokens.$checkbox-border-width solid tokens.$checkbox-border;
     border-radius: tokens.$checkbox-radius;
     background-color: tokens.$checkbox-bg;
@@ -77,7 +80,7 @@
   .pl-checkbox__label {
     display: flex;
     align-items: center;
-    min-height: tokens.$checkbox-size;
+    min-height: tokens.$checkbox-target;
     cursor: pointer;
   }
 

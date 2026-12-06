@@ -10,9 +10,41 @@
       "$description": "Atkinson Hyperlegible Mono, the monospace companion to Next, then the system monospace stack."
     }
   },
-  "font-size": {
+  "font-size-ui": {
     "$type": "dimension",
-    "$description": "Type scale. xs–lg are fixed: body (md) and control text. xl–5xl are fluid: this is their size on large screens, and font-size-min holds their size on small screens. The build makes each one a clamp() between the two (viewport range in pilotlight.config.json).",
+    "$description": "UI scale: fixed sizes off a 14px base, for components and app screens. The standard scale: font-size.* points here. Steps are hand-tuned, not a ratio.",
+    "xs": {
+      "$value": "0.75rem"
+    },
+    "sm": {
+      "$value": "0.8125rem"
+    },
+    "md": {
+      "$value": "0.875rem",
+      "$description": "14px. Body and control text."
+    },
+    "lg": {
+      "$value": "1rem"
+    },
+    "xl": {
+      "$value": "1.125rem"
+    },
+    "2xl": {
+      "$value": "1.3125rem"
+    },
+    "3xl": {
+      "$value": "1.5rem"
+    },
+    "4xl": {
+      "$value": "1.75rem"
+    },
+    "5xl": {
+      "$value": "2rem"
+    }
+  },
+  "font-size-content": {
+    "$type": "dimension",
+    "$description": "Content scale: a 16px base with fluid headings, for long-form and article pages. Opt in with data-type-scale=\"content\". xs–lg are fixed; xl–5xl are this size on large screens and font-size-content-min on small, as a clamp() between the two (viewport range in pilotlight.config.json).",
     "xs": {
       "$value": "0.75rem"
     },
@@ -47,9 +79,9 @@
       "$description": "Fluid: 40px on small screens to 67px on large."
     }
   },
-  "font-size-min": {
+  "font-size-content-min": {
     "$type": "dimension",
-    "$description": "Smallest size of each fluid step (xl–5xl), reached at the minimum viewport width. Not for direct use: use font-size.*, which scales between this and its large size.",
+    "$description": "Smallest size of each fluid content step (xl–5xl), reached at the minimum viewport width. Not for direct use: use font-size.*, which follows the type scale in use.",
     "xl": {
       "$value": "1.1875rem"
     },

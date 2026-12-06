@@ -1,0 +1,33 @@
+{
+  "font-size": {
+    "$type": "dimension",
+    "$description": "Content type scale mode: data-type-scale=\"content\" points font-size.* at the content scale.",
+    "xs": {
+      "$value": "{font-size-content.xs}"
+    },
+    "sm": {
+      "$value": "{font-size-content.sm}"
+    },
+    "md": {
+      "$value": "{font-size-content.md}"
+    },
+    "lg": {
+      "$value": "{font-size-content.lg}"
+    },
+    "xl": {
+      "$value": "{font-size-content.xl}"
+    },
+    "2xl": {
+      "$value": "{font-size-content.2xl}"
+    },
+    "3xl": {
+      "$value": "{font-size-content.3xl}"
+    },
+    "4xl": {
+      "$value": "{font-size-content.4xl}"
+    },
+    "5xl": {
+      "$value": "{font-size-content.5xl}"
+    }
+  }
+}

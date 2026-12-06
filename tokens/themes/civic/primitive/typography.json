@@ -6,9 +6,9 @@
       "$description": "Civic: the Arial/Helvetica stack recommended for public services not on GOV.UK. Not GDS Transport."
     }
   },
-  "font-size": {
+  "font-size-ui": {
     "$type": "dimension",
-    "$description": "Civic: 19px body text and larger headings, in the spirit of the GOV.UK type scale.",
+    "$description": "Civic: 19px body text and larger headings, in the spirit of the GOV.UK type scale. Fixed in the UI scale.",
     "xs": {
       "$value": "0.875rem"
     },
@@ -37,19 +37,38 @@
       "$value": "3.75rem"
     }
   },
-  "line-height": {
-    "$type": "number",
-    "tight": {
-      "$value": 1.15
+  "font-size-content": {
+    "$type": "dimension",
+    "$description": "Civic content scale: the same sizes, with fluid headings.",
+    "xs": {
+      "$value": "0.875rem"
     },
-    "snug": {
-      "$value": 1.3
+    "sm": {
+      "$value": "1rem"
     },
-    "normal": {
-      "$value": 1.4
+    "md": {
+      "$value": "1.1875rem"
+    },
+    "lg": {
+      "$value": "1.375rem"
+    },
+    "xl": {
+      "$value": "1.5rem"
+    },
+    "2xl": {
+      "$value": "1.6875rem"
+    },
+    "3xl": {
+      "$value": "2.25rem"
+    },
+    "4xl": {
+      "$value": "3rem"
+    },
+    "5xl": {
+      "$value": "3.75rem"
     }
   },
-  "font-size-min": {
+  "font-size-content-min": {
     "$type": "dimension",
     "$description": "Civic: headings shrink on small screens, in the spirit of GOV.UK's responsive type.",
     "xl": {
@@ -66,6 +85,18 @@
     },
     "5xl": {
       "$value": "2.5rem"
+    }
+  },
+  "line-height": {
+    "$type": "number",
+    "tight": {
+      "$value": 1.15
+    },
+    "snug": {
+      "$value": 1.3
+    },
+    "normal": {
+      "$value": 1.4
     }
   }
 }

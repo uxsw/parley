@@ -21,10 +21,10 @@
     "height": {
       "$type": "dimension",
       "sm": {
-        "$value": "{touch-size.md}"
+        "$value": "{touch-size.sm}"
       },
       "md": {
-        "$value": "{touch-size.default}"
+        "$value": "{touch-size.md}"
       },
       "lg": {
         "$value": "{touch-size.lg}"

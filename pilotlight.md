@@ -22,9 +22,12 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 5. **Space things with Stack.** Pilotlight elements have no margins.
 6. **Use surfaces for coloured sections.** Put `data-surface="subtle | inverse | brand"` on a
    container and everything inside adapts. Do not set background or text colours yourself.
-7. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
+7. **Dense by default.** Text is 14px and controls 32px tall. For long-form reading pages
+   (articles, guides, policies), put `data-type-scale="content"` on the page or section: text
+   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
+8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
    `aria-label`, and keep visible focus styles.
-8. If Pilotlight has no component for something, build it from semantic HTML, Stack and tokens,
+9. If Pilotlight has no component for something, build it from semantic HTML, Stack and tokens,
    and say that a component is missing.
 
 ## Setup
@@ -91,9 +94,9 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 ### Scales
 
 - Space (4px grid, number × 4 = px): `--pl-space-0`, `--pl-space-1`, `--pl-space-2`, `--pl-space-3`, `--pl-space-4`, `--pl-space-5`, `--pl-space-6`, `--pl-space-8`, `--pl-space-10`, `--pl-space-12`, `--pl-space-16`, `--pl-space-20`, `--pl-space-xs`, `--pl-space-sm`, `--pl-space-md`, `--pl-space-lg`, `--pl-space-xl`
-- Control heights (touch sizes): `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-default`, `--pl-touch-size-lg`
+- Control heights (touch sizes): `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-lg`, `--pl-touch-size-xl`
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
-- Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl`
+- Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
 - Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`
 - Line height: `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
@@ -441,7 +444,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Accessibility
 
 - A native `<input type="checkbox">`, so it works without JavaScript, submits with the form and
-  is fully keyboard accessible. The 24px box and its label are both clickable.
+  is fully keyboard accessible. The 16px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
 - Groups use a fieldset and legend (CheckboxGroup does this).
 - Errors go on the group; every checkbox in it is marked `aria-invalid`.
 - `indeterminate` shows a dash, for a "select all" box when only some items are selected.

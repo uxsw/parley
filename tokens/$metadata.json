@@ -10,6 +10,7 @@
     "themes/wireframe/primitive/dimension",
     "themes/wireframe/primitive/typography",
     "foundation/aliases",
+    "modes/type-scale/content/foundation/font-size",
     "semantic/feedback",
     "semantic/surface-default",
     "semantic/surface-subtle",

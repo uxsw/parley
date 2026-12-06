@@ -24,5 +24,31 @@
     "thick": {
       "$value": "3px"
     }
+  },
+  "touch-size": {
+    "$type": "dimension",
+    "$description": "Civic: roomier controls to suit 19px text, in the spirit of GOV.UK.",
+    "sm": {
+      "$value": "2rem"
+    },
+    "md": {
+      "$value": "2.5rem"
+    },
+    "lg": {
+      "$value": "3rem"
+    },
+    "xl": {
+      "$value": "3.5rem"
+    }
+  },
+  "selection-control": {
+    "$type": "dimension",
+    "$description": "Civic: larger boxes to suit 19px text.",
+    "size": {
+      "$value": "1.5rem"
+    },
+    "dot": {
+      "$value": "0.625rem"
+    }
   }
 }
