@@ -1,9 +1,12 @@
 import type { Preview } from '@storybook/react-vite';
-// Default theme typefaces, self-hosted from Fontsource (variable, 200–800, with italics).
-import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
-import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
-import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
-import '@fontsource-variable/atkinson-hyperlegible-mono/wght-italic.css';
+// Default theme typefaces, self-hosted from Fontsource: IBM Plex Sans (variable, 100–700, with
+// italics) and IBM Plex Mono (static weights; there is no variable version).
+import '@fontsource-variable/ibm-plex-sans/wght.css';
+import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/400-italic.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-mono/700.css';
 import '../src/styles/pilotlight.scss';
 import './docs.css';
 import tokens from '../src/generated/tokens.json';
