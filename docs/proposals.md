@@ -1,7 +1,7 @@
 # Design proposals
 
 How a design idea, usually explored in Figma, gets built in code and judged before it can change
-Pilotlight. Token values already flow from Figma to code through Tokens Studio. Everything else
+Pilotlight. A token value tried in Figma comes back as a change to `/tokens`. Everything else
 (a new variant, state, part or component) comes back as a proposal, and a person decides.
 
 **Nothing is promoted automatically.** A proposal shows an idea working for real. The decision,
@@ -63,7 +63,7 @@ Strict enough that promoting one is mostly moving files, loose enough to make on
   before promotion, so the proposal shows what it would add to the system. It refuses palette
   colours and unknown references.
 
-`tokens.json` sits outside `/tokens`, so Tokens Studio doesn't sync proposed tokens into Figma.
+`tokens.json` sits outside `/tokens`, so proposed tokens never reach the Figma token files.
 
 ## Tests
 

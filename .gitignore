@@ -6,3 +6,7 @@ playground/dist/
 .DS_Store
 .vercel
 .env*
+
+# Figma token files: only the default theme's is committed. Generate others on demand.
+figma/tokens.*.json
+!figma/tokens.default.json

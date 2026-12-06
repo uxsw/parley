@@ -4,9 +4,9 @@
 shape). Figma and the code both come from it:
 
 ```
-                    Tokens Studio (push / pull)
-   Figma variables  ◀──────────────────────────▶  tokens/*.json
-                                                        │
+                 npm run figma:tokens -- <theme>
+   Figma variables  ◀─────────────────────────────  tokens/*.json
+   (one theme, via Tokens Studio's free import)           │
                                   npm run tokens (automatic on commit)
                                                         ▼
                               src/styles/abstracts/*.scss, src/components/*/_*-tokens.scss
@@ -33,13 +33,11 @@ How the layers relate, and the rules between them: [docs/token-architecture.md](
 `npm run ai-docs` and adds the results to the same commit. Run `npm run tokens` first to see the
 result, or `npm run tokens:report` for every contrast ratio.
 
-**In Figma:** change the variable through Tokens Studio and push to the repo, on a branch with a
-pull request. Tokens Studio commits on GitHub, so the hook doesn't run: CI fails until someone
-runs `npm run tokens` on the branch and commits the result. That commit is the review point for
-the design change. Either way, CI then runs the contrast checks and the accessibility tests
-against the new values.
+**From Figma:** values flow from this folder to Figma, not back, for now. To change a value a
+designer tried in Figma, change it here (or ask Claude to), on a branch with a pull request. CI
+then runs the contrast checks and the accessibility tests against the new values.
 
-**What a designer can change from Figma:**
+**What a designer might change:**
 
 - A primitive, such as `color/brand/600`: changes everything that uses it.
 - A semantic role, such as `color/action/primary/background` in a Surface mode: changes every
@@ -63,7 +61,7 @@ works in every theme.
 - **Make a theme:** copy `themes/wireframe/`, change the values, and add a mode for it to the
   Primitives group in `$themes.json` (or create it in Tokens Studio). `npm run tokens` checks
   contrast for the new theme on every surface; `npm run parity` checks Tokens Studio knows it.
-- In Figma, switch the Primitives collection's mode to see a file in another theme.
+- In Figma, a file holds one theme: generate its token file with `npm run figma:tokens -- <theme>`.
 
 ## Names
 
@@ -89,23 +87,11 @@ component that uses them. Treat a rename as a code change, done in a pull reques
 - Text, links, focus rings, field borders and button labels meet WCAG 2.2 contrast on every
   surface. Disabled states are exempt.
 
-## Setting up Tokens Studio in Figma
+## Setting up a Figma file
 
-1. In the Figma file, open the **Tokens Studio for Figma** plugin.
-2. In the plugin settings, set the token format to **W3C DTCG**.
-3. Add a **GitHub sync provider**: repository `uxsw/pilotlight`, branch `main`, file path
-   `tokens` (the folder). You'll need a fine-grained personal access token with Contents read and
-   write access on this repository.
-4. Pull. You should see the sets listed in `$metadata.json` and the themes from `$themes.json`.
-5. Open **Styles & Variables → Export to Figma**, choose themes, and export. You should get
-   Primitives, Foundation, Feedback, Surface (four modes) and Components collections.
-6. Build components using **component** variables (`button/…`) where the component has them, and
-   semantic variables otherwise. Never bind a component to a primitive.
-7. For changes, work on a branch: Tokens Studio can create one when you push.
+See [figma/README.md](../figma/README.md): generate the token file for the project's theme and
+import it with Tokens Studio's free plan.
 
-Menu names move around between plugin versions. If a step doesn't match what you see, the
-important parts are DTCG format, folder sync, and exporting themes as variables.
-
-**Not yet tested end to end.** The Components collection relies on Figma aliasing variables
-across collections (Components → Surface). If Tokens Studio exports those as plain values instead
-of aliases, tell Claude and we'll adjust `$themes.json`.
+`$themes.json` and `$metadata.json` describe the whole folder for Tokens Studio's paid
+multi-file GitHub sync. Pilotlight doesn't use that route for now, but keeps them up to date
+(`npm run parity` checks) so a project with a paid plan can.

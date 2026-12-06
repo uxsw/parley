@@ -31,7 +31,9 @@ flag where work conflicts with it rather than treating it as fixed.
 
 Read `docs/token-architecture.md` before changing tokens or component CSS. In short:
 
-- Source of truth: W3C-format JSON in `/tokens`, synced with Figma through Tokens Studio. Layers:
+- Source of truth: W3C-format JSON in `/tokens`. Figma gets it as one generated file per theme
+  (`npm run figma:tokens -- <theme>`, imported with Tokens Studio's free plan; see
+  `figma/README.md`). Layers:
   primitive → foundation → semantic (one file per surface) → component.
 - `npm run tokens` generates `src/styles/abstracts/*` and `src/components/<Name>/_<name>-tokens.scss`.
   Never edit generated files; the pre-commit hook refuses hand edits.
@@ -123,6 +125,7 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run playground` — prototype playground app
 - `npm run build` — CSS, Storybook and playground
 - `npm run ai-docs` — regenerate `pilotlight.md`
+- `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
   `play` function, and has no axe accessibility violations (`test:watch` to keep it running)
 - `npm run test:proposals` — proposal stories, the same way, as a report (never blocks CI)

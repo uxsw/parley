@@ -19,11 +19,13 @@ jobs:
         run: npm run tokens:report
       - name: Build AI guidelines
         run: npm run ai-docs
+      - name: Build the default Figma token file
+        run: npm run figma:tokens -- default
       - name: Generated files are up to date
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git status --short
-            echo "Generated files are out of date. Run 'npm run tokens && npm run ai-docs' and commit the result."
+            echo "Generated files are out of date. Run 'npm run tokens && npm run ai-docs && npm run figma:tokens -- default' and commit the result."
             echo "(If this is a Tokens Studio change from Figma, that commit is the review step.)"
             exit 1
           fi

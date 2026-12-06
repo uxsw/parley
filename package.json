@@ -30,6 +30,7 @@
     "lint:format": "prettier --check .",
     "format": "prettier --write .",
     "ai-docs": "node scripts/build-ai-docs.js",
+    "figma:tokens": "node scripts/build-figma-tokens.js",
     "prompts": "node scripts/check-prompts.js",
     "parity": "node scripts/check-parity.js",
     "prepare": "simple-git-hooks || true",
