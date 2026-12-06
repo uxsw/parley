@@ -1,0 +1,17 @@
+{
+  "$description": "Lucide (lucide.dev), ISC licence. Outline icons on a 24-unit grid. The proposed default set.",
+  "name": "Lucide",
+  "package": "lucide",
+  "style": "outline",
+  "strokeWidth": 2,
+  "icons": {
+    "close": "X",
+    "chevron-down": "ChevronDown",
+    "check": "Check",
+    "external-link": "ExternalLink",
+    "status-info": "Info",
+    "status-success": "CircleCheck",
+    "status-warning": "TriangleAlert",
+    "status-danger": "CircleX"
+  }
+}

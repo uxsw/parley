@@ -1,0 +1,16 @@
+{
+  "$description": "IBM Carbon icons (carbondesignsystem.com), Apache 2.0 licence. Filled icons on a 32-unit grid, some with a separate 16px drawing. Here to show a second set can replace the default.",
+  "name": "Carbon",
+  "package": "@carbon/icons",
+  "style": "filled",
+  "icons": {
+    "close": "close",
+    "chevron-down": "chevron--down",
+    "check": "checkmark",
+    "external-link": "launch",
+    "status-info": "information",
+    "status-success": "checkmark--outline",
+    "status-warning": "warning--alt",
+    "status-danger": "misuse--outline"
+  }
+}
