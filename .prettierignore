@@ -9,4 +9,5 @@ docs
 src/styles/abstracts
 src/components/**/_*-tokens.scss
 src/generated
+proposals/*/_tokens.scss
 pilotlight.md

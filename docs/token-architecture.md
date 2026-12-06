@@ -177,6 +177,14 @@ add it at the foundation tier:
 - text, border widths, focus rings and radius unchanged
 - components follow automatically, because they read sizes through their tokens
 
+## Proposed tokens
+
+A design proposal (`docs/proposals.md`) keeps the values it would add in
+`proposals/<slug>/tokens.json`, named as they would be if promoted. `npm run tokens` turns them
+into `proposals/<slug>/_tokens.scss`. Unlike component tokens they may hold raw values, which the
+build lists as new values needing a token before promotion. They live outside `/tokens`, so
+Tokens Studio and Figma don't see them.
+
 ## Checks
 
 `npm run tokens` fails when:

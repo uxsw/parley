@@ -41,6 +41,8 @@ Eight workstreams cover the project. Each gets its own deeper dive when we reach
    - Plain HTML components first to set the pattern, then the Radix ones.
 4. **Figma library.** Sync variables with Tokens Studio, then build matching Figma components from Storybook.
    - Identical component and property names in both. Each component links to its Storybook page.
+   - Token values flow from Figma to code through Tokens Studio. Other design changes come back
+     as proposals in Storybook, and a person decides what happens to them (`docs/proposals.md`).
 5. **Documentation.** One structured guidance file per component (purpose, when to use, when not to, accessibility).
    - It feeds Storybook MDX now, plus Figma descriptions and AI guidelines. A user-guide site comes later.
 6. **AI layer.** A root guidelines file (`pilotlight.md`) plus component metadata that Claude Code, Cursor and Figma Make can read.

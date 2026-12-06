@@ -37,4 +37,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Story tests (render, interactions, accessibility on every surface)
         run: npm test
+      # Proposals are explorations: their results inform the decision but never block a merge.
+      - name: Proposal tests (report only)
+        run: npm run test:proposals
+        continue-on-error: true
       - run: npm run build

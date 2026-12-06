@@ -5,6 +5,7 @@
 // If tokens/component/<name>.json exists, _<name>.scss must take every value from its generated
 // _<name>-tokens.scss (no fd./sem. imports), so everything it uses is also a Figma variable.
 // The guidance figma field becomes a URL once the Figma component exists.
+// It also checks design proposals in proposals/<slug>/ (see the Proposals section below).
 
 import { existsSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
@@ -101,6 +102,70 @@ for (const theme of themeFolders) {
   }
 }
 
+// --- Design proposals (see docs/proposals.md) ------------------------------------------------
+// Each proposals/<slug>/ needs proposal.md (fields, an open status, the sections a decision
+// needs), stories tagged 'proposal', a docs page, and CSS scoped to the proposal so it can never
+// restyle the real component elsewhere. Nothing in the system may import a proposal: once a
+// decision is made, the proposal is promoted through the component pattern or deleted.
+const PROPOSAL_FIELDS = ['title', 'component', 'status', 'question', 'figma', 'author', 'opened'];
+const PROPOSAL_STATUSES = ['exploring', 'in-review'];
+const PROPOSAL_SECTIONS = ['What changes', 'Open questions', 'To promote'];
+const proposals = existsSync('proposals')
+  ? (await readdir('proposals', { withFileTypes: true }))
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name)
+      .sort()
+  : [];
+if (proposals.length) rows.push('\nProposals');
+for (const slug of proposals) {
+  const dir = `proposals/${slug}`;
+  const files = await readdir(dir);
+  const problems = [];
+  if (!files.includes('proposal.md')) problems.push('missing proposal.md');
+  else {
+    const raw = await readFile(`${dir}/proposal.md`, 'utf8');
+    const front = raw.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+    const fields = Object.fromEntries(
+      front.split('\n').map((l) => [l.split(':')[0].trim(), l.slice(l.indexOf(':') + 1).trim()]),
+    );
+    for (const f of PROPOSAL_FIELDS) if (!fields[f]) problems.push(`proposal.md missing "${f}"`);
+    if (fields.status && !PROPOSAL_STATUSES.includes(fields.status)) {
+      problems.push(
+        `status "${fields.status}": a decided proposal is promoted or deleted, and recorded in docs/decisions.md`,
+      );
+    }
+    for (const s of PROPOSAL_SECTIONS)
+      if (!raw.includes(`## ${s}`)) problems.push(`proposal.md missing "## ${s}"`);
+  }
+  const stories = files.filter((f) => f.endsWith('.stories.tsx'));
+  if (!stories.length) problems.push('missing a .stories.tsx file');
+  for (const f of stories) {
+    if (!/tags:\s*\[[^\]]*'proposal'/.test(await readFile(`${dir}/${f}`, 'utf8')))
+      problems.push(`${f} is not tagged 'proposal'`);
+  }
+  if (!files.some((f) => f.endsWith('.mdx'))) problems.push('missing an .mdx docs page');
+  for (const f of files.filter((x) => x.endsWith('.scss') && x !== '_tokens.scss')) {
+    if (!(await readFile(`${dir}/${f}`, 'utf8')).includes(`@scope ([data-proposal='${slug}'])`))
+      problems.push(`${f} must wrap its rules in @scope ([data-proposal='${slug}'])`);
+  }
+  errors += problems.length;
+  rows.push(`${problems.length ? '✖' : '✔'} ${slug}`);
+  for (const p of problems) rows.push(`    ${p}`);
+}
+for (const root of ['src', 'playground']) {
+  for (const f of await readdir(root, { recursive: true })) {
+    if (!/\.(tsx?|scss|mdx)$/.test(f)) continue;
+    if (
+      /from ['"][^'"]*proposals\/|@use ['"][^'"]*proposals\//.test(
+        await readFile(`${root}/${f}`, 'utf8'),
+      )
+    ) {
+      rows.push(`✖ ${root}/${f} imports a proposal: promote it through the component pattern`);
+      errors++;
+    }
+  }
+}
+
 console.log(rows.join('\n'));
-console.log(`\n${names.length} components, ${errors} problems.`);
+console.log(`\n${names.length} components, ${proposals.length} proposals, ${errors} problems.`);
 process.exit(errors ? 1 : 0);

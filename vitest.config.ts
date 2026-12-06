@@ -18,27 +18,41 @@ const THEMES = [
 ];
 const RUNS = THEMES.flatMap((theme) => SURFACES.map((surface) => ({ theme, surface })));
 
+// Design proposals (stories tagged 'proposal') are left out of `npm test`, so they never block a
+// merge. `npm run test:proposals` sets PL_PROPOSALS and runs them on their own, as a report.
+const PROPOSALS = Boolean(process.env.PL_PROPOSALS);
+
+const project = (kind: 'storybook' | 'proposals', theme: string, surface: string) => ({
+  extends: true as const,
+  plugins: [
+    storybookTest({
+      configDir: path.join(import.meta.dirname, '.storybook'),
+      tags: kind === 'proposals' ? { include: ['proposal'] } : { exclude: ['proposal'] },
+    }),
+  ],
+  define: {
+    'import.meta.env.VITE_PL_THEME': JSON.stringify(theme),
+    'import.meta.env.VITE_PL_SURFACE': JSON.stringify(surface),
+  },
+  test: {
+    name: `${kind}:${theme}:${surface}`,
+    browser: {
+      enabled: true,
+      headless: true,
+      // PW_CHROMIUM_PATH lets you point at an existing Chromium instead of downloading one.
+      provider: playwright({
+        launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH || undefined },
+      }),
+      instances: [{ browser: 'chromium' as const }],
+    },
+  },
+});
+
 export default defineConfig({
   test: {
-    projects: RUNS.map(({ theme, surface }) => ({
-      extends: true,
-      plugins: [storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') })],
-      define: {
-        'import.meta.env.VITE_PL_THEME': JSON.stringify(theme),
-        'import.meta.env.VITE_PL_SURFACE': JSON.stringify(surface),
-      },
-      test: {
-        name: `storybook:${theme}:${surface}`,
-        browser: {
-          enabled: true,
-          headless: true,
-          // PW_CHROMIUM_PATH lets you point at an existing Chromium instead of downloading one.
-          provider: playwright({
-            launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH || undefined },
-          }),
-          instances: [{ browser: 'chromium' }],
-        },
-      },
-    })),
+    projects: RUNS.flatMap(({ theme, surface }) => [
+      project('storybook', theme, surface),
+      ...(PROPOSALS ? [project('proposals', theme, surface)] : []),
+    ]),
   },
 });

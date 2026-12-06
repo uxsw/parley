@@ -19,6 +19,7 @@
 //   src/styles/abstracts/_semantic.scss    Sass aliases for semantic colours (sem.)
 //   src/components/<Name>/_<name>-tokens.scss  Sass aliases for each component's tokens
 //   src/generated/tokens.json              flat token list for Storybook docs and AI tools
+//   proposals/<slug>/_tokens.scss          Sass aliases for a design proposal's tokens
 //
 // Fluid type: a font-size.<step> with a matching font-size-min.<step> becomes a clamp() that
 // grows from the min size to the font-size value between the viewport widths set in
@@ -410,6 +411,75 @@ ${lines.join('\n')}
   };
 });
 
+// --- Proposals -------------------------------------------------------------------------------
+// proposals/<slug>/tokens.json holds the tokens a design proposal would add, in the same W3C
+// format and with the names they would have if promoted (button.spinner.size). It lives outside
+// /tokens, so Tokens Studio and the system ignore it. Each token becomes a Sass alias in
+// proposals/<slug>/_tokens.scss. References resolve to fd. or sem. (component tokens resolve
+// through to what they reference). Raw values are allowed here, and only here: they are listed
+// as new values that need a primitive or foundation token before the proposal can be promoted.
+// See docs/proposals.md.
+const proposalModules = [];
+const proposalProblems = [];
+const proposalSummary = [];
+const proposalDirs = existsSync('proposals')
+  ? readdirSync('proposals', { withFileTypes: true })
+      .filter((d) => d.isDirectory() && existsSync(`proposals/${d.name}/tokens.json`))
+      .map((d) => d.name)
+      .sort()
+  : [];
+function flatten(node, path = [], out = []) {
+  if (node && typeof node === 'object' && '$value' in node) {
+    out.push({ path, value: node.$value, description: node.$description });
+    return out;
+  }
+  for (const [k, v] of Object.entries(node ?? {}))
+    if (!k.startsWith('$')) flatten(v, [...path, k], out);
+  return out;
+}
+for (const slug of proposalDirs) {
+  const file = `proposals/${slug}/tokens.json`;
+  const lines = [];
+  let fresh = 0;
+  for (const t of flatten(JSON.parse(readFileSync(file, 'utf8')))) {
+    const name = t.path.join('-');
+    const ref = typeof t.value === 'string' ? t.value.match(/^\{([^}]+)\}$/)?.[1] : undefined;
+    const desc = t.description ? ` ${t.description}` : '';
+    if (!ref) {
+      fresh++;
+      lines.push(`$${name}: ${t.value}; // NEW VALUE: needs a token before promotion.${desc}`);
+      continue;
+    }
+    let target = byPath.get(ref);
+    while (target && tierOf(target) === 'component') target = byPath.get(refOf(target));
+    if (!target) {
+      proposalProblems.push(`${file}: ${t.path.join('.')} references unknown token {${ref}}`);
+    } else if (tierOf(target) === 'primitive' && isColour(target)) {
+      proposalProblems.push(
+        `${file}: ${t.path.join('.')} references palette colour {${ref}}: use a semantic colour`,
+      );
+    } else {
+      const ns = tierOf(target) === 'semantic' ? 'sem' : 'fd';
+      lines.push(`$${name}: ${ns}.$${sassName(target)};${desc ? ` //${desc}` : ''}`);
+    }
+  }
+  proposalSummary.push(`${slug} (${lines.length} tokens, ${fresh} new values)`);
+  proposalModules.push({
+    path: `proposals/${slug}/_tokens.scss`,
+    content: `${HEADER}// Source: proposals/${slug}/tokens.json. Proposed tokens, not part of Pilotlight yet.
+
+@use '../../src/styles/abstracts/foundation' as fd;
+@use '../../src/styles/abstracts/semantic' as sem;
+
+${lines.join('\n')}
+`,
+  });
+}
+if (proposalProblems.length) {
+  console.error(`\nProposal tokens broken:\n  ${proposalProblems.join('\n  ')}\n`);
+  process.exit(1);
+}
+
 // --- Docs data -------------------------------------------------------------------------------
 const perSurface = (t, pick) =>
   Object.fromEntries(
@@ -445,6 +515,7 @@ for (const m of componentModules) {
   await mkdir(m.path.slice(0, m.path.lastIndexOf('/')), { recursive: true });
   await writeFile(m.path, m.content);
 }
+for (const m of proposalModules) await writeFile(m.path, m.content);
 await writeFile('src/generated/tokens.json', JSON.stringify(docs, null, 2) + '\n');
 
 const count = (tier) => base.filter((t) => tierOf(t) === tier).length;
@@ -453,4 +524,5 @@ console.log(
     `${count('semantic')} semantic, ${count('component')} component; ` +
     `${INCLUDED.length} themes (default: ${DEFAULT_THEME}); ${SURFACES.length} surfaces; ${report.length} contrast checks passed.`,
 );
+if (proposalSummary.length) console.log(`Proposal tokens: ${proposalSummary.join(', ')}.`);
 if (process.argv.includes('--report')) console.log(report.join('\n'));
