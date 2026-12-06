@@ -12,7 +12,11 @@ const lengthUnits = ['px', 'rem', 'em'];
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard-scss'],
-  ignoreFiles: ['src/styles/abstracts/**', 'src/components/**/_*-tokens.scss'],
+  ignoreFiles: [
+    'src/styles/abstracts/**',
+    'src/components/**/_*-tokens.scss',
+    'proposals/*/_tokens.scss',
+  ],
   rules: {
     'selector-class-pattern': [
       `^pl-${kebab}(?:__${kebab})?(?:--${kebab})?$`,
@@ -25,7 +29,10 @@ export default {
           'Write BEM elements and modifiers as full class names (.pl-card__title), not &__title: it keeps them searchable',
       },
     ],
-    'max-nesting-depth': [3, { ignoreAtRules: ['layer', 'media', 'supports', 'container'] }],
+    'max-nesting-depth': [
+      3,
+      { ignoreAtRules: ['layer', 'media', 'supports', 'container', 'scope'] },
+    ],
     'custom-property-pattern': [
       `^(pl-|_|radix-)${kebab}$`,
       {
@@ -63,7 +70,7 @@ export default {
   },
   overrides: [
     {
-      files: ['src/components/**/*.scss', 'src/styles/base/**/*.scss'],
+      files: ['src/components/**/*.scss', 'src/styles/base/**/*.scss', 'proposals/**/*.scss'],
       rules: {
         'declaration-property-value-disallowed-list': [
           {

@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ProposalIndex } from '../src/stories/proposal';
+
+export const files = import.meta.glob('./*/proposal.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+<Meta title="Proposals/About proposals" />
+
+# Proposals
+
+A proposal is a design idea, usually drawn in Figma first, built in code so it can be judged
+for real: next to the current component, on every surface and theme, by keyboard and screen
+reader. Nothing here is part of Pilotlight. It isn't exported, compiled into
+`pilotlight.css` or described to AI tools.
+
+Each proposal asks one question and ends in one of four outcomes:
+
+- **Replace.** The proposal becomes the component.
+- **Variant.** It is added to the component as a new variant, size or state.
+- **New component.** It becomes a component of its own.
+- **Reject.** It is deleted.
+
+A person decides; nothing is promoted automatically. Once decided, the proposal is either
+rebuilt through the full component pattern or deleted, and the decision is recorded in
+`docs/decisions.md`. The process is in `docs/proposals.md`.
+
+## Open proposals
+
+<ProposalIndex files={files} />

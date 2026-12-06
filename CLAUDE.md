@@ -95,6 +95,19 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
 
 Layout primitives (Stack) may skip the tokens file and use `fd.` and `scales.` directly.
 
+## Proposals
+
+Design ideas (usually from Figma) are built as proposals in `proposals/<slug>/` before they can
+change the system. Read `docs/proposals.md` before making one; `proposals/button-loading/` is the
+example. In short:
+
+- Never import from `proposals/` in `src/` or `playground/`, and never build UI with a proposal.
+- Proposal CSS goes in `@layer pl.proposals`, wrapped in `@scope ([data-proposal='<slug>'])`,
+  with the same naming rules as components. New values go only in the proposal's `tokens.json`.
+- Stories are tagged `'proposal'` (kept out of `npm test`; run `npm run test:proposals`).
+- Nothing is promoted automatically. A decided proposal is promoted through the component pattern
+  or deleted, in one pull request, with an entry in `docs/decisions.md`.
+
 After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `pilotlight.md`
 (the guidelines for AI tools building UI with Pilotlight). Never edit `pilotlight.md` by hand.
 
@@ -108,6 +121,7 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run ai-docs` — regenerate `pilotlight.md`
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
   `play` function, and has no axe accessibility violations (`test:watch` to keep it running)
+- `npm run test:proposals` — proposal stories, the same way, as a report (never blocks CI)
 - `npm run parity` — check every component has all its parts
 - `npm run prompts` — check AI-generated outputs in `tests/prompts/outputs/`
 - `npm run lint` / `npm run typecheck` / `npm run format`

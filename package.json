@@ -26,7 +26,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
     "lint:js": "eslint .",
-    "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint:css": "stylelint \"src/**/*.scss\" \"proposals/**/*.scss\"",
     "lint:format": "prettier --check .",
     "format": "prettier --write .",
     "ai-docs": "node scripts/build-ai-docs.js",
@@ -35,6 +35,7 @@
     "prepare": "simple-git-hooks || true",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:proposals": "PL_PROPOSALS=1 vitest run --project 'proposals:*'",
     "theme": "node scripts/set-theme.js"
   },
   "devDependencies": {

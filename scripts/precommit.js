@@ -10,6 +10,7 @@ const GENERATED = [
   'src/generated',
   'pilotlight.md',
   'src/components/*/_*-tokens.scss',
+  'proposals/*/_tokens.scss',
 ];
 const SOURCES = [
   'tokens',
@@ -17,6 +18,7 @@ const SOURCES = [
   'scripts',
   'src/components/*/*.guidance.md',
   'src/components/*/*.tsx',
+  'proposals/*/tokens.json',
 ];
 
 const sh = (cmd) =>

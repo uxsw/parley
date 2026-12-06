@@ -1,0 +1,62 @@
+// PROPOSAL: Button loading state. See proposal.md.
+// Scoped to [data-proposal='button-loading'] so it never restyles Button anywhere else.
+// Existing values come from Button's own tokens; new ones from this proposal's tokens.json.
+@use '../../src/components/Button/button-tokens' as button;
+@use 'tokens' as proposed;
+
+@layer pl.proposals {
+  @scope ([data-proposal='button-loading']) {
+    // Loading keeps the variant's colours: the button is busy, not unavailable. The core
+    // disabled rule greys out every [aria-disabled='true'] button, so loading resets them here.
+    // On promotion this becomes :not(.pl-button--loading) on the core disabled rule instead.
+    .pl-button--loading {
+      --_button-bg: #{button.$button-bg-primary};
+      --_button-bg-hover: #{button.$button-bg-primary};
+      --_button-fg: #{button.$button-fg-primary};
+      --_button-border: #{button.$button-border-primary};
+
+      cursor: progress;
+
+      @media (forced-colors: active) {
+        border-color: ButtonText;
+        color: ButtonText;
+      }
+    }
+
+    .pl-button--secondary.pl-button--loading {
+      --_button-bg: #{button.$button-bg-secondary};
+      --_button-bg-hover: #{button.$button-bg-secondary};
+      --_button-fg: #{button.$button-fg-secondary};
+      --_button-border: #{button.$button-border-secondary};
+    }
+
+    .pl-button--tertiary.pl-button--loading {
+      --_button-bg: #{button.$button-bg-tertiary};
+      --_button-bg-hover: #{button.$button-bg-tertiary};
+      --_button-fg: #{button.$button-fg-tertiary};
+      --_button-border: #{button.$button-border-tertiary};
+    }
+
+    .pl-button__spinner {
+      display: inline-flex;
+      flex-shrink: 0;
+
+      > svg {
+        width: proposed.$button-spinner-size;
+        height: proposed.$button-spinner-size;
+        stroke-width: proposed.$button-spinner-stroke-width;
+        animation: pl-button-spin proposed.$button-spinner-duration linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+          animation-duration: proposed.$button-spinner-duration-reduced;
+        }
+      }
+    }
+  }
+}
+
+@keyframes pl-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
