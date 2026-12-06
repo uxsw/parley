@@ -45,6 +45,13 @@ gaps and padding; and so on. Primitive colours, primitive spacing and the `font-
 `font-size-content` scales appear in no picker, so designers bind to foundation, semantic and
 component variables, as the code does. Line heights appear in no picker either (see below).
 
+Each variable also has its code name (Figma's code syntax), so Dev Mode and AI tools reading the
+file name tokens as the code does: `var(--pl-color-background-default)` for primitive,
+foundation and semantic variables, and the Sass name for component variables
+(`tokens.$button-bg-primary`), which have no CSS custom property.
+
+Tokens Studio's export sets no code syntax. After importing that way, ask Claude to set it.
+
 ### Or import it with Tokens Studio
 
 Button names below are the plugin's own (checked against its source, December 2026). The
@@ -76,6 +83,33 @@ Sizes are already in pixels, so the plugin's base font size setting doesn't matt
 - Bind type to `font-size/*`, not `font-size-ui/*` or `font-size-content/*`.
 - Text styles set line height as a percentage (150% for `line-height/normal`). Figma treats a
   number variable on line height as pixels, so don't bind `line-height/*` directly.
+
+## Components
+
+Each component's guidance links to its Figma component (the `figma` field). Figma component
+properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
+
+- `state` (default, hover, focus, disabled), which in code comes from the browser.
+- Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
+  (`iconStart icon`).
+- A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
+  an icon and no label.
+
+Placeholder icons live on the Icons page until Pilotlight has an icon set.
+
+A component's description is what AI tools reading Figma take as instructions. It has three
+parts:
+
+1. The guidance `summary`.
+2. **Behaviour:** what the visuals can't show (keyboard, focus, states, assistive technology),
+   from the guidance's Accessibility section.
+3. **Figma only:** anything drawn for Figma that code must not copy. For example, the focus
+   ring layer draws the global `:focus-visible` outline, and its corner radius isn't a token.
+
+Behaviour goes in the description rather than in annotations because the free plan can't add
+annotations. Figma lint flags missing annotations, and on the free plan that warning stays.
+Its hard-coded value warnings on the focus ring's 7px corners are expected for the same reason
+as the third part.
 
 ## What a Figma file doesn't have
 

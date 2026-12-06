@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people take an action, such as saving, submitting or starting a task. Can also navigate when given an href.
 css: pl-button
 react: Button
-figma: Button
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-452
 ---
 
 ## When to use

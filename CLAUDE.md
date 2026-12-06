@@ -93,7 +93,7 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
    `play` function (open, choose, toggle, close, focus returns) so it is tested on every push.
 5. `<Name>.guidance.md`: frontmatter (`name`, `status`, `summary`, `css`, `react`, `figma`) and
    sections: When to use, When not to use, Accessibility, Examples, plus any others needed.
-   `summary` is also the Figma component description.
+   `summary` starts the Figma component description (see `figma/README.md`).
 6. `<Name>.mdx`: Storybook docs page that renders the guidance and `<TokenTable>`.
 7. A matching Figma component bound to the component's variables (`button/bg/primary`), linked
    by putting its URL in the guidance `figma` field.
