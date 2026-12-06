@@ -1,6 +1,6 @@
 // Pre-commit hook (installed by simple-git-hooks on npm install).
 // 1. Refuses commits that edit generated files by hand: change the source instead.
-// 2. Rebuilds tokens and pilotlight.md and adds them to the commit.
+// 2. Rebuilds tokens, pilotlight.md and the default Figma token file, and adds them to the commit.
 // 3. Formats the staged files with Prettier, so CI's format check doesn't fail on push.
 
 import { execSync } from 'node:child_process';
@@ -11,6 +11,7 @@ const GENERATED = [
   'pilotlight.md',
   'src/components/*/_*-tokens.scss',
   'proposals/*/_tokens.scss',
+  'figma/tokens.default.json',
 ];
 const SOURCES = [
   'tokens',
@@ -36,7 +37,12 @@ if (generatedEdits && !changed(SOURCES)) {
   process.exit(1);
 }
 
-execSync('npm run --silent tokens && npm run --silent ai-docs', { stdio: 'inherit' });
+execSync(
+  'npm run --silent tokens && npm run --silent ai-docs && npm run --silent figma:tokens -- default',
+  {
+    stdio: 'inherit',
+  },
+);
 execSync(`git add -- ${GENERATED.map((p) => `'${p}'`).join(' ')}`, { stdio: 'inherit' });
 
 // Format staged files. A file with unstaged changes too is only checked, not rewritten, so

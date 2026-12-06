@@ -128,8 +128,9 @@ tokens/modes/<attribute>/<value>/foundation/*.json   e.g. modes/type-scale/conte
 - It applies with `data-<attribute>="<value>"` on any element, and works inside any theme.
 - Modes override foundation tokens only, and only tokens that already exist. The build checks.
 - Any element with the attribute starts from the base values, so modes nest.
-- In Figma, a mode is a mode of the Foundation collection (Tokens Studio: the Foundation group
-  in `$themes.json`).
+- Figma files are generated without modes (Figma's free plan allows one per collection), so they
+  use the base values: the UI type scale. `$themes.json` keeps the Foundation modes for a paid
+  Tokens Studio setup.
 
 The content type scale is the first mode. A compact density mode would be the second.
 
@@ -151,7 +152,8 @@ tokens/themes/<name>/foundation/*.json   optional
   themes are compiled in. `npm run theme -- <name> [--only]` changes it.
 - Other themes apply with `data-theme="<name>"` on any element. An element with `data-theme`
   starts as a default surface; set `data-surface` on it or inside it as usual.
-- In Figma, themes are modes of the Primitives collection, so the other collections follow.
+- In Figma, a file holds one theme: `npm run figma:tokens -- <theme>` writes a Tokens Studio file
+  with the theme already applied (see `figma/README.md`).
 
 ### Palette and switches
 

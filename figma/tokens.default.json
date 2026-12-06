@@ -1,0 +1,1999 @@
+{
+  "Primitives": {
+    "color": {
+      "white": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "black": {
+        "value": "#000000",
+        "type": "color"
+      },
+      "transparent": {
+        "value": "#ffffff00",
+        "type": "color",
+        "description": "Fully transparent. Used for fills that show the surface through."
+      },
+      "scrim": {
+        "value": "#1c1916b3",
+        "type": "color",
+        "description": "Dark translucent wash behind modal dialogs."
+      },
+      "neutral": {
+        "50": {
+          "value": "#f3f0ee",
+          "type": "color"
+        },
+        "100": {
+          "value": "#e9e5e3",
+          "type": "color"
+        },
+        "200": {
+          "value": "#dbd6d4",
+          "type": "color"
+        },
+        "300": {
+          "value": "#c5c0bc",
+          "type": "color"
+        },
+        "400": {
+          "value": "#a8a29e",
+          "type": "color"
+        },
+        "500": {
+          "value": "#8e8883",
+          "type": "color"
+        },
+        "600": {
+          "value": "#76706c",
+          "type": "color"
+        },
+        "700": {
+          "value": "#615b57",
+          "type": "color"
+        },
+        "800": {
+          "value": "#4b4541",
+          "type": "color"
+        },
+        "900": {
+          "value": "#332e2b",
+          "type": "color"
+        },
+        "950": {
+          "value": "#1c1916",
+          "type": "color"
+        }
+      },
+      "brand": {
+        "50": {
+          "value": "#fef5f0",
+          "type": "color"
+        },
+        "100": {
+          "value": "#ffe7dc",
+          "type": "color"
+        },
+        "200": {
+          "value": "#fed1bd",
+          "type": "color"
+        },
+        "300": {
+          "value": "#ffae8b",
+          "type": "color"
+        },
+        "400": {
+          "value": "#f28153",
+          "type": "color"
+        },
+        "500": {
+          "value": "#dd5d2a",
+          "type": "color"
+        },
+        "600": {
+          "value": "#c43d17",
+          "type": "color"
+        },
+        "700": {
+          "value": "#a3300f",
+          "type": "color"
+        },
+        "800": {
+          "value": "#821d00",
+          "type": "color"
+        },
+        "900": {
+          "value": "#5c1002",
+          "type": "color"
+        },
+        "950": {
+          "value": "#340602",
+          "type": "color"
+        }
+      },
+      "petrol": {
+        "50": {
+          "value": "#f0f9fc",
+          "type": "color"
+        },
+        "100": {
+          "value": "#def0f7",
+          "type": "color"
+        },
+        "200": {
+          "value": "#c1e3f0",
+          "type": "color"
+        },
+        "300": {
+          "value": "#96cee3",
+          "type": "color"
+        },
+        "400": {
+          "value": "#61b1cf",
+          "type": "color"
+        },
+        "500": {
+          "value": "#3797ba",
+          "type": "color"
+        },
+        "600": {
+          "value": "#097ea2",
+          "type": "color"
+        },
+        "700": {
+          "value": "#056787",
+          "type": "color"
+        },
+        "800": {
+          "value": "#034f69",
+          "type": "color"
+        },
+        "900": {
+          "value": "#023549",
+          "type": "color"
+        },
+        "950": {
+          "value": "#001d2a",
+          "type": "color"
+        }
+      },
+      "damson": {
+        "50": {
+          "value": "#fef3f9",
+          "type": "color"
+        },
+        "100": {
+          "value": "#fce6f1",
+          "type": "color"
+        },
+        "200": {
+          "value": "#f7cfe4",
+          "type": "color"
+        },
+        "300": {
+          "value": "#eeaed1",
+          "type": "color"
+        },
+        "400": {
+          "value": "#d985b6",
+          "type": "color"
+        },
+        "500": {
+          "value": "#c3669d",
+          "type": "color"
+        },
+        "600": {
+          "value": "#a94c85",
+          "type": "color"
+        },
+        "700": {
+          "value": "#8e3a6e",
+          "type": "color"
+        },
+        "800": {
+          "value": "#702a55",
+          "type": "color"
+        },
+        "900": {
+          "value": "#4d1b3a",
+          "type": "color"
+        },
+        "950": {
+          "value": "#2b0c20",
+          "type": "color"
+        }
+      },
+      "red": {
+        "50": {
+          "value": "#fff4f3",
+          "type": "color"
+        },
+        "100": {
+          "value": "#fee6e5",
+          "type": "color"
+        },
+        "200": {
+          "value": "#ffcfcc",
+          "type": "color"
+        },
+        "300": {
+          "value": "#ffaaa7",
+          "type": "color"
+        },
+        "400": {
+          "value": "#fd7273",
+          "type": "color"
+        },
+        "500": {
+          "value": "#e94b52",
+          "type": "color"
+        },
+        "600": {
+          "value": "#cd2738",
+          "type": "color"
+        },
+        "700": {
+          "value": "#ae1229",
+          "type": "color"
+        },
+        "800": {
+          "value": "#8a021c",
+          "type": "color"
+        },
+        "900": {
+          "value": "#600110",
+          "type": "color"
+        },
+        "950": {
+          "value": "#370106",
+          "type": "color"
+        }
+      },
+      "amber": {
+        "50": {
+          "value": "#fbf6ec",
+          "type": "color"
+        },
+        "100": {
+          "value": "#f6ecd7",
+          "type": "color"
+        },
+        "200": {
+          "value": "#f0d9b2",
+          "type": "color"
+        },
+        "300": {
+          "value": "#e4be7e",
+          "type": "color"
+        },
+        "400": {
+          "value": "#d1993a",
+          "type": "color"
+        },
+        "500": {
+          "value": "#b97d02",
+          "type": "color"
+        },
+        "600": {
+          "value": "#9c6500",
+          "type": "color"
+        },
+        "700": {
+          "value": "#815204",
+          "type": "color"
+        },
+        "800": {
+          "value": "#653d03",
+          "type": "color"
+        },
+        "900": {
+          "value": "#472800",
+          "type": "color"
+        },
+        "950": {
+          "value": "#291400",
+          "type": "color"
+        }
+      },
+      "green": {
+        "50": {
+          "value": "#f4f8f0",
+          "type": "color"
+        },
+        "100": {
+          "value": "#e7f0e0",
+          "type": "color"
+        },
+        "200": {
+          "value": "#d2e3c5",
+          "type": "color"
+        },
+        "300": {
+          "value": "#b2cf9f",
+          "type": "color"
+        },
+        "400": {
+          "value": "#8bb273",
+          "type": "color"
+        },
+        "500": {
+          "value": "#6c9a52",
+          "type": "color"
+        },
+        "600": {
+          "value": "#528139",
+          "type": "color"
+        },
+        "700": {
+          "value": "#3f6b2b",
+          "type": "color"
+        },
+        "800": {
+          "value": "#2d531e",
+          "type": "color"
+        },
+        "900": {
+          "value": "#1c3913",
+          "type": "color"
+        },
+        "950": {
+          "value": "#0c1f08",
+          "type": "color"
+        }
+      },
+      "link": {
+        "on-light": {
+          "value": "{color.neutral.950}",
+          "type": "color",
+          "description": "Links on light surfaces. Stone, so the brand colour stays rare; links are underlined."
+        },
+        "on-dark": {
+          "value": "{color.neutral.50}",
+          "type": "color",
+          "description": "Links on the inverse surface."
+        }
+      },
+      "page": {
+        "default": {
+          "value": "{color.neutral.50}",
+          "type": "color",
+          "description": "Stone 50: an off-white paper. Fields stay white, so they sit slightly above it."
+        },
+        "subtle": {
+          "value": "{color.neutral.100}",
+          "type": "color",
+          "description": "Areas inside the page, e.g. table stripes or code."
+        }
+      }
+    },
+    "space": {
+      "0": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "1": {
+        "value": "4px",
+        "type": "dimension"
+      },
+      "2": {
+        "value": "8px",
+        "type": "dimension"
+      },
+      "3": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "4": {
+        "value": "16px",
+        "type": "dimension"
+      },
+      "5": {
+        "value": "20px",
+        "type": "dimension"
+      },
+      "6": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "8": {
+        "value": "32px",
+        "type": "dimension"
+      },
+      "10": {
+        "value": "40px",
+        "type": "dimension"
+      },
+      "12": {
+        "value": "48px",
+        "type": "dimension"
+      },
+      "16": {
+        "value": "64px",
+        "type": "dimension"
+      },
+      "20": {
+        "value": "80px",
+        "type": "dimension"
+      }
+    },
+    "touch-size": {
+      "sm": {
+        "value": "24px",
+        "type": "dimension",
+        "description": "24px. The minimum: dense UI, and checkbox, radio and switch size."
+      },
+      "md": {
+        "value": "32px",
+        "type": "dimension",
+        "description": "32px. Standard controls."
+      },
+      "lg": {
+        "value": "40px",
+        "type": "dimension",
+        "description": "40px. Prominent controls."
+      },
+      "xl": {
+        "value": "48px",
+        "type": "dimension",
+        "description": "48px. Not used by components yet; themes with roomier controls use it."
+      }
+    },
+    "selection-control": {
+      "size": {
+        "value": "16px",
+        "type": "dimension",
+        "description": "16px box."
+      },
+      "dot": {
+        "value": "6px",
+        "type": "dimension",
+        "description": "6px radio dot."
+      }
+    },
+    "radius": {
+      "none": {
+        "value": "0px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "2px",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "4px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "8px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "full": {
+        "value": "9999px",
+        "type": "dimension"
+      }
+    },
+    "border-width": {
+      "thin": {
+        "value": "1px",
+        "type": "dimension"
+      },
+      "thick": {
+        "value": "2px",
+        "type": "dimension"
+      }
+    },
+    "focus": {
+      "width": {
+        "value": "3px",
+        "type": "dimension"
+      },
+      "offset": {
+        "value": "2px",
+        "type": "dimension"
+      }
+    },
+    "size": {
+      "sm": {
+        "value": "384px",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "512px",
+        "type": "dimension"
+      },
+      "prose": {
+        "value": "640px",
+        "type": "dimension",
+        "description": "A comfortable line length for reading."
+      },
+      "lg": {
+        "value": "768px",
+        "type": "dimension"
+      }
+    },
+    "font-family": {
+      "sans": {
+        "value": "IBM Plex Sans",
+        "type": "fontFamilies",
+        "description": "Default theme: IBM Plex Sans (variable, 100–700, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'IBM Plex Sans' covers other loading methods, such as Google Fonts."
+      },
+      "mono": {
+        "value": "IBM Plex Mono",
+        "type": "fontFamilies",
+        "description": "IBM Plex Mono, the monospace companion to Plex Sans, then the system monospace stack."
+      }
+    },
+    "font-size-ui": {
+      "xs": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "13px",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "14px",
+        "type": "dimension",
+        "description": "14px. Body and control text."
+      },
+      "lg": {
+        "value": "16px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "2xl": {
+        "value": "21px",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "24px",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "28px",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "32px",
+        "type": "dimension"
+      }
+    },
+    "font-size-content": {
+      "xs": {
+        "value": "12px",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "14px",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "16px",
+        "type": "dimension",
+        "description": "Body text."
+      },
+      "lg": {
+        "value": "18px",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "21px",
+        "type": "dimension",
+        "description": "Fluid: 19px on small screens to 21px on large."
+      },
+      "2xl": {
+        "value": "28px",
+        "type": "dimension",
+        "description": "Fluid: 23px on small screens to 28px on large."
+      },
+      "3xl": {
+        "value": "38px",
+        "type": "dimension",
+        "description": "Fluid: 28px on small screens to 38px on large."
+      },
+      "4xl": {
+        "value": "51px",
+        "type": "dimension",
+        "description": "Fluid: 33px on small screens to 51px on large."
+      },
+      "5xl": {
+        "value": "67px",
+        "type": "dimension",
+        "description": "Fluid: 40px on small screens to 67px on large."
+      }
+    },
+    "font-size-content-min": {
+      "xl": {
+        "value": "19px",
+        "type": "dimension"
+      },
+      "2xl": {
+        "value": "23px",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "28px",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "33px",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "40px",
+        "type": "dimension"
+      }
+    },
+    "font-weight": {
+      "regular": {
+        "value": 400,
+        "type": "fontWeights"
+      },
+      "medium": {
+        "value": 500,
+        "type": "fontWeights"
+      },
+      "semibold": {
+        "value": 600,
+        "type": "fontWeights"
+      },
+      "bold": {
+        "value": 700,
+        "type": "fontWeights"
+      }
+    },
+    "line-height": {
+      "tight": {
+        "value": 1.2,
+        "type": "number"
+      },
+      "snug": {
+        "value": 1.35,
+        "type": "number"
+      },
+      "normal": {
+        "value": 1.5,
+        "type": "number"
+      }
+    }
+  },
+  "Foundation": {
+    "space": {
+      "xs": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "4px. Tight gaps, e.g. icon to text."
+      },
+      "sm": {
+        "value": "{space.2}",
+        "type": "dimension",
+        "description": "8px. Gaps inside controls."
+      },
+      "md": {
+        "value": "{space.4}",
+        "type": "dimension",
+        "description": "16px. The default gap."
+      },
+      "lg": {
+        "value": "{space.6}",
+        "type": "dimension",
+        "description": "24px. Between groups."
+      },
+      "xl": {
+        "value": "{space.8}",
+        "type": "dimension",
+        "description": "32px. Between sections."
+      }
+    },
+    "font-size": {
+      "xs": {
+        "value": "{font-size-ui.xs}",
+        "type": "dimension"
+      },
+      "sm": {
+        "value": "{font-size-ui.sm}",
+        "type": "dimension"
+      },
+      "md": {
+        "value": "{font-size-ui.md}",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "{font-size-ui.lg}",
+        "type": "dimension"
+      },
+      "xl": {
+        "value": "{font-size-ui.xl}",
+        "type": "dimension"
+      },
+      "2xl": {
+        "value": "{font-size-ui.2xl}",
+        "type": "dimension"
+      },
+      "3xl": {
+        "value": "{font-size-ui.3xl}",
+        "type": "dimension"
+      },
+      "4xl": {
+        "value": "{font-size-ui.4xl}",
+        "type": "dimension"
+      },
+      "5xl": {
+        "value": "{font-size-ui.5xl}",
+        "type": "dimension"
+      }
+    }
+  },
+  "Semantic": {
+    "color": {
+      "feedback": {
+        "info": {
+          "background": {
+            "value": "{color.petrol.50}",
+            "type": "color"
+          },
+          "border": {
+            "value": "{color.petrol.600}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.petrol.900}",
+            "type": "color"
+          },
+          "icon": {
+            "value": "{color.petrol.700}",
+            "type": "color"
+          }
+        },
+        "success": {
+          "background": {
+            "value": "{color.green.50}",
+            "type": "color"
+          },
+          "border": {
+            "value": "{color.green.600}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.green.900}",
+            "type": "color"
+          },
+          "icon": {
+            "value": "{color.green.700}",
+            "type": "color"
+          }
+        },
+        "warning": {
+          "background": {
+            "value": "{color.amber.50}",
+            "type": "color"
+          },
+          "border": {
+            "value": "{color.amber.600}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.amber.900}",
+            "type": "color"
+          },
+          "icon": {
+            "value": "{color.amber.700}",
+            "type": "color"
+          }
+        },
+        "danger": {
+          "background": {
+            "value": "{color.red.50}",
+            "type": "color"
+          },
+          "border": {
+            "value": "{color.red.600}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.red.900}",
+            "type": "color"
+          },
+          "icon": {
+            "value": "{color.red.700}",
+            "type": "color"
+          }
+        }
+      },
+      "background": {
+        "default": {
+          "value": "{color.page.default}",
+          "type": "color",
+          "description": "Fill of the surface itself. Off-white paper in the default theme."
+        },
+        "subtle": {
+          "value": "{color.page.subtle}",
+          "type": "color",
+          "description": "A slightly different area inside the surface, e.g. table stripes or code."
+        },
+        "raised": {
+          "value": "{color.white}",
+          "type": "color",
+          "description": "Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper."
+        }
+      },
+      "text": {
+        "default": {
+          "value": "{color.neutral.950}",
+          "type": "color"
+        },
+        "subtle": {
+          "value": "{color.neutral.700}",
+          "type": "color",
+          "description": "Secondary text, hints. Still meets 4.5:1."
+        },
+        "link": {
+          "value": "{color.link.on-light}",
+          "type": "color"
+        },
+        "error": {
+          "value": "{color.red.700}",
+          "type": "color",
+          "description": "Error messages. Meets 4.5:1 on the surface."
+        }
+      },
+      "border": {
+        "default": {
+          "value": "{color.neutral.200}",
+          "type": "color",
+          "description": "Decorative dividers. No contrast requirement."
+        },
+        "strong": {
+          "value": "{color.neutral.600}",
+          "type": "color",
+          "description": "Boundaries users must see, e.g. form fields. Meets 3:1."
+        },
+        "error": {
+          "value": "{color.red.600}",
+          "type": "color",
+          "description": "Border of a field with an error. Meets 3:1."
+        }
+      },
+      "field": {
+        "background": {
+          "value": "{color.white}",
+          "type": "color",
+          "description": "Fill of text inputs, textareas and selects."
+        },
+        "text": {
+          "value": "{color.neutral.950}",
+          "type": "color",
+          "description": "Text typed into a field."
+        },
+        "placeholder": {
+          "value": "{color.neutral.600}",
+          "type": "color",
+          "description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
+        },
+        "highlight": {
+          "value": "{color.brand.50}",
+          "type": "color",
+          "description": "Option under the pointer or keyboard focus in a list, such as a select menu."
+        }
+      },
+      "action": {
+        "primary": {
+          "background": {
+            "value": "{color.brand.600}",
+            "type": "color"
+          },
+          "background-hover": {
+            "value": "{color.brand.700}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.white}",
+            "type": "color"
+          }
+        },
+        "secondary": {
+          "background": {
+            "value": "{color.transparent}",
+            "type": "color",
+            "description": "Fill of secondary actions: the surface shows through."
+          },
+          "background-hover": {
+            "value": "{color.brand.50}",
+            "type": "color",
+            "description": "Hover fill for secondary actions."
+          },
+          "text": {
+            "value": "{color.brand.700}",
+            "type": "color",
+            "description": "Label of secondary actions."
+          },
+          "border": {
+            "value": "{color.brand.600}",
+            "type": "color",
+            "description": "Outline of secondary actions. Meets 3:1."
+          }
+        },
+        "tertiary": {
+          "background": {
+            "value": "{color.transparent}",
+            "type": "color"
+          },
+          "background-hover": {
+            "value": "{color.brand.50}",
+            "type": "color"
+          },
+          "text": {
+            "value": "{color.brand.700}",
+            "type": "color",
+            "description": "Label of tertiary (text-only) actions."
+          }
+        },
+        "disabled": {
+          "background": {
+            "value": "{color.neutral.200}",
+            "type": "color",
+            "description": "Disabled controls. Exempt from contrast rules, so deliberately muted."
+          },
+          "text": {
+            "value": "{color.neutral.500}",
+            "type": "color"
+          },
+          "border": {
+            "value": "{color.transparent}",
+            "type": "color"
+          }
+        }
+      },
+      "focus": {
+        "value": "{color.brand.600}",
+        "type": "color",
+        "description": "Focus ring colour. Meets 3:1 against the surface."
+      },
+      "control": {
+        "background": {
+          "value": "{color.white}",
+          "type": "color",
+          "description": "Fill of an unchecked checkbox or radio."
+        },
+        "border": {
+          "value": "{color.neutral.600}",
+          "type": "color",
+          "description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
+        },
+        "checked": {
+          "value": "{color.brand.600}",
+          "type": "color",
+          "description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
+        },
+        "mark": {
+          "value": "{color.white}",
+          "type": "color",
+          "description": "The tick, radio dot, or thumb of a switch that is on."
+        },
+        "thumb": {
+          "value": "{color.white}",
+          "type": "color",
+          "description": "Thumb of a switch that is off."
+        }
+      },
+      "overlay": {
+        "backdrop": {
+          "value": "{color.scrim}",
+          "type": "color",
+          "description": "Wash behind modal dialogs."
+        }
+      }
+    }
+  },
+  "Components": {
+    "alert": {
+      "padding": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.md}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "accent-width": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Thick border on the leading edge."
+      },
+      "title-font-weight": {
+        "value": "{font-weight.bold}",
+        "type": "fontWeights"
+      },
+      "info": {
+        "bg": {
+          "value": "{color.feedback.info.background}",
+          "type": "color"
+        },
+        "fg": {
+          "value": "{color.feedback.info.text}",
+          "type": "color"
+        },
+        "border": {
+          "value": "{color.feedback.info.border}",
+          "type": "color"
+        },
+        "icon": {
+          "value": "{color.feedback.info.icon}",
+          "type": "color"
+        }
+      },
+      "success": {
+        "bg": {
+          "value": "{color.feedback.success.background}",
+          "type": "color"
+        },
+        "fg": {
+          "value": "{color.feedback.success.text}",
+          "type": "color"
+        },
+        "border": {
+          "value": "{color.feedback.success.border}",
+          "type": "color"
+        },
+        "icon": {
+          "value": "{color.feedback.success.icon}",
+          "type": "color"
+        }
+      },
+      "warning": {
+        "bg": {
+          "value": "{color.feedback.warning.background}",
+          "type": "color"
+        },
+        "fg": {
+          "value": "{color.feedback.warning.text}",
+          "type": "color"
+        },
+        "border": {
+          "value": "{color.feedback.warning.border}",
+          "type": "color"
+        },
+        "icon": {
+          "value": "{color.feedback.warning.icon}",
+          "type": "color"
+        }
+      },
+      "danger": {
+        "bg": {
+          "value": "{color.feedback.danger.background}",
+          "type": "color"
+        },
+        "fg": {
+          "value": "{color.feedback.danger.text}",
+          "type": "color"
+        },
+        "border": {
+          "value": "{color.feedback.danger.border}",
+          "type": "color"
+        },
+        "icon": {
+          "value": "{color.feedback.danger.icon}",
+          "type": "color"
+        }
+      }
+    },
+    "button": {
+      "radius": {
+        "default": {
+          "value": "{radius.sm}",
+          "type": "dimension",
+          "description": "Small corners."
+        },
+        "round": {
+          "value": "{radius.full}",
+          "type": "dimension",
+          "description": "shape=round: a pill, or a circle when icon-only."
+        }
+      },
+      "height": {
+        "sm": {
+          "value": "{touch-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{touch-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "padding-inline": {
+        "sm": {
+          "value": "{space.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{space.3}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{space.md}",
+          "type": "dimension"
+        }
+      },
+      "font-size": {
+        "sm": {
+          "value": "{font-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{font-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{font-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "line-height": {
+        "value": "{line-height.tight}",
+        "type": "number"
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Space between icon and label."
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "bg": {
+        "primary": {
+          "value": "{color.action.primary.background}",
+          "type": "color"
+        },
+        "primary-hover": {
+          "value": "{color.action.primary.background-hover}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.action.secondary.background}",
+          "type": "color"
+        },
+        "secondary-hover": {
+          "value": "{color.action.secondary.background-hover}",
+          "type": "color"
+        },
+        "tertiary": {
+          "value": "{color.action.tertiary.background}",
+          "type": "color"
+        },
+        "tertiary-hover": {
+          "value": "{color.action.tertiary.background-hover}",
+          "type": "color"
+        },
+        "disabled": {
+          "value": "{color.action.disabled.background}",
+          "type": "color"
+        }
+      },
+      "fg": {
+        "primary": {
+          "value": "{color.action.primary.text}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.action.secondary.text}",
+          "type": "color"
+        },
+        "tertiary": {
+          "value": "{color.action.tertiary.text}",
+          "type": "color"
+        },
+        "disabled": {
+          "value": "{color.action.disabled.text}",
+          "type": "color"
+        }
+      },
+      "border": {
+        "primary": {
+          "value": "{color.action.primary.background}",
+          "type": "color"
+        },
+        "secondary": {
+          "value": "{color.action.secondary.border}",
+          "type": "color"
+        },
+        "tertiary": {
+          "value": "{color.action.tertiary.background}",
+          "type": "color"
+        },
+        "disabled": {
+          "value": "{color.action.disabled.border}",
+          "type": "color"
+        }
+      }
+    },
+    "card": {
+      "padding": {
+        "value": "{space.lg}",
+        "type": "dimension"
+      },
+      "gap": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.md}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "title-font-size": {
+        "value": "{font-size.xl}",
+        "type": "dimension"
+      },
+      "title-font-weight": {
+        "value": "{font-weight.bold}",
+        "type": "fontWeights"
+      },
+      "title-line-height": {
+        "value": "{line-height.tight}",
+        "type": "number"
+      },
+      "bg": {
+        "value": "{color.background.raised}",
+        "type": "color",
+        "description": "Fill of a card sitting on a surface: lifts it slightly off the page."
+      },
+      "bg-surface": {
+        "value": "{color.background.default}",
+        "type": "color",
+        "description": "Fill of a card given its own surface with the surface prop."
+      },
+      "border": {
+        "value": "{color.border.default}",
+        "type": "color"
+      },
+      "border-hover": {
+        "value": "{color.border.strong}",
+        "type": "color",
+        "description": "Border of a linked card on hover."
+      },
+      "title-fg": {
+        "value": "{color.text.default}",
+        "type": "color"
+      },
+      "focus-width": {
+        "value": "{focus.width}",
+        "type": "dimension"
+      },
+      "focus-offset": {
+        "value": "{focus.offset}",
+        "type": "dimension"
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color",
+        "description": "Focus ring drawn around a linked card."
+      }
+    },
+    "checkbox": {
+      "size": {
+        "value": "{selection-control.size}",
+        "type": "dimension",
+        "description": "Box size: 16px in the default theme."
+      },
+      "target": {
+        "value": "{touch-size.sm}",
+        "type": "dimension",
+        "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Space between the control and its label."
+      },
+      "border-width": {
+        "value": "{border-width.thick}",
+        "type": "dimension"
+      },
+      "hint-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "hint-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "bg": {
+        "value": "{color.control.background}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.control.border}",
+        "type": "color"
+      },
+      "border-error": {
+        "value": "{color.border.error}",
+        "type": "color"
+      },
+      "checked": {
+        "value": "{color.control.checked}",
+        "type": "color"
+      },
+      "mark": {
+        "value": "{color.control.mark}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      }
+    },
+    "dialog": {
+      "width": {
+        "sm": {
+          "value": "{size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{size.lg}",
+          "type": "dimension"
+        }
+      },
+      "viewport-margin": {
+        "value": "{space.md}",
+        "type": "dimension",
+        "description": "Minimum space between the dialog and the edge of the screen."
+      },
+      "padding": {
+        "value": "{space.lg}",
+        "type": "dimension"
+      },
+      "gap": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.lg}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "title-font-size": {
+        "value": "{font-size.2xl}",
+        "type": "dimension"
+      },
+      "title-font-weight": {
+        "value": "{font-weight.bold}",
+        "type": "fontWeights"
+      },
+      "title-line-height": {
+        "value": "{line-height.tight}",
+        "type": "number"
+      },
+      "bg": {
+        "value": "{color.background.default}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.text.default}",
+        "type": "color",
+        "description": "Text colour. The dialog is always a default surface, whatever opened it."
+      },
+      "border": {
+        "value": "{color.border.default}",
+        "type": "color"
+      },
+      "backdrop": {
+        "value": "{color.overlay.backdrop}",
+        "type": "color"
+      }
+    },
+    "field": {
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Space between label, hint, error and control."
+      },
+      "label-font-size": {
+        "value": "{font-size.md}",
+        "type": "dimension"
+      },
+      "label-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "hint-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "hint-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "error-fg": {
+        "value": "{color.text.error}",
+        "type": "color"
+      },
+      "error-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      }
+    },
+    "fieldset": {
+      "gap": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "options-gap": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Space between options in a group."
+      },
+      "legend-font-size": {
+        "value": "{font-size.lg}",
+        "type": "dimension"
+      },
+      "legend-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "hint-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "hint-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "error-fg": {
+        "value": "{color.text.error}",
+        "type": "color"
+      },
+      "error-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "error-border": {
+        "value": "{color.border.error}",
+        "type": "color",
+        "description": "Bar beside a group with an error."
+      },
+      "error-border-width": {
+        "value": "{border-width.thick}",
+        "type": "dimension"
+      },
+      "error-indent": {
+        "value": "{space.md}",
+        "type": "dimension"
+      }
+    },
+    "link": {
+      "fg": {
+        "default": {
+          "value": "{color.text.link}",
+          "type": "color"
+        },
+        "subtle": {
+          "value": "{color.text.default}",
+          "type": "color",
+          "description": "Low-emphasis links, e.g. in footers. Underlined, so not identified by colour alone."
+        }
+      },
+      "underline-hover": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "Underline thickness on hover."
+      },
+      "icon-gap": {
+        "value": "{space.xs}",
+        "type": "dimension"
+      }
+    },
+    "radio-group": {
+      "size": {
+        "value": "{selection-control.size}",
+        "type": "dimension",
+        "description": "Box size: 16px in the default theme."
+      },
+      "target": {
+        "value": "{touch-size.sm}",
+        "type": "dimension",
+        "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+      },
+      "dot": {
+        "value": "{selection-control.dot}",
+        "type": "dimension",
+        "description": "The dot when selected."
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Space between the control and its label."
+      },
+      "border-width": {
+        "value": "{border-width.thick}",
+        "type": "dimension"
+      },
+      "hint-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "hint-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.full}",
+        "type": "dimension"
+      },
+      "bg": {
+        "value": "{color.control.background}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.control.border}",
+        "type": "color"
+      },
+      "border-error": {
+        "value": "{color.border.error}",
+        "type": "color"
+      },
+      "checked": {
+        "value": "{color.control.checked}",
+        "type": "color"
+      },
+      "mark": {
+        "value": "{color.control.mark}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      }
+    },
+    "select": {
+      "height": {
+        "sm": {
+          "value": "{touch-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{touch-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "padding-inline": {
+        "sm": {
+          "value": "{space.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{space.3}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{space.md}",
+          "type": "dimension"
+        }
+      },
+      "font-size": {
+        "sm": {
+          "value": "{font-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{font-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{font-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "border-width-error": {
+        "value": "{border-width.thick}",
+        "type": "dimension"
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "icon-space": {
+        "value": "{space.lg}",
+        "type": "dimension",
+        "description": "Room for the chevron at the end of a native select."
+      },
+      "menu-padding": {
+        "value": "{space.xs}",
+        "type": "dimension"
+      },
+      "menu-radius": {
+        "value": "{radius.md}",
+        "type": "dimension"
+      },
+      "option-padding-block": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "option-padding-inline": {
+        "value": "{space.3}",
+        "type": "dimension"
+      },
+      "bg": {
+        "value": "{color.field.background}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.field.text}",
+        "type": "color"
+      },
+      "placeholder": {
+        "value": "{color.field.placeholder}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.border.strong}",
+        "type": "color"
+      },
+      "border-error": {
+        "value": "{color.border.error}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      },
+      "menu-bg": {
+        "value": "{color.field.background}",
+        "type": "color"
+      },
+      "menu-border": {
+        "value": "{color.border.default}",
+        "type": "color"
+      },
+      "option-fg": {
+        "value": "{color.field.text}",
+        "type": "color"
+      },
+      "option-bg-highlight": {
+        "value": "{color.field.highlight}",
+        "type": "color",
+        "description": "Option under the pointer or keyboard focus."
+      },
+      "option-check": {
+        "value": "{color.text.link}",
+        "type": "color",
+        "description": "Tick beside the selected option."
+      }
+    },
+    "switch": {
+      "track-width": {
+        "value": "{space.10}",
+        "type": "dimension",
+        "description": "40px."
+      },
+      "track-height": {
+        "value": "{touch-size.sm}",
+        "type": "dimension",
+        "description": "24px."
+      },
+      "thumb-size": {
+        "value": "{space.4}",
+        "type": "dimension",
+        "description": "16px. Centred in the track."
+      },
+      "radius": {
+        "value": "{radius.full}",
+        "type": "dimension"
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension",
+        "description": "Outline in forced-colour (high contrast) mode."
+      },
+      "hint-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "hint-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "track-off": {
+        "value": "{color.control.border}",
+        "type": "color"
+      },
+      "track-on": {
+        "value": "{color.control.checked}",
+        "type": "color"
+      },
+      "thumb-off": {
+        "value": "{color.control.thumb}",
+        "type": "color"
+      },
+      "thumb-on": {
+        "value": "{color.control.mark}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      }
+    },
+    "tabs": {
+      "gap": {
+        "value": "{space.md}",
+        "type": "dimension",
+        "description": "Space between the tab list and the panel."
+      },
+      "tab-padding-block": {
+        "value": "{space.3}",
+        "type": "dimension"
+      },
+      "tab-padding-inline": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "tab-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "indicator-width": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "Underline of the selected tab."
+      },
+      "list-border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "focus-inset": {
+        "value": "{focus.width}",
+        "type": "dimension",
+        "description": "The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it."
+      },
+      "list-border": {
+        "value": "{color.border.default}",
+        "type": "color"
+      },
+      "tab-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "tab-fg-selected": {
+        "value": "{color.text.default}",
+        "type": "color"
+      },
+      "tab-bg-hover": {
+        "value": "{color.action.secondary.background-hover}",
+        "type": "color"
+      },
+      "indicator": {
+        "value": "{color.action.primary.background}",
+        "type": "color"
+      }
+    },
+    "text-input": {
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "border-width-error": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "Thicker border on error, so it is not shown by colour alone."
+      },
+      "line-height": {
+        "value": "{line-height.normal}",
+        "type": "number"
+      },
+      "height": {
+        "sm": {
+          "value": "{touch-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{touch-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "padding-inline": {
+        "sm": {
+          "value": "{space.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{space.3}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{space.md}",
+          "type": "dimension"
+        }
+      },
+      "font-size": {
+        "sm": {
+          "value": "{font-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{font-size.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{font-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "bg": {
+        "value": "{color.field.background}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.field.text}",
+        "type": "color"
+      },
+      "placeholder": {
+        "value": "{color.field.placeholder}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.border.strong}",
+        "type": "color"
+      },
+      "border-error": {
+        "value": "{color.border.error}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      }
+    },
+    "textarea": {
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "border-width-error": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "Thicker border on error, so it is not shown by colour alone."
+      },
+      "line-height": {
+        "value": "{line-height.normal}",
+        "type": "number"
+      },
+      "padding-block": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "padding-inline": {
+        "value": "{space.3}",
+        "type": "dimension"
+      },
+      "font-size": {
+        "value": "{font-size.md}",
+        "type": "dimension"
+      },
+      "bg": {
+        "value": "{color.field.background}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.field.text}",
+        "type": "color"
+      },
+      "placeholder": {
+        "value": "{color.field.placeholder}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.border.strong}",
+        "type": "color"
+      },
+      "border-error": {
+        "value": "{color.border.error}",
+        "type": "color"
+      },
+      "bg-disabled": {
+        "value": "{color.action.disabled.background}",
+        "type": "color"
+      },
+      "fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
+      }
+    }
+  },
+  "$themes": [],
+  "$metadata": {
+    "tokenSetOrder": [
+      "Primitives",
+      "Foundation",
+      "Semantic",
+      "Components"
+    ]
+  }
+}

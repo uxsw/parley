@@ -1,0 +1,131 @@
+# Setting up a Figma file
+
+A project's Figma file gets Pilotlight's variables from one generated file. Claude creates them
+in the file through its Figma connection, or you import the file with the free version of
+Tokens Studio. No paid Figma or Tokens Studio plan is needed.
+
+**One theme per Figma file.** A project picks its theme and generates the file for it. Figma
+doesn't switch between themes; the code does that with `data-theme`.
+
+## 1. Generate the token file
+
+`tokens.default.json` in this folder is always up to date (the pre-commit hook rebuilds it). For
+another theme:
+
+```bash
+npm run figma:tokens -- civic
+```
+
+That writes `figma/tokens.civic.json` (not committed). It has four token sets, which become four
+Figma variable collections:
+
+| Set            | What's in it                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Primitives** | Palettes and scales, with the theme applied: `color/brand/600`, `space/4`, `touch-size/md`, `font-size-ui/md` |
+| **Foundation** | Aliases: `space/md`, `font-size/md`                                                                           |
+| **Semantic**   | Colour roles on the default surface, and status colours: `color/text/default`                                 |
+| **Components** | Every value each component uses: `button/bg/primary`                                                          |
+
+Each variable points at the one it comes from, as in the code: `button/bg/primary` →
+`color/action/primary/background` → `color/brand/600`. Change a primitive and everything that
+uses it follows.
+
+## 2. Get the variables into Figma
+
+### Ask Claude (recommended)
+
+Give Claude the Figma file's URL and ask it to create the variables from
+`figma/tokens.<theme>.json`. It creates the four collections, each with one mode called Value,
+with the same names and links, and it updates variables that already exist rather than adding
+copies. This is how the Pilotlight file was set up (December 2026).
+
+Each variable is limited to the Figma fields it belongs in, so the pickers stay short: colours
+named `…/bg` only appear for fills, `…/fg` for text, `…/border` for strokes; spacing only for
+gaps and padding; and so on. Primitive colours, primitive spacing and the `font-size-ui` and
+`font-size-content` scales appear in no picker, so designers bind to foundation, semantic and
+component variables, as the code does. Line heights appear in no picker either (see below).
+
+Each variable also has its code name (Figma's code syntax), so Dev Mode and AI tools reading the
+file name tokens as the code does: `var(--pl-color-background-default)` for primitive,
+foundation and semantic variables, and the Sass name for component variables
+(`tokens.$button-bg-primary`), which have no CSS custom property.
+
+Tokens Studio's export sets no code syntax. After importing that way, ask Claude to set it.
+
+### Or import it with Tokens Studio
+
+Button names below are the plugin's own (checked against its source, December 2026). The
+import with this file format hasn't been tried end to end yet: if the collections come out
+empty, use the route above.
+
+1. Open **Tokens Studio for Figma** in the file. If it asks where to keep tokens, choose
+   **Local document** (Settings → Token Storage, if it doesn't ask).
+2. Check the format badge in the footer reads **Legacy**; if it says W3C, click it to switch.
+   The file is in Tokens Studio's own format (`value`, `type`), which the plugin calls Legacy. It
+   is the one format its import always reads: given the W3C format (`$value`), it can import the
+   sets with no tokens in them.
+3. Click the **zip-file icon** in the footer (tooltip "Load and export") → **Load from
+   file/folder** → **Choose file**, and pick `tokens.<theme>.json`.
+4. The **Sets** list should show Primitives, Foundation, Semantic and Components. Tick all four
+   (Active), so none is "source" only.
+5. **Styles & Variables → Export styles & variables to Figma**. Open the **Token Sets** tab (the
+   Themes tab is the paid route), check all four are under "Sets selected for export", then
+   **Export**.
+6. Check the Variables panel: four collections, each with one mode, and component variables
+   showing as aliases (a link icon), not plain values.
+
+Sizes are already in pixels, so the plugin's base font size setting doesn't matter.
+
+## 3. Build with the variables
+
+- Bind components to **component** variables (`button/…`) where the component has them, and
+  semantic variables otherwise. Never bind a component to a primitive.
+- Bind type to `font-size/*`, not `font-size-ui/*` or `font-size-content/*`.
+- Text styles set line height as a percentage (150% for `line-height/normal`). Figma treats a
+  number variable on line height as pixels, so don't bind `line-height/*` directly.
+
+## Components
+
+Each component's guidance links to its Figma component (the `figma` field). Figma component
+properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
+
+- `state` (default, hover, focus, disabled), which in code comes from the browser.
+- Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
+  (`iconStart icon`).
+- A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
+  an icon and no label.
+
+Placeholder icons live on the Icons page until Pilotlight has an icon set.
+
+A component's description is what AI tools reading Figma take as instructions. It has three
+parts:
+
+1. The guidance `summary`.
+2. **Behaviour:** what the visuals can't show (keyboard, focus, states, assistive technology),
+   from the guidance's Accessibility section.
+3. **Figma only:** anything drawn for Figma that code must not copy. For example, the focus
+   ring layer draws the global `:focus-visible` outline, and its corner radius isn't a token.
+
+Behaviour goes in the description rather than in annotations because the free plan can't add
+annotations. Figma lint flags missing annotations, and on the free plan that warning stays.
+Its hard-coded value warnings on the focus ring's 7px corners are expected for the same reason
+as the third part.
+
+## What a Figma file doesn't have
+
+Figma's free plan allows one mode per collection, so a Figma file has:
+
+- **The default surface only.** Subtle, inverse and brand sections are designed and checked in
+  code and Storybook. On a paid Figma plan, `npm run figma:tokens -- <theme> --surfaces` writes
+  the surfaces as a Tokens Studio theme group, so a paid Tokens Studio plan can export them as
+  modes. That route isn't tested yet.
+- **The UI type scale.** `font-size/*` points at the UI scale. For a long-form page, apply the
+  content sizes directly (`font-size-content/*`). Fluid headings are a code feature: Figma gets
+  both ends, `font-size-content/xl` (large screens) and `font-size-content-min/xl` (small).
+- **No `rem`.** Sizes are in pixels at a 16px base.
+
+## Changing a value from Figma
+
+Not automated yet. For now, tell Claude which variable changed and to what; it updates the
+right file in `/tokens` (the base, or the theme's override), and the usual checks run. Don't
+rename variables: names are shared with the CSS and Sass.

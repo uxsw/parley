@@ -9,5 +9,6 @@ docs
 src/styles/abstracts
 src/components/**/_*-tokens.scss
 src/generated
+figma/tokens.*.json
 proposals/*/_tokens.scss
 pilotlight.md
