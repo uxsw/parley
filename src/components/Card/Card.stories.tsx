@@ -76,7 +76,7 @@ export const Grid: Story = {
 };
 
 export const OnASurface: Story = {
-  name: 'White cards on a subtle page',
+  name: 'Cards on a subtle page',
   decorators: [
     (Story) => (
       <div data-surface="subtle" className="sb-surface">
@@ -86,8 +86,8 @@ export const OnASurface: Story = {
   ],
   render: () => (
     <Stack direction="row" gap={4}>
-      <Card surface="default" title="Default card">
-        <p>surface="default" gives a white card.</p>
+      <Card title="Card">
+        <p>Cards lift off any surface on their own.</p>
       </Card>
       <Card surface="inverse" title="Inverse card" href="#inverse">
         <p>Everything inside adapts.</p>

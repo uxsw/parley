@@ -11,7 +11,8 @@ $card-border-width: fd.$border-width-thin;
 $card-title-font-size: fd.$font-size-xl;
 $card-title-font-weight: fd.$font-weight-bold;
 $card-title-line-height: fd.$line-height-tight;
-$card-bg: sem.$color-background-default; // The surface fill. Set the surface prop to change it.
+$card-bg: sem.$color-background-raised; // Fill of a card sitting on a surface: lifts it slightly off the page.
+$card-bg-surface: sem.$color-background-default; // Fill of a card given its own surface with the surface prop.
 $card-border: sem.$color-border-default;
 $card-border-hover: sem.$color-border-strong; // Border of a linked card on hover.
 $card-title-fg: sem.$color-text-default;

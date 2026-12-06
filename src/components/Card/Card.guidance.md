@@ -26,8 +26,9 @@ figma: Card
 
 ## Surfaces
 
-- A card takes the colour of the surface it sits on. Set `surface="default"` for a white card on
-  a `subtle` page, or `surface="inverse"` to make a card stand out. Everything inside adapts.
+- A card lifts slightly off the surface it sits on (white on light surfaces), so it needs no
+  surface of its own. Set `surface="inverse"` or `surface="brand"` to make a card stand out; it
+  then takes that surface's fill, and everything inside adapts.
 
 ## Layout
 
@@ -56,7 +57,7 @@ figma: Card
 ```
 
 ```html
-<div class="pl-card" data-surface="default">
+<div class="pl-card">
   <h3 class="pl-card__title"><a class="pl-card__link" href="/renew">Renew a licence</a></h3>
   <div class="pl-card__body"><p>Renew online in about 10 minutes.</p></div>
 </div>

@@ -27,6 +27,10 @@ figma: Link
 `external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it
 when leaving the page would lose the user's work, such as a link from a form to guidance.
 
+Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
+the current theme. The default theme already gives links the text colour, so the two match there.
+In themes with coloured links, such as civic, `subtle` keeps the text colour.
+
 ## Content
 
 - Link text says where it goes: "Read the eligibility guidance", not "click here" or "more".

@@ -53,6 +53,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | ----- | --- |
 | `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
+| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
 | `--pl-color-text-link` |  |
@@ -308,7 +309,7 @@ interface CardOwnProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Makes the whole card a link to this URL, through its title. Needs a title. */
   href?: string;
-  /** Gives the card its own surface, e.g. "default" for a white card on a subtle page. */
+  /** Gives the card its own surface and that surface's fill, e.g. "inverse" to make it stand out. */
   surface?: 'default' | 'subtle' | 'inverse' | 'brand';
   /** Actions or metadata at the bottom of the card. Not allowed with href. */
   footer?: ReactNode;
@@ -339,8 +340,9 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 #### Surfaces
 
-- A card takes the colour of the surface it sits on. Set `surface="default"` for a white card on
-  a `subtle` page, or `surface="inverse"` to make a card stand out. Everything inside adapts.
+- A card lifts slightly off the surface it sits on (white on light surfaces), so it needs no
+  surface of its own. Set `surface="inverse"` or `surface="brand"` to make a card stand out; it
+  then takes that surface's fill, and everything inside adapts.
 
 #### Layout
 
@@ -369,7 +371,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 ```
 
 ```html
-<div class="pl-card" data-surface="default">
+<div class="pl-card">
   <h3 class="pl-card__title"><a class="pl-card__link" href="/renew">Renew a licence</a></h3>
   <div class="pl-card__body"><p>Renew online in about 10 minutes.</p></div>
 </div>
@@ -744,6 +746,10 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 `external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it
 when leaving the page would lose the user's work, such as a link from a form to guidance.
+
+Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
+the current theme. The default theme already gives links the text colour, so the two match there.
+In themes with coloured links, such as civic, `subtle` keeps the text colour.
 
 #### Content
 

@@ -31,8 +31,13 @@
     },
     "bg": {
       "$type": "color",
+      "$value": "{color.background.raised}",
+      "$description": "Fill of a card sitting on a surface: lifts it slightly off the page."
+    },
+    "bg-surface": {
+      "$type": "color",
       "$value": "{color.background.default}",
-      "$description": "The surface fill. Set the surface prop to change it."
+      "$description": "Fill of a card given its own surface with the surface prop."
     },
     "border": {
       "$type": "color",

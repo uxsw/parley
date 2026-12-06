@@ -39,9 +39,11 @@ execSync(`git add -- ${GENERATED.map((p) => `'${p}'`).join(' ')}`, { stdio: 'inh
 
 // Format staged files. A file with unstaged changes too is only checked, not rewritten, so
 // work you haven't staged never slips into the commit.
-const lines = (out) => (out ? out.split('\n') : []);
-const staged = lines(sh('git diff --cached --name-only --diff-filter=ACMR'));
-const unstaged = new Set(lines(sh('git diff --name-only')));
+// -z gives raw, NUL-separated paths. Without it git quotes paths with non-ASCII characters
+// (such as the em dash in the outline doc's name), and Prettier can't find them.
+const paths = (out) => out.split('\0').filter(Boolean);
+const staged = paths(sh('git diff --cached --name-only -z --diff-filter=ACMR'));
+const unstaged = new Set(paths(sh('git diff --name-only -z')));
 const quote = (files) => files.map((f) => `'${f.replace(/'/g, `'\\''`)}'`).join(' ');
 const toFormat = staged.filter((f) => !unstaged.has(f));
 const toCheck = staged.filter((f) => unstaged.has(f));
