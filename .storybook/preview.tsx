@@ -13,6 +13,10 @@ const preview: Preview = {
     layout: 'fullscreen',
     // Accessibility checks run on every story. 'error' fails Storybook tests on violations.
     a11y: { test: 'error' },
+    // Principles opens first, so newcomers land on the design thinking before the components.
+    options: {
+      storySort: { order: ['Foundations', ['Principles', '*'], 'Components', '*'] },
+    },
   },
   globalTypes: {
     theme: {
