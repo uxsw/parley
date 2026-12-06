@@ -39,6 +39,7 @@
     "theme": "node scripts/set-theme.js"
   },
   "devDependencies": {
+    "@carbon/icons": "^11.93.0",
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
@@ -53,7 +54,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-storybook": "^11.0.2",
     "globals": "^17.15.0",
-    "lucide-react": "^1.88.0",
+    "lucide": "^1.88.0",
     "playwright": "^1.65.2",
     "prettier": "^3.10.2",
     "sass": "^1.108.2",
