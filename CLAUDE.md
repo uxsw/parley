@@ -2,6 +2,9 @@
 
 Pilotlight is an AI-enabled design system where design (Figma), code and docs stay in parity.
 Full plan: `docs/Pilotlight — design system outline.md`. Read it before structural changes.
+Design principles and working visual decisions: `docs/design-foundations.md`. Read it before
+design decisions and check new work against its principles' test questions. It is a first pass:
+flag where work conflicts with it rather than treating it as fixed.
 
 ## Hard rules
 
