@@ -1,0 +1,21 @@
+import { Canvas, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ButtonDangerStories from './ButtonDanger.stories';
+import raw from './proposal.md?raw';
+import { parseGuidance } from '../../src/stories/guidance';
+import { ProposalHeader } from '../../src/stories/proposal';
+
+export const proposal = parseGuidance(raw);
+
+<Meta of={ButtonDangerStories} />
+
+# Proposal: {proposal.meta.title}
+
+<ProposalHeader raw={raw} />
+
+<Canvas of={ButtonDangerStories.Comparison} />
+
+<Markdown>{proposal.body}</Markdown>
+
+## All examples
+
+<Stories includePrimary={false} title="" />
