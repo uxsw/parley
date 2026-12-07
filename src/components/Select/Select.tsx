@@ -2,6 +2,7 @@ import { useRef, useState, type ReactNode } from 'react';
 import { Select as RadixSelect } from 'radix-ui';
 import { cx } from '../../utils/cx';
 import { Field } from '../Field/Field';
+import { Icon } from '../Icon/Icon';
 
 export interface SelectOption {
   value: string;
@@ -30,32 +31,6 @@ export interface SelectProps {
   size?: 'sm' | 'md' | 'lg';
   id?: string;
 }
-
-const Chevron = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
-
-const Tick = () => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2.5}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="m5 12.5 4.5 4.5L19 7.5" />
-  </svg>
-);
 
 /**
  * Choose one option from a list. Built on Radix Select, so the option list is fully styled
@@ -109,7 +84,7 @@ export function Select({
           >
             <RadixSelect.Value placeholder={placeholder} />
             <RadixSelect.Icon className="pl-select__icon">
-              <Chevron />
+              <Icon name="chevron-down" />
             </RadixSelect.Icon>
           </RadixSelect.Trigger>
           <RadixSelect.Portal>
@@ -129,7 +104,7 @@ export function Select({
                     className="pl-select__option"
                   >
                     <RadixSelect.ItemIndicator className="pl-select__check">
-                      <Tick />
+                      <Icon name="check" />
                     </RadixSelect.ItemIndicator>
                     <RadixSelect.ItemText>{o.label}</RadixSelect.ItemText>
                   </RadixSelect.Item>

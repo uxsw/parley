@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import { Button as CurrentButton, Stack } from '../../src';
-import { ArrowRightIcon, PlusIcon } from '../../src/stories/icons';
+import { Add, ArrowRight } from '@carbon/icons-react';
 import { proposalDecorator } from '../../src/stories/proposal';
 import { Button } from './Button';
 import './_button-loading.scss';
@@ -76,16 +76,16 @@ export const WithIcons: Story = {
   name: 'With icons',
   render: (args) => (
     <Stack direction="row" gap={3}>
-      <Button {...args} iconStart={<PlusIcon />}>
+      <Button {...args} iconStart={<Add />}>
         Add item
       </Button>
-      <Button {...args} iconEnd={<ArrowRightIcon />}>
+      <Button {...args} iconEnd={<ArrowRight />}>
         Continue
       </Button>
       <Button
         {...args}
         shape="round"
-        iconStart={<PlusIcon />}
+        iconStart={<Add />}
         aria-label="Add item"
         children={undefined}
       />

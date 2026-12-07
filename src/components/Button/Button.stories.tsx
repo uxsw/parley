@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { ArrowRightIcon, CloseIcon, PlusIcon } from '../../stories/icons';
+import { Add, ArrowRight } from '@carbon/icons-react';
+import { Icon } from '../Icon/Icon';
 import { Stack } from '../Stack/Stack';
 import { Button } from './Button';
 
@@ -72,15 +73,15 @@ export const Round: Story = {
       <Button {...args} shape="round">
         Get started
       </Button>
-      <Button {...args} shape="round" variant="secondary" iconStart={<PlusIcon />}>
+      <Button {...args} shape="round" variant="secondary" iconStart={<Add />}>
         Add item
       </Button>
-      <Button shape="round" iconStart={<PlusIcon />} aria-label="Add item" />
+      <Button shape="round" iconStart={<Add />} aria-label="Add item" />
       <Button
         shape="round"
         variant="secondary"
         size="sm"
-        iconStart={<CloseIcon />}
+        iconStart={<Icon name="close" />}
         aria-label="Close"
       />
     </Stack>
@@ -91,13 +92,13 @@ export const WithIcons: Story = {
   name: 'With icons',
   render: (args) => (
     <Stack direction="row" gap={3}>
-      <Button {...args} iconStart={<PlusIcon />}>
+      <Button {...args} iconStart={<Add />}>
         Add item
       </Button>
-      <Button {...args} variant="secondary" iconEnd={<ArrowRightIcon />}>
+      <Button {...args} variant="secondary" iconEnd={<ArrowRight />}>
         Next
       </Button>
-      <Button variant="tertiary" iconStart={<CloseIcon />} aria-label="Close" />
+      <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close" />
     </Stack>
   ),
 };
@@ -118,7 +119,7 @@ export const Disabled: Story = {
 
 export const AsLink: Story = {
   name: 'As a link',
-  args: { href: '#next', children: 'Start now', iconEnd: <ArrowRightIcon /> },
+  args: { href: '#next', children: 'Start now', iconEnd: <ArrowRight /> },
 };
 
 export const FullWidth: Story = {
@@ -142,7 +143,7 @@ export const OnEverySurface: Story = {
             <Button>Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="tertiary">Tertiary</Button>
-            <Button shape="round" iconStart={<PlusIcon />} aria-label="Add" />
+            <Button shape="round" iconStart={<Add />} aria-label="Add" />
             <Button disabled>Disabled</Button>
           </Stack>
         </div>

@@ -1,0 +1,131 @@
+// Builds the project's icons from the icon set named in pilotlight.config.json ("iconSet").
+// Run by `npm run tokens`.
+//
+// icons/contract.json lists every icon Pilotlight's components use, named by role ("close",
+// "status-warning"). Each icons/sets/<name>.json maps every role to a drawing from one library.
+// The build fails if any set misses a role, the way the token build fails on contrast.
+//
+// It writes, for the chosen set:
+//   src/generated/icons.json  each role as elements the Icon component draws inline
+//   dist/icons.svg            a sprite for plain HTML: <svg><use href="icons.svg#pl-icon-close"/>
+// Each role has a small drawing too ("sm", "-sm" in the sprite): Carbon's separate 16px drawing
+// where it has one, otherwise the main one. Every icon draws in currentColor.
+
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const roles = Object.keys(read('icons/contract.json').roles);
+const config = read('pilotlight.config.json');
+const chosen = config.iconSet ?? 'carbon';
+
+// Each package gives its drawings differently. A loader returns { viewBox, nodes } or null,
+// where nodes are [tag, attributes] pairs.
+const loaders = {
+  lucide: (name) => {
+    const node = require('lucide')[name];
+    return node ? { viewBox: '0 0 24 24', nodes: node.map(([tag, a]) => [tag, { ...a }]) } : null;
+  },
+  '@carbon/icons': (name, size = 32) => {
+    let file;
+    try {
+      file = require.resolve(`@carbon/icons/svg/${size}/${name}.svg`, { paths: ['.'] });
+    } catch {
+      return null;
+    }
+    if (!existsSync(file)) return null;
+    const svg = readFileSync(file, 'utf8');
+    const body = svg.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '');
+    const nodes = [...body.matchAll(/<(\w+)([^>]*?)\/>/g)].map(([, tag, attrs]) => [
+      tag,
+      Object.fromEntries(
+        [...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, v.replace(/\s+/g, ' ')]),
+      ),
+    ]);
+    // Only simple, self-closing shapes are supported; anything else would be lost.
+    if (body.replace(/<(\w+)([^>]*?)\/>/g, '').trim()) {
+      throw new Error(`${name}.svg has elements the icon build can't read`);
+    }
+    // Carbon marks a transparent "inner path" on some icons for two-tone use. Leave it out.
+    return {
+      viewBox: svg.match(/viewBox="([^"]+)"/)[1],
+      nodes: nodes.filter(([, a]) => a['data-icon-path'] !== 'inner-path'),
+    };
+  },
+};
+
+const problems = [];
+let output;
+for (const file of readdirSync('icons/sets').filter((f) => f.endsWith('.json'))) {
+  const id = file.replace(/\.json$/, '');
+  const set = read(`icons/sets/${file}`);
+  const load = loaders[set.package];
+  if (!load) {
+    problems.push(`${set.name}: no loader for package "${set.package}" in scripts/build-icons.js`);
+    continue;
+  }
+  const icons = {};
+  for (const role of roles) {
+    const name = set.icons[role];
+    if (!name) {
+      problems.push(`${set.name}: no icon for "${role}"`);
+      continue;
+    }
+    const main = load(name);
+    if (!main) {
+      problems.push(`${set.name}: "${name}" (for "${role}") isn't in ${set.package}`);
+      continue;
+    }
+    const small = set.package === '@carbon/icons' ? load(name, 16) : null;
+    icons[role] = small ? { ...main, sm: small } : main;
+  }
+  for (const role of Object.keys(set.icons)) {
+    if (!roles.includes(role)) problems.push(`${set.name}: "${role}" isn't in the icon contract`);
+  }
+  if (id === chosen) output = { set, icons };
+}
+
+if (!output && !problems.length) problems.push(`pilotlight.config.json: no icon set "${chosen}"`);
+if (problems.length) {
+  console.error(`\nIcon sets incomplete:\n  ${problems.join('\n  ')}\n`);
+  process.exit(1);
+}
+
+const { set, icons } = output;
+const paint =
+  set.style === 'outline'
+    ? {
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': String(set.strokeWidth),
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+      }
+    : { fill: 'currentColor' };
+
+await mkdir('src/generated', { recursive: true });
+await writeFile(
+  'src/generated/icons.json',
+  JSON.stringify({ set: set.name, paint, icons }, null, 2) + '\n',
+);
+
+const attrs = (o) =>
+  Object.entries(o)
+    .map(([k, v]) => ` ${k}="${v}"`)
+    .join('');
+const symbol = (id, d) =>
+  `<symbol id="${id}" viewBox="${d.viewBox}"${attrs(paint)}>${d.nodes
+    .map(([tag, a]) => `<${tag}${attrs(a)}/>`)
+    .join('')}</symbol>`;
+const symbols = Object.entries(icons).flatMap(([role, d]) => [
+  symbol(`pl-icon-${role}`, d),
+  symbol(`pl-icon-${role}-sm`, d.sm ?? d),
+]);
+await mkdir('dist', { recursive: true });
+await writeFile(
+  'dist/icons.svg',
+  `<svg xmlns="http://www.w3.org/2000/svg">\n<!-- Pilotlight icons: ${set.name}. Generated by scripts/build-icons.js. -->\n${symbols.join('\n')}\n</svg>\n`,
+);
+console.log(`Icons: ${set.name}, ${roles.length} roles → src/generated/icons.json, dist/icons.svg`);

@@ -131,6 +131,7 @@
       "component/dialog": "enabled",
       "component/field": "enabled",
       "component/fieldset": "enabled",
+      "component/icon": "enabled",
       "component/link": "enabled",
       "component/radio-group": "enabled",
       "component/select": "enabled",

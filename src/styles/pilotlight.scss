@@ -10,6 +10,9 @@
 // Layout
 @use '../components/Stack/stack';
 
+// Icon comes before the components, so they can resize the icons they hold.
+@use '../components/Icon/icon';
+
 // Components
 @use '../components/Button/button';
 @use '../components/Link/link';

@@ -450,6 +450,28 @@
         "description": "6px radio dot."
       }
     },
+    "icon-size": {
+      "text": {
+        "value": "20px",
+        "type": "dimension",
+        "description": "1.25 × the text around it: 17.5px beside 14px text."
+      },
+      "sm": {
+        "value": "16px",
+        "type": "dimension",
+        "description": "16px. Dense UI: tables, toolbars."
+      },
+      "md": {
+        "value": "20px",
+        "type": "dimension",
+        "description": "20px."
+      },
+      "lg": {
+        "value": "24px",
+        "type": "dimension",
+        "description": "24px."
+      }
+    },
     "radius": {
       "none": {
         "value": "0px",
@@ -1161,6 +1183,11 @@
         "type": "dimension",
         "description": "Space between icon and label."
       },
+      "icon-size": {
+        "value": "{icon-size.text}",
+        "type": "dimension",
+        "description": "Icons follow the label's text size."
+      },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
@@ -1502,6 +1529,30 @@
       "error-indent": {
         "value": "{space.md}",
         "type": "dimension"
+      }
+    },
+    "icon": {
+      "size": {
+        "inherit": {
+          "value": "{icon-size.text}",
+          "type": "dimension",
+          "description": "size=inherit (default): follows the text around it."
+        },
+        "sm": {
+          "value": "{icon-size.sm}",
+          "type": "dimension",
+          "description": "size=sm: 16px."
+        },
+        "md": {
+          "value": "{icon-size.md}",
+          "type": "dimension",
+          "description": "size=md: 20px."
+        },
+        "lg": {
+          "value": "{icon-size.lg}",
+          "type": "dimension",
+          "description": "size=lg: 24px."
+        }
       }
     },
     "link": {

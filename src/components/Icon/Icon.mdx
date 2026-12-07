@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as IconStories from './Icon.stories';
+import raw from './Icon.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={IconStories} />
+
+# Icon
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={IconStories.Default} />
+<Controls of={IconStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Icon uses. Edit them in `tokens/component/icon.json`, or in Figma through Tokens
+Studio. How icons are drawn belongs to the icon set in `/icons`.
+
+<TokenTable component="icon" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

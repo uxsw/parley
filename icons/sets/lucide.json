@@ -1,5 +1,5 @@
 {
-  "$description": "Lucide (lucide.dev), ISC licence. Outline icons on a 24-unit grid. The proposed default set.",
+  "$description": "Lucide icons (lucide.dev), ISC licence. Outline, stroke 2, on a 24-unit grid. An alternative to Carbon: set \"iconSet\": \"lucide\" in pilotlight.config.json. For other icons in React, use lucide-react.",
   "name": "Lucide",
   "package": "lucide",
   "style": "outline",
