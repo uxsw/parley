@@ -228,6 +228,48 @@
       "subtle": {
         "$value": "{color.neutral.50}"
       }
+    },
+    "emphasis": {
+      "on-light": {
+        "strong": {
+          "$value": "{color.brand.600}"
+        },
+        "strong-hover": {
+          "$value": "{color.brand.700}"
+        },
+        "text": {
+          "$value": "{color.brand.700}"
+        },
+        "tint": {
+          "$value": "{color.brand.50}"
+        },
+        "tint-on-subtle": {
+          "$value": "{color.brand.50}"
+        },
+        "border": {
+          "$value": "{color.brand.600}"
+        },
+        "focus": {
+          "$value": "{color.brand.600}"
+        }
+      },
+      "on-dark": {
+        "strong": {
+          "$value": "{color.brand.300}"
+        },
+        "strong-hover": {
+          "$value": "{color.brand.200}"
+        },
+        "text": {
+          "$value": "{color.brand.300}"
+        },
+        "border": {
+          "$value": "{color.brand.300}"
+        },
+        "focus": {
+          "$value": "{color.brand.300}"
+        }
+      }
     }
   }
 }

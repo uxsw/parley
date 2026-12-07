@@ -163,18 +163,21 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 | Token ramp | Default palette | Used for |
 | --- | --- | --- |
 | `neutral` | Stone, warm greys | Text, borders, backgrounds. 50 is the page paper. |
-| `brand` | Ember (600 `#c43d17`, 700 `#a3300f`) | Primary actions, focus, checked controls. Used sparingly. |
+| `brand` | Ember (600 `#c43d17`, 700 `#a3300f`) | The signature mark (`color.signature`: the selected tab) and the brand surface. Rare by design. |
 | `petrol` | Deep blue-teal | Info messages, calm tinted areas |
 | `amber` | Ochre | Warnings, warm highlights |
 | `green` | Moss | Success |
 | `red` | Red, cooler than ember | Danger and errors only |
 | `damson` | Plum | Editorial or feature moments (no semantic role yet) |
 
-Two small primitive groups are switches, so a theme can change a choice that semantic tokens make
+Three small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):
 
 - `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
   stays rare; civic points it at its blue.
+- `color.emphasis.on-light` / `on-dark`: the colours of primary actions, checked controls, focus
+  and secondary-action labels. Ink (stone 950) in the default theme, so ember stays for the
+  signature mark; civic and wireframe point it at their brand ramp.
 - `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
   theme; white in civic and wireframe.
 

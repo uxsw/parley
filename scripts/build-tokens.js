@@ -81,6 +81,7 @@ const CONTRAST_PAIRS = [
   ['color.text.link', 'color.background.default', 4.5, 'link text'],
   ['color.border.strong', 'color.background.default', 3, 'form field boundaries (1.4.11)'],
   ['color.focus', 'color.background.default', 3, 'focus indicator (2.4.13)'],
+  ['color.signature', 'color.background.default', 3, 'signature mark: selected tab (1.4.11)'],
   ['color.feedback.info.text', 'color.feedback.info.background', 4.5, 'info message text'],
   ['color.feedback.success.text', 'color.feedback.success.background', 4.5, 'success text'],
   ['color.feedback.warning.text', 'color.feedback.warning.background', 4.5, 'warning text'],

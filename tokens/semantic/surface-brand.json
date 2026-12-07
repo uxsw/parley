@@ -123,6 +123,9 @@
       "$value": "{color.white}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
     },
+    "signature": {
+      "$value": "{color.white}"
+    },
     "control": {
       "background": {
         "$value": "{color.white}",

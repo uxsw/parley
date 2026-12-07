@@ -12,3 +12,6 @@ src/generated
 figma/tokens.*.json
 proposals/*/_tokens.scss
 pilotlight.md
+
+# Impeccable critique snapshots, written by the tool
+.impeccable

@@ -67,10 +67,10 @@
     "action": {
       "primary": {
         "background": {
-          "$value": "{color.brand.600}"
+          "$value": "{color.emphasis.on-light.strong}"
         },
         "background-hover": {
-          "$value": "{color.brand.700}"
+          "$value": "{color.emphasis.on-light.strong-hover}"
         },
         "text": {
           "$value": "{color.white}"
@@ -82,15 +82,15 @@
           "$description": "Fill of secondary actions: the surface shows through."
         },
         "background-hover": {
-          "$value": "{color.brand.50}",
+          "$value": "{color.emphasis.on-light.tint-on-subtle}",
           "$description": "Hover fill for secondary actions."
         },
         "text": {
-          "$value": "{color.brand.700}",
+          "$value": "{color.emphasis.on-light.text}",
           "$description": "Label of secondary actions."
         },
         "border": {
-          "$value": "{color.brand.600}",
+          "$value": "{color.emphasis.on-light.border}",
           "$description": "Outline of secondary actions. Meets 3:1."
         }
       },
@@ -99,10 +99,10 @@
           "$value": "{color.transparent}"
         },
         "background-hover": {
-          "$value": "{color.brand.50}"
+          "$value": "{color.emphasis.on-light.tint-on-subtle}"
         },
         "text": {
-          "$value": "{color.brand.700}",
+          "$value": "{color.emphasis.on-light.text}",
           "$description": "Label of tertiary (text-only) actions."
         }
       },
@@ -120,8 +120,11 @@
       }
     },
     "focus": {
-      "$value": "{color.brand.700}",
+      "$value": "{color.emphasis.on-light.focus}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
+    },
+    "signature": {
+      "$value": "{color.brand.600}"
     },
     "control": {
       "background": {
@@ -133,7 +136,7 @@
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.brand.600}",
+        "$value": "{color.emphasis.on-light.strong}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {

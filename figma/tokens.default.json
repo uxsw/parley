@@ -353,6 +353,72 @@
           "description": "Links on the inverse surface."
         }
       },
+      "emphasis": {
+        "on-light": {
+          "strong": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Primary action fill and checked controls on light surfaces."
+          },
+          "strong-hover": {
+            "value": "{color.neutral.800}",
+            "type": "color",
+            "description": "Primary action fill on hover."
+          },
+          "text": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Labels of secondary and tertiary actions."
+          },
+          "tint": {
+            "value": "{color.neutral.100}",
+            "type": "color",
+            "description": "Hover fill of secondary and tertiary actions on the default surface."
+          },
+          "tint-on-subtle": {
+            "value": "{color.neutral.200}",
+            "type": "color",
+            "description": "Hover fill of secondary and tertiary actions on the subtle surface."
+          },
+          "border": {
+            "value": "{color.neutral.600}",
+            "type": "color",
+            "description": "Boundary of secondary actions."
+          },
+          "focus": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Focus indicator on light surfaces."
+          }
+        },
+        "on-dark": {
+          "strong": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Primary action fill and checked controls on the inverse surface."
+          },
+          "strong-hover": {
+            "value": "{color.neutral.200}",
+            "type": "color",
+            "description": "Primary action fill on hover."
+          },
+          "text": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Labels of secondary and tertiary actions."
+          },
+          "border": {
+            "value": "{color.neutral.400}",
+            "type": "color",
+            "description": "Boundary of secondary actions."
+          },
+          "focus": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Focus indicator on the inverse surface."
+          }
+        }
+      },
       "page": {
         "default": {
           "value": "{color.neutral.50}",
@@ -909,11 +975,11 @@
       "action": {
         "primary": {
           "background": {
-            "value": "{color.brand.600}",
+            "value": "{color.emphasis.on-light.strong}",
             "type": "color"
           },
           "background-hover": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.strong-hover}",
             "type": "color"
           },
           "text": {
@@ -928,17 +994,17 @@
             "description": "Fill of secondary actions: the surface shows through."
           },
           "background-hover": {
-            "value": "{color.brand.50}",
+            "value": "{color.emphasis.on-light.tint}",
             "type": "color",
             "description": "Hover fill for secondary actions."
           },
           "text": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.text}",
             "type": "color",
             "description": "Label of secondary actions."
           },
           "border": {
-            "value": "{color.brand.600}",
+            "value": "{color.emphasis.on-light.border}",
             "type": "color",
             "description": "Outline of secondary actions. Meets 3:1."
           }
@@ -949,11 +1015,11 @@
             "type": "color"
           },
           "background-hover": {
-            "value": "{color.brand.50}",
+            "value": "{color.emphasis.on-light.tint}",
             "type": "color"
           },
           "text": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.text}",
             "type": "color",
             "description": "Label of tertiary (text-only) actions."
           }
@@ -975,9 +1041,14 @@
         }
       },
       "focus": {
-        "value": "{color.brand.600}",
+        "value": "{color.emphasis.on-light.focus}",
         "type": "color",
         "description": "Focus ring colour. Meets 3:1 against the surface."
+      },
+      "signature": {
+        "value": "{color.brand.600}",
+        "type": "color",
+        "description": "The ember signature: one brand mark per screen, the selected tab's underline. Never for actions or status."
       },
       "control": {
         "background": {
@@ -991,7 +1062,7 @@
           "description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
         },
         "checked": {
-          "value": "{color.brand.600}",
+          "value": "{color.emphasis.on-light.strong}",
           "type": "color",
           "description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
         },
@@ -1885,8 +1956,9 @@
         "type": "color"
       },
       "indicator": {
-        "value": "{color.action.primary.background}",
-        "type": "color"
+        "value": "{color.signature}",
+        "type": "color",
+        "description": "Underline of the selected tab: the ember signature in the default theme."
       }
     },
     "text-input": {

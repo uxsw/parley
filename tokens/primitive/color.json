@@ -278,6 +278,61 @@
         "$description": "Links on the inverse surface."
       }
     },
+    "emphasis": {
+      "$description": "Which colours carry emphasis: primary actions, selected controls, focus and the labels of secondary actions. A switch at primitive level so a theme can change it. Ink in the default theme, so ember stays for brand moments; civic and wireframe point it at their brand ramp.",
+      "on-light": {
+        "strong": {
+          "$value": "{color.neutral.950}",
+          "$description": "Primary action fill and checked controls on light surfaces."
+        },
+        "strong-hover": {
+          "$value": "{color.neutral.800}",
+          "$description": "Primary action fill on hover."
+        },
+        "text": {
+          "$value": "{color.neutral.950}",
+          "$description": "Labels of secondary and tertiary actions."
+        },
+        "tint": {
+          "$value": "{color.neutral.100}",
+          "$description": "Hover fill of secondary and tertiary actions on the default surface."
+        },
+        "tint-on-subtle": {
+          "$value": "{color.neutral.200}",
+          "$description": "Hover fill of secondary and tertiary actions on the subtle surface."
+        },
+        "border": {
+          "$value": "{color.neutral.600}",
+          "$description": "Boundary of secondary actions."
+        },
+        "focus": {
+          "$value": "{color.neutral.950}",
+          "$description": "Focus indicator on light surfaces."
+        }
+      },
+      "on-dark": {
+        "strong": {
+          "$value": "{color.neutral.50}",
+          "$description": "Primary action fill and checked controls on the inverse surface."
+        },
+        "strong-hover": {
+          "$value": "{color.neutral.200}",
+          "$description": "Primary action fill on hover."
+        },
+        "text": {
+          "$value": "{color.neutral.50}",
+          "$description": "Labels of secondary and tertiary actions."
+        },
+        "border": {
+          "$value": "{color.neutral.400}",
+          "$description": "Boundary of secondary actions."
+        },
+        "focus": {
+          "$value": "{color.neutral.50}",
+          "$description": "Focus indicator on the inverse surface."
+        }
+      }
+    },
     "page": {
       "$description": "The page background of the default surface. A switch at primitive level so a theme can change it.",
       "default": {

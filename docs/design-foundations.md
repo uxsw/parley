@@ -1,6 +1,6 @@
 # Design foundations: first pass
 
-**Status: first pass, built to change.** Last reviewed 6 December 2026.
+**Status: first pass, built to change.** Last reviewed 7 December 2026.
 
 Everything here is a first-pass position, written before Pilotlight has a Figma library or page
 templates. These are working decisions, not rules.
@@ -86,6 +86,66 @@ which suits a system that audits itself.
 - Motion respects reduced-motion settings.
 - Going beyond AA (for example 7:1 body text) is parked, not rejected.
 
+## Character of the default theme
+
+Agreed on 7 December 2026 in a short interview. This is the default theme's character, not a rule
+for every theme (principle 3). Use it as the yardstick for specimen pages and critiques: the
+question is "does this feel like Pilotlight?", not "is this tasteful?".
+
+**In a sentence:** a well-made instrument. Crafted and warm, crisp and precise. The first thing
+people notice is how orderly it is; the warmth is in the details.
+
+- **Closest to:** Linear and Vercel for density, type and restraint; Stripe and Mercury for
+  polish and one confident accent.
+- **Not:** generic Bootstrap or Material; enterprise grey (heavy chrome, boxes in boxes, washed-out
+  greys); trendy startup (gradients, glass, big pills, purple); over-styled (decoration competing
+  with the data).
+
+### Visual direction
+
+- **Colour: neutral chrome, rich data.** The interface chrome stays warm-neutral and quiet. Colour
+  is generous where it carries meaning: data, tags, categories and status. Actions, selected
+  controls and focus are ink. Ember is kept for one signature mark (the selected tab's underline)
+  and the brand surface. This is how principle 2 applies to the default theme.
+- **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
+- **Shape:** tight, 2–4px. Fully round only for avatars, status dots, badges and chips.
+- **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
+  for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
+- **Controls: light and crisp.** Hairline borders; a solid fill only for the primary button.
+- **Type:** semibold headings with slightly tighter letter-spacing at large sizes. Tabular figures,
+  and IBM Plex Mono for data, IDs and codes.
+- **Detail:** craft shows in small things: focus rings, hover states, 1px insets, tuned
+  transitions. A few signature touches from the ember spark (a selected-state mark, a success
+  moment), used sparingly.
+- **Motion: functional and tuned, with a little delight.** Short, consistent transitions on hover,
+  focus, open and close, plus a few signature moments. Always respects reduced motion.
+
+### Voice
+
+Plain, with warmth. Short sentences, active voice, and say exactly what happens. Human where it
+helps ("We'll save your answers as you go"), never jokey.
+
+### Test questions
+
+- Is order and precision the first thing you notice?
+- Is each colour on the screen doing a job, or is it decorating the chrome?
+- Could this be mistaken for Bootstrap, Material or a generic SaaS template?
+- Does the warmth come from details (neutrals, type, small touches) rather than decoration?
+
+### First moves to try
+
+Starting points to test on the specimen pages, not decisions. Each one is judged against the
+test questions above, in every theme.
+
+1. Warm the neutrals and check the background and surface steps.
+2. Tighten the default radius to 2–4px.
+3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens).
+4. Lighten controls: hairline borders on secondary buttons and fields.
+5. Apply the border and tint roles across the specimens.
+6. Add motion tokens (durations and easing).
+7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the
+   selected tab (the `color.signature` role).*
+
 ## Visual language: working decisions
 
 "Leaning" means a direction we're testing; "Open" means not yet decided.
@@ -93,15 +153,15 @@ which suits a system that audits itself.
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Density             | Dense by default: 14px text and 32px controls (24px small, 40px large). Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
-| Colour              | A richer interface, not mostly greyscale. Brand orange used sparingly; petrol for info; stone greys for links. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning               |
-| Shape               | Small border radius by default. Round shape for avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states.                                                                                      | Leaning               |
-| Surfaces            | Sections can be defined by a 1px border, a background colour, or both.                                                                                                                                                                                             | Open (default to pick) |
+| Colour              | Neutral chrome, rich data: warm-neutral chrome, generous colour for data, tags, categories and status. Ink for actions, selected controls and focus; ember only for the signature mark and the brand surface; petrol for info; stone greys for links. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning |
+| Shape               | Tight radius, 2–4px, by default. Round shape for avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
 | Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data. Chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
 | Brand mark          | Ignition: a ring with a gap and an ember spark in it, in ember and ink. Not a letter: P and PL marks read as parking. Ember is only ever the spark. Files and construction in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Minimal, functional transitions. Richer motion only if a need arises.                                                                                                                                                                                              | Leaning               |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. Always respects reduced motion. | Leaning (Dec 2026) |
 | Themes              | A named default theme carries the identity. Wireframe and civic themes sit alongside it.                                                                                                                                                                           | Decided               |
 
 ## Open decisions
@@ -113,7 +173,6 @@ These are deliberately undecided. Each one gets settled when real work forces th
 | Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much only in the default theme? Current lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Pilotlight |
 | Density vs. calm         | Where is the line between packing information in and keeping screens calm?                                                                                                              | Building the first data-heavy page templates                                 |
 | Default theme name       | What is the default theme called?                                                                                                                                                        | Any time                                                                     |
-| Surfaces and elevation   | Border or background as the default way to define a section? Working suggestion: borders for structure, tints for grouping, elevation only for things that float (menus, popovers, dialogs). | Building panels, cards and the first templates                               |
 | Colour usage             | What job does each secondary hue do?                                                                                                                                                     | Building labels, chips and the first charts                                  |
 | Shape as a signal        | Should shape carry meaning across the system? Not a principle for now.                                                                                                                   | A pattern appears in page templates                                          |
 | Beyond AA                | Any accessibility commitments past WCAG 2.2 AA?                                                                                                                                          | After the core components are built                                          |

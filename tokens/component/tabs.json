@@ -50,7 +50,8 @@
     },
     "indicator": {
       "$type": "color",
-      "$value": "{color.action.primary.background}"
+      "$value": "{color.signature}",
+      "$description": "Underline of the selected tab: the ember signature in the default theme."
     }
   }
 }

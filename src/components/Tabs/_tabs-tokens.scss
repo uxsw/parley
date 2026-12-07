@@ -15,4 +15,4 @@ $tabs-list-border: sem.$color-border-default;
 $tabs-tab-fg: sem.$color-text-subtle;
 $tabs-tab-fg-selected: sem.$color-text-default;
 $tabs-tab-bg-hover: sem.$color-action-secondary-background-hover;
-$tabs-indicator: sem.$color-action-primary-background;
+$tabs-indicator: sem.$color-signature; // Underline of the selected tab: the ember signature in the default theme.
