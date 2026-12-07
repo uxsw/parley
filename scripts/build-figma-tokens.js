@@ -19,9 +19,10 @@
 // plan allows one mode per collection, so by default the file has the default surface and the UI
 // type scale only; content scale sizes are still there as primitives (font-size-content.*).
 //
-// For Figma: rem becomes px (Figma has no rem), $type is set on every token rather than its
-// group, and a font stack becomes one family name Figma can use: the first that isn't generic,
-// without Fontsource's " Variable" suffix, or $extensions["uk.co.pilotlight"].figma if set.
+// For Figma: rem and em become px (Figma has no relative units; em is taken at 16px), $type is
+// set on every token rather than its group, and a font stack becomes one family name Figma can
+// use: the first that isn't generic, without Fontsource's " Variable" suffix, or
+// $extensions["uk.co.pilotlight"].figma if set.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -84,7 +85,7 @@ function figmaFamily(token) {
 }
 
 const remToPx = (v) =>
-  typeof v === 'string' && /^-?[\d.]+rem$/.test(v) ? `${parseFloat(v) * BASE_PX}px` : v;
+  typeof v === 'string' && /^-?[\d.]+r?em$/.test(v) ? `${parseFloat(v) * BASE_PX}px` : v;
 
 // Push $type down to every token and convert values for Figma.
 function prepare(node, inherited) {

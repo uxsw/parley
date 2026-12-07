@@ -67,6 +67,15 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - Every `tokens/semantic/surface-*.json` must define the same tokens.
 - Component CSS must work on every surface without surface-specific selectors.
 
+## Icons
+
+- Components draw icons with `<Icon name="<role>" />`. Roles are named by meaning and listed in
+  `icons/contract.json`; never draw an SVG inline in a component. A component that needs a new
+  icon adds a role there and maps it in every set in `icons/sets/`.
+- The set is chosen in `pilotlight.config.json` (`iconSet`, default Carbon). `npm run tokens`
+  builds it into `src/generated/icons.json` and `dist/icons.svg`, and fails if a set misses a role.
+- Icons that aren't roles come from the set's own package (`@carbon/icons-react`).
+
 ## Layout
 
 - Text elements have no margins. Space things with `Stack` (`.pl-stack`, `.pl-stack--gap-{n}`,

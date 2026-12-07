@@ -8,9 +8,9 @@
     "node": ">=22.22.2"
   },
   "scripts": {
-    "tokens": "node scripts/build-tokens.js",
+    "tokens": "node scripts/build-tokens.js && node scripts/build-icons.js",
     "tokens:report": "node scripts/build-tokens.js --report",
-    "watch:tokens": "node --watch-path=tokens scripts/build-tokens.js",
+    "watch:tokens": "node --watch-path=tokens --watch-path=icons scripts/build-tokens.js",
     "prebuild:css": "npm run tokens",
     "build:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --no-source-map",
     "watch:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --watch",
@@ -37,10 +37,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:proposals": "PL_PROPOSALS=1 vitest run --project 'proposals:*'",
-    "theme": "node scripts/set-theme.js"
+    "theme": "node scripts/set-theme.js",
+    "icons": "node scripts/build-icons.js"
   },
   "devDependencies": {
     "@carbon/icons": "^11.93.0",
+    "@carbon/icons-react": "^11.93.0",
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",

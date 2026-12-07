@@ -71,6 +71,26 @@
       "$description": "6px radio dot."
     }
   },
+  "icon-size": {
+    "$type": "dimension",
+    "$description": "Icon sizes. text follows the font size around it (in buttons, alerts, selects); the others are fixed. For Figma, em becomes px at 16px.",
+    "text": {
+      "$value": "1.25em",
+      "$description": "1.25 × the text around it: 17.5px beside 14px text."
+    },
+    "sm": {
+      "$value": "1rem",
+      "$description": "16px. Dense UI: tables, toolbars."
+    },
+    "md": {
+      "$value": "1.25rem",
+      "$description": "20px."
+    },
+    "lg": {
+      "$value": "1.5rem",
+      "$description": "24px."
+    }
+  },
   "radius": {
     "$type": "dimension",
     "none": {

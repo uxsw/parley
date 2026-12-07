@@ -115,8 +115,8 @@
     flex-shrink: 0;
 
     > svg {
-      width: 1.25em;
-      height: 1.25em;
+      width: tokens.$button-icon-size;
+      height: tokens.$button-icon-size;
     }
   }
 }

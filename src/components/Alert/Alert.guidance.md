@@ -36,7 +36,7 @@ figma: Alert
 
 ## Accessibility
 
-- Each variant has its own icon and a visually hidden prefix ("Warning:"), so meaning is not
+- Each variant has its own icon (the `status-` roles, see Icon) and a visually hidden prefix ("Warning:"), so meaning is not
   carried by colour alone.
 - Alerts present when the page loads need no role. For alerts that appear later, set
   `live="polite"` (announced when convenient) or `live="assertive"` (interrupts: errors only).
@@ -55,7 +55,9 @@ figma: Alert
 
 ```html
 <div class="pl-alert pl-alert--warning">
-  <span class="pl-alert__icon" aria-hidden="true"><svg>…</svg></span>
+  <span class="pl-icon pl-alert__icon" aria-hidden="true"
+    ><svg><use href="/icons.svg#pl-icon-status-warning" /></svg
+  ></span>
   <div class="pl-alert__content">
     <p class="pl-alert__title">
       <span class="pl-visually-hidden">Warning: </span>Your session will end soon

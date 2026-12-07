@@ -40,6 +40,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
 - Use sentence case. Keep it to a few words, with no full stop.
 - Icons support the label; they do not replace it. Only use an icon on its own when its meaning
   is widely understood (close, add, menu, search).
+- Use `<Icon>` for the icons Pilotlight names (see Icon), and the icon set's own package for any
+  other: with Carbon, `@carbon/icons-react`.
 
 ## Layout
 
@@ -67,9 +69,10 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
   <Button variant="secondary">Cancel</Button>
 </Stack>
 
-<Button href="/apply" size="lg" iconEnd={<ArrowRightIcon />}>Start now</Button>
-
-<Button shape="round" iconStart={<PlusIcon />} aria-label="Add item" />
+// Icons Pilotlight names (see Icon), or any icon from the project's icon set package
+<Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />
+<Button href="/apply" size="lg" iconEnd={<ArrowRight />}>Start now</Button>
+<Button shape="round" iconStart={<Add />} aria-label="Add item" />
 ```
 
 ```html
@@ -79,7 +82,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
 </div>
 
 <button type="button" class="pl-button pl-button--round pl-button--icon-only" aria-label="Add item">
-  <span class="pl-button__icon" aria-hidden="true"><svg>…</svg></span>
+  <span class="pl-button__icon" aria-hidden="true"><svg viewBox="0 0 32 32">…</svg></span>
 </button>
 ```
 

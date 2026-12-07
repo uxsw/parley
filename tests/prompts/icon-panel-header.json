@@ -1,0 +1,27 @@
+{
+  "id": "icon-panel-header",
+  "target": "tsx",
+  "prompt": "Using Pilotlight (read pilotlight.md), build a React component called PanelHeader for a side panel. It shows the heading 'Filters', a warning icon with the text 'Some filters are unavailable', a secondary 'Help' button that opens guidance in another site, and an icon-only button that closes the panel. Use Pilotlight's icons.",
+  "expect": [
+    {
+      "pattern": "import \\{[^}]*\\bIcon\\b[^}]*\\} from ['\"](pilotlight|[./]+src)['\"]",
+      "description": "imports Icon from Pilotlight"
+    },
+    {
+      "pattern": "<IconATTRSname=\"status-warning\"",
+      "description": "uses the status-warning role for the warning"
+    },
+    {
+      "pattern": "<IconATTRSname=\"external-link\"",
+      "description": "uses the external-link role for the Help button"
+    },
+    {
+      "pattern": "<ButtonATTRSiconStart=\\{<IconATTRSname=\"close\"ATTRS/>\\}ATTRSaria-label=ATTRS/>|<ButtonATTRSaria-label=ATTRSiconStart=\\{<IconATTRSname=\"close\"ATTRS/>\\}ATTRS/>",
+      "description": "icon-only close button with the close role and an aria-label"
+    },
+    {
+      "pattern": "<StackATTRSdirection=\"row\"",
+      "description": "lays the header out with a row Stack"
+    }
+  ]
+}

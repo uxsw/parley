@@ -59,14 +59,9 @@
   .pl-select__icon {
     display: inline-flex;
     flex-shrink: 0;
-
-    > svg {
-      width: 1.25em;
-      height: 1.25em;
-    }
   }
 
-  // Plain HTML: wrap a native <select class="pl-select"> to get the same chevron.
+  // Plain HTML: wrap a native <select class="pl-select"> with the chevron icon after it.
   .pl-select__wrap {
     position: relative;
 
@@ -74,15 +69,12 @@
       padding-inline-end: calc(var(--_select-padding-inline) + #{tokens.$select-icon-space});
     }
 
-    &::after {
-      content: '';
+    > .pl-icon {
       position: absolute;
       inset-block: 0;
       inset-inline-end: tokens.$select-padding-inline-md;
-      width: 1.25em;
-      background-color: tokens.$select-fg;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-        center / contain no-repeat;
+      margin-block: auto;
+      color: tokens.$select-fg;
       pointer-events: none;
     }
   }
@@ -131,10 +123,5 @@
     display: inline-flex;
     grid-column: 1;
     color: tokens.$select-option-check;
-
-    > svg {
-      width: 1.25em;
-      height: 1.25em;
-    }
   }
 }

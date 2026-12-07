@@ -23,6 +23,7 @@
     "component/dialog",
     "component/field",
     "component/fieldset",
+    "component/icon",
     "component/link",
     "component/radio-group",
     "component/select",

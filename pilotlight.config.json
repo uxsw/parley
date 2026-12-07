@@ -1,5 +1,6 @@
 {
   "defaultTheme": "default",
+  "iconSet": "carbon",
   "fluidType": {
     "minViewport": 360,
     "maxViewport": 1280

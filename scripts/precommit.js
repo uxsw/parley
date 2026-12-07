@@ -15,6 +15,7 @@ const GENERATED = [
 ];
 const SOURCES = [
   'tokens',
+  'icons',
   'pilotlight.config.json',
   'scripts',
   'src/components/*/*.guidance.md',

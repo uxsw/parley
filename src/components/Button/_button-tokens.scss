@@ -18,6 +18,7 @@ $button-font-size-lg: fd.$font-size-lg;
 $button-font-weight: fd.$font-weight-semibold;
 $button-line-height: fd.$line-height-tight;
 $button-gap: fd.$space-sm; // Space between icon and label.
+$button-icon-size: fd.$icon-size-text; // Icons follow the label's text size.
 $button-border-width: fd.$border-width-thin;
 $button-bg-primary: sem.$color-action-primary-background;
 $button-bg-primary-hover: sem.$color-action-primary-background-hover;

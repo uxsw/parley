@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { Button } from '../Button/Button';
+import { Icon } from '../Icon/Icon';
 
 export interface DialogProps {
   /** Whether the dialog is open. */
@@ -66,17 +67,7 @@ export function Dialog({
             size="sm"
             aria-label={closeLabel}
             onClick={() => ref.current?.close()}
-            iconStart={
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-              >
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            }
+            iconStart={<Icon name="close" />}
           />
         </div>
         {children && <div className="pl-dialog__body">{children}</div>}

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
+import { Icon } from '../Icon/Icon';
 import { Stack } from '../Stack/Stack';
 import { Select } from './Select';
 
@@ -76,6 +77,7 @@ export const NativeHtml: Story = {
             </option>
           ))}
         </select>
+        <Icon name="chevron-down" />
       </div>
     </div>
   ),

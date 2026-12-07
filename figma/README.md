@@ -95,7 +95,18 @@ properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), p
 - A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
   an icon and no label.
 
-Placeholder icons live on the Icons page until Pilotlight has an icon set.
+Icons live on the Icons page, drawn in IBM Carbon, Pilotlight's default icon set:
+
+- **Role icons** (`Icon/close`, `Icon/status-warning`): one component per role in
+  `icons/contract.json`, the icons Pilotlight's own components use. In code, `<Icon name="…" />`.
+- **Other Carbon icons** (`Carbon/Add`): icons used in examples that aren't roles. In code they
+  come from `@carbon/icons-react`.
+
+Button's icon swaps suggest all of them. For any other icon while designing, insert it from
+Carbon's own icon library (carbondesignsystem.com, Figma Community), fill it with
+`color/text/default` and size it with an `icon/size/*` variable. If a new component needs it,
+it becomes a role when the component is built. A project using another set can redraw these
+components; nothing else depends on how they look.
 
 A component's description is what AI tools reading Figma take as instructions. It has three
 parts:

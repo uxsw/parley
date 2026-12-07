@@ -28,7 +28,7 @@ figma: Select
 ## Plain HTML
 
 React uses Radix Select for a fully styled option list. In plain HTML, use a native `<select>`
-with the same class, wrapped in `pl-select__wrap` for the chevron. It looks the same closed;
+with the same class, wrapped in `pl-select__wrap` with the `chevron-down` icon after it (see Icon). It looks the same closed;
 the open list is the browser's own.
 
 ## Accessibility
@@ -60,6 +60,9 @@ the open list is the browser's own.
       <option value="england">England</option>
       <option value="wales">Wales</option>
     </select>
+    <span class="pl-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-chevron-down" /></svg
+    ></span>
   </div>
 </div>
 ```

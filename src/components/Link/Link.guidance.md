@@ -56,7 +56,9 @@ In themes with coloured links, such as civic, `subtle` keeps the text colour.
 <a href="/change">change your answers</a>
 <a href="/privacy" class="pl-link pl-link--subtle">Privacy policy</a>
 <a href="https://www.w3.org/WAI/" class="pl-link" target="_blank" rel="noopener noreferrer">
-  Web accessibility guidance<svg class="pl-link__icon" aria-hidden="true">…</svg>
+  Web accessibility guidance<span class="pl-icon pl-link__icon" aria-hidden="true"
+    ><svg><use href="/icons.svg#pl-icon-external-link" /></svg
+  ></span>
   <span class="pl-visually-hidden"> (opens in new tab)</span>
 </a>
 ```

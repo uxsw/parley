@@ -1,0 +1,24 @@
+{
+  "icon": {
+    "$description": "Icon sizes. How icons are drawn (outline or filled, grid, the drawings themselves) belongs to the icon set in /icons, chosen in pilotlight.config.json.",
+    "size": {
+      "$type": "dimension",
+      "inherit": {
+        "$value": "{icon-size.text}",
+        "$description": "size=inherit (default): follows the text around it."
+      },
+      "sm": {
+        "$value": "{icon-size.sm}",
+        "$description": "size=sm: 16px."
+      },
+      "md": {
+        "$value": "{icon-size.md}",
+        "$description": "size=md: 20px."
+      },
+      "lg": {
+        "$value": "{icon-size.lg}",
+        "$description": "size=lg: 24px."
+      }
+    }
+  }
+}

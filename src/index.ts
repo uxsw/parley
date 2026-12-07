@@ -13,6 +13,8 @@ export type {
 } from './components/Checkbox/Checkbox';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
+export { Icon } from './components/Icon/Icon';
+export type { IconName, IconProps } from './components/Icon/Icon';
 export { Field } from './components/Field/Field';
 export type { FieldControlProps, FieldProps } from './components/Field/Field';
 export { Fieldset } from './components/Fieldset/Fieldset';

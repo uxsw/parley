@@ -45,17 +45,12 @@
     --_alert-icon: #{tokens.$alert-danger-icon};
   }
 
-  // 1lh: the icon box is one line of text tall, so it centres on the first line.
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
   .pl-alert__icon {
     display: inline-flex;
     align-items: center;
     height: 1lh;
     color: var(--_alert-icon);
-
-    > svg {
-      width: 1.25em;
-      height: 1.25em;
-    }
   }
 
   .pl-alert__content {
