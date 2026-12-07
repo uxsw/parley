@@ -86,10 +86,18 @@ Sizes are already in pixels, so the plugin's base font size setting doesn't matt
 
 ## Components
 
-Each component's guidance links to its Figma component (the `figma` field). Figma component
-properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
+Each component has its own page, named as in its guidance, with the component in a section and
+examples below it; Icons is the last page. Each component's guidance links to its Figma
+component (the `figma` field). Stack has no Figma component: use auto layout. Some pages also
+hold parts that only exist in Figma, to build the component from: `Radio` (Radio group), `Tab`
+(Tabs), `Select option` and `Select menu` (Select), and `_Field control` (Field's placeholder
+control, to swap for a real one).
+
+Figma component properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
 
 - `state` (default, hover, focus, disabled), which in code comes from the browser.
+- `filled` on Text input, Textarea and Select: whether it has a value, which switches between
+  the placeholder and value text.
 - Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
   (`iconStart icon`).
 - A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
@@ -117,10 +125,16 @@ parts:
 3. **Figma only:** anything drawn for Figma that code must not copy. For example, the focus
    ring layer draws the global `:focus-visible` outline, and its corner radius isn't a token.
 
-Behaviour goes in the description rather than in annotations because the free plan can't add
-annotations. Figma lint flags missing annotations, and on the free plan that warning stays.
-Its hard-coded value warnings on the focus ring's 7px corners are expected for the same reason
-as the third part.
+The same text is also in annotations (a paid Figma plan, since December 2026), so it shows in
+Dev Mode and satisfies Figma lint:
+
+- On each component set: **Behaviour** (Interaction category) and **Figma only** (Development),
+  copied from the description. Change the description first and copy it across.
+- On each variant whose state needs explaining: what that state does, for example focus,
+  hover, disabled, error, checked or selected (Interaction, Accessibility or Content).
+
+Figma lint's hard-coded value warnings on the focus ring corners (7px on most controls) are
+expected, for the same reason as the third part.
 
 ## What a Figma file doesn't have
 

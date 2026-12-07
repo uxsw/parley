@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people choose one option from a list that's too long for radios.
 css: pl-select
 react: Select
-figma: Select
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=32-442
 ---
 
 ## When to use
