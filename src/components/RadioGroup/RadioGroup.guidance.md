@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people choose exactly one answer from a short list of options.
 css: pl-radio
 react: RadioGroup
-figma: Radio group
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=34-381
 ---
 
 ## When to use

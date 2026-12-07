@@ -4,7 +4,7 @@ status: alpha
 summary: The label, hint and error message around a form control, connected so they are announced together.
 css: pl-field
 react: Field
-figma: Field
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=34-527
 ---
 
 ## When to use

@@ -4,7 +4,7 @@ status: alpha
 summary: Groups related controls under a legend, such as a set of radios or the parts of an address.
 css: pl-fieldset
 react: Fieldset
-figma: Fieldset
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=35-246
 ---
 
 ## When to use

@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people select any number of options, or confirm a single statement such as agreeing to terms.
 css: pl-checkbox
 react: Checkbox
-figma: Checkbox
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=33-262
 ---
 
 ## When to use

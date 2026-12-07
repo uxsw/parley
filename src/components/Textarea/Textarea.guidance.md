@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people enter longer answers that can run over several lines.
 css: pl-textarea
 react: Textarea
-figma: Textarea
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=31-194
 ---
 
 ## When to use

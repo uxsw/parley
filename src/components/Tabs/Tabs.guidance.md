@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people switch between related panels of content without leaving the page.
 css: pl-tabs
 react: Tabs
-figma: Tabs
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-256
 ---
 
 ## When to use

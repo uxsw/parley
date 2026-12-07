@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people enter a single line of text, such as a name, email address or reference number.
 css: pl-text-input
 react: TextInput
-figma: Text input
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=29-370
 ---
 
 ## When to use
