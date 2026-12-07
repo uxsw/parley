@@ -12,6 +12,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  // A section that switches type scale re-applies the body size, so its text follows the scale
+  // too, not only its headings.
+  [data-type-scale] {
+    font-size: fd.$font-size-md;
+  }
+
   // Any element can become a surface. Nested surfaces work because each one
   // redefines the semantic colour tokens for everything inside it.
   body,

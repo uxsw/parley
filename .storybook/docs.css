@@ -4,6 +4,11 @@
   padding: 2rem;
 }
 
+/* Full-page specimens run edge to edge. */
+.sb-canvas--bleed {
+  padding: 0;
+}
+
 /* Inside docs pages, examples should only be as tall as their content. */
 .docs-story .sb-canvas {
   min-height: 0;

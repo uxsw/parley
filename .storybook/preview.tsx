@@ -24,6 +24,8 @@ const preview: Preview = {
           'Foundations',
           ['Principles', '*'],
           'Components',
+          'Specimens',
+          ['About specimens', '*'],
           'Proposals',
           ['About proposals', '*'],
           '*',
@@ -57,8 +59,13 @@ const preview: Preview = {
     surface: import.meta.env.VITE_PL_SURFACE ?? 'default',
   },
   decorators: [
-    (Story, { globals }) => (
-      <div data-theme={globals.theme} data-surface={globals.surface} className="sb-canvas">
+    // parameters.bleed drops the canvas padding, for full-page specimens.
+    (Story, { globals, parameters }) => (
+      <div
+        data-theme={globals.theme}
+        data-surface={globals.surface}
+        className={parameters.bleed ? 'sb-canvas sb-canvas--bleed' : 'sb-canvas'}
+      >
         <Story />
       </div>
     ),
