@@ -39,7 +39,6 @@
 
     &[aria-invalid='true'] {
       --_select-border: #{tokens.$select-border-error};
-      --_select-border-width: #{tokens.$select-border-width-error};
     }
 
     &:disabled,

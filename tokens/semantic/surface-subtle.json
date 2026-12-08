@@ -4,16 +4,16 @@
     "$description": "Surface: subtle. A quieter panel or section. Light grey background.",
     "background": {
       "default": {
-        "$value": "{color.neutral.100}",
+        "$value": "{color.neutral.50}",
         "$description": "Fill of the surface itself."
       },
       "subtle": {
-        "$value": "{color.neutral.200}",
+        "$value": "{color.neutral.100}",
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
-        "$value": "{color.white}",
-        "$description": "Fill of cards and panels that sit on this surface."
+        "$value": "{color.neutral.100}",
+        "$description": "Fill of cards and panels that sit on this surface: a step darker than the surface."
       }
     },
     "text": {

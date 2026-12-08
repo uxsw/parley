@@ -32,20 +32,24 @@
         }
       },
       "neutral": {
+        "25": {
+          "value": "#fbfaf9",
+          "type": "color"
+        },
         "50": {
-          "value": "#f3f0ee",
+          "value": "#f4f3f1",
           "type": "color"
         },
         "100": {
-          "value": "#e9e5e3",
+          "value": "#ebe9e6",
           "type": "color"
         },
         "200": {
-          "value": "#dbd6d4",
+          "value": "#dfdcd8",
           "type": "color"
         },
         "300": {
-          "value": "#c5c0bc",
+          "value": "#c9c5c0",
           "type": "color"
         },
         "400": {
@@ -103,11 +107,11 @@
           "type": "color"
         },
         "600": {
-          "value": "#c43d17",
+          "value": "#cf4824",
           "type": "color"
         },
         "700": {
-          "value": "#a3300f",
+          "value": "#b63611",
           "type": "color"
         },
         "800": {
@@ -433,9 +437,9 @@
       },
       "page": {
         "default": {
-          "value": "{color.neutral.50}",
+          "value": "{color.neutral.25}",
           "type": "color",
-          "description": "Stone 50: an off-white paper. Fields stay white, so they sit slightly above it."
+          "description": "Stone 25: a near-white paper. Cards sit a step darker on it; fields stay white."
         },
         "subtle": {
           "value": "{color.neutral.100}",
@@ -841,6 +845,11 @@
       }
     },
     "line-height": {
+      "display": {
+        "value": 1.1,
+        "type": "number",
+        "description": "Page titles: set close, so a two-line title reads as one block."
+      },
       "tight": {
         "value": 1.2,
         "type": "number"
@@ -1010,9 +1019,9 @@
           "description": "A slightly different area inside the surface, e.g. table stripes or code."
         },
         "raised": {
-          "value": "{color.white}",
+          "value": "{color.neutral.50}",
           "type": "color",
-          "description": "Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper."
+          "description": "Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white."
         }
       },
       "text": {
@@ -1710,11 +1719,22 @@
       },
       "error-fg": {
         "value": "{color.text.error}",
-        "type": "color"
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
       },
       "error-font-weight": {
-        "value": "{font-weight.semibold}",
-        "type": "fontWeights"
+        "value": "{font-weight.regular}",
+        "type": "fontWeights",
+        "description": "Regular weight: the icon and colour mark the error, so the message stays quiet."
+      },
+      "error-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Space between the error icon and its message."
       }
     },
     "fieldset": {
@@ -1745,24 +1765,22 @@
       },
       "error-fg": {
         "value": "{color.text.error}",
-        "type": "color"
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
       },
       "error-font-weight": {
-        "value": "{font-weight.semibold}",
-        "type": "fontWeights"
+        "value": "{font-weight.regular}",
+        "type": "fontWeights",
+        "description": "Regular weight: the icon and colour mark the error, so the message stays quiet."
       },
-      "error-border": {
-        "value": "{color.border.error}",
-        "type": "color",
-        "description": "Bar beside a group with an error."
-      },
-      "error-border-width": {
-        "value": "{border-width.thick}",
+      "error-font-size": {
+        "value": "{font-size.sm}",
         "type": "dimension"
       },
-      "error-indent": {
-        "value": "{space.md}",
-        "type": "dimension"
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Space between the error icon and its message."
       }
     },
     "icon": {
@@ -1940,10 +1958,6 @@
       },
       "border-width": {
         "value": "{border-width.thin}",
-        "type": "dimension"
-      },
-      "border-width-error": {
-        "value": "{border-width.thick}",
         "type": "dimension"
       },
       "gap": {
@@ -2186,11 +2200,6 @@
         "value": "{border-width.thin}",
         "type": "dimension"
       },
-      "border-width-error": {
-        "value": "{border-width.thick}",
-        "type": "dimension",
-        "description": "Thicker border on error, so it is not shown by colour alone."
-      },
       "line-height": {
         "value": "{line-height.normal}",
         "type": "number"
@@ -2288,11 +2297,6 @@
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
-      },
-      "border-width-error": {
-        "value": "{border-width.thick}",
-        "type": "dimension",
-        "description": "Thicker border on error, so it is not shown by colour alone."
       },
       "line-height": {
         "value": "{line-height.normal}",

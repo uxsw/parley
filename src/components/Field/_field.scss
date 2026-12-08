@@ -18,8 +18,21 @@
     font-size: tokens.$field-hint-font-size;
   }
 
+  // Below the control, small and regular weight: the icon carries the alarm, so the message
+  // can stay quiet. The icon means the error is never shown by colour alone.
   .pl-field__error {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: tokens.$field-error-gap;
     color: tokens.$field-error-fg;
+    font-size: tokens.$field-error-font-size;
     font-weight: tokens.$field-error-font-weight;
+  }
+
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  .pl-field__error-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
   }
 }

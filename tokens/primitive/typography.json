@@ -139,6 +139,10 @@
   },
   "line-height": {
     "$type": "number",
+    "display": {
+      "$value": 1.1,
+      "$description": "Page titles: set close, so a two-line title reads as one block."
+    },
     "tight": {
       "$value": 1.2
     },

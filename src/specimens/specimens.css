@@ -151,13 +151,22 @@
 
 /* Grids of cards or stats */
 
-.specimen-grid {
+/* Stats on hairlines, not cards: a rule above each one, so the row wraps cleanly. */
+.specimen-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: var(--pl-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--pl-space-6);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.specimen-stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
 }
 
 .specimen-stat__label {
@@ -173,6 +182,121 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: var(--pl-letter-spacing-tight);
   line-height: var(--pl-line-height-tight);
+}
+
+/* A stat's note with a direction or status: an icon first, then the words. */
+.specimen-delta {
+  display: flex;
+  gap: var(--pl-space-1);
+  align-items: center;
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+
+  > svg {
+    flex-shrink: 0;
+  }
+}
+
+/* Text keeps the text colour on every surface; the icon carries the status. */
+.specimen-delta--danger {
+  color: var(--pl-color-text-default);
+
+  > svg {
+    color: var(--pl-color-feedback-danger-icon);
+  }
+}
+
+.specimen-delta--success {
+  color: var(--pl-color-text-default);
+
+  > svg {
+    color: var(--pl-color-feedback-success-icon);
+  }
+}
+
+/* Weekly columns: thin bars on one baseline, past weeks recede, this week is the accent. */
+.specimen-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  margin: 0;
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+.specimen-chart__caption {
+  display: flex;
+  gap: var(--pl-space-2);
+  align-items: baseline;
+}
+
+.specimen-chart__plot {
+  display: flex;
+  gap: var(--pl-space-1);
+  align-items: flex-end;
+  block-size: var(--pl-space-20);
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-chart__slot {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  block-size: 100%;
+
+  /* The hover readout: the week's value above its bar. */
+  &:hover::after {
+    content: attr(data-value);
+    position: absolute;
+    inset-block-start: 0;
+    padding: 0 var(--pl-space-1);
+    border-radius: var(--pl-radius-sm);
+    background-color: var(--pl-color-action-primary-background);
+    color: var(--pl-color-action-primary-text);
+    font-size: var(--pl-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.specimen-chart__bar {
+  inline-size: 100%;
+  max-inline-size: var(--pl-space-6);
+  border-start-start-radius: var(--pl-radius-md);
+  border-start-end-radius: var(--pl-radius-md);
+  background-color: var(--pl-color-petrol-500);
+}
+
+.specimen-chart__bar--current {
+  background-color: var(--pl-color-petrol-800);
+}
+
+.specimen-chart__value {
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-chart__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-xs);
+}
+
+/* Row actions recede until the row is pointed at or focused. Always shown on touch screens. */
+@media (hover: hover) {
+  .specimen-table__action > * {
+    opacity: 0;
+    transition: opacity var(--pl-duration-fast) var(--pl-easing-standard);
+  }
+
+  .specimen-table tr:hover .specimen-table__action > *,
+  .specimen-table tr:focus-within .specimen-table__action > * {
+    opacity: 1;
+  }
 }
 
 .specimen-muted {
@@ -273,7 +397,7 @@
   padding: var(--pl-space-12) var(--pl-space-6);
 }
 
-.specimen-article__main ul {
+.specimen-article__main ul:not(.specimen-ruled) {
   display: flex;
   flex-direction: column;
   gap: var(--pl-space-2);
@@ -282,8 +406,34 @@
 }
 
 .specimen-article__lede {
-  font-size: var(--pl-font-size-xl);
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-lg);
   line-height: var(--pl-line-height-snug);
+}
+
+/* A list ruled with hairlines, for related links: lighter than a row of cards. */
+.specimen-ruled {
+  margin: 0;
+  padding: 0;
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  list-style: none;
+}
+
+.specimen-ruled > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  padding-block: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+/* A small mono label above a title: what kind of page this is. */
+.specimen-kicker {
+  color: var(--pl-color-text-subtle);
+  font-family: var(--pl-font-family-mono);
+  font-size: var(--pl-font-size-xs);
+  letter-spacing: var(--pl-letter-spacing-wide);
+  text-transform: uppercase;
 }
 
 .specimen-article__breadcrumbs {
@@ -312,6 +462,7 @@
   gap: var(--pl-space-6);
   max-width: var(--pl-size-prose);
   margin-inline: auto;
+  padding-inline: var(--pl-space-6);
 }
 
 /* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */
@@ -321,17 +472,19 @@
   line-height: var(--pl-line-height-tight);
 }
 
-.specimen-type--4xl {
+/* Match the h1–h3 rules in base/_base.scss. */
+.specimen-type--h1 {
   font-size: var(--pl-font-size-4xl);
+  line-height: var(--pl-line-height-display);
   letter-spacing: var(--pl-letter-spacing-tight);
 }
 
-.specimen-type--3xl {
-  font-size: var(--pl-font-size-3xl);
-  letter-spacing: var(--pl-letter-spacing-tight);
-}
-
-.specimen-type--2xl {
+.specimen-type--h2 {
   font-size: var(--pl-font-size-2xl);
+  letter-spacing: var(--pl-letter-spacing-tight);
+}
+
+.specimen-type--h3 {
+  font-size: var(--pl-font-size-xl);
   letter-spacing: var(--pl-letter-spacing-snug);
 }

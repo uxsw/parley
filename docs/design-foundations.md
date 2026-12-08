@@ -112,8 +112,11 @@ people notice is how orderly it is; the warmth is in the details.
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Controls: light and crisp.** Hairline borders; a solid fill only for the primary button.
-- **Type:** semibold headings with slightly tighter letter-spacing at large sizes. Tabular figures,
-  and IBM Plex Mono for data, IDs and codes.
+- **Type:** semibold headings with slightly tighter letter-spacing at large sizes. One big title
+  set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
+  IBM Plex Mono for data, IDs, codes and small labels above titles.
+- **Errors:** small, regular weight, under the field, with an icon. No bold red text above the
+  control, no thick borders or bars: those read as a government service.
 - **Detail:** craft shows in small things: focus rings, hover states, 1px insets, tuned
   transitions. A few signature touches from the ember spark (a selected-state mark, a success
   moment), used sparingly.
@@ -137,7 +140,10 @@ helps ("We'll save your answers as you go"), never jokey.
 Starting points to test on the specimen pages, not decisions. Each one is judged against the
 test questions above, in every theme.
 
-1. Warm the neutrals and check the background and surface steps.
+1. Warm the neutrals and check the background and surface steps. *Revised 8 Dec 2026: the first
+   pass read beige. The light stone steps now lean yellow with less chroma; the page is a
+   near-white (stone 25) and cards a step darker "dirty white" (stone 50), with white fields.
+   Ember 600 is the lightest that keeps white text at 4.5:1 (`#cf4824`).*
 2. Tighten the default radius to 2–4px.
 3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
    `font-weight.heading` and `letter-spacing.*` tokens.*

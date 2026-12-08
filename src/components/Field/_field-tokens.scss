@@ -9,5 +9,7 @@ $field-label-font-size: fd.$font-size-md;
 $field-label-font-weight: fd.$font-weight-semibold;
 $field-hint-font-size: fd.$font-size-sm;
 $field-hint-fg: sem.$color-text-subtle;
-$field-error-fg: sem.$color-text-error;
-$field-error-font-weight: fd.$font-weight-semibold;
+$field-error-fg: sem.$color-text-error; // Error message and its icon. Meets 4.5:1 on every surface.
+$field-error-font-weight: fd.$font-weight-regular; // Regular weight: the icon and colour mark the error, so the message stays quiet.
+$field-error-font-size: fd.$font-size-sm;
+$field-error-gap: fd.$space-1; // Space between the error icon and its message.

@@ -10,8 +10,7 @@ $fieldset-legend-font-size: fd.$font-size-lg;
 $fieldset-legend-font-weight: fd.$font-weight-semibold;
 $fieldset-hint-fg: sem.$color-text-subtle;
 $fieldset-hint-font-size: fd.$font-size-sm;
-$fieldset-error-fg: sem.$color-text-error;
-$fieldset-error-font-weight: fd.$font-weight-semibold;
-$fieldset-error-border: sem.$color-border-error; // Bar beside a group with an error.
-$fieldset-error-border-width: fd.$border-width-thick;
-$fieldset-error-indent: fd.$space-md;
+$fieldset-error-fg: sem.$color-text-error; // Error message and its icon. Meets 4.5:1 on every surface.
+$fieldset-error-font-weight: fd.$font-weight-regular; // Regular weight: the icon and colour mark the error, so the message stays quiet.
+$fieldset-error-font-size: fd.$font-size-sm;
+$fieldset-error-gap: fd.$space-1; // Space between the error icon and its message.

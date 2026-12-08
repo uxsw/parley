@@ -27,17 +27,20 @@
       }
     },
     "neutral": {
+      "25": {
+        "$value": "#fbfaf9"
+      },
       "50": {
-        "$value": "#f3f0ee"
+        "$value": "#f4f3f1"
       },
       "100": {
-        "$value": "#e9e5e3"
+        "$value": "#ebe9e6"
       },
       "200": {
-        "$value": "#dbd6d4"
+        "$value": "#dfdcd8"
       },
       "300": {
-        "$value": "#c5c0bc"
+        "$value": "#c9c5c0"
       },
       "400": {
         "$value": "#a8a29e"
@@ -60,7 +63,7 @@
       "950": {
         "$value": "#1c1916"
       },
-      "$description": "Stone. Warm greys for text, borders and backgrounds. 50 is the page paper."
+      "$description": "Stone. Warm greys for text, borders and backgrounds. The light steps (25–300) are low in chroma and lean yellow rather than peach, so the page reads as paper, not beige. 25 is the page; 50 is the card."
     },
     "brand": {
       "50": {
@@ -82,10 +85,10 @@
         "$value": "#dd5d2a"
       },
       "600": {
-        "$value": "#c43d17"
+        "$value": "#cf4824"
       },
       "700": {
-        "$value": "#a3300f"
+        "$value": "#b63611"
       },
       "800": {
         "$value": "#821d00"
@@ -96,7 +99,7 @@
       "950": {
         "$value": "#340602"
       },
-      "$description": "Ember. The brand colour, used sparingly: primary actions, focus and checked controls. 600 and 700 are fixed to johncowen.co.uk. Swap this palette to rebrand."
+      "$description": "Ember. The brand colour, used sparingly: the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1; 700 is the brand surface, dark enough for tinted text. Swap this palette to rebrand."
     },
     "petrol": {
       "50": {
@@ -347,8 +350,8 @@
     "page": {
       "$description": "The page background of the default surface. A switch at primitive level so a theme can change it.",
       "default": {
-        "$value": "{color.neutral.50}",
-        "$description": "Stone 50: an off-white paper. Fields stay white, so they sit slightly above it."
+        "$value": "{color.neutral.25}",
+        "$description": "Stone 25: a near-white paper. Cards sit a step darker on it; fields stay white."
       },
       "subtle": {
         "$value": "{color.neutral.100}",

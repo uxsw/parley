@@ -54,6 +54,5 @@
   .pl-text-input--error,
   .pl-text-input[aria-invalid='true'] {
     --_text-input-border: #{tokens.$text-input-border-error};
-    --_text-input-border-width: #{tokens.$text-input-border-width-error};
   }
 }

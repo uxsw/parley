@@ -100,6 +100,8 @@ Pilotlight is dense by default. There are two type scales, both primitives:
   This is a mode (see Modes below).
 - The UI steps are hand-tuned (14 → 16 → 18 → 21…), not a ratio.
 - Never use `font-size-ui` or `font-size-content` directly.
+- Headings step down sharply: h1 uses `4xl` with `line-height.display` (1.1), then h2 `2xl`,
+  h3 `xl`, h4 `lg`. One big title, then section headings that lean on weight, not size.
 
 ### Fluid steps
 
@@ -180,8 +182,8 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 
 | Token ramp | Default palette | Used for |
 | --- | --- | --- |
-| `neutral` | Stone, warm greys | Text, borders, backgrounds. 50 is the page paper. |
-| `brand` | Ember (600 `#c43d17`, 700 `#a3300f`) | The signature mark (`color.signature`: the selected tab) and the brand surface. Rare by design. |
+| `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper, 50 the card. |
+| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The signature mark (`color.signature`: the selected tab) and the brand surface. Rare by design. |
 | `petrol` | Deep blue-teal | Info messages, calm tinted areas |
 | `amber` | Ochre | Warnings, warm highlights |
 | `green` | Moss | Success |
@@ -201,8 +203,9 @@ on every surface without editing them (theme files may only override primitives)
 - `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and
   titles (−0.01em). A project using a face that shouldn't be tightened, such as Arial or a
   monospace, sets both to 0. Figma gets them as percentages.
-- `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
-  theme; a project can make it white.
+- `color.page.default` / `subtle`: the default surface's background. Stone 25 paper in the default
+  theme; a project can make it white. Cards (`color.background.raised`) sit a step darker, on
+  stone 50, and fields stay white.
 
 ## Surfaces, colour schemes and density
 

@@ -12,8 +12,8 @@
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
-        "$value": "{color.white}",
-        "$description": "Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper."
+        "$value": "{color.neutral.50}",
+        "$description": "Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white."
       }
     },
     "text": {

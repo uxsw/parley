@@ -45,10 +45,6 @@
       "$type": "dimension",
       "$value": "{border-width.thin}"
     },
-    "border-width-error": {
-      "$type": "dimension",
-      "$value": "{border-width.thick}"
-    },
     "gap": {
       "$type": "dimension",
       "$value": "{space.sm}"

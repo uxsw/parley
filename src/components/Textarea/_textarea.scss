@@ -39,6 +39,5 @@
   .pl-textarea--error,
   .pl-textarea[aria-invalid='true'] {
     --_textarea-border: #{tokens.$textarea-border-error};
-    --_textarea-border-width: #{tokens.$textarea-border-width-error};
   }
 }

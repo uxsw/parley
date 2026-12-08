@@ -24,11 +24,22 @@
     },
     "error-fg": {
       "$type": "color",
-      "$value": "{color.text.error}"
+      "$value": "{color.text.error}",
+      "$description": "Error message and its icon. Meets 4.5:1 on every surface."
     },
     "error-font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.semibold}"
+      "$value": "{font-weight.regular}",
+      "$description": "Regular weight: the icon and colour mark the error, so the message stays quiet."
+    },
+    "error-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "error-gap": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Space between the error icon and its message."
     }
   }
 }

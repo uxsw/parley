@@ -3,12 +3,15 @@ import { expect, waitFor, within } from 'storybook/test';
 import { useState, type ReactNode } from 'react';
 import {
   Add,
+  ArrowUp,
+  CheckmarkFilled,
   Dashboard as DashboardIcon,
   Document,
   Download,
   Folder,
   Settings,
   UserAvatar,
+  WarningFilled,
 } from '@carbon/icons-react';
 import {
   Alert,
@@ -66,9 +69,9 @@ export const Overview: Story = {
       <div className="specimen-sheet__grid">
         <Tile label="Type">
           <Stack gap={3}>
-            <p className="specimen-type specimen-type--4xl">Heading 1</p>
-            <p className="specimen-type specimen-type--3xl">Heading 2</p>
-            <p className="specimen-type specimen-type--2xl">Heading 3</p>
+            <p className="specimen-type specimen-type--h1">Heading 1</p>
+            <p className="specimen-type specimen-type--h2">Heading 2</p>
+            <p className="specimen-type specimen-type--h3">Heading 3</p>
             <p>
               Body text at the UI size, with <Link href="#type">a link</Link> and{' '}
               <code>inline code</code>.
@@ -270,6 +273,97 @@ const APPLICATIONS = [
   },
 ] as const;
 
+// Status colour only where the note says something good or bad, always with an icon, so the
+// meaning never rests on colour alone.
+const STATS = [
+  {
+    label: 'Received this month',
+    value: '128',
+    note: (
+      <p className="specimen-delta">
+        <ArrowUp aria-hidden /> 12% on November
+      </p>
+    ),
+  },
+  {
+    label: 'In review',
+    value: '24',
+    note: (
+      <p className="specimen-delta specimen-delta--danger">
+        <WarningFilled aria-hidden /> 6 overdue
+      </p>
+    ),
+  },
+  {
+    label: 'Approved',
+    value: '91',
+    note: <p className="specimen-muted">71% of decisions</p>,
+  },
+  {
+    label: 'Average decision time',
+    value: '17 days',
+    note: (
+      <p className="specimen-delta specimen-delta--success">
+        <CheckmarkFilled aria-hidden /> 11 days inside target
+      </p>
+    ),
+  },
+];
+
+// Applications received per week, oldest first. The last one is this week.
+const WEEKLY = [22, 26, 24, 31, 28, 30, 27, 33, 29, 35, 32, 38];
+
+/** One series of columns: past weeks recede, this week is the accent and carries the label. */
+function WeeklyChart() {
+  const max = Math.max(...WEEKLY);
+  return (
+    <figure className="specimen-chart">
+      <figcaption className="specimen-chart__caption">
+        <h2 className="specimen-stat__label">Received per week</h2>
+        <p className="specimen-muted">Last 12 weeks</p>
+      </figcaption>
+      <div className="specimen-chart__plot" aria-hidden="true">
+        {WEEKLY.map((count, i) => {
+          const current = i === WEEKLY.length - 1;
+          return (
+            <div key={i} className="specimen-chart__slot" data-value={count}>
+              {current && <span className="specimen-chart__value">{count}</span>}
+              {/* Data geometry: the one inline style, since the height is the value itself. */}
+              <div
+                className={`specimen-chart__bar${current ? ' specimen-chart__bar--current' : ''}`}
+                style={{ blockSize: `${(count / max) * 100}%` }}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <div className="specimen-chart__axis" aria-hidden="true">
+        <span>12 weeks ago</span>
+        <span>This week</span>
+      </div>
+      <table className="pl-visually-hidden">
+        <caption>Applications received per week, last 12 weeks</caption>
+        <thead>
+          <tr>
+            <th scope="col">Week</th>
+            <th scope="col">Received</th>
+          </tr>
+        </thead>
+        <tbody>
+          {WEEKLY.map((count, i) => (
+            <tr key={i}>
+              <th scope="row">
+                {i === WEEKLY.length - 1 ? 'This week' : `${WEEKLY.length - 1 - i} weeks ago`}
+              </th>
+              <td>{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </figure>
+  );
+}
+
 function ApplicationsTable() {
   const [withdrawing, setWithdrawing] = useState<string | null>(null);
   const close = () => setWithdrawing(null);
@@ -301,7 +395,7 @@ function ApplicationsTable() {
               <td>
                 <span className={`specimen-tag specimen-tag--${a.tone}`}>{a.status}</span>
               </td>
-              <td>
+              <td className="specimen-table__action">
                 <Button size="sm" variant="tertiary" onClick={() => setWithdrawing(a.ref)}>
                   Withdraw<span className="pl-visually-hidden"> {a.ref}</span>
                 </Button>
@@ -411,23 +505,19 @@ export const Dashboard: Story = {
             Their 28-day decision deadline is this week. <Link href="#needs-action">Show them</Link>
           </Alert>
 
-          <ul className="specimen-grid" aria-label="Summary">
-            {[
-              ['Received this month', '128', '+12% on November'],
-              ['In review', '24', '6 overdue'],
-              ['Approved', '91', '71% of decisions'],
-              ['Average decision time', '17 days', 'Target: 28 days'],
-            ].map(([label, value, note]) => (
-              // The number leads; the label is a quiet caption above it.
-              <Card key={label} as="li">
-                <Stack gap={1}>
-                  <h2 className="specimen-stat__label">{label}</h2>
-                  <p className="specimen-stat">{value}</p>
-                  <p className="specimen-muted">{note}</p>
-                </Stack>
-              </Card>
+          <ul className="specimen-stats" aria-label="Summary">
+            {STATS.map(({ label, value, note }) => (
+              // A hairline above each stat instead of a box: the number leads, the label is a
+              // quiet caption above it.
+              <li key={label} className="specimen-stats__item">
+                <h2 className="specimen-stat__label">{label}</h2>
+                <p className="specimen-stat">{value}</p>
+                {note}
+              </li>
             ))}
           </ul>
+
+          <WeeklyChart />
 
           <Tabs
             label="Filter applications"
@@ -460,7 +550,7 @@ export const Dashboard: Story = {
 /* Form                                                                                         */
 /* -------------------------------------------------------------------------------------------- */
 
-/** A long form on a subtle page: every field type, grouped, with an error summary. */
+/** A settings form on a subtle page: every field type, grouped, with an error summary. */
 export const Form: Story = {
   render: () => (
     <div className="specimen-form-page" data-surface="subtle">
@@ -468,86 +558,84 @@ export const Form: Story = {
         <form noValidate>
           <Stack gap={8}>
             <Stack gap={3}>
-              <Link href="#back">Back to applications</Link>
-              <h1>Apply for a personal licence</h1>
+              <Stack gap={2}>
+                <p className="specimen-kicker">Settings · API keys</p>
+                <h1>Create an API key</h1>
+              </Stack>
               <p className="specimen-muted">
-                It takes about 15 minutes. We’ll save your answers as you go.
+                Keys let scripts and services use this workspace. You’ll see the key once, when it’s
+                created.
               </p>
             </Stack>
 
-            <Alert variant="danger" title="There is a problem" headingLevel={2}>
-              <ul>
-                <li>
-                  <a href="#specimen-email">Enter an email address in the correct format</a>
-                </li>
-              </ul>
+            <Alert variant="danger" title="1 field needs attention" headingLevel={2}>
+              <p>
+                <a href="#specimen-ip-range">Allowed IP range</a>: use CIDR notation, like
+                10.0.0.0/24.
+              </p>
             </Alert>
 
-            <Fieldset legend="Your details">
+            <Fieldset legend="Key details">
               <Stack gap={5}>
-                <TextInput label="Full name" autoComplete="name" defaultValue="Jo Bloggs" />
+                <TextInput label="Name" defaultValue="Deploy bot" />
                 <TextInput
-                  id="specimen-email"
-                  label="Email address"
-                  type="email"
-                  autoComplete="email"
-                  defaultValue="jo@"
-                  error="Enter an email address in the correct format, like name@example.com"
+                  id="specimen-ip-range"
+                  label="Allowed IP range"
+                  defaultValue="10.0.0/24"
+                  error="Enter a range in CIDR notation, like 10.0.0.0/24"
                 />
                 <TextInput
-                  label="Phone number"
-                  type="tel"
-                  autoComplete="tel"
-                  hint="We’ll only call if there’s a problem with your application"
+                  label="Contact email"
+                  type="email"
+                  autoComplete="email"
+                  hint="Who we tell if this key is used from somewhere new"
                 />
               </Stack>
             </Fieldset>
 
             <RadioGroup
-              legend="Have you held a personal licence before?"
-              name="specimen-held-before"
+              legend="Environment"
+              name="specimen-environment"
               options={[
-                { value: 'no', label: 'No' },
+                { value: 'test', label: 'Test' },
                 {
-                  value: 'yes',
-                  label: 'Yes',
-                  hint: 'You’ll need your old licence number',
+                  value: 'live',
+                  label: 'Live',
+                  hint: 'Live keys read and change real data',
                 },
               ]}
             />
 
             <Select
-              label="Licensing authority"
-              hint="The council for the area where you live"
-              placeholder="Choose a council"
+              label="Expires"
+              hint="Shorter is safer. You can rotate the key at any time."
+              placeholder="Choose when"
               options={[
-                { value: 'westbridge', label: 'Westbridge Council' },
-                { value: 'eastmoor', label: 'Eastmoor District Council' },
-                { value: 'northvale', label: 'Northvale City Council' },
+                { value: '30', label: 'In 30 days' },
+                { value: '90', label: 'In 90 days' },
+                { value: '365', label: 'In 1 year' },
+                { value: 'never', label: 'Never' },
               ]}
             />
 
             <CheckboxGroup
-              legend="Which qualifications do you have?"
-              hint="Select all that apply"
-              name="specimen-qualifications"
+              legend="Permissions"
+              hint="Give the key only what it needs"
+              name="specimen-permissions"
               options={[
-                { value: 'level2', label: 'Level 2 Award for Personal Licence Holders' },
-                { value: 'scottish', label: 'Scottish Certificate for Personal Licence Holders' },
-                { value: 'other', label: 'Another accredited qualification' },
+                { value: 'read', label: 'Read projects and deployments' },
+                { value: 'write', label: 'Create and change deployments' },
+                { value: 'members', label: 'Manage members' },
               ]}
             />
 
-            <Textarea
-              label="Anything else we should know?"
-              hint="Don’t include personal or financial details"
-            />
+            <Textarea label="Notes" hint="What uses this key, and why. Admins can see this." />
 
-            <Switch label="Email me updates about this application" defaultChecked />
+            <Switch label="Email me a week before this key expires" defaultChecked />
 
             <Stack direction="row" gap={3}>
-              <Button type="submit">Continue</Button>
-              <Button variant="tertiary">Save and come back later</Button>
+              <Button type="submit">Create key</Button>
+              <Button variant="tertiary">Cancel</Button>
             </Stack>
           </Stack>
         </form>
@@ -560,7 +648,7 @@ export const Form: Story = {
 /* Article                                                                                      */
 /* -------------------------------------------------------------------------------------------- */
 
-/** Long-form content on the content type scale, with a callout, related cards and a footer. */
+/** Long-form content on the content type scale, with a callout, a ruled list and a footer. */
 export const Article: Story = {
   render: () => (
     <div className="specimen-article" data-type-scale="content">
@@ -568,64 +656,72 @@ export const Article: Story = {
         <nav aria-label="Breadcrumbs">
           <ol className="specimen-article__breadcrumbs">
             <li>
-              <Link href="#home">Home</Link>
+              <Link href="#docs">Docs</Link>
             </li>
             <li>
-              <Link href="#licensing">Licensing</Link>
+              <Link href="#security">Security</Link>
             </li>
           </ol>
         </nav>
 
         <Stack gap={4}>
-          <h1>Running a temporary event</h1>
+          <Stack gap={2}>
+            <p className="specimen-kicker">Guide · Security</p>
+            <h1>Rotating API keys</h1>
+          </Stack>
           <p className="specimen-article__lede">
-            You need a temporary event notice to sell alcohol, serve hot food late at night or put
-            on entertainment at a one-off event.
+            Replace a key without downtime: create the new one, move your services over, then revoke
+            the old one.
           </p>
           <p className="specimen-muted">Updated 3 December 2026</p>
         </Stack>
 
-        <h2>Who can apply</h2>
+        <h2>When to rotate</h2>
         <p>
-          Anyone aged 18 or over can give a temporary event notice. You don’t need a personal
-          licence, but holders can give more notices each year. Read the{' '}
-          <Link href="#guidance">full guidance on events</Link> before you start.
+          Rotate keys on a schedule, not only when something goes wrong. Set an expiry when you
+          create a key and we’ll remind you before it lapses. See{' '}
+          <Link href="#permissions">key permissions</Link> for what each key can do.
         </p>
         <ul>
-          <li>up to 499 people at any one time, including staff</li>
-          <li>no longer than 168 hours, or 7 days</li>
-          <li>at least 10 working days’ notice to the council</li>
+          <li>every 90 days, or sooner for live keys</li>
+          <li>when someone with access leaves the team</li>
+          <li>straight away if a key may have leaked</li>
         </ul>
 
-        <Alert variant="info" title="Late notices">
-          You can give a late notice up to 5 working days before the event, but police or
-          environmental health can block it with no right of appeal.
+        <Alert variant="info" title="Revoking is instant">
+          Any request that uses a revoked key fails at once. Check the old key has no traffic before
+          you revoke it.
         </Alert>
 
-        <h2>How to apply</h2>
+        <h2>How to rotate a key</h2>
         <p>
-          Apply online. It costs £21. You’ll get a reference number straight away and a decision
-          within 3 working days.
+          Create a new key with the same permissions, then update each service to read it from its
+          secret store. Keys start <code>pl_live_</code> or <code>pl_test_</code>, so you can tell
+          them apart in config.
         </p>
-        <h3>What you’ll need</h3>
+        <h3>Check nothing still uses the old key</h3>
         <p>
-          The address of the venue, the dates and times of the event, and the maximum number of
-          people you expect.
+          The Last used column shows when each key last made a request. Revoke the old key once it
+          has been unused for a day.
         </p>
         <div>
-          <Button size="lg">Start now</Button>
+          <Button>Create a new key</Button>
         </div>
 
         <section aria-labelledby="related-heading">
           <Stack gap={4}>
             <h2 id="related-heading">Related</h2>
-            <ul className="specimen-grid">
-              <Card as="li" title="Premises licences" headingLevel={3} href="#premises">
-                <p>For venues that sell alcohol regularly.</p>
-              </Card>
-              <Card as="li" title="Personal licences" headingLevel={3} href="#personal">
-                <p>For people who authorise alcohol sales.</p>
-              </Card>
+            <ul className="specimen-ruled">
+              <li>
+                <Link href="#permissions">Key permissions</Link>
+                <p className="specimen-muted">
+                  What each permission allows, and the safe defaults.
+                </p>
+              </li>
+              <li>
+                <Link href="#audit-log">Audit log</Link>
+                <p className="specimen-muted">Every request a key makes, kept for 90 days.</p>
+              </li>
             </ul>
           </Stack>
         </section>
@@ -633,14 +729,14 @@ export const Article: Story = {
 
       <footer className="specimen-article__footer" data-surface="inverse">
         <div className="specimen-article__footer-inner">
-          <Link href="#accessibility" variant="subtle">
-            Accessibility
+          <Link href="#status" variant="subtle">
+            Status
+          </Link>
+          <Link href="#changelog" variant="subtle">
+            Changelog
           </Link>
           <Link href="#privacy" variant="subtle">
             Privacy
-          </Link>
-          <Link href="#contact" variant="subtle">
-            Contact us
           </Link>
         </div>
       </footer>

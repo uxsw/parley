@@ -9,11 +9,6 @@
       "$type": "dimension",
       "$value": "{border-width.thin}"
     },
-    "border-width-error": {
-      "$type": "dimension",
-      "$value": "{border-width.thick}",
-      "$description": "Thicker border on error, so it is not shown by colour alone."
-    },
     "line-height": {
       "$type": "number",
       "$value": "{line-height.normal}"

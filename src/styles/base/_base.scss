@@ -38,30 +38,33 @@
     text-wrap: balance;
   }
 
-  // Large headings are tracked in a little; small ones keep the typeface's own spacing.
+  // One big title, then a sharp drop: section headings sit close to the body size and lean on
+  // weight, not size. Large headings are tracked in a little; small ones keep the typeface's own
+  // spacing.
   h1 {
     font-size: fd.$font-size-4xl;
+    line-height: fd.$line-height-display;
     letter-spacing: fd.$letter-spacing-tight;
   }
 
   h2 {
-    font-size: fd.$font-size-3xl;
+    font-size: fd.$font-size-2xl;
     letter-spacing: fd.$letter-spacing-tight;
   }
 
   h3 {
-    font-size: fd.$font-size-2xl;
+    font-size: fd.$font-size-xl;
     letter-spacing: fd.$letter-spacing-snug;
   }
 
   h4 {
-    font-size: fd.$font-size-xl;
+    font-size: fd.$font-size-lg;
     letter-spacing: fd.$letter-spacing-snug;
   }
 
   h5,
   h6 {
-    font-size: fd.$font-size-lg;
+    font-size: fd.$font-size-md;
   }
 
   p {

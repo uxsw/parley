@@ -27,8 +27,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=35
 
 - A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
 - Hint and error are linked to the group with `aria-describedby`.
-- An error adds a bar beside the group and "Error:" for screen reader users, so it is not shown
-  by colour alone.
+- An error shows its message under the options with an icon, plus "Error:" for screen reader
+  users, so it is not shown by colour alone.
 
 ## Examples
 
@@ -40,11 +40,14 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=35
 ```
 
 ```html
-<fieldset class="pl-fieldset pl-fieldset--error" aria-describedby="address-error">
+<fieldset class="pl-fieldset" aria-describedby="address-error">
   <legend class="pl-fieldset__legend">What is your address?</legend>
-  <p class="pl-fieldset__error" id="address-error">
-    <span class="pl-visually-hidden">Error: </span>Enter your address
-  </p>
   <div class="pl-fieldset__content">…</div>
+  <p class="pl-fieldset__error" id="address-error">
+    <span class="pl-icon pl-fieldset__error-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+    ></span>
+    <span><span class="pl-visually-hidden">Error: </span>Enter your address</span>
+  </p>
 </fieldset>
 ```

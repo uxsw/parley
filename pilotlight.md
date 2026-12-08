@@ -55,7 +55,7 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | ----- | --- |
 | `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
-| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper. |
+| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
 | `--pl-color-text-link` |  |
@@ -99,7 +99,7 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
 - Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`
-- Line height: `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
+- Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
 
 ## Components
@@ -593,7 +593,7 @@ interface FieldProps {
   label: ReactNode;
   /** Help text shown under the label. */
   hint?: ReactNode;
-  /** Error message. Also marks the control as invalid. */
+  /** Error message, shown under the control. Also marks the control as invalid. */
   error?: ReactNode;
   /** id for the control. Generated if not given. */
   id?: string;
@@ -625,9 +625,10 @@ interface FieldProps {
 
 - Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.
 - The hint and error are linked to the control with `aria-describedby`, so they are read with it.
-- An error sets `aria-invalid="true"`, thickens the border and adds "Error:" for screen reader
-  users, so it is not shown by colour alone.
-- The error message sits above the control, so it is seen before typing.
+- An error sets `aria-invalid="true"`, turns the border red and shows the message with an icon,
+  plus "Error:" for screen reader users, so it is not shown by colour alone.
+- The error message sits under the control, next to what it describes. The border stays 1px, so
+  nothing on the page moves when an error appears.
 
 #### Examples
 
@@ -641,9 +642,6 @@ interface FieldProps {
 <div class="pl-field">
   <label class="pl-field__label" for="dob">Date of birth</label>
   <p class="pl-field__hint" id="dob-hint">For example, 27 3 1985</p>
-  <p class="pl-field__error" id="dob-error">
-    <span class="pl-visually-hidden">Error: </span>Enter your date of birth
-  </p>
   <input
     class="pl-text-input"
     type="date"
@@ -651,6 +649,12 @@ interface FieldProps {
     aria-describedby="dob-hint dob-error"
     aria-invalid="true"
   />
+  <p class="pl-field__error" id="dob-error">
+    <span class="pl-icon pl-field__error-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+    ></span>
+    <span><span class="pl-visually-hidden">Error: </span>Enter your date of birth</span>
+  </p>
 </div>
 ```
 
@@ -666,7 +670,7 @@ interface FieldsetOwnProps {
   legend: ReactNode;
   /** Help text under the legend. */
   hint?: ReactNode;
-  /** Error message for the group as a whole. */
+  /** Error message for the group as a whole, shown under the options. */
   error?: ReactNode;
   /** Lay the options out in a wrapping row. Only for two or three short options. */
   inline?: boolean;
@@ -696,8 +700,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
 - Hint and error are linked to the group with `aria-describedby`.
-- An error adds a bar beside the group and "Error:" for screen reader users, so it is not shown
-  by colour alone.
+- An error shows its message under the options with an icon, plus "Error:" for screen reader
+  users, so it is not shown by colour alone.
 
 #### Examples
 
@@ -709,12 +713,15 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 ```
 
 ```html
-<fieldset class="pl-fieldset pl-fieldset--error" aria-describedby="address-error">
+<fieldset class="pl-fieldset" aria-describedby="address-error">
   <legend class="pl-fieldset__legend">What is your address?</legend>
-  <p class="pl-fieldset__error" id="address-error">
-    <span class="pl-visually-hidden">Error: </span>Enter your address
-  </p>
   <div class="pl-fieldset__content">…</div>
+  <p class="pl-fieldset__error" id="address-error">
+    <span class="pl-icon pl-fieldset__error-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+    ></span>
+    <span><span class="pl-visually-hidden">Error: </span>Enter your address</span>
+  </p>
 </fieldset>
 ```
 
@@ -1339,7 +1346,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - Always has a visible label (the `label` prop is required).
 - Placeholder text meets contrast but is never a substitute for a label or hint.
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
 
 #### Examples
@@ -1401,7 +1409,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Accessibility
 
 - Always has a visible label (the `label` prop is required).
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 
 #### Examples
 

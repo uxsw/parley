@@ -8,6 +8,9 @@
     "status-info": { "description": "Information.", "usedBy": ["Alert"] },
     "status-success": { "description": "Something worked.", "usedBy": ["Alert"] },
     "status-warning": { "description": "Needs attention.", "usedBy": ["Alert"] },
-    "status-danger": { "description": "Something went wrong.", "usedBy": ["Alert"] }
+    "status-danger": {
+      "description": "Something went wrong.",
+      "usedBy": ["Alert", "Field", "Fieldset"]
+    }
   }
 }
