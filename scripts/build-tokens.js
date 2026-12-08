@@ -112,6 +112,10 @@ const CONTRAST_PAIRS = [
   ['button.border.secondary', 'color.background.default', 3, 'secondary button boundary (1.4.11)'],
   ['button.fg.tertiary', 'color.background.default', 4.5, 'tertiary button label'],
   ['button.fg.tertiary', 'button.bg.tertiary-hover', 4.5, 'tertiary button label on hover'],
+  ['button.fg.danger', 'button.bg.danger', 4.5, 'danger button label'],
+  ['button.fg.danger', 'button.bg.danger-hover', 4.5, 'danger button label on hover'],
+  ['button.bg.danger', 'color.background.default', 3, 'danger button boundary (1.4.11)'],
+  ['button.bg.danger', 'color.background.raised', 3, 'danger button boundary on a raised panel'],
   // Alert
   ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
     [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],

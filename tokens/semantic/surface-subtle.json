@@ -109,6 +109,20 @@
           "$description": "Label of tertiary (text-only) actions."
         }
       },
+      "danger": {
+        "background": {
+          "$value": "{color.red.700}",
+          "$description": "Fill of the button that confirms a destructive action. Red, never ember."
+        },
+        "background-hover": {
+          "$value": "{color.red.600}",
+          "$description": "Hover fill of a destructive action: a step lighter, like the primary."
+        },
+        "text": {
+          "$value": "{color.white}",
+          "$description": "Label of a destructive action. Meets 4.5:1 on its fill and its hover fill."
+        }
+      },
       "disabled": {
         "background": {
           "$value": "{color.neutral.300}",

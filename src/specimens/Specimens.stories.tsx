@@ -230,45 +230,45 @@ export const Overview: Story = {
 /* Dashboard                                                                                    */
 /* -------------------------------------------------------------------------------------------- */
 
-const APPLICATIONS = [
+const DEPLOYMENTS = [
   {
-    ref: 'LIC-20481',
-    name: 'Amira Haddad',
-    type: 'Premises licence',
-    date: '2 Dec 2026',
-    status: 'Needs action',
-    tone: 'warning',
-  },
-  {
-    ref: 'LIC-20477',
-    name: 'Tom Okafor',
-    type: 'Personal licence',
-    date: '1 Dec 2026',
-    status: 'In review',
+    id: 'dpl_8f2c1a',
+    project: 'web',
+    branch: 'main',
+    created: '8 Dec, 14:02',
+    status: 'Building',
     tone: 'info',
   },
   {
-    ref: 'LIC-20462',
-    name: 'Priya Shah',
-    type: 'Temporary event',
-    date: '28 Nov 2026',
-    status: 'Approved',
-    tone: 'success',
-  },
-  {
-    ref: 'LIC-20455',
-    name: 'Gareth Evans',
-    type: 'Premises licence',
-    date: '27 Nov 2026',
-    status: 'Refused',
+    id: 'dpl_7d91e4',
+    project: 'api',
+    branch: 'fix/rate-limit',
+    created: '8 Dec, 13:47',
+    status: 'Failed',
     tone: 'danger',
   },
   {
-    ref: 'LIC-20449',
-    name: 'Mei Lin',
-    type: 'Personal licence',
-    date: '25 Nov 2026',
-    status: 'Approved',
+    id: 'dpl_7c03b2',
+    project: 'web',
+    branch: 'main',
+    created: '8 Dec, 11:20',
+    status: 'Ready',
+    tone: 'success',
+  },
+  {
+    id: 'dpl_6e58a9',
+    project: 'docs',
+    branch: 'release/4.2',
+    created: '7 Dec, 17:05',
+    status: 'Queued',
+    tone: 'warning',
+  },
+  {
+    id: 'dpl_6a1f07',
+    project: 'api',
+    branch: 'main',
+    created: '7 Dec, 09:31',
+    status: 'Ready',
     tone: 'success',
   },
 ] as const;
@@ -277,7 +277,7 @@ const APPLICATIONS = [
 // meaning never rests on colour alone.
 const STATS = [
   {
-    label: 'Received this month',
+    label: 'Deployments this month',
     value: '128',
     note: (
       <p className="specimen-delta">
@@ -286,31 +286,31 @@ const STATS = [
     ),
   },
   {
-    label: 'In review',
-    value: '24',
+    label: 'Failed',
+    value: '6',
     note: (
       <p className="specimen-delta specimen-delta--danger">
-        <WarningFilled aria-hidden /> 6 overdue
+        <WarningFilled aria-hidden /> 3 today
       </p>
     ),
   },
   {
-    label: 'Approved',
-    value: '91',
-    note: <p className="specimen-muted">71% of decisions</p>,
+    label: 'Success rate',
+    value: '95%',
+    note: <p className="specimen-muted">122 of 128 builds</p>,
   },
   {
-    label: 'Average decision time',
-    value: '17 days',
+    label: 'Median build time',
+    value: '2m 14s',
     note: (
       <p className="specimen-delta specimen-delta--success">
-        <CheckmarkFilled aria-hidden /> 11 days inside target
+        <CheckmarkFilled aria-hidden /> 46s under budget
       </p>
     ),
   },
 ];
 
-// Applications received per week, oldest first. The last one is this week.
+// Deployments per week, oldest first. The last one is this week.
 const WEEKLY = [22, 26, 24, 31, 28, 30, 27, 33, 29, 35, 32, 38];
 
 /** One series of columns: past weeks recede, this week is the accent and carries the label. */
@@ -324,7 +324,7 @@ function WeeklyChart() {
   return (
     <figure className="specimen-chart">
       <figcaption className="specimen-chart__caption">
-        <h2 className="specimen-stat__label">Received per week</h2>
+        <h2 className="specimen-stat__label">Deployments per week</h2>
         <p className="specimen-muted">Last 12 weeks</p>
       </figcaption>
       <div className="specimen-chart__plot" aria-hidden="true">
@@ -354,11 +354,11 @@ function WeeklyChart() {
       {/* The data for screen readers. Wrapped, because a table ignores the 1px clip size. */}
       <div className="pl-visually-hidden">
         <table>
-          <caption>Applications received per week, last 12 weeks</caption>
+          <caption>Deployments per week, last 12 weeks</caption>
           <thead>
             <tr>
               <th scope="col">Week</th>
-              <th scope="col">Received</th>
+              <th scope="col">Deployments</th>
             </tr>
           </thead>
           <tbody>
@@ -375,19 +375,19 @@ function WeeklyChart() {
   );
 }
 
-function ApplicationsTable() {
-  const [withdrawing, setWithdrawing] = useState<string | null>(null);
-  const close = () => setWithdrawing(null);
+function DeploymentsTable() {
+  const [cancelling, setCancelling] = useState<string | null>(null);
+  const close = () => setCancelling(null);
   return (
     <>
       <table className="specimen-table">
-        <caption className="pl-visually-hidden">Applications</caption>
+        <caption className="pl-visually-hidden">Deployments</caption>
         <thead>
           <tr>
-            <th scope="col">Reference</th>
-            <th scope="col">Applicant</th>
-            <th scope="col">Type</th>
-            <th scope="col">Submitted</th>
+            <th scope="col">Deployment</th>
+            <th scope="col">Project</th>
+            <th scope="col">Branch</th>
+            <th scope="col">Created</th>
             <th scope="col">Status</th>
             <th scope="col">
               <span className="pl-visually-hidden">Actions</span>
@@ -395,41 +395,46 @@ function ApplicationsTable() {
           </tr>
         </thead>
         <tbody>
-          {APPLICATIONS.map((a) => (
-            <tr key={a.ref}>
-              <td className="specimen-table__ref">{a.ref}</td>
+          {DEPLOYMENTS.map((d) => (
+            <tr key={d.id}>
+              <td className="specimen-table__ref">{d.id}</td>
               <td>
-                <Link href={`#${a.ref}`}>{a.name}</Link>
+                <Link href={`#${d.project}`}>{d.project}</Link>
               </td>
-              <td>{a.type}</td>
-              <td>{a.date}</td>
+              <td className="specimen-table__ref">{d.branch}</td>
+              <td>{d.created}</td>
               <td>
-                <span className={`specimen-tag specimen-tag--${a.tone}`}>{a.status}</span>
+                <span className={`specimen-tag specimen-tag--${d.tone}`}>{d.status}</span>
               </td>
               <td className="specimen-table__action">
-                <Button size="sm" variant="tertiary" onClick={() => setWithdrawing(a.ref)}>
-                  Withdraw<span className="pl-visually-hidden"> {a.ref}</span>
-                </Button>
+                {/* Only a build that hasn't finished can be cancelled. */}
+                {(d.status === 'Building' || d.status === 'Queued') && (
+                  <Button size="sm" variant="tertiary" onClick={() => setCancelling(d.id)}>
+                    Cancel<span className="pl-visually-hidden"> {d.id}</span>
+                  </Button>
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <Dialog
-        open={withdrawing !== null}
+        open={cancelling !== null}
         onClose={close}
-        title="Withdraw this application?"
+        title="Cancel this build?"
         size="sm"
         footer={
           <Stack direction="row" gap={3}>
-            <Button onClick={close}>Withdraw</Button>
+            <Button variant="danger" onClick={close}>
+              Cancel build
+            </Button>
             <Button variant="secondary" onClick={close}>
-              Cancel
+              Keep building
             </Button>
           </Stack>
         }
       >
-        <p>{withdrawing} will be closed and the applicant told by email. You can’t undo this.</p>
+        <p>{cancelling} stops now and nothing is deployed. You can redeploy at any time.</p>
       </Dialog>
     </>
   );
@@ -441,23 +446,23 @@ export const Dashboard: Story = {
     <div className="specimen-app">
       <header className="specimen-app__header">
         <a className="specimen-app__brand" href="#home">
-          Licensing
+          acme
         </a>
         <nav aria-label="Main">
           <ul className="specimen-nav">
             <li>
-              <a className="specimen-nav__link" href="#applications" aria-current="page">
-                Applications
+              <a className="specimen-nav__link" href="#deployments" aria-current="page">
+                Deployments
               </a>
             </li>
             <li>
-              <a className="specimen-nav__link" href="#premises">
-                Premises
+              <a className="specimen-nav__link" href="#projects">
+                Projects
               </a>
             </li>
             <li>
-              <a className="specimen-nav__link" href="#reports">
-                Reports
+              <a className="specimen-nav__link" href="#usage">
+                Usage
               </a>
             </li>
           </ul>
@@ -470,7 +475,7 @@ export const Dashboard: Story = {
       </header>
 
       <div className="specimen-app__body">
-        <nav aria-label="Applications" className="specimen-app__sidebar" data-surface="subtle">
+        <nav aria-label="Deployments" className="specimen-app__sidebar" data-surface="subtle">
           <ul className="specimen-nav specimen-nav--vertical">
             <li>
               <a className="specimen-nav__link" href="#overview">
@@ -479,12 +484,12 @@ export const Dashboard: Story = {
             </li>
             <li>
               <a className="specimen-nav__link" href="#all" aria-current="page">
-                <Folder /> All applications
+                <Folder /> All deployments
               </a>
             </li>
             <li>
-              <a className="specimen-nav__link" href="#drafts">
-                <Document /> Drafts
+              <a className="specimen-nav__link" href="#previews">
+                <Document /> Previews
               </a>
             </li>
           </ul>
@@ -501,19 +506,20 @@ export const Dashboard: Story = {
         <main className="specimen-app__main">
           <div className="specimen-app__title-row">
             <Stack gap={1}>
-              <h1>Applications</h1>
-              <p className="specimen-muted">All licence applications for Westbridge Council.</p>
+              <p className="specimen-kicker">Workspace · acme-prod</p>
+              <h1>Deployments</h1>
+              <p className="specimen-muted">Every build and release across your projects.</p>
             </Stack>
             <Stack direction="row" gap={2}>
               <Button variant="secondary" iconStart={<Download />}>
                 Export
               </Button>
-              <Button iconStart={<Add />}>New application</Button>
+              <Button iconStart={<Add />}>New deployment</Button>
             </Stack>
           </div>
 
-          <Alert variant="warning" title="3 applications need action">
-            Their 28-day decision deadline is this week. <Link href="#needs-action">Show them</Link>
+          <Alert variant="warning" title="3 deployments failed today">
+            All three stopped at the test step. <Link href="#failed">Show them</Link>
           </Alert>
 
           <ul className="specimen-stats" aria-label="Summary">
@@ -531,15 +537,15 @@ export const Dashboard: Story = {
           <WeeklyChart />
 
           <Tabs
-            label="Filter applications"
+            label="Filter deployments"
             items={[
-              { value: 'all', label: 'All', content: <ApplicationsTable /> },
+              { value: 'all', label: 'All', content: <DeploymentsTable /> },
               {
-                value: 'action',
-                label: 'Needs action',
-                content: <p>Applications waiting on you.</p>,
+                value: 'production',
+                label: 'Production',
+                content: <p>Deployments from the main branch.</p>,
               },
-              { value: 'closed', label: 'Closed', content: <p>Decided and withdrawn.</p> },
+              { value: 'failed', label: 'Failed', content: <p>Builds that didn’t finish.</p> },
             ]}
           />
         </main>
@@ -547,11 +553,11 @@ export const Dashboard: Story = {
     </div>
   ),
   play: async ({ canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Withdraw LIC-20481' });
+    const trigger = canvas.getByRole('button', { name: 'Cancel dpl_8f2c1a' });
     await userEvent.click(trigger);
-    const dialog = await canvas.findByRole('dialog', { name: 'Withdraw this application?' });
+    const dialog = await canvas.findByRole('dialog', { name: 'Cancel this build?' });
     await expect(dialog.matches(':modal')).toBe(true);
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep building' }));
     await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
     await expect(trigger).toHaveFocus();
   },

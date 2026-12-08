@@ -16,6 +16,25 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Button danger variant (2026-12-08)
+
+- **Question:** Should Button have a danger variant for the button that confirms a destructive
+  action?
+- **Outcome:** Variant.
+- **Why:** The specimen critiques found that the confirm in a destructive dialog looked exactly
+  like the happy path, an ink primary, so only the words told them apart. A solid red fill is the
+  clearest warning. It stays rare because the trigger that opens the dialog is neutral; only the
+  confirm is red. Red and ember are different hues with different jobs (danger and errors;
+  the signature), so they don't compete. There is no red tertiary.
+- **Changed:** `color.action.danger.{background, background-hover, text}` on every surface (red
+  700 and 600 with a white label on light surfaces); `button.bg.danger`, `bg.danger-hover`,
+  `fg.danger` and `border.danger`; four contrast pairs; `variant="danger"` and
+  `pl-button--danger`; Danger and "Confirming a destructive action" stories; a Destructive
+  actions section in the guidance; the `button-danger-confirm` prompt test. The Dashboard
+  specimen's "Cancel build" uses it. `proposals/button-danger/` is deleted.
+- **Figma:** not drawn yet. The Button component needs a `danger` variant bound to
+  `button/bg/danger`, `button/fg/danger` and `button/border/danger`.
+
 ## Field errors below the control (2026-12-08)
 
 - **Question:** Should field and group errors keep the pattern of a bold message above the

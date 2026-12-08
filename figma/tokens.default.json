@@ -1141,6 +1141,23 @@
             "description": "Label of tertiary (text-only) actions."
           }
         },
+        "danger": {
+          "background": {
+            "value": "{color.red.700}",
+            "type": "color",
+            "description": "Fill of the button that confirms a destructive action. Red, never ember."
+          },
+          "background-hover": {
+            "value": "{color.red.600}",
+            "type": "color",
+            "description": "Hover fill of a destructive action: a step lighter, like the primary."
+          },
+          "text": {
+            "value": "{color.white}",
+            "type": "color",
+            "description": "Label of a destructive action. Meets 4.5:1 on its fill and its hover fill."
+          }
+        },
         "disabled": {
           "background": {
             "value": "{color.neutral.200}",
@@ -1397,6 +1414,15 @@
           "value": "{color.action.tertiary.background-hover}",
           "type": "color"
         },
+        "danger": {
+          "value": "{color.action.danger.background}",
+          "type": "color",
+          "description": "variant=danger: confirms a destructive action."
+        },
+        "danger-hover": {
+          "value": "{color.action.danger.background-hover}",
+          "type": "color"
+        },
         "disabled": {
           "value": "{color.action.disabled.background}",
           "type": "color"
@@ -1415,6 +1441,10 @@
           "value": "{color.action.tertiary.text}",
           "type": "color"
         },
+        "danger": {
+          "value": "{color.action.danger.text}",
+          "type": "color"
+        },
         "disabled": {
           "value": "{color.action.disabled.text}",
           "type": "color"
@@ -1431,6 +1461,10 @@
         },
         "tertiary": {
           "value": "{color.action.tertiary.background}",
+          "type": "color"
+        },
+        "danger": {
+          "value": "{color.action.danger.background}",
           "type": "color"
         },
         "disabled": {

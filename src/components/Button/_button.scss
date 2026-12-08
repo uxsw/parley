@@ -86,6 +86,14 @@
     }
   }
 
+  // Confirms a destructive action. The disabled rule above still wins: it is more specific.
+  .pl-button--danger {
+    --_button-bg: #{tokens.$button-bg-danger};
+    --_button-bg-hover: #{tokens.$button-bg-danger-hover};
+    --_button-fg: #{tokens.$button-fg-danger};
+    --_button-border: #{tokens.$button-border-danger};
+  }
+
   // Sizes
   .pl-button--sm {
     --_button-height: #{tokens.$button-height-sm};

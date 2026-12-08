@@ -26,14 +26,18 @@ $button-bg-secondary: sem.$color-action-secondary-background;
 $button-bg-secondary-hover: sem.$color-action-secondary-background-hover;
 $button-bg-tertiary: sem.$color-action-tertiary-background;
 $button-bg-tertiary-hover: sem.$color-action-tertiary-background-hover;
+$button-bg-danger: sem.$color-action-danger-background; // variant=danger: confirms a destructive action.
+$button-bg-danger-hover: sem.$color-action-danger-background-hover;
 $button-bg-disabled: sem.$color-action-disabled-background;
 $button-fg-primary: sem.$color-action-primary-text;
 $button-fg-secondary: sem.$color-action-secondary-text;
 $button-fg-tertiary: sem.$color-action-tertiary-text;
+$button-fg-danger: sem.$color-action-danger-text;
 $button-fg-disabled: sem.$color-action-disabled-text;
 $button-border-primary: sem.$color-action-primary-background;
 $button-border-secondary: sem.$color-action-secondary-border;
 $button-border-tertiary: sem.$color-action-tertiary-background;
+$button-border-danger: sem.$color-action-danger-background;
 $button-border-disabled: sem.$color-action-disabled-border;
 $button-transition-duration: fd.$duration-fast; // Hover and press colour changes.
 $button-transition-easing: fd.$easing-standard;

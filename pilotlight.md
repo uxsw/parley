@@ -78,6 +78,9 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-tertiary-background` |  |
 | `--pl-color-action-tertiary-background-hover` |  |
 | `--pl-color-action-tertiary-text` | Label of tertiary (text-only) actions. |
+| `--pl-color-action-danger-background` | Fill of the button that confirms a destructive action. Red, never ember. |
+| `--pl-color-action-danger-background-hover` | Hover fill of a destructive action: a step lighter, like the primary. |
+| `--pl-color-action-danger-text` | Label of a destructive action. Meets 4.5:1 on its fill and its hover fill. |
 | `--pl-color-action-disabled-background` | Disabled controls. Exempt from contrast rules, so deliberately muted. |
 | `--pl-color-action-disabled-text` |  |
 | `--pl-color-action-disabled-border` |  |
@@ -199,8 +202,11 @@ Lets people take an action, such as saving, submitting or starting a task. Can a
 
 ```ts
 interface ButtonOwnProps {
-  /** Visual emphasis. Use one primary per view. */
-  variant?: 'primary' | 'secondary' | 'tertiary';
+  /**
+   * Visual emphasis. Use one primary per view.
+   * danger: the button that confirms a destructive action, in place of the primary.
+   */
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   /** default: small radius. round: a pill, or a circle when icon-only. */
   shape?: 'default' | 'round';
@@ -234,6 +240,21 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `primary`   | The single most important action in a view. Usually only one. |
 | `secondary` | Alternative actions next to a primary, such as Cancel.        |
 | `tertiary`  | Low-emphasis actions, such as Skip or Show more.              |
+| `danger`    | The button that confirms a destructive action. See below.     |
+
+#### Destructive actions
+
+- Use `variant="danger"` for the button that confirms something that can't easily be undone:
+  delete, revoke, cancel a running job. It takes the place of the primary, so the view still
+  has only one strong button.
+- It usually sits in a dialog that has already said what will happen. The button that opens
+  that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.
+- Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
+  choice a clear label too ("Keep key").
+- There is no red tertiary or red text link. Red is for danger and errors only, never for
+  emphasis; the signature colour is ember.
+- Avoid destructive actions on the brand surface. The variant works there, but a pale red on
+  ember is hard to read as danger.
 
 #### Size and shape
 
@@ -278,6 +299,12 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
   <Button variant="secondary">Cancel</Button>
 </Stack>
 
+// In the footer of the dialog that explains what will happen
+<Stack direction="row" gap={3}>
+  <Button variant="danger">Delete key</Button>
+  <Button variant="secondary">Keep key</Button>
+</Stack>
+
 // Icons Pilotlight names (see Icon), or any icon from the project's icon set package
 <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />
 <Button href="/apply" size="lg" iconEnd={<ArrowRight />}>Start now</Button>
@@ -300,6 +327,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `pl-button`              | Base, primary by default            |
 | `pl-button--secondary`   | Secondary variant                   |
 | `pl-button--tertiary`    | Tertiary variant                    |
+| `pl-button--danger`      | Confirms a destructive action       |
 | `pl-button--sm` / `--lg` | Size (md has no modifier)           |
 | `pl-button--round`       | Pill, or circle with `--icon-only`  |
 | `pl-button--icon-only`   | Square (or circle) icon-only button |

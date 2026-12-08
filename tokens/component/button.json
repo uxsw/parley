@@ -90,6 +90,13 @@
       "tertiary-hover": {
         "$value": "{color.action.tertiary.background-hover}"
       },
+      "danger": {
+        "$value": "{color.action.danger.background}",
+        "$description": "variant=danger: confirms a destructive action."
+      },
+      "danger-hover": {
+        "$value": "{color.action.danger.background-hover}"
+      },
       "disabled": {
         "$value": "{color.action.disabled.background}"
       }
@@ -105,6 +112,9 @@
       "tertiary": {
         "$value": "{color.action.tertiary.text}"
       },
+      "danger": {
+        "$value": "{color.action.danger.text}"
+      },
       "disabled": {
         "$value": "{color.action.disabled.text}"
       }
@@ -119,6 +129,9 @@
       },
       "tertiary": {
         "$value": "{color.action.tertiary.background}"
+      },
+      "danger": {
+        "$value": "{color.action.danger.background}"
       },
       "disabled": {
         "$value": "{color.action.disabled.border}"

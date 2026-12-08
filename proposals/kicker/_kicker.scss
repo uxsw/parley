@@ -1,0 +1,19 @@
+// PROPOSAL: Kicker. See proposal.md.
+// Scoped to [data-proposal='kicker'] so it never styles anything outside the proposal's stories.
+@use 'tokens' as proposed;
+
+@layer pl.proposals {
+  @scope ([data-proposal='kicker']) {
+    .pl-kicker {
+      --_kicker-color: #{proposed.$kicker-color};
+
+      color: var(--_kicker-color);
+      font-family: proposed.$kicker-font-family;
+      font-size: proposed.$kicker-font-size;
+      font-weight: proposed.$kicker-font-weight;
+      letter-spacing: proposed.$kicker-letter-spacing;
+      line-height: proposed.$kicker-line-height;
+      text-transform: uppercase;
+    }
+  }
+}
