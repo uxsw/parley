@@ -34,8 +34,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 
 - CSS: include `pilotlight.css` once. React components only add classes; they need the CSS.
 - The page is the `default` surface. Headings and body text are styled by default.
-- Themes: default, civic, wireframe (default: default). To restyle part of a page in another
-  theme, add `data-theme="<name>"` to its container. Never restyle components yourself to change the look.
+- Never restyle components yourself to change the look: the look comes from the tokens.
 
 ## Surfaces
 
@@ -873,7 +872,7 @@ when leaving the page would lose the user's work, such as a link from a form to 
 
 Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
 the current theme. The default theme already gives links the text colour, so the two match there.
-In themes with coloured links, such as civic, `subtle` keeps the text colour.
+In a project that gives links a colour, `subtle` keeps the text colour.
 
 #### Content
 

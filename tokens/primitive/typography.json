@@ -114,7 +114,7 @@
     },
     "heading": {
       "$value": "{font-weight.semibold}",
-      "$description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; civic and wireframe use bold."
+      "$description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; a project with a plainer face might use bold."
     }
   },
   "letter-spacing": {

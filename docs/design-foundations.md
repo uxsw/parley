@@ -140,7 +140,7 @@ test questions above, in every theme.
 1. Warm the neutrals and check the background and surface steps.
 2. Tighten the default radius to 2–4px.
 3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
-   `font-weight.heading` and `letter-spacing.*` tokens; civic and wireframe stay bold and untracked.*
+   `font-weight.heading` and `letter-spacing.*` tokens.*
 4. Lighten controls: hairline borders on secondary buttons and fields.
 5. Apply the border and tint roles across the specimens. *Started 7 Dec 2026: alerts are a tint with no
    border or stripe; dialogs float with the `shadow.float` token, 4px corners and a lighter
@@ -165,7 +165,7 @@ test questions above, in every theme.
 | Brand mark          | Ignition: a ring with a gap and an ember spark in it, in ember and ink. Not a letter: P and PL marks read as parking. Ember is only ever the spark. Files and construction in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
 | Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. Always respects reduced motion. | Leaning (Dec 2026) |
-| Themes              | A named default theme carries the identity. Wireframe and civic themes sit alongside it.                                                                                                                                                                           | Decided               |
+| Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions
 

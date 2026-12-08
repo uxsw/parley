@@ -2,8 +2,8 @@
 // See figma/README.md for how to import it.
 //
 // Usage: npm run figma:tokens                  the default theme (pilotlight.config.json)
-//        npm run figma:tokens -- civic         another theme
-//        npm run figma:tokens -- civic --surfaces   every surface as a mode (needs paid plans)
+//        npm run figma:tokens -- <theme>       another theme
+//        npm run figma:tokens -- <theme> --surfaces   every surface as a mode (needs paid plans)
 //
 // Output: figma/tokens.<theme>.json, one file in Tokens Studio's own single-file format (value and
 // type, not the W3C $value and $type, which its import can misread), with four

@@ -290,7 +290,7 @@
       }
     },
     "emphasis": {
-      "$description": "Which colours carry emphasis: primary actions, selected controls, focus and the labels of secondary actions. A switch at primitive level so a theme can change it. Ink in the default theme, so ember stays for brand moments; civic and wireframe point it at their brand ramp.",
+      "$description": "Which colours carry emphasis: primary actions, selected controls, focus and the labels of secondary actions. A switch at primitive level so a theme can change it. Ink in the default theme, so ember stays for brand moments; a project can point it at its brand ramp.",
       "on-light": {
         "strong": {
           "$value": "{color.neutral.950}",
