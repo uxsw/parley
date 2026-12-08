@@ -99,7 +99,7 @@
       "950": {
         "$value": "#340602"
       },
-      "$description": "Ember. The brand colour, used sparingly: the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1; 700 is the brand surface, dark enough for tinted text. Swap this palette to rebrand."
+      "$description": "Ember. The brand colour, used sparingly: the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1, and is the brand surface; 700 is its raised panels and hovers. Swap this palette to rebrand."
     },
     "petrol": {
       "50": {

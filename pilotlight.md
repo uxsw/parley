@@ -85,7 +85,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-disabled-text` |  |
 | `--pl-color-action-disabled-border` |  |
 | `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |
-| `--pl-color-signature` | The ember signature: one brand mark per screen, the selected tab's underline. Never for actions or status. |
+| `--pl-color-signature` | The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status. |
 | `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |
 | `--pl-color-data-emphasis` | The one value that matters, such as the current period. |
 | `--pl-color-control-background` | Fill of an unchecked checkbox or radio. |

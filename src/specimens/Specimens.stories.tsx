@@ -603,7 +603,7 @@ export const Form: Story = {
       <form noValidate>
         <Stack gap={10}>
           <Stack gap={2}>
-            <p className="specimen-kicker">Settings · API keys</p>
+            <p className="specimen-kicker specimen-kicker--signature">Settings · API keys</p>
             <h1>Create an API key</h1>
             <p className="specimen-muted">
               Keys let scripts and services use this workspace. You’ll see the key once, when it’s
@@ -783,7 +783,7 @@ export const Article: Story = {
           <p className="specimen-kicker">On this page</p>
           <ul className="specimen-ruled">
             <li>
-              <Link href="#when" variant="subtle">
+              <Link href="#when" variant="subtle" aria-current="location">
                 When to rotate
               </Link>
             </li>

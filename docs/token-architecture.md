@@ -184,7 +184,7 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 | Token ramp | Default palette | Used for |
 | --- | --- | --- |
 | `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper, 50 the card. |
-| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The signature mark (`color.signature`: the selected tab) and the brand surface. Rare by design. |
+| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The signature mark (`color.signature`: one per screen, such as the selected tab) and the brand surface, on 600 with white text. Rare by design. |
 | `petrol` | Deep blue-teal | Info messages, calm tinted areas |
 | `amber` | Ochre | Warnings, warm highlights |
 | `green` | Moss | Success |

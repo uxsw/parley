@@ -1182,7 +1182,7 @@
       "signature": {
         "value": "{color.brand.600}",
         "type": "color",
-        "description": "The ember signature: one brand mark per screen, the selected tab's underline. Never for actions or status."
+        "description": "The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status."
       },
       "data": {
         "rest": {

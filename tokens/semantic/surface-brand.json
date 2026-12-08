@@ -4,15 +4,15 @@
     "$description": "Surface: brand. Brand-coloured section.",
     "background": {
       "default": {
-        "$value": "{color.brand.700}",
+        "$value": "{color.brand.600}",
         "$description": "Fill of the surface itself."
       },
       "subtle": {
-        "$value": "{color.brand.800}",
+        "$value": "{color.brand.700}",
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
-        "$value": "{color.brand.800}",
+        "$value": "{color.brand.700}",
         "$description": "Fill of cards and panels that sit on this surface."
       }
     },
@@ -21,20 +21,20 @@
         "$value": "{color.white}"
       },
       "subtle": {
-        "$value": "{color.brand.100}",
-        "$description": "Secondary text, hints. Still meets 4.5:1."
+        "$value": "{color.white}",
+        "$description": "Secondary text. White: on ember 600 no tint reaches 4.5:1, so hierarchy comes from size and weight here."
       },
       "link": {
         "$value": "{color.white}"
       },
       "error": {
-        "$value": "{color.red.100}",
-        "$description": "Error messages. Meets 4.5:1 on the surface."
+        "$value": "{color.white}",
+        "$description": "Error messages. White on ember 600; the error icon and the hidden Error: prefix carry the meaning."
       }
     },
     "border": {
       "default": {
-        "$value": "{color.brand.600}",
+        "$value": "{color.brand.500}",
         "$description": "Decorative dividers. No contrast requirement."
       },
       "strong": {
@@ -76,7 +76,7 @@
           "$value": "{color.brand.50}"
         },
         "text": {
-          "$value": "{color.brand.800}"
+          "$value": "{color.brand.700}"
         }
       },
       "secondary": {
@@ -85,7 +85,7 @@
           "$description": "Fill of secondary actions: the surface shows through."
         },
         "background-hover": {
-          "$value": "{color.brand.800}",
+          "$value": "{color.brand.700}",
           "$description": "Hover fill for secondary actions."
         },
         "text": {
@@ -102,7 +102,7 @@
           "$value": "{color.transparent}"
         },
         "background-hover": {
-          "$value": "{color.brand.800}"
+          "$value": "{color.brand.700}"
         },
         "text": {
           "$value": "{color.white}",
@@ -125,11 +125,11 @@
       },
       "disabled": {
         "background": {
-          "$value": "{color.brand.600}",
+          "$value": "{color.brand.500}",
           "$description": "Disabled controls. Exempt from contrast rules, so deliberately muted."
         },
         "text": {
-          "$value": "{color.brand.300}"
+          "$value": "{color.brand.200}"
         },
         "border": {
           "$value": "{color.transparent}"
@@ -146,7 +146,7 @@
     "data": {
       "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
       "rest": {
-        "$value": "{color.brand.300}",
+        "$value": "{color.brand.200}",
         "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
       },
       "emphasis": {
@@ -160,7 +160,7 @@
         "$description": "Fill of an unchecked checkbox or radio."
       },
       "border": {
-        "$value": "{color.brand.200}",
+        "$value": "{color.brand.100}",
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {

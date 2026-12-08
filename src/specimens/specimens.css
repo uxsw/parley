@@ -551,6 +551,18 @@
   border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
 }
 
+/* The ember signature: one mark per page, never for actions or status. In the Article it marks
+   where you are in the contents. */
+.specimen-ruled > li:has([aria-current]) {
+  padding-inline-start: var(--pl-space-3);
+  box-shadow: inset var(--pl-border-width-thick) 0 0 var(--pl-color-signature);
+}
+
+.specimen-ruled [aria-current] {
+  color: var(--pl-color-text-default);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
 /* A small mono label above a title: what kind of page this is. */
 .specimen-kicker {
   color: var(--pl-color-text-subtle);
@@ -558,6 +570,20 @@
   font-size: var(--pl-font-size-xs);
   letter-spacing: var(--pl-letter-spacing-wide);
   text-transform: uppercase;
+}
+
+/* The ember signature on a page with no tabs: a short rule above the kicker. */
+.specimen-kicker--signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.specimen-kicker--signature::before {
+  width: var(--pl-space-6);
+  height: var(--pl-border-width-thick);
+  background-color: var(--pl-color-signature);
+  content: '';
 }
 
 .specimen-article__breadcrumbs {

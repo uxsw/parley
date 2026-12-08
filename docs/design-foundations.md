@@ -105,8 +105,9 @@ people notice is how orderly it is; the warmth is in the details.
 
 - **Colour: neutral chrome, rich data.** The interface chrome stays warm-neutral and quiet. Colour
   is generous where it carries meaning: data, tags, categories and status. Actions, selected
-  controls and focus are ink. Ember is kept for one signature mark (the selected tab's underline)
-  and the brand surface. This is how principle 2 applies to the default theme.
+  controls and focus are ink. Ember is kept for one signature mark per screen (the selected tab's
+  underline, the current item in a contents list, a short rule above a page's kicker) and the
+  brand surface, which sits on ember 600 with white text. This is how principle 2 applies to the default theme.
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
 - **Shape:** tight, 2–4px. Fully round only for avatars, status dots, badges and chips.
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
@@ -162,7 +163,9 @@ test questions above, in every theme.
 6. Add motion tokens (durations and easing). *Done 8 Dec 2026: colour fades on controls, a
    tick, thumb and dot that move, and a dialog that fades and rises. No signature moment yet.*
 7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the
-   selected tab (the `color.signature` role).*
+   selected tab (the `color.signature` role). 8 Dec: the brand surface moved to the lighter 600,
+   with all its text white (no tint passes there), and every specimen page has exactly one
+   ember mark.*
 
 ## Visual language: working decisions
 
