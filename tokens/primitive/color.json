@@ -12,8 +12,19 @@
       "$description": "Fully transparent. Used for fills that show the surface through."
     },
     "scrim": {
-      "$value": "#1c1916b3",
-      "$description": "Dark translucent wash behind modal dialogs."
+      "$value": "#1c191673",
+      "$description": "Translucent ink wash behind modal dialogs, 45%: dims the page without blacking it out."
+    },
+    "shadow": {
+      "$description": "Ink at low opacity, for the shadows of floating layers.",
+      "near": {
+        "$value": "#1c191614",
+        "$description": "8%: the tight contact shadow."
+      },
+      "far": {
+        "$value": "#1c19162e",
+        "$description": "18%: the soft lift shadow."
+      }
     },
     "neutral": {
       "50": {

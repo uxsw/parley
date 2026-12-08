@@ -139,9 +139,12 @@ test questions above, in every theme.
 
 1. Warm the neutrals and check the background and surface steps.
 2. Tighten the default radius to 2–4px.
-3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens).
+3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
+   `font-weight.heading` and `letter-spacing.*` tokens; civic and wireframe stay bold and untracked.*
 4. Lighten controls: hairline borders on secondary buttons and fields.
-5. Apply the border and tint roles across the specimens.
+5. Apply the border and tint roles across the specimens. *Started 7 Dec 2026: alerts are a tint with no
+   border or stripe; dialogs float with the `shadow.float` token, 4px corners and a lighter
+   backdrop.*
 6. Add motion tokens (durations and easing).
 7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the
    selected tab (the `color.signature` role).*

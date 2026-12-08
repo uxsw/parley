@@ -11,6 +11,7 @@
     padding: 0;
     border: tokens.$dialog-border-width solid tokens.$dialog-border;
     border-radius: tokens.$dialog-radius;
+    box-shadow: tokens.$dialog-shadow;
     background-color: tokens.$dialog-bg;
     color: tokens.$dialog-fg;
 
@@ -45,6 +46,7 @@
   .pl-dialog__title {
     font-size: tokens.$dialog-title-font-size;
     font-weight: tokens.$dialog-title-font-weight;
+    letter-spacing: tokens.$dialog-title-letter-spacing;
     line-height: tokens.$dialog-title-line-height;
   }
 

@@ -110,7 +110,7 @@ const CONTRAST_PAIRS = [
   // Alert
   ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
     [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],
-    [`alert.${v}.border`, `alert.${v}.bg`, 3, `${v} alert border`],
+    [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
   ]),
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
@@ -345,11 +345,18 @@ const fluid = (min, max) => {
   const intercept = a - (slope * FLUID.minViewport) / 16;
   return `clamp(${a}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${b}rem)`;
 };
+// Shadows are W3C composite tokens: one layer or a list of them.
+const shadowCss = (v) =>
+  [v]
+    .flat()
+    .map((l) => `${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${l.color}`)
+    .join(', ');
 const cssValue = (t, map) => {
   const min = minOf(t, map);
   if (min) return fluid(min.$value, t.$value);
   const ref = refOf(t);
-  return ref && map.has(ref) ? `var(--${map.get(ref).name})` : String(t.$value);
+  if (ref && map.has(ref)) return `var(--${map.get(ref).name})`;
+  return t.$value && typeof t.$value === 'object' ? shadowCss(t.$value) : String(t.$value);
 };
 const decls = (tokens, map) =>
   tokens.map((t) => `    --${t.name}: ${cssValue(t, map)};`).join('\n');

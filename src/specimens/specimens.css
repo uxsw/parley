@@ -34,7 +34,7 @@
   color: var(--pl-color-text-subtle);
   font-size: var(--pl-font-size-xs);
   font-weight: var(--pl-font-weight-semibold);
-  letter-spacing: 0.06em;
+  letter-spacing: var(--pl-letter-spacing-wide);
   text-transform: uppercase;
 }
 
@@ -309,18 +309,21 @@
 /* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */
 
 .specimen-type {
-  font-weight: var(--pl-font-weight-bold);
+  font-weight: var(--pl-font-weight-heading);
   line-height: var(--pl-line-height-tight);
 }
 
 .specimen-type--4xl {
   font-size: var(--pl-font-size-4xl);
+  letter-spacing: var(--pl-letter-spacing-tight);
 }
 
 .specimen-type--3xl {
   font-size: var(--pl-font-size-3xl);
+  letter-spacing: var(--pl-letter-spacing-tight);
 }
 
 .specimen-type--2xl {
   font-size: var(--pl-font-size-2xl);
+  letter-spacing: var(--pl-letter-spacing-snug);
 }

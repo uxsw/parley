@@ -33,25 +33,30 @@
   h4,
   h5,
   h6 {
-    font-weight: fd.$font-weight-bold;
+    font-weight: fd.$font-weight-heading;
     line-height: fd.$line-height-tight;
     text-wrap: balance;
   }
 
+  // Large headings are tracked in a little; small ones keep the typeface's own spacing.
   h1 {
     font-size: fd.$font-size-4xl;
+    letter-spacing: fd.$letter-spacing-tight;
   }
 
   h2 {
     font-size: fd.$font-size-3xl;
+    letter-spacing: fd.$letter-spacing-tight;
   }
 
   h3 {
     font-size: fd.$font-size-2xl;
+    letter-spacing: fd.$letter-spacing-snug;
   }
 
   h4 {
     font-size: fd.$font-size-xl;
+    letter-spacing: fd.$letter-spacing-snug;
   }
 
   h5,

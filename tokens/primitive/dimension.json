@@ -147,5 +147,28 @@
     "lg": {
       "$value": "48rem"
     }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Only things that float over the page (dialogs, menus, popovers) get a shadow; sections use borders and tints.",
+    "float": {
+      "$value": [
+        {
+          "color": "{color.shadow.near}",
+          "offsetX": "0rem",
+          "offsetY": "0.0625rem",
+          "blur": "0.125rem",
+          "spread": "0rem"
+        },
+        {
+          "color": "{color.shadow.far}",
+          "offsetX": "0rem",
+          "offsetY": "0.75rem",
+          "blur": "2rem",
+          "spread": "-0.25rem"
+        }
+      ],
+      "$description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."
+    }
   }
 }

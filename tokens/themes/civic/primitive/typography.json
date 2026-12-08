@@ -98,5 +98,20 @@
     "normal": {
       "$value": 1.4
     }
+  },
+  "font-weight": {
+    "heading": {
+      "$value": "{font-weight.bold}"
+    }
+  },
+  "letter-spacing": {
+    "$type": "letterSpacing",
+    "$description": "Civic: headings are not tightened.",
+    "tight": {
+      "$value": "0em"
+    },
+    "snug": {
+      "$value": "0em"
+    }
   }
 }

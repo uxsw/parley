@@ -15,9 +15,21 @@
         "description": "Fully transparent. Used for fills that show the surface through."
       },
       "scrim": {
-        "value": "#1c1916b3",
+        "value": "#1c191673",
         "type": "color",
-        "description": "Dark translucent wash behind modal dialogs."
+        "description": "Translucent ink wash behind modal dialogs, 45%: dims the page without blacking it out."
+      },
+      "shadow": {
+        "near": {
+          "value": "#1c191614",
+          "type": "color",
+          "description": "8%: the tight contact shadow."
+        },
+        "far": {
+          "value": "#1c19162e",
+          "type": "color",
+          "description": "18%: the soft lift shadow."
+        }
       },
       "neutral": {
         "50": {
@@ -603,6 +615,30 @@
         "type": "dimension"
       }
     },
+    "shadow": {
+      "float": {
+        "value": [
+          {
+            "x": "0px",
+            "y": "1px",
+            "blur": "2px",
+            "spread": "0px",
+            "color": "{color.shadow.near}",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0px",
+            "y": "12px",
+            "blur": "32px",
+            "spread": "-4px",
+            "color": "{color.shadow.far}",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow",
+        "description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."
+      }
+    },
     "font-family": {
       "sans": {
         "value": "IBM Plex Sans",
@@ -736,6 +772,33 @@
       "bold": {
         "value": 700,
         "type": "fontWeights"
+      },
+      "heading": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights",
+        "description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; civic and wireframe use bold."
+      }
+    },
+    "letter-spacing": {
+      "tight": {
+        "value": "-2%",
+        "type": "letterSpacing",
+        "description": "Large headings, 28px and up (h1, h2)."
+      },
+      "snug": {
+        "value": "-1%",
+        "type": "letterSpacing",
+        "description": "Smaller headings and titles, 18–24px (h3, h4, card and dialog titles)."
+      },
+      "normal": {
+        "value": "0%",
+        "type": "letterSpacing",
+        "description": "Body text and small headings."
+      },
+      "wide": {
+        "value": "6%",
+        "type": "letterSpacing",
+        "description": "Small uppercase labels (overlines)."
       }
     },
     "line-height": {
@@ -1102,15 +1165,11 @@
       },
       "border-width": {
         "value": "{border-width.thin}",
-        "type": "dimension"
-      },
-      "accent-width": {
-        "value": "{space.1}",
         "type": "dimension",
-        "description": "Thick border on the leading edge."
+        "description": "A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge."
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
       },
       "info": {
@@ -1120,10 +1179,6 @@
         },
         "fg": {
           "value": "{color.feedback.info.text}",
-          "type": "color"
-        },
-        "border": {
-          "value": "{color.feedback.info.border}",
           "type": "color"
         },
         "icon": {
@@ -1140,10 +1195,6 @@
           "value": "{color.feedback.success.text}",
           "type": "color"
         },
-        "border": {
-          "value": "{color.feedback.success.border}",
-          "type": "color"
-        },
         "icon": {
           "value": "{color.feedback.success.icon}",
           "type": "color"
@@ -1158,10 +1209,6 @@
           "value": "{color.feedback.warning.text}",
           "type": "color"
         },
-        "border": {
-          "value": "{color.feedback.warning.border}",
-          "type": "color"
-        },
         "icon": {
           "value": "{color.feedback.warning.icon}",
           "type": "color"
@@ -1174,10 +1221,6 @@
         },
         "fg": {
           "value": "{color.feedback.danger.text}",
-          "type": "color"
-        },
-        "border": {
-          "value": "{color.feedback.danger.border}",
           "type": "color"
         },
         "icon": {
@@ -1352,8 +1395,12 @@
         "type": "dimension"
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
+      },
+      "title-letter-spacing": {
+        "value": "{letter-spacing.snug}",
+        "type": "letterSpacing"
       },
       "title-line-height": {
         "value": "{line-height.tight}",
@@ -1486,20 +1533,29 @@
         "type": "dimension"
       },
       "radius": {
-        "value": "{radius.lg}",
+        "value": "{radius.md}",
         "type": "dimension"
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
       },
+      "shadow": {
+        "value": "{shadow.float}",
+        "type": "boxShadow",
+        "description": "Dialogs float over the page, so they get the float shadow."
+      },
       "title-font-size": {
         "value": "{font-size.2xl}",
         "type": "dimension"
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
+      },
+      "title-letter-spacing": {
+        "value": "{letter-spacing.snug}",
+        "type": "letterSpacing"
       },
       "title-line-height": {
         "value": "{line-height.tight}",

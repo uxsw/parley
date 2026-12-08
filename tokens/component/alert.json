@@ -15,16 +15,12 @@
     },
     "border-width": {
       "$type": "dimension",
-      "$value": "{border-width.thin}"
-    },
-    "accent-width": {
-      "$type": "dimension",
-      "$value": "{space.1}",
-      "$description": "Thick border on the leading edge."
+      "$value": "{border-width.thin}",
+      "$description": "A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge."
     },
     "title-font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.bold}"
+      "$value": "{font-weight.heading}"
     },
     "info": {
       "$type": "color",
@@ -33,9 +29,6 @@
       },
       "fg": {
         "$value": "{color.feedback.info.text}"
-      },
-      "border": {
-        "$value": "{color.feedback.info.border}"
       },
       "icon": {
         "$value": "{color.feedback.info.icon}"
@@ -49,9 +42,6 @@
       "fg": {
         "$value": "{color.feedback.success.text}"
       },
-      "border": {
-        "$value": "{color.feedback.success.border}"
-      },
       "icon": {
         "$value": "{color.feedback.success.icon}"
       }
@@ -64,9 +54,6 @@
       "fg": {
         "$value": "{color.feedback.warning.text}"
       },
-      "border": {
-        "$value": "{color.feedback.warning.border}"
-      },
       "icon": {
         "$value": "{color.feedback.warning.icon}"
       }
@@ -78,9 +65,6 @@
       },
       "fg": {
         "$value": "{color.feedback.danger.text}"
-      },
-      "border": {
-        "$value": "{color.feedback.danger.border}"
       },
       "icon": {
         "$value": "{color.feedback.danger.icon}"

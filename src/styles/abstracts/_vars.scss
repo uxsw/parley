@@ -10,7 +10,9 @@
     --pl-color-white: #ffffff;
     --pl-color-black: #000000;
     --pl-color-transparent: #ffffff00;
-    --pl-color-scrim: #1c1916b3;
+    --pl-color-scrim: #1c191673;
+    --pl-color-shadow-near: #1c191614;
+    --pl-color-shadow-far: #1c19162e;
     --pl-color-neutral-50: #f3f0ee;
     --pl-color-neutral-100: #e9e5e3;
     --pl-color-neutral-200: #dbd6d4;
@@ -140,6 +142,7 @@
     --pl-size-md: 32rem;
     --pl-size-prose: 40rem;
     --pl-size-lg: 48rem;
+    --pl-shadow-float: 0rem 0.0625rem 0.125rem 0rem #1c191614, 0rem 0.75rem 2rem -0.25rem #1c19162e;
     --pl-font-family-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --pl-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --pl-font-size-ui-xs: 0.75rem;
@@ -169,6 +172,11 @@
     --pl-font-weight-medium: 500;
     --pl-font-weight-semibold: 600;
     --pl-font-weight-bold: 700;
+    --pl-font-weight-heading: var(--pl-font-weight-semibold);
+    --pl-letter-spacing-tight: -0.02em;
+    --pl-letter-spacing-snug: -0.01em;
+    --pl-letter-spacing-normal: 0em;
+    --pl-letter-spacing-wide: 0.06em;
     --pl-line-height-tight: 1.2;
     --pl-line-height-snug: 1.35;
     --pl-line-height-normal: 1.5;
@@ -303,6 +311,9 @@
     --pl-font-size-content-min-2xl: 1.4375rem;
     --pl-font-size-content-min-3xl: 1.75rem;
     --pl-font-size-content-min-4xl: 2.0625rem;
+    --pl-font-weight-heading: var(--pl-font-weight-semibold);
+    --pl-letter-spacing-tight: -0.02em;
+    --pl-letter-spacing-snug: -0.01em;
     --pl-line-height-tight: 1.2;
     --pl-line-height-snug: 1.35;
     --pl-line-height-normal: 1.5;
@@ -426,6 +437,9 @@
     --pl-font-size-content-min-2xl: 1.5rem;
     --pl-font-size-content-min-3xl: 1.6875rem;
     --pl-font-size-content-min-4xl: 2rem;
+    --pl-font-weight-heading: var(--pl-font-weight-bold);
+    --pl-letter-spacing-tight: 0em;
+    --pl-letter-spacing-snug: 0em;
     --pl-line-height-tight: 1.15;
     --pl-line-height-snug: 1.3;
     --pl-line-height-normal: 1.4;
@@ -528,6 +542,9 @@
     --pl-radius-lg: 0rem;
     --pl-radius-xl: 0rem;
     --pl-font-family-sans: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    --pl-font-weight-heading: var(--pl-font-weight-bold);
+    --pl-letter-spacing-tight: 0em;
+    --pl-letter-spacing-snug: 0em;
   }
 
   :root,

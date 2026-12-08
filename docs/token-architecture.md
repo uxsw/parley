@@ -170,7 +170,7 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 | `red` | Red, cooler than ember | Danger and errors only |
 | `damson` | Plum | Editorial or feature moments (no semantic role yet) |
 
-Three small primitive groups are switches, so a theme can change a choice that semantic tokens make
+A few small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):
 
 - `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
@@ -178,6 +178,11 @@ on every surface without editing them (theme files may only override primitives)
 - `color.emphasis.on-light` / `on-dark`: the colours of primary actions, checked controls, focus
   and secondary-action labels. Ink (stone 950) in the default theme, so ember stays for the
   signature mark; civic and wireframe point it at their brand ramp.
+- `font-weight.heading`: the weight of headings and component titles. Semibold in the default
+  theme; civic and wireframe use bold.
+- `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and
+  titles (−0.01em). Civic and wireframe set both to 0, because Arial and a monospace face should
+  not be tightened. Figma gets them as percentages.
 - `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
   theme; white in civic and wireframe.
 
