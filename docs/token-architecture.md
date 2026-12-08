@@ -136,12 +136,18 @@ The content type scale is the first mode. A compact density mode would be the se
 
 ## Themes
 
-A theme restyles everything by overriding **primitive and foundation tokens only**: palettes,
+**Pilotlight has one theme, the default.** A project that wants a different look changes the base
+primitives in its own copy, usually through the variables in its Figma file. The wireframe and
+civic themes were removed in December 2026: keeping a characterful default good in three looks
+cost more than it gave.
+
+The build still supports extra themes, for a project that needs two looks in one codebase. A
+theme restyles everything by overriding **primitive and foundation tokens only**: palettes,
 typefaces, radius, sizes. Semantic and component tokens are shared, so every component works in
 every theme with no extra CSS.
 
 ```text
-tokens/themes/<name>/primitive/*.json    e.g. wireframe: greys, monospace, square corners
+tokens/themes/<name>/primitive/*.json    e.g. a client's palette and typeface
 tokens/themes/<name>/foundation/*.json   optional
 ```
 
@@ -174,15 +180,9 @@ Two small primitive groups are switches, so a theme can change a choice that sem
 on every surface without editing them (theme files may only override primitives):
 
 - `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
-  stays rare; civic points it at its blue.
+  stays rare; a project can point it at a blue.
 - `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
-  theme; white in civic and wireframe.
-
-| Theme | Character |
-| --- | --- |
-| `default` | Pilotlight's reference look. |
-| `wireframe` | Greys only, a monospace face and square corners, so reviews focus on structure and content. |
-| `civic` | A public-service look loosely aligned with GOV.UK conventions: Arial, 19px body text, square corners, heavier borders. Not GOV.UK branding, and not for live government services, which should use GOV.UK Frontend. |
+  theme; a project can make it white.
 
 ## Surfaces, colour schemes and density
 
@@ -208,11 +208,11 @@ heights come from the `touch-size` primitive scale:
 | `touch-size.lg` | 40px | `size="lg"` |
 | `touch-size.xl` | 48px | Not used by components; themes with roomier controls use it |
 
-It is a primitive scale, not foundation aliases of `space`, so a theme can change it: civic sets
-32, 40, 48 and 56px to suit its 19px text.
+It is a primitive scale, not foundation aliases of `space`, so a project can change it, for
+example to 32, 40, 48 and 56px to suit larger body text.
 
 Checkbox and radio boxes are drawn smaller than their target, from the `selection-control`
-primitives: a 16px box with a 6px radio dot, centred in a 24px target. Civic sets 24px and 10px.
+primitives: a 16px box with a 6px radio dot, centred in a 24px target. A project with larger text might set 24px and 10px.
 Keep both even, so the dot centres on whole pixels.
 
 **Beyond that, density is handled by component size, not a global multiplier.** Components that
