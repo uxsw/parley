@@ -389,9 +389,7 @@ function DeploymentsTable() {
             <th scope="col">Branch</th>
             <th scope="col">Created</th>
             <th scope="col">Status</th>
-            <th scope="col">
-              <span className="pl-visually-hidden">Actions</span>
-            </th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>

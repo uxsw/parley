@@ -285,10 +285,17 @@
 
 .specimen-chart__bar {
   inline-size: 100%;
-  max-inline-size: var(--pl-space-6);
+  /* Thin bars: the gaps between them do as much work as the bars. */
+  max-inline-size: var(--pl-space-4);
   border-start-start-radius: var(--pl-radius-md);
   border-start-end-radius: var(--pl-radius-md);
   background-color: var(--pl-color-data-rest);
+  transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
+}
+
+/* The week under the pointer takes the emphasis colour, like the current week. */
+.specimen-chart__slot:hover .specimen-chart__bar {
+  background-color: var(--pl-color-data-emphasis);
 }
 
 .specimen-chart__bar--current {
@@ -306,19 +313,6 @@
   justify-content: space-between;
   color: var(--pl-color-text-subtle);
   font-size: var(--pl-font-size-xs);
-}
-
-/* Row actions recede until the row is pointed at or focused. Always shown on touch screens. */
-@media (hover: hover) {
-  .specimen-table__action > * {
-    opacity: 0;
-    transition: opacity var(--pl-duration-fast) var(--pl-easing-standard);
-  }
-
-  .specimen-table tr:hover .specimen-table__action > *,
-  .specimen-table tr:focus-within .specimen-table__action > * {
-    opacity: 1;
-  }
 }
 
 .specimen-muted {
@@ -342,8 +336,8 @@
   white-space: nowrap;
 }
 
-/* The row under the pointer or holding focus takes the card tint, so a row action that appears
-   is clearly that row's. */
+/* The row under the pointer or holding focus takes the card tint, so its action is clearly that
+   row's. Actions are always shown, and only on rows where they apply. */
 .specimen-table tbody tr {
   transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
 
@@ -423,10 +417,15 @@
   }
 }
 
-/* The same size as a group's legend: the column, not the size, says it's a section. */
+/* A mono label, like the page kicker but in the main text colour: the hairline and the column
+   say "new section", so the title doesn't need size to do it. */
 .specimen-settings__title {
-  font-size: var(--pl-font-size-lg);
-  letter-spacing: var(--pl-letter-spacing-normal);
+  font-family: var(--pl-font-family-mono);
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-regular);
+  letter-spacing: var(--pl-letter-spacing-wide);
+  line-height: var(--pl-line-height-tight);
+  text-transform: uppercase;
 }
 
 .specimen-settings__actions {

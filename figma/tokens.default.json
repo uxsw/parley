@@ -611,9 +611,9 @@
         "type": "dimension"
       },
       "prose": {
-        "value": "640px",
+        "value": "576px",
         "type": "dimension",
-        "description": "A comfortable line length for reading."
+        "description": "A comfortable line length for reading: 60 to 75 characters a line of body text on the content scale. 40rem gave up to 88."
       },
       "lg": {
         "value": "768px",

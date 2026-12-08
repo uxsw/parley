@@ -142,8 +142,8 @@
       "$value": "32rem"
     },
     "prose": {
-      "$value": "40rem",
-      "$description": "A comfortable line length for reading."
+      "$value": "36rem",
+      "$description": "A comfortable line length for reading: 60 to 75 characters a line of body text on the content scale. 40rem gave up to 88."
     },
     "lg": {
       "$value": "48rem"
