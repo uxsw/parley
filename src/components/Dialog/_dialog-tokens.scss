@@ -21,3 +21,8 @@ $dialog-bg: sem.$color-background-default;
 $dialog-fg: sem.$color-text-default; // Text colour. The dialog is always a default surface, whatever opened it.
 $dialog-border: sem.$color-border-default;
 $dialog-backdrop: sem.$color-overlay-backdrop;
+$dialog-enter-duration: fd.$duration-base; // Fading and rising in.
+$dialog-enter-easing: fd.$easing-enter;
+$dialog-exit-duration: fd.$duration-fast; // Fading out: quicker than arriving.
+$dialog-exit-easing: fd.$easing-standard;
+$dialog-enter-offset: fd.$space-2; // How far the dialog rises as it arrives. Skipped with reduced motion.

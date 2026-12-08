@@ -80,6 +80,7 @@ const CONTRAST_PAIRS = [
   ['color.text.link', 'color.background.raised', 4.5, 'link text in cards and panels'],
   ['color.text.link', 'color.background.default', 4.5, 'link text'],
   ['color.border.strong', 'color.background.default', 3, 'form field boundaries (1.4.11)'],
+  ['color.border.hover', 'color.background.default', 3, 'field boundaries on hover'],
   ['color.focus', 'color.background.default', 3, 'focus indicator (2.4.13)'],
   ['color.signature', 'color.background.default', 3, 'signature mark: selected tab (1.4.11)'],
   ['color.feedback.info.text', 'color.feedback.info.background', 4.5, 'info message text'],
@@ -345,7 +346,7 @@ const fluid = (min, max) => {
   const intercept = a - (slope * FLUID.minViewport) / 16;
   return `clamp(${a}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${b}rem)`;
 };
-// Shadows are W3C composite tokens: one layer or a list of them.
+// Shadows are W3C composite tokens: one layer or a list of them. Easings are cubic Béziers.
 const shadowCss = (v) =>
   [v]
     .flat()
@@ -356,6 +357,8 @@ const cssValue = (t, map) => {
   if (min) return fluid(min.$value, t.$value);
   const ref = refOf(t);
   if (ref && map.has(ref)) return `var(--${map.get(ref).name})`;
+  if (Array.isArray(t.$value) && t.$value.every((n) => typeof n === 'number'))
+    return `cubic-bezier(${t.$value.join(', ')})`;
   return t.$value && typeof t.$value === 'object' ? shadowCss(t.$value) : String(t.$value);
 };
 const decls = (tokens, map) =>

@@ -2,6 +2,7 @@
   "tokenSetOrder": [
     "primitive/color",
     "primitive/dimension",
+    "primitive/motion",
     "primitive/typography",
     "foundation/aliases",
     "modes/type-scale/content/foundation/font-size",

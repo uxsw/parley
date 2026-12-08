@@ -15,6 +15,9 @@ $textarea-bg: sem.$color-field-background;
 $textarea-fg: sem.$color-field-text;
 $textarea-placeholder: sem.$color-field-placeholder;
 $textarea-border: sem.$color-border-strong;
+$textarea-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $textarea-border-error: sem.$color-border-error;
 $textarea-bg-disabled: sem.$color-action-disabled-background;
 $textarea-fg-disabled: sem.$color-action-disabled-text;
+$textarea-transition-duration: fd.$duration-fast; // The border darkening on hover.
+$textarea-transition-easing: fd.$easing-standard;

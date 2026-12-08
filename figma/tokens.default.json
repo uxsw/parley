@@ -639,6 +639,45 @@
         "description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."
       }
     },
+    "duration": {
+      "fast": {
+        "value": "120ms",
+        "type": "other",
+        "description": "Colour changes: hover, press, selection."
+      },
+      "base": {
+        "value": "180ms",
+        "type": "other",
+        "description": "Small movements: a switch thumb, a tick appearing, a dialog arriving."
+      },
+      "slow": {
+        "value": "240ms",
+        "type": "other",
+        "description": "Larger movements, such as a panel sliding in."
+      }
+    },
+    "easing": {
+      "standard": {
+        "value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "type": "other",
+        "description": "State changes: starts quickly and settles gently."
+      },
+      "enter": {
+        "value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "type": "other",
+        "description": "Things arriving: a fast start and a long, soft landing."
+      }
+    },
     "font-family": {
       "sans": {
         "value": "IBM Plex Sans",
@@ -1007,6 +1046,11 @@
           "type": "color",
           "description": "Boundaries users must see, e.g. form fields. Meets 3:1."
         },
+        "hover": {
+          "value": "{color.neutral.800}",
+          "type": "color",
+          "description": "Field and control boundary on hover: a step darker than border.strong."
+        },
         "error": {
           "value": "{color.red.600}",
           "type": "color",
@@ -1371,6 +1415,15 @@
           "value": "{color.action.disabled.border}",
           "type": "color"
         }
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Hover and press colour changes."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "card": {
@@ -1441,6 +1494,15 @@
         "value": "{color.focus}",
         "type": "color",
         "description": "Focus ring drawn around a linked card."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border change when a linked card is hovered."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "checkbox": {
@@ -1460,7 +1522,7 @@
         "description": "Space between the control and its label."
       },
       "border-width": {
-        "value": "{border-width.thick}",
+        "value": "{border-width.thin}",
         "type": "dimension"
       },
       "hint-fg": {
@@ -1483,6 +1545,11 @@
         "value": "{color.control.border}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1502,6 +1569,23 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "mark-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The tick growing in. Skipped with reduced motion."
+      },
+      "mark-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
       }
     },
     "dialog": {
@@ -1577,6 +1661,29 @@
       "backdrop": {
         "value": "{color.overlay.backdrop}",
         "type": "color"
+      },
+      "enter-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "Fading and rising in."
+      },
+      "enter-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "exit-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Fading out: quicker than arriving."
+      },
+      "exit-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "enter-offset": {
+        "value": "{space.2}",
+        "type": "dimension",
+        "description": "How far the dialog rises as it arrives. Skipped with reduced motion."
       }
     },
     "field": {
@@ -1726,7 +1833,7 @@
         "description": "Space between the control and its label."
       },
       "border-width": {
-        "value": "{border-width.thick}",
+        "value": "{border-width.thin}",
         "type": "dimension"
       },
       "hint-fg": {
@@ -1749,6 +1856,11 @@
         "value": "{color.control.border}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1768,6 +1880,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The dot closing in. Colour and size change together."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "select": {
@@ -1866,6 +1987,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1899,6 +2025,15 @@
         "value": "{color.text.link}",
         "type": "color",
         "description": "Tick beside the selected option."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "switch": {
@@ -1961,6 +2096,23 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "thumb-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The thumb sliding across. Skipped with reduced motion."
+      },
+      "thumb-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "tabs": {
@@ -2015,6 +2167,14 @@
         "value": "{color.signature}",
         "type": "color",
         "description": "Underline of the selected tab: the ember signature in the default theme."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "text-input": {
@@ -2093,6 +2253,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -2104,6 +2269,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "textarea": {
@@ -2152,6 +2326,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -2163,6 +2342,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     }
   },

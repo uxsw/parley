@@ -160,10 +160,18 @@
   list-style: none;
 }
 
+.specimen-stat__label {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  letter-spacing: var(--pl-letter-spacing-normal);
+}
+
 .specimen-stat {
-  font-size: var(--pl-font-size-3xl);
-  font-weight: var(--pl-font-weight-semibold);
+  font-size: var(--pl-font-size-4xl);
+  font-weight: var(--pl-font-weight-heading);
   font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pl-letter-spacing-tight);
   line-height: var(--pl-line-height-tight);
 }
 

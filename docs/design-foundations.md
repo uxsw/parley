@@ -141,11 +141,14 @@ test questions above, in every theme.
 2. Tighten the default radius to 2–4px.
 3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
    `font-weight.heading` and `letter-spacing.*` tokens.*
-4. Lighten controls: hairline borders on secondary buttons and fields.
+4. Lighten controls: hairline borders on secondary buttons and fields. *Done 8 Dec 2026: 1px
+   checkbox and radio borders, and fields, checkboxes and radios darken their border on hover
+   (`color.border.hover`). Inline code sits on a subtle tint.*
 5. Apply the border and tint roles across the specimens. *Started 7 Dec 2026: alerts are a tint with no
    border or stripe; dialogs float with the `shadow.float` token, 4px corners and a lighter
    backdrop.*
-6. Add motion tokens (durations and easing).
+6. Add motion tokens (durations and easing). *Done 8 Dec 2026: colour fades on controls, a
+   tick, thumb and dot that move, and a dialog that fades and rises. No signature moment yet.*
 7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the
    selected tab (the `color.signature` role).*
 
@@ -164,7 +167,7 @@ test questions above, in every theme.
 | Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data. Chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
 | Brand mark          | Ignition: a ring with a gap and an ember spark in it, in ember and ink. Not a letter: P and PL marks read as parking. Ember is only ever the spark. Files and construction in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. Always respects reduced motion. | Leaning (Dec 2026) |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements; `easing.standard` and `easing.enter`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
 | Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions

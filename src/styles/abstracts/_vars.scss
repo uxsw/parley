@@ -143,6 +143,11 @@
     --pl-size-prose: 40rem;
     --pl-size-lg: 48rem;
     --pl-shadow-float: 0rem 0.0625rem 0.125rem 0rem #1c191614, 0rem 0.75rem 2rem -0.25rem #1c19162e;
+    --pl-duration-fast: 120ms;
+    --pl-duration-base: 180ms;
+    --pl-duration-slow: 240ms;
+    --pl-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --pl-easing-enter: cubic-bezier(0.16, 1, 0.3, 1);
     --pl-font-family-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     --pl-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --pl-font-size-ui-xs: 0.75rem;
@@ -253,6 +258,7 @@
     --pl-color-text-error: var(--pl-color-red-700);
     --pl-color-border-default: var(--pl-color-neutral-200);
     --pl-color-border-strong: var(--pl-color-neutral-600);
+    --pl-color-border-hover: var(--pl-color-neutral-800);
     --pl-color-border-error: var(--pl-color-red-600);
     --pl-color-field-background: var(--pl-color-white);
     --pl-color-field-text: var(--pl-color-neutral-950);
@@ -291,6 +297,7 @@
     --pl-color-text-error: var(--pl-color-red-700);
     --pl-color-border-default: var(--pl-color-neutral-300);
     --pl-color-border-strong: var(--pl-color-neutral-600);
+    --pl-color-border-hover: var(--pl-color-neutral-800);
     --pl-color-border-error: var(--pl-color-red-600);
     --pl-color-field-background: var(--pl-color-white);
     --pl-color-field-text: var(--pl-color-neutral-950);
@@ -329,6 +336,7 @@
     --pl-color-text-error: var(--pl-color-red-300);
     --pl-color-border-default: var(--pl-color-neutral-800);
     --pl-color-border-strong: var(--pl-color-neutral-400);
+    --pl-color-border-hover: var(--pl-color-neutral-200);
     --pl-color-border-error: var(--pl-color-red-400);
     --pl-color-field-background: var(--pl-color-neutral-900);
     --pl-color-field-text: var(--pl-color-neutral-50);
@@ -367,6 +375,7 @@
     --pl-color-text-error: var(--pl-color-red-200);
     --pl-color-border-default: var(--pl-color-brand-600);
     --pl-color-border-strong: var(--pl-color-brand-200);
+    --pl-color-border-hover: var(--pl-color-white);
     --pl-color-border-error: var(--pl-color-red-200);
     --pl-color-field-background: var(--pl-color-white);
     --pl-color-field-text: var(--pl-color-neutral-950);

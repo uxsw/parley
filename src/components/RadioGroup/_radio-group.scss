@@ -26,10 +26,21 @@
     background-color: tokens.$radio-group-bg;
     appearance: none;
     cursor: pointer;
+    transition-property: background-color, border-color;
+    transition-duration: tokens.$radio-group-transition-duration;
+    transition-timing-function: tokens.$radio-group-transition-easing;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: background-color, border-color, box-shadow;
+    }
 
     // The dot: the checked colour drawn inwards as an inset shadow, leaving a circle of the mark
     // colour in the middle. Always concentric, unlike a pseudo-element, and the even token sizes
     // keep it on whole pixels.
+    &:hover:not(:checked, :disabled, [aria-invalid='true']) {
+      border-color: tokens.$radio-group-border-hover;
+    }
+
     &:checked {
       border-color: tokens.$radio-group-checked;
       background-color: tokens.$radio-group-mark;

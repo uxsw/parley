@@ -70,6 +70,11 @@
       "$type": "color",
       "$value": "{color.border.strong}"
     },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.hover}",
+      "$description": "Boundary on hover. Errors keep their colour."
+    },
     "border-error": {
       "$type": "color",
       "$value": "{color.border.error}"
@@ -81,6 +86,15 @@
     "fg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.text}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The border darkening on hover."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

@@ -68,6 +68,15 @@
       "$type": "color",
       "$value": "{color.focus}",
       "$description": "Focus ring drawn around a linked card."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The border change when a linked card is hovered."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

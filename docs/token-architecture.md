@@ -116,6 +116,18 @@ The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`
   large, off a 16px base, rounded to whole pixels. Themes override either end like any other
   primitive.
 
+## Motion
+
+Motion tokens are primitives in `tokens/primitive/motion.json`: `duration.fast` (120ms, colour
+changes), `duration.base` (180ms, small movements), `duration.slow` (240ms), and two easings,
+`easing.standard` and `easing.enter` (cubic Béziers). Each component that moves gets its own
+duration and easing tokens.
+
+Reduced motion is handled in component CSS, not by a mode: colour fades stay, because nothing
+moves, and anything that changes position or size (a tick growing, a switch thumb sliding, a
+dialog rising) is only transitioned inside `@media (prefers-reduced-motion: no-preference)`.
+Figma gets these tokens as plain values: Tokens Studio has no motion types.
+
 ## Modes
 
 A mode remaps foundation tokens for everything inside an attribute, without touching

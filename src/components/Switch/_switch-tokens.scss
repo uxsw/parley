@@ -18,3 +18,7 @@ $switch-thumb-off: sem.$color-control-thumb;
 $switch-thumb-on: sem.$color-control-mark;
 $switch-bg-disabled: sem.$color-action-disabled-background;
 $switch-fg-disabled: sem.$color-action-disabled-text;
+$switch-transition-duration: fd.$duration-fast;
+$switch-transition-easing: fd.$easing-standard;
+$switch-thumb-duration: fd.$duration-base; // The thumb sliding across. Skipped with reduced motion.
+$switch-thumb-easing: fd.$easing-standard;

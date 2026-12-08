@@ -34,6 +34,9 @@
     text-decoration: none;
     cursor: pointer;
     user-select: none;
+    transition-property: background-color, border-color, color;
+    transition-duration: tokens.$button-transition-duration;
+    transition-timing-function: tokens.$button-transition-easing;
 
     &:hover {
       background-color: var(--_button-bg-hover);

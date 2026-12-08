@@ -35,3 +35,5 @@ $button-border-primary: sem.$color-action-primary-background;
 $button-border-secondary: sem.$color-action-secondary-border;
 $button-border-tertiary: sem.$color-action-tertiary-background;
 $button-border-disabled: sem.$color-action-disabled-border;
+$button-transition-duration: fd.$duration-fast; // Hover and press colour changes.
+$button-transition-easing: fd.$easing-standard;

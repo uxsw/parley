@@ -85,6 +85,13 @@
     font-family: fd.$font-family-mono;
   }
 
+  // Inline code sits on a small tint, so it reads as a value, not as a typo in the sentence.
+  :not(pre) > code {
+    padding-inline: fd.$space-1;
+    border-radius: fd.$radius-sm;
+    background-color: sem.$color-background-subtle;
+  }
+
   // One focus style everywhere. Colour comes from the surface so it always meets 3:1.
   :focus-visible {
     outline: fd.$focus-width solid sem.$color-focus;

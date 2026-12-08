@@ -27,6 +27,9 @@
     color: tokens.$tabs-tab-fg;
     font-weight: tokens.$tabs-tab-font-weight;
     cursor: pointer;
+    transition-property: background-color, border-color, color;
+    transition-duration: tokens.$tabs-transition-duration;
+    transition-timing-function: tokens.$tabs-transition-easing;
 
     &:hover {
       background-color: tokens.$tabs-tab-bg-hover;

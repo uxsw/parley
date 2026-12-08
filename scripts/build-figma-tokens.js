@@ -158,7 +158,14 @@ if (broken.length) {
 // Write Tokens Studio's own format (value, type, description, with its type names). Its file
 // import can read the W3C format ($value) as this format and import empty sets, so we never
 // give it the choice.
-const STUDIO_TYPES = { fontFamily: 'fontFamilies', fontWeight: 'fontWeights', shadow: 'boxShadow' };
+const STUDIO_TYPES = {
+  fontFamily: 'fontFamilies',
+  fontWeight: 'fontWeights',
+  shadow: 'boxShadow',
+  // Tokens Studio has no motion types; it keeps these as plain values.
+  duration: 'other',
+  cubicBezier: 'other',
+};
 function toStudio(node) {
   if (isToken(node)) {
     const out = { value: node.$value, type: STUDIO_TYPES[node.$type] ?? node.$type };

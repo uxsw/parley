@@ -418,8 +418,10 @@ export const Dashboard: Story = {
               ['Approved', '91', '71% of decisions'],
               ['Average decision time', '17 days', 'Target: 28 days'],
             ].map(([label, value, note]) => (
-              <Card key={label} as="li" title={label} headingLevel={2}>
+              // The number leads; the label is a quiet caption above it.
+              <Card key={label} as="li">
                 <Stack gap={1}>
+                  <h2 className="specimen-stat__label">{label}</h2>
                   <p className="specimen-stat">{value}</p>
                   <p className="specimen-muted">{note}</p>
                 </Stack>

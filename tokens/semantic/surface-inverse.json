@@ -41,6 +41,9 @@
         "$value": "{color.neutral.400}",
         "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
       },
+      "hover": {
+        "$value": "{color.neutral.200}"
+      },
       "error": {
         "$value": "{color.red.400}",
         "$description": "Border of a field with an error. Meets 3:1."

@@ -52,6 +52,14 @@
       "$type": "color",
       "$value": "{color.signature}",
       "$description": "Underline of the selected tab: the ember signature in the default theme."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

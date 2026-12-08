@@ -26,6 +26,7 @@ $select-bg: sem.$color-field-background;
 $select-fg: sem.$color-field-text;
 $select-placeholder: sem.$color-field-placeholder;
 $select-border: sem.$color-border-strong;
+$select-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $select-border-error: sem.$color-border-error;
 $select-bg-disabled: sem.$color-action-disabled-background;
 $select-fg-disabled: sem.$color-action-disabled-text;
@@ -34,3 +35,5 @@ $select-menu-border: sem.$color-border-default;
 $select-option-fg: sem.$color-field-text;
 $select-option-bg-highlight: sem.$color-field-highlight; // Option under the pointer or keyboard focus.
 $select-option-check: sem.$color-text-link; // Tick beside the selected option.
+$select-transition-duration: fd.$duration-fast; // The border darkening on hover.
+$select-transition-easing: fd.$easing-standard;

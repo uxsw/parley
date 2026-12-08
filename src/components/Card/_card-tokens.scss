@@ -20,3 +20,5 @@ $card-title-fg: sem.$color-text-default;
 $card-focus-width: fd.$focus-width;
 $card-focus-offset: fd.$focus-offset;
 $card-focus: sem.$color-focus; // Focus ring drawn around a linked card.
+$card-transition-duration: fd.$duration-fast; // The border change when a linked card is hovered.
+$card-transition-easing: fd.$easing-standard;

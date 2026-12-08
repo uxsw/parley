@@ -62,6 +62,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-text-error` | Error messages. Meets 4.5:1 on the surface. |
 | `--pl-color-border-default` | Decorative dividers. No contrast requirement. |
 | `--pl-color-border-strong` | Boundaries users must see, e.g. form fields. Meets 3:1. |
+| `--pl-color-border-hover` | Field and control boundary on hover: a step darker than border.strong. |
 | `--pl-color-border-error` | Border of a field with an error. Meets 3:1. |
 | `--pl-color-field-background` | Fill of text inputs, textareas and selects. |
 | `--pl-color-field-text` | Text typed into a field. |

@@ -71,6 +71,29 @@
     "backdrop": {
       "$type": "color",
       "$value": "{color.overlay.backdrop}"
+    },
+    "enter-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "Fading and rising in."
+    },
+    "enter-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    },
+    "exit-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Fading out: quicker than arriving."
+    },
+    "exit-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "enter-offset": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "How far the dialog rises as it arrives. Skipped with reduced motion."
     }
   }
 }

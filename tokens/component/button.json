@@ -123,6 +123,15 @@
       "disabled": {
         "$value": "{color.action.disabled.border}"
       }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Hover and press colour changes."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }
