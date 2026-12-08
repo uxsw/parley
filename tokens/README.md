@@ -50,17 +50,21 @@ so you can move the change into the JSON. CI catches it too.
 
 ## Themes
 
-Each folder in `themes/` is a theme: a few files that override primitive (and foundation)
-tokens, such as the palette, typeface and radius. Everything else is shared, so every component
-works in every theme.
+Pilotlight has one theme, the default, so `themes/` is empty. To restyle a project, change the
+base primitives in its own copy (usually through its Figma variables).
 
-- **Use a theme for a project:** `npm run theme -- wireframe`. Add `--only` to compile just that
+The build still supports extra themes, for a project that needs two looks in one codebase. Each
+folder in `themes/` is one: a few files that override primitive (and foundation) tokens, such as
+the palette, typeface and radius. Everything else is shared, so every component works in every
+theme.
+
+- **Make a theme:** add `themes/<name>/primitive/*.json` with only the tokens it changes, and add
+  a mode for it to the Primitives group in `$themes.json` (or create it in Tokens Studio).
+  `npm run tokens` checks contrast for it on every surface; `npm run parity` checks Tokens Studio
+  knows it.
+- **Use a theme for a project:** `npm run theme -- <name>`. Add `--only` to compile just that
   theme. This writes `pilotlight.config.json` and rebuilds.
-- **Use a theme for part of a page:** `data-theme="wireframe"` on any element.
-- **Compare themes:** use the Theme switcher in the Storybook toolbar.
-- **Make a theme:** copy `themes/wireframe/`, change the values, and add a mode for it to the
-  Primitives group in `$themes.json` (or create it in Tokens Studio). `npm run tokens` checks
-  contrast for the new theme on every surface; `npm run parity` checks Tokens Studio knows it.
+- **Use a theme for part of a page:** `data-theme="<name>"` on any element.
 - In Figma, a file holds one theme: generate its token file with `npm run figma:tokens -- <theme>`.
 
 ## Names

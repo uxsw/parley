@@ -71,5 +71,6 @@ Work in five phases, getting one component through the whole loop before scaling
 - **Plain HTML and 11ty use:** the shared CSS already supports it. Still to decide how to provide behaviour for the Radix components without React (native elements such as `<dialog>` and `popover`, plus a small JS file).
 - **Code Connect:** added once the Figma library moves to a Sparck or CGI org on a plan that supports it.
 - **Subtle link variant:** kept. It matches a normal link in the default theme, where links already
-  use the text colour, but differs in themes with coloured links such as civic.
+  use the text colour, but differs in projects that give links a colour. Revisit now that the
+  civic theme, which had coloured links, is gone.
 - **Domain:** pilotlight.johncowen.co.uk for now. Move to a dedicated domain (e.g. pilotlight.dev) with a redirect if Sparck adopts it.

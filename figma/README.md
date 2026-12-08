@@ -9,14 +9,9 @@ doesn't switch between themes; the code does that with `data-theme`.
 
 ## 1. Generate the token file
 
-`tokens.default.json` in this folder is always up to date (the pre-commit hook rebuilds it). For
-another theme:
-
-```bash
-npm run figma:tokens -- civic
-```
-
-That writes `figma/tokens.civic.json` (not committed). It has four token sets, which become four
+`tokens.default.json` in this folder is always up to date (the pre-commit hook rebuilds it). If a
+project adds its own theme, `npm run figma:tokens -- <theme>` writes `figma/tokens.<theme>.json`
+(not committed). The file has four token sets, which become four
 Figma variable collections:
 
 | Set            | What's in it                                                                                                  |

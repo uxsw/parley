@@ -1,7 +1,7 @@
 // Sets the project's default theme.
 //   npm run theme                     list themes and show the current default
-//   npm run theme -- wireframe        make wireframe the default (others still switchable)
-//   npm run theme -- wireframe --only compile only wireframe into the CSS
+//   npm run theme -- <name>          make <name> the default (others still switchable)
+//   npm run theme -- <name> --only   compile only <name> into the CSS
 // Writes pilotlight.config.json, then rebuilds tokens and pilotlight.md.
 
 import { execSync } from 'node:child_process';

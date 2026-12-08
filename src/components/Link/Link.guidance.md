@@ -29,7 +29,7 @@ when leaving the page would lose the user's work, such as a link from a form to 
 
 Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
 the current theme. The default theme already gives links the text colour, so the two match there.
-In themes with coloured links, such as civic, `subtle` keeps the text colour.
+In a project that gives links a colour, `subtle` keeps the text colour.
 
 ## Content
 

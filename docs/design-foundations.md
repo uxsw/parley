@@ -102,7 +102,7 @@ which suits a system that audits itself.
 | Brand mark          | Ignition: a ring with a gap and an ember spark in it, in ember and ink. Not a letter: P and PL marks read as parking. Ember is only ever the spark. Files and construction in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
 | Motion              | Minimal, functional transitions. Richer motion only if a need arises.                                                                                                                                                                                              | Leaning               |
-| Themes              | A named default theme carries the identity. Wireframe and civic themes sit alongside it.                                                                                                                                                                           | Decided               |
+| Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions
 

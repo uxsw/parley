@@ -10,32 +10,6 @@
     }
   },
   {
-    "id": "theme-civic",
-    "name": "civic",
-    "group": "Primitives",
-    "selectedTokenSets": {
-      "primitive/color": "enabled",
-      "primitive/dimension": "enabled",
-      "primitive/typography": "enabled",
-      "themes/civic/primitive/color": "enabled",
-      "themes/civic/primitive/dimension": "enabled",
-      "themes/civic/primitive/typography": "enabled"
-    }
-  },
-  {
-    "id": "theme-wireframe",
-    "name": "wireframe",
-    "group": "Primitives",
-    "selectedTokenSets": {
-      "primitive/color": "enabled",
-      "primitive/dimension": "enabled",
-      "primitive/typography": "enabled",
-      "themes/wireframe/primitive/color": "enabled",
-      "themes/wireframe/primitive/dimension": "enabled",
-      "themes/wireframe/primitive/typography": "enabled"
-    }
-  },
-  {
     "id": "foundation",
     "name": "ui type",
     "group": "Foundation",

@@ -32,15 +32,18 @@ const preview: Preview = {
     },
   },
   globalTypes: {
-    theme: {
-      description: 'Theme',
-      toolbar: {
-        title: 'Theme',
-        icon: 'mirror',
-        items: tokens.themes,
-        dynamicTitle: true,
+    // The Theme switcher only appears if a project adds a second theme in tokens/themes.
+    ...(tokens.themes.length > 1 && {
+      theme: {
+        description: 'Theme',
+        toolbar: {
+          title: 'Theme',
+          icon: 'mirror',
+          items: tokens.themes,
+          dynamicTitle: true,
+        },
       },
-    },
+    }),
     surface: {
       description: 'Surface the story sits on',
       toolbar: {
