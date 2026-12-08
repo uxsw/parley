@@ -100,8 +100,9 @@ Pilotlight is dense by default. There are two type scales, both primitives:
   This is a mode (see Modes below).
 - The UI steps are hand-tuned (14 → 16 → 18 → 21…), not a ratio.
 - Never use `font-size-ui` or `font-size-content` directly.
-- Headings step down sharply: h1 uses `4xl` with `line-height.display` (1.1), then h2 `2xl`,
-  h3 `xl`, h4 `lg`. One big title, then section headings that lean on weight, not size.
+- Headings step down sharply: h1 uses `4xl` with `line-height.display` (1.1), then h2 `xl`,
+  h3 `lg`, h4–h6 `md`. One big title, then section headings near body size that lean on weight,
+  and on a hairline above them where they start a section, not on size.
 
 ### Fluid steps
 
@@ -218,6 +219,13 @@ on every surface without editing them (theme files may only override primitives)
 | `data-density="compact"` | A global compact mode, only if a project needs one. See Density below. | Reserved |
 
 Keep these separate: dark mode is a colour scheme, not a surface or a theme name.
+
+### Data colours
+
+`color.data.rest` and `color.data.emphasis` colour the marks of a single-series chart: bars,
+lines and dots. Ordinary values recede in stone; the one that matters (the current period) is
+ink. Both meet 3:1 on every surface and in cards. Labels and values stay in text colours. A
+categorical set for charts with several series comes with the secondary palette.
 
 ## Density
 

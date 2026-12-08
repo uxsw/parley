@@ -111,6 +111,10 @@ people notice is how orderly it is; the warmth is in the details.
 - **Shape:** tight, 2–4px. Fully round only for avatars, status dots, badges and chips.
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
+- **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
+  hairline, with a small mono label or a heading under it. Boxes are only for things that are
+  objects in their own right: cards, dialogs, alerts, fields. So boxes never sit inside boxes.
+  From the Guardian: rules between things, and small labels above them.
 - **Controls: light and crisp.** Hairline borders; a solid fill only for the primary button.
 - **Type:** semibold headings with slightly tighter letter-spacing at large sizes. One big title
   set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
@@ -134,6 +138,8 @@ helps ("We'll save your answers as you go"), never jokey.
 - Is each colour on the screen doing a job, or is it decorating the chrome?
 - Could this be mistaken for Bootstrap, Material or a generic SaaS template?
 - Does the warmth come from details (neutrals, type, small touches) rather than decoration?
+- Is any box sitting inside another box? If so, should the outer one be a hairline and a label?
+- Could this be mistaken for a government service (GOV.UK Design System)?
 
 ### First moves to try
 
@@ -165,9 +171,9 @@ test questions above, in every theme.
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Density             | Dense by default: 14px text and 32px controls (24px small, 40px large). Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
-| Colour              | Neutral chrome, rich data: warm-neutral chrome, generous colour for data, tags, categories and status. Ink for actions, selected controls and focus; ember only for the signature mark and the brand surface; petrol for info; stone greys for links. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning |
+| Colour              | Neutral chrome, rich data: warm-neutral chrome, generous colour for data, tags, categories and status. Ink for actions, selected controls, focus and the emphasised value in a chart (`color.data.*`); ember only for the signature mark and the brand surface; petrol for info; stone greys for links. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning |
 | Shape               | Tight radius, 2–4px, by default. Round shape for avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
-| Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. | Leaning (Dec 2026) |
+| Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
 | Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data. Chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |

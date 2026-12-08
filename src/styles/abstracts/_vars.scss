@@ -137,7 +137,7 @@
     --pl-radius-full: 9999px;
     --pl-border-width-thin: 1px;
     --pl-border-width-thick: 2px;
-    --pl-focus-width: 3px;
+    --pl-focus-width: 2px;
     --pl-focus-offset: 2px;
     --pl-size-sm: 24rem;
     --pl-size-md: 32rem;
@@ -281,6 +281,8 @@
     --pl-color-action-disabled-border: var(--pl-color-transparent);
     --pl-color-focus: var(--pl-color-emphasis-on-light-focus);
     --pl-color-signature: var(--pl-color-brand-600);
+    --pl-color-data-rest: var(--pl-color-neutral-500);
+    --pl-color-data-emphasis: var(--pl-color-neutral-950);
     --pl-color-control-background: var(--pl-color-white);
     --pl-color-control-border: var(--pl-color-neutral-600);
     --pl-color-control-checked: var(--pl-color-emphasis-on-light-strong);
@@ -320,6 +322,8 @@
     --pl-color-action-disabled-border: var(--pl-color-transparent);
     --pl-color-focus: var(--pl-color-emphasis-on-light-focus);
     --pl-color-signature: var(--pl-color-brand-600);
+    --pl-color-data-rest: var(--pl-color-neutral-600);
+    --pl-color-data-emphasis: var(--pl-color-neutral-950);
     --pl-color-control-background: var(--pl-color-white);
     --pl-color-control-border: var(--pl-color-neutral-600);
     --pl-color-control-checked: var(--pl-color-emphasis-on-light-strong);
@@ -359,6 +363,8 @@
     --pl-color-action-disabled-border: var(--pl-color-transparent);
     --pl-color-focus: var(--pl-color-emphasis-on-dark-focus);
     --pl-color-signature: var(--pl-color-brand-400);
+    --pl-color-data-rest: var(--pl-color-neutral-500);
+    --pl-color-data-emphasis: var(--pl-color-neutral-50);
     --pl-color-control-background: var(--pl-color-neutral-900);
     --pl-color-control-border: var(--pl-color-neutral-400);
     --pl-color-control-checked: var(--pl-color-emphasis-on-dark-strong);
@@ -398,6 +404,8 @@
     --pl-color-action-disabled-border: var(--pl-color-transparent);
     --pl-color-focus: var(--pl-color-white);
     --pl-color-signature: var(--pl-color-white);
+    --pl-color-data-rest: var(--pl-color-brand-300);
+    --pl-color-data-emphasis: var(--pl-color-white);
     --pl-color-control-background: var(--pl-color-white);
     --pl-color-control-border: var(--pl-color-brand-200);
     --pl-color-control-checked: var(--pl-color-white);

@@ -48,20 +48,15 @@
   }
 
   h2 {
-    font-size: fd.$font-size-2xl;
-    letter-spacing: fd.$letter-spacing-tight;
-  }
-
-  h3 {
     font-size: fd.$font-size-xl;
     letter-spacing: fd.$letter-spacing-snug;
   }
 
-  h4 {
+  h3 {
     font-size: fd.$font-size-lg;
-    letter-spacing: fd.$letter-spacing-snug;
   }
 
+  h4,
   h5,
   h6 {
     font-size: fd.$font-size-md;

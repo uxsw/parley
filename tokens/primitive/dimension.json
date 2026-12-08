@@ -125,7 +125,8 @@
     "$type": "dimension",
     "$description": "Focus ring geometry. Colour comes from the surface (color.focus).",
     "width": {
-      "$value": "3px"
+      "$value": "2px",
+      "$description": "2px: crisp next to hairline borders, and still the 2px minimum for a visible focus indicator."
     },
     "offset": {
       "$value": "2px"

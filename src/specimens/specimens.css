@@ -18,22 +18,24 @@
 .specimen-sheet__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
-  gap: var(--pl-space-6);
+  gap: var(--pl-space-12) var(--pl-space-10);
 }
 
+/* Trial: hairline plus mono label as the structure, instead of a bordered box. Each section is
+   ruled above, like the Dashboard stats, so cards inside it sit on the page, not in a frame. */
 .specimen-sheet__tile {
   display: flex;
   flex-direction: column;
   gap: var(--pl-space-5);
-  padding: var(--pl-space-6);
-  border: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-  border-radius: var(--pl-radius-md);
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
 }
 
 .specimen-sheet__label {
   color: var(--pl-color-text-subtle);
+  font-family: var(--pl-font-family-mono);
   font-size: var(--pl-font-size-xs);
-  font-weight: var(--pl-font-weight-semibold);
+  font-weight: var(--pl-font-weight-regular);
   letter-spacing: var(--pl-letter-spacing-wide);
   text-transform: uppercase;
 }
@@ -231,6 +233,10 @@
 }
 
 .specimen-chart__plot {
+  position: relative;
+
+  /* Room for the gridline's label, which sits above the plot. */
+  margin-block-start: var(--pl-space-4);
   display: flex;
   gap: var(--pl-space-1);
   align-items: flex-end;
@@ -238,8 +244,24 @@
   border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
 }
 
+/* One gridline at the top of the scale, with its value: enough to read any bar against. */
+.specimen-chart__gridline {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--pl-line-height-tight);
+
+  /* The label sits above the plot; its bottom border is the line at the top of the scale. */
+  translate: 0 -100%;
+}
+
 .specimen-chart__slot {
   position: relative;
+  z-index: 1;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -247,15 +269,15 @@
   align-items: center;
   block-size: 100%;
 
-  /* The hover readout: the week's value above its bar. */
-  &:hover::after {
+  /* The hover readout: the week's value at the top of the plot. This week is labelled already. */
+  &:not(.specimen-chart__slot--current):hover::after {
     content: attr(data-value);
     position: absolute;
     inset-block-start: 0;
     padding: 0 var(--pl-space-1);
     border-radius: var(--pl-radius-sm);
-    background-color: var(--pl-color-action-primary-background);
-    color: var(--pl-color-action-primary-text);
+    background-color: var(--pl-color-data-emphasis);
+    color: var(--pl-color-background-default);
     font-size: var(--pl-font-size-xs);
     font-variant-numeric: tabular-nums;
   }
@@ -266,11 +288,11 @@
   max-inline-size: var(--pl-space-6);
   border-start-start-radius: var(--pl-radius-md);
   border-start-end-radius: var(--pl-radius-md);
-  background-color: var(--pl-color-petrol-500);
+  background-color: var(--pl-color-data-rest);
 }
 
 .specimen-chart__bar--current {
-  background-color: var(--pl-color-petrol-800);
+  background-color: var(--pl-color-data-emphasis);
 }
 
 .specimen-chart__value {
@@ -320,6 +342,17 @@
   white-space: nowrap;
 }
 
+/* The row under the pointer or holding focus takes the card tint, so a row action that appears
+   is clearly that row's. */
+.specimen-table tbody tr {
+  transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
+
+  &:hover,
+  &:focus-within {
+    background-color: var(--pl-color-background-raised);
+  }
+}
+
 .specimen-table th {
   color: var(--pl-color-text-subtle);
   font-size: var(--pl-font-size-sm);
@@ -364,45 +397,136 @@
 
 /* Form page */
 
-.specimen-form-page {
-  display: flex;
-  justify-content: center;
-  min-height: 100vh;
+/* Settings page: on the page itself, no card. Sections ruled with hairlines, two columns when
+   there is room: what the section is on the left, its fields on the right. */
+.specimen-settings {
+  container-type: inline-size;
+  max-width: var(--pl-size-lg);
+  margin-inline: auto;
   padding: var(--pl-space-12) var(--pl-space-6);
 }
 
-.specimen-form-page__panel {
-  width: 100%;
-  max-width: 40rem;
-  padding: var(--pl-space-8);
-  border: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-  border-radius: var(--pl-radius-md);
+.specimen-settings__sections {
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-settings__section {
+  display: grid;
+  gap: var(--pl-space-4) var(--pl-space-10);
+  padding-block: var(--pl-space-8);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+@container (min-width: 40rem) {
+  .specimen-settings__section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* The same size as a group's legend: the column, not the size, says it's a section. */
+.specimen-settings__title {
+  font-size: var(--pl-font-size-lg);
+  letter-spacing: var(--pl-letter-spacing-normal);
+}
+
+.specimen-settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pl-space-3);
+}
+
+/* "Optional" after a label: quieter than the label, so required is the unmarked default. */
+.specimen-optional {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-regular);
 }
 
 /* Article page */
 
 .specimen-article {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
+/* The text column, and an "On this page" rail beside it when there is room. */
 .specimen-article__main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pl-space-6);
+  display: grid;
+  gap: var(--pl-space-12);
+  align-items: start;
   width: 100%;
-  max-width: var(--pl-size-prose);
+  max-width: 64rem;
   margin-inline: auto;
   padding: var(--pl-space-12) var(--pl-space-6);
 }
 
-.specimen-article__main ul:not(.specimen-ruled) {
+@container (min-width: 52rem) {
+  .specimen-article__main {
+    grid-template-columns: minmax(0, var(--pl-size-prose)) minmax(0, 1fr);
+  }
+}
+
+.specimen-article__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-8);
+  min-width: 0;
+  max-width: var(--pl-size-prose);
+}
+
+.specimen-article__body ul:not(.specimen-ruled) {
   display: flex;
   flex-direction: column;
   gap: var(--pl-space-2);
   margin: 0;
   padding-inline-start: var(--pl-space-6);
+}
+
+/* Each section starts with a hairline, then its heading: the rule, not the size, says "new
+   section". */
+.specimen-article__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  padding-block-start: var(--pl-space-4);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+/* Numbered steps, ruled between, with the number in mono beside each step. */
+.specimen-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  > li {
+    display: grid;
+    grid-template-columns: var(--pl-space-8) 1fr;
+    gap: var(--pl-space-1) 0;
+    padding-block: var(--pl-space-4);
+    border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+    counter-increment: step;
+
+    &::before {
+      content: counter(step, decimal-leading-zero);
+      grid-row: span 2;
+      color: var(--pl-color-text-subtle);
+      font-family: var(--pl-font-family-mono);
+      font-size: var(--pl-font-size-sm);
+      line-height: var(--pl-line-height-snug);
+    }
+  }
+}
+
+.specimen-article__rail {
+  position: sticky;
+  inset-block-start: var(--pl-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  font-size: var(--pl-font-size-sm);
 }
 
 .specimen-article__lede {
@@ -451,18 +575,21 @@
   color: var(--pl-color-text-subtle);
 }
 
+/* A light footer with a hairline above, aligned to the main column. */
 .specimen-article__footer {
   margin-top: auto;
-  padding: var(--pl-space-10) var(--pl-space-6);
+  padding-block: var(--pl-space-8);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
 }
 
 .specimen-article__footer-inner {
   display: flex;
   flex-wrap: wrap;
   gap: var(--pl-space-6);
-  max-width: var(--pl-size-prose);
+  max-width: 64rem;
   margin-inline: auto;
   padding-inline: var(--pl-space-6);
+  font-size: var(--pl-font-size-sm);
 }
 
 /* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */
@@ -480,11 +607,10 @@
 }
 
 .specimen-type--h2 {
-  font-size: var(--pl-font-size-2xl);
-  letter-spacing: var(--pl-letter-spacing-tight);
+  font-size: var(--pl-font-size-xl);
+  letter-spacing: var(--pl-letter-spacing-snug);
 }
 
 .specimen-type--h3 {
-  font-size: var(--pl-font-size-xl);
-  letter-spacing: var(--pl-letter-spacing-snug);
+  font-size: var(--pl-font-size-lg);
 }

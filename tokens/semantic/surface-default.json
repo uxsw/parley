@@ -131,6 +131,17 @@
       "$value": "{color.brand.600}",
       "$description": "The ember signature: one brand mark per screen, the selected tab's underline. Never for actions or status."
     },
+    "data": {
+      "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
+      "rest": {
+        "$value": "{color.neutral.500}",
+        "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
+      },
+      "emphasis": {
+        "$value": "{color.neutral.950}",
+        "$description": "The one value that matters, such as the current period."
+      }
+    },
     "control": {
       "background": {
         "$value": "{color.white}",

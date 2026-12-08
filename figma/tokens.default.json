@@ -592,8 +592,9 @@
     },
     "focus": {
       "width": {
-        "value": "3px",
-        "type": "dimension"
+        "value": "2px",
+        "type": "dimension",
+        "description": "2px: crisp next to hairline borders, and still the 2px minimum for a visible focus indicator."
       },
       "offset": {
         "value": "2px",
@@ -1165,6 +1166,18 @@
         "value": "{color.brand.600}",
         "type": "color",
         "description": "The ember signature: one brand mark per screen, the selected tab's underline. Never for actions or status."
+      },
+      "data": {
+        "rest": {
+          "value": "{color.neutral.500}",
+          "type": "color",
+          "description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
+        },
+        "emphasis": {
+          "value": "{color.neutral.950}",
+          "type": "color",
+          "description": "The one value that matters, such as the current period."
+        }
       },
       "control": {
         "background": {

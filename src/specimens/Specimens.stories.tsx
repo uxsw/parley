@@ -19,7 +19,6 @@ import {
   Card,
   CheckboxGroup,
   Dialog,
-  Fieldset,
   Link,
   RadioGroup,
   Select,
@@ -60,6 +59,7 @@ export const Overview: Story = {
   render: () => (
     <main className="specimen-sheet">
       <Stack gap={2}>
+        <p className="specimen-kicker">Specimen · Default theme</p>
         <h1>Overview</h1>
         <p className="specimen-muted">
           Every component at a glance. Compare weight, shape and colour.
@@ -201,7 +201,7 @@ export const Overview: Story = {
         </Tile>
       </div>
 
-      <section aria-label="Surfaces">
+      <section aria-label="Surfaces" className="specimen-sheet__tile">
         <Stack gap={4}>
           <h2 className="specimen-sheet__label">Surfaces</h2>
           <div className="specimen-sheet__surfaces">
@@ -315,7 +315,12 @@ const WEEKLY = [22, 26, 24, 31, 28, 30, 27, 33, 29, 35, 32, 38];
 
 /** One series of columns: past weeks recede, this week is the accent and carries the label. */
 function WeeklyChart() {
-  const max = Math.max(...WEEKLY);
+  // The scale runs to the next round number above the highest week, marked by one gridline.
+  const scale = Math.ceil(Math.max(...WEEKLY) / 10) * 10;
+  const weekName = (i: number) => {
+    const ago = WEEKLY.length - 1 - i;
+    return ago === 0 ? 'This week' : ago === 1 ? 'Last week' : `${ago} weeks ago`;
+  };
   return (
     <figure className="specimen-chart">
       <figcaption className="specimen-chart__caption">
@@ -323,15 +328,20 @@ function WeeklyChart() {
         <p className="specimen-muted">Last 12 weeks</p>
       </figcaption>
       <div className="specimen-chart__plot" aria-hidden="true">
+        <span className="specimen-chart__gridline">{scale}</span>
         {WEEKLY.map((count, i) => {
           const current = i === WEEKLY.length - 1;
           return (
-            <div key={i} className="specimen-chart__slot" data-value={count}>
+            <div
+              key={i}
+              className={`specimen-chart__slot${current ? ' specimen-chart__slot--current' : ''}`}
+              data-value={count}
+            >
               {current && <span className="specimen-chart__value">{count}</span>}
               {/* Data geometry: the one inline style, since the height is the value itself. */}
               <div
                 className={`specimen-chart__bar${current ? ' specimen-chart__bar--current' : ''}`}
-                style={{ blockSize: `${(count / max) * 100}%` }}
+                style={{ blockSize: `${(count / scale) * 100}%` }}
               />
             </div>
           );
@@ -341,25 +351,26 @@ function WeeklyChart() {
         <span>12 weeks ago</span>
         <span>This week</span>
       </div>
-      <table className="pl-visually-hidden">
-        <caption>Applications received per week, last 12 weeks</caption>
-        <thead>
-          <tr>
-            <th scope="col">Week</th>
-            <th scope="col">Received</th>
-          </tr>
-        </thead>
-        <tbody>
-          {WEEKLY.map((count, i) => (
-            <tr key={i}>
-              <th scope="row">
-                {i === WEEKLY.length - 1 ? 'This week' : `${WEEKLY.length - 1 - i} weeks ago`}
-              </th>
-              <td>{count}</td>
+      {/* The data for screen readers. Wrapped, because a table ignores the 1px clip size. */}
+      <div className="pl-visually-hidden">
+        <table>
+          <caption>Applications received per week, last 12 weeks</caption>
+          <thead>
+            <tr>
+              <th scope="col">Week</th>
+              <th scope="col">Received</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {WEEKLY.map((count, i) => (
+              <tr key={i}>
+                <th scope="row">{weekName(i)}</th>
+                <td>{count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
@@ -550,97 +561,120 @@ export const Dashboard: Story = {
 /* Form                                                                                         */
 /* -------------------------------------------------------------------------------------------- */
 
-/** A settings form on a subtle page: every field type, grouped, with an error summary. */
+function Section({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  // A settings section: what it is on the left, the fields on the right, a hairline above.
+  return (
+    <section className="specimen-settings__section" aria-label={title}>
+      <Stack gap={1}>
+        <h2 className="specimen-settings__title">{title}</h2>
+        <p className="specimen-muted">{description}</p>
+      </Stack>
+      <Stack gap={5}>{children}</Stack>
+    </section>
+  );
+}
+
+function Optional({ children }: { children: ReactNode }) {
+  return (
+    <>
+      {children} <span className="specimen-optional">Optional</span>
+    </>
+  );
+}
+
+/** A settings page: sections in two columns on the page itself, one field in error. */
 export const Form: Story = {
   render: () => (
-    <div className="specimen-form-page" data-surface="subtle">
-      <main className="specimen-form-page__panel" data-surface="default">
-        <form noValidate>
-          <Stack gap={8}>
-            <Stack gap={3}>
-              <Stack gap={2}>
-                <p className="specimen-kicker">Settings · API keys</p>
-                <h1>Create an API key</h1>
-              </Stack>
-              <p className="specimen-muted">
-                Keys let scripts and services use this workspace. You’ll see the key once, when it’s
-                created.
-              </p>
-            </Stack>
-
-            <Alert variant="danger" title="1 field needs attention" headingLevel={2}>
-              <p>
-                <a href="#specimen-ip-range">Allowed IP range</a>: use CIDR notation, like
-                10.0.0.0/24.
-              </p>
-            </Alert>
-
-            <Fieldset legend="Key details">
-              <Stack gap={5}>
-                <TextInput label="Name" defaultValue="Deploy bot" />
-                <TextInput
-                  id="specimen-ip-range"
-                  label="Allowed IP range"
-                  defaultValue="10.0.0/24"
-                  error="Enter a range in CIDR notation, like 10.0.0.0/24"
-                />
-                <TextInput
-                  label="Contact email"
-                  type="email"
-                  autoComplete="email"
-                  hint="Who we tell if this key is used from somewhere new"
-                />
-              </Stack>
-            </Fieldset>
-
-            <RadioGroup
-              legend="Environment"
-              name="specimen-environment"
-              options={[
-                { value: 'test', label: 'Test' },
-                {
-                  value: 'live',
-                  label: 'Live',
-                  hint: 'Live keys read and change real data',
-                },
-              ]}
-            />
-
-            <Select
-              label="Expires"
-              hint="Shorter is safer. You can rotate the key at any time."
-              placeholder="Choose when"
-              options={[
-                { value: '30', label: 'In 30 days' },
-                { value: '90', label: 'In 90 days' },
-                { value: '365', label: 'In 1 year' },
-                { value: 'never', label: 'Never' },
-              ]}
-            />
-
-            <CheckboxGroup
-              legend="Permissions"
-              hint="Give the key only what it needs"
-              name="specimen-permissions"
-              options={[
-                { value: 'read', label: 'Read projects and deployments' },
-                { value: 'write', label: 'Create and change deployments' },
-                { value: 'members', label: 'Manage members' },
-              ]}
-            />
-
-            <Textarea label="Notes" hint="What uses this key, and why. Admins can see this." />
-
-            <Switch label="Email me a week before this key expires" defaultChecked />
-
-            <Stack direction="row" gap={3}>
-              <Button type="submit">Create key</Button>
-              <Button variant="tertiary">Cancel</Button>
-            </Stack>
+    <main className="specimen-settings">
+      <form noValidate>
+        <Stack gap={10}>
+          <Stack gap={2}>
+            <p className="specimen-kicker">Settings · API keys</p>
+            <h1>Create an API key</h1>
+            <p className="specimen-muted">
+              Keys let scripts and services use this workspace. You’ll see the key once, when it’s
+              created.
+            </p>
           </Stack>
-        </form>
-      </main>
-    </div>
+
+          <div className="specimen-settings__sections">
+            <Section
+              title="Key details"
+              description="A name your team will recognise, and where the key may be used from."
+            >
+              <TextInput label="Name" defaultValue="Deploy bot" />
+              <TextInput
+                label="Allowed IP range"
+                defaultValue="10.0.0/24"
+                error="Enter a range in CIDR notation, like 10.0.0.0/24"
+              />
+              <TextInput
+                label={<Optional>Contact email</Optional>}
+                type="email"
+                autoComplete="email"
+                hint="Who we tell if this key is used from somewhere new"
+              />
+            </Section>
+
+            <Section
+              title="Access"
+              description="What the key can do, and for how long. Give it only what it needs."
+            >
+              <RadioGroup
+                legend="Environment"
+                name="specimen-environment"
+                defaultValue="test"
+                options={[
+                  { value: 'test', label: 'Test', hint: 'Sample data only' },
+                  { value: 'live', label: 'Live', hint: 'Reads and changes real data' },
+                ]}
+              />
+              <CheckboxGroup
+                legend="Permissions"
+                name="specimen-permissions"
+                options={[
+                  { value: 'read', label: 'Read projects and deployments' },
+                  { value: 'write', label: 'Create and change deployments' },
+                  { value: 'members', label: 'Manage members' },
+                ]}
+              />
+              <Select
+                label="Expires"
+                hint="Shorter is safer. You can rotate the key at any time."
+                defaultValue="90"
+                options={[
+                  { value: '30', label: 'In 30 days' },
+                  { value: '90', label: 'In 90 days' },
+                  { value: '365', label: 'In 1 year' },
+                  { value: 'never', label: 'Never' },
+                ]}
+              />
+            </Section>
+
+            <Section title="Notes and alerts" description="Context for the people who manage keys.">
+              <Textarea
+                label={<Optional>Notes</Optional>}
+                hint="What uses this key, and why. Admins can see this."
+              />
+              <Switch label="Email me a week before this key expires" defaultChecked />
+            </Section>
+          </div>
+
+          <div className="specimen-settings__actions">
+            <Button variant="tertiary">Cancel</Button>
+            <Button type="submit">Create key</Button>
+          </div>
+        </Stack>
+      </form>
+    </main>
   ),
 };
 
@@ -648,69 +682,82 @@ export const Form: Story = {
 /* Article                                                                                      */
 /* -------------------------------------------------------------------------------------------- */
 
-/** Long-form content on the content type scale, with a callout, a ruled list and a footer. */
+/** Long-form content on the content type scale: ruled sections, numbered steps and a rail. */
 export const Article: Story = {
   render: () => (
     <div className="specimen-article" data-type-scale="content">
       <main className="specimen-article__main">
-        <nav aria-label="Breadcrumbs">
-          <ol className="specimen-article__breadcrumbs">
-            <li>
-              <Link href="#docs">Docs</Link>
-            </li>
-            <li>
-              <Link href="#security">Security</Link>
-            </li>
-          </ol>
-        </nav>
+        <div className="specimen-article__body">
+          <nav aria-label="Breadcrumbs">
+            <ol className="specimen-article__breadcrumbs">
+              <li>
+                <Link href="#docs">Docs</Link>
+              </li>
+              <li>
+                <Link href="#security">Security</Link>
+              </li>
+            </ol>
+          </nav>
 
-        <Stack gap={4}>
-          <Stack gap={2}>
-            <p className="specimen-kicker">Guide · Security</p>
-            <h1>Rotating API keys</h1>
-          </Stack>
-          <p className="specimen-article__lede">
-            Replace a key without downtime: create the new one, move your services over, then revoke
-            the old one.
-          </p>
-          <p className="specimen-muted">Updated 3 December 2026</p>
-        </Stack>
-
-        <h2>When to rotate</h2>
-        <p>
-          Rotate keys on a schedule, not only when something goes wrong. Set an expiry when you
-          create a key and we’ll remind you before it lapses. See{' '}
-          <Link href="#permissions">key permissions</Link> for what each key can do.
-        </p>
-        <ul>
-          <li>every 90 days, or sooner for live keys</li>
-          <li>when someone with access leaves the team</li>
-          <li>straight away if a key may have leaked</li>
-        </ul>
-
-        <Alert variant="info" title="Revoking is instant">
-          Any request that uses a revoked key fails at once. Check the old key has no traffic before
-          you revoke it.
-        </Alert>
-
-        <h2>How to rotate a key</h2>
-        <p>
-          Create a new key with the same permissions, then update each service to read it from its
-          secret store. Keys start <code>pl_live_</code> or <code>pl_test_</code>, so you can tell
-          them apart in config.
-        </p>
-        <h3>Check nothing still uses the old key</h3>
-        <p>
-          The Last used column shows when each key last made a request. Revoke the old key once it
-          has been unused for a day.
-        </p>
-        <div>
-          <Button>Create a new key</Button>
-        </div>
-
-        <section aria-labelledby="related-heading">
           <Stack gap={4}>
-            <h2 id="related-heading">Related</h2>
+            <Stack gap={2}>
+              <p className="specimen-kicker">Guide · Security</p>
+              <h1>Rotating API keys</h1>
+            </Stack>
+            <p className="specimen-article__lede">
+              Replace a key without downtime: create the new one, move your services over, then
+              revoke the old one.
+            </p>
+            <p className="specimen-muted">Updated 3 December 2026</p>
+          </Stack>
+
+          <section className="specimen-article__section" aria-labelledby="when">
+            <h2 id="when">When to rotate</h2>
+            <p>
+              Rotate keys on a schedule, not only when something goes wrong. Set an expiry when you
+              create a key and we’ll remind you before it lapses. See{' '}
+              <Link href="#permissions">key permissions</Link> for what each key can do.
+            </p>
+            <ul>
+              <li>every 90 days, or sooner for live keys</li>
+              <li>when someone with access leaves the team</li>
+              <li>straight away if a key may have leaked</li>
+            </ul>
+            <Alert variant="info" title="Revoking is instant">
+              Any request that uses a revoked key fails at once. Check the old key has no traffic
+              before you revoke it.
+            </Alert>
+          </section>
+
+          <section className="specimen-article__section" aria-labelledby="how">
+            <h2 id="how">How to rotate a key</h2>
+            <ol className="specimen-steps">
+              <li>
+                <h3>Create a new key</h3>
+                <p>
+                  Give it the same permissions as the old one. Keys start <code>pl_live_</code> or{' '}
+                  <code>pl_test_</code>, so you can tell them apart in config.
+                </p>
+              </li>
+              <li>
+                <h3>Move your services over</h3>
+                <p>Update each service to read the new key from its secret store, then deploy.</p>
+              </li>
+              <li>
+                <h3>Revoke the old key</h3>
+                <p>
+                  The keys table shows when each key last made a request. Revoke the old one once it
+                  has been unused for a day.
+                </p>
+              </li>
+            </ol>
+            <div>
+              <Button>Create a new key</Button>
+            </div>
+          </section>
+
+          <section className="specimen-article__section" aria-labelledby="related">
+            <h2 id="related">Related</h2>
             <ul className="specimen-ruled">
               <li>
                 <Link href="#permissions">Key permissions</Link>
@@ -723,11 +770,32 @@ export const Article: Story = {
                 <p className="specimen-muted">Every request a key makes, kept for 90 days.</p>
               </li>
             </ul>
-          </Stack>
-        </section>
+          </section>
+        </div>
+
+        <nav className="specimen-article__rail" aria-label="On this page">
+          <p className="specimen-kicker">On this page</p>
+          <ul className="specimen-ruled">
+            <li>
+              <Link href="#when" variant="subtle">
+                When to rotate
+              </Link>
+            </li>
+            <li>
+              <Link href="#how" variant="subtle">
+                How to rotate a key
+              </Link>
+            </li>
+            <li>
+              <Link href="#related" variant="subtle">
+                Related
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </main>
 
-      <footer className="specimen-article__footer" data-surface="inverse">
+      <footer className="specimen-article__footer" data-surface="subtle">
         <div className="specimen-article__footer-inner">
           <Link href="#status" variant="subtle">
             Status
