@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
   <style>
-    .ring { stroke: #1c1916; }
-    .spark { fill: #c43d17; }
+    .head, .eye { fill: #1c1916; }
+    .beak { fill: #c43d17; }
     @media (prefers-color-scheme: dark) {
-      .ring { stroke: #f3f0ee; }
-      .spark { fill: #dd5d2a; }
+      .head, .eye { fill: #f3f0ee; }
+      .beak { fill: #dd5d2a; }
     }
   </style>
-  <path class="ring" d="M52 32A20 20 0 1 1 32 12" fill="none" stroke-width="11" stroke-linecap="round"/>
-  <circle class="spark" cx="46.14" cy="17.86" r="6.5"/>
+  <path class="head" d="M89.95,155h-83.2c0,-20 0,-150 83.2,-150v11.54c-29.21,8.56 -44.9,35.18 -46.2,55.46c-1.71,26.6 7.73,43.04 19.62,53.19c13.8,6.59 26.58,7.28 26.58,7.28z"/>
+  <path class="eye" d="M53.87 56.27a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z" fill-rule="evenodd"/>
+  <path class="beak" d="M89.95,5c35.36,0 63.3,33 63.3,63c0,30 -14.78,42.33 -14.78,42.33c0,-42.33 -28.22,-36.33 -48.52,-23.18zM89.95,132.47c0,0 14.3,0 25.05,-6.55c6.52,-3.98 9.58,-10.69 12.53,-22.45c-12.53,9.69 -16.52,-15.48 -37.58,-18.37z"/>
 </svg>

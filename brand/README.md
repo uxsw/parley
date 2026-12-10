@@ -1,45 +1,79 @@
 # Parley mark
 
-**Ignition:** a ring with a gap, and the spark sitting in it. The moment before something lights.
-Chosen in December 2026 from the logo exploration canvas
-(https://claude.ai/artifact/M7CAKxwzSrUzGuuK7vSsAq), after letter-based marks (P, PL) read too
-much like parking signs.
+**Parrot:** a macaw's head split down the middle. On the left, the hood of the head with the bare
+face cut out of it and a ringed eye; on the right, the beak, with the mouth cut out between the
+upper and lower beak. One vertical seam holds it together. Parrots talk back, and so does Parley.
+
+Drawn by John Cowen in Figma in December 2026, after rounds of outline and solid explorations,
+to replace the Ignition mark (a ring and a spark) after the rename.
 
 ## Files
 
-| File                      | Use                                                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `parley-mark.svg`         | The mark, ember and ink, on light backgrounds. 32px and up.                                                   |
-| `parley-mark-on-dark.svg` | The mark on dark backgrounds: paper ring, brighter ember spark.                                               |
-| `parley-mark-small.svg`   | The heavy cut for 16–24px, where the base ring gets too thin.                                                 |
-| `favicon.svg`             | The heavy cut, switching to the dark colours in a dark browser theme. Served by Storybook and the playground. |
+| File                      | Use                                                                                                                     |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `parley-mark.svg`         | One colour, ink, on light backgrounds. 32px and up.                                                                     |
+| `parley-mark-colour.svg`  | Ink head and eye, ember beak, on light backgrounds.                                                                     |
+| `parley-mark-on-dark.svg` | Paper head and eye, brighter ember beak, on dark backgrounds.                                                           |
+| `parley-mark-small.svg`   | The small cut for 16–24px: a heavier hood and a solid eye.                                                              |
+| `parley-mark-inline.svg`  | For pasting into HTML: each part takes `currentColor` or its own CSS variable.                                          |
+| `favicon.svg`             | The small cut in colour, switching to the dark colours in a dark browser theme. Served by Storybook and the playground. |
+| `parley-mark.txt`         | The mark in ASCII, large and small, rendered from the SVGs, for READMEs, terminals and code comments.                   |
+
+Every file is plain outlines with three layers, `head`, `eye` and `beak`, so each opens in Figma
+ready to edit. The face and the mouth are holes, so the background shows through them.
 
 ## Construction
 
-- **Grid:** 64 × 64, centred on 32, 32.
-- **Ring:** radius 20 to the centre of an 8 stroke (16 inside, 24 outside), round ends.
-- **Gap:** 80°, centred at 45° up and to the right.
-- **Spark:** radius 5, on the ring line, in the middle of the gap.
-- **Heavy cut (small sizes):** 11 stroke, 90° gap, spark radius 6.5.
-- **Clear space:** half the ring's width (8 units) on every side.
-- **Smallest size:** 16px, heavy cut only.
+- **Artboard:** 160 × 160, the mark 146.5 × 150 in the middle of it. Facing right.
+- **Seam:** a vertical line at x 89.95 (83.2 in the original drawing). The hood is left of it,
+  the beak right of it, and the face and mouth both meet it.
+- **Hood:** a rounded crown sweeping down to a flat base, with the face cut out. The face runs
+  from the top of the seam round to 22.5 units above the base.
+- **Eye:** a ring, radius 12, with a pupil hole of radius 7.36 set slightly up and back from its
+  centre.
+- **Beak:** the upper beak hooks down to a point beside the mouth; the lower beak sits under the
+  mouth cut and closes on the seam.
+- **Small cut (16–24px):** the face is trimmed by a copy of itself moved 14 right and 9 down, which
+  thickens the crown and back of the hood so they survive at 16px. The eye is solid.
+- **Clear space:** 8 units on every side of the mark.
+- **Smallest size:** 16px, small cut only.
+
+Changes from the original drawing: the face curve now meets the seam exactly at the top (it
+stopped 1.7 units short, leaving a sliver), the base is straight, and the eye is two true circles.
 
 ## Colour
 
-Ember is only ever the spark. Colours are the primitive palette's values:
+The beak is the part that talks, so it is the part that takes ember. Colours are the primitive
+palette's values:
 
-| Background          | Ring                    | Spark                 |
+| Background          | Head and eye            | Beak                  |
 | ------------------- | ----------------------- | --------------------- |
 | Light (white, page) | `neutral-950` `#1c1916` | `brand-600` `#c43d17` |
 | Dark (ink)          | `neutral-50` `#f3f0ee`  | `brand-500` `#dd5d2a` |
-| Ember               | white                   | `neutral-950`         |
-| One colour          | any                     | same as the ring      |
+| Ember               | white                   | white                 |
+| One colour          | any, ember included     | same as the head      |
 
 These are fixed asset files, not Parley CSS, so the hex values are written in directly. If
 the brand palette changes, update them by hand.
 
+## Variations
+
+IBM draws its bee many ways and it stays the bee. The parrot is meant to stretch the same way.
+What makes it the parrot, and stays:
+
+1. The vertical seam, with the head on one side and the beak on the other.
+2. The bare face and the mouth as cut-outs.
+3. The ringed eye.
+4. It faces right.
+
+Anything else can change: a colour per part (macaw reds, blues and yellows for a playful
+version), how it is rendered (ASCII, pixels, cut paper, embroidery), and what the parts are
+made of. `parley-mark-inline.svg` exposes the parts for this: set `color` for one colour, and
+`--mark-head`, `--mark-beak` and `--mark-eye` for a colour per part.
+
 ## Not done yet
 
+- **Whole parrot** for larger uses.
 - **Lockup with the name.** "Parley" in IBM Plex Sans SemiBold, mark about 1.4 × the type
-  size (a 48px mark with 34px type). It needs the type outlined in Figma before it can be a file here.
+  size. It needs the type outlined in Figma before it can be a file here.
 - **Figma component** for the mark, and a PNG app icon if one is ever needed.
