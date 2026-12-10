@@ -4,7 +4,7 @@ status: alpha
 summary: Groups related content and actions in a bordered container. Can make the whole card one link.
 css: pl-card
 react: Card
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-224
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224
 ---
 
 ## When to use

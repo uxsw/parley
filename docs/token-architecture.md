@@ -1,8 +1,8 @@
-# Pilotlight token architecture
+# Parley token architecture
 
 How design decisions flow from token files to Figma and to components, and the rules between
-the layers. This is the reference for people and for AI tools working on Pilotlight itself.
-(For building UI *with* Pilotlight, see `pilotlight.md`.)
+the layers. This is the reference for people and for AI tools working on Parley itself.
+(For building UI *with* Parley, see `parley.md`.)
 
 ## Principles
 
@@ -38,7 +38,7 @@ The build (`npm run tokens`, `scripts/build-tokens.js`) turns them into:
 | `src/styles/abstracts/_semantic.scss` | Sass aliases for semantic colours: `sem.$color-text-default` | Base styles, layout |
 | `src/styles/abstracts/_scales.scss` | Sass maps of the scales | Loops that generate modifiers |
 | `src/components/<Name>/_<name>-tokens.scss` | Sass aliases for one component: `tokens.$button-bg-primary` | That component only |
-| `src/generated/tokens.json` | Flat list of every token | Storybook docs, `pilotlight.md` |
+| `src/generated/tokens.json` | Flat list of every token | Storybook docs, `parley.md` |
 
 Every alias is a reference such as `var(--pl-color-action-primary-background)`, resolved in the
 browser. That is what lets one compiled stylesheet work on every surface.
@@ -55,7 +55,7 @@ The build, Stylelint and `npm run parity` enforce these.
 | Component tokens | Foundation, non-colour scales, semantic colours. Never palette colours, raw values or other components. | build |
 | Component CSS | Its own `_<name>-tokens.scss` only | parity |
 | Layout and base CSS | `fd.`, `sem.`, `scales.` | Stylelint |
-| Any Pilotlight CSS | Never `var(--pl-…)` directly, never raw colours or sizes | Stylelint |
+| Any Parley CSS | Never `var(--pl-…)` directly, never raw colours or sizes | Stylelint |
 
 ## Components
 
@@ -86,7 +86,7 @@ The build, Stylelint and `npm run parity` enforce these.
 
 ## Type scales
 
-Pilotlight is dense by default. There are two type scales, both primitives:
+Parley is dense by default. There are two type scales, both primitives:
 
 | Scale | Primitive group | Base | Headings | For |
 | --- | --- | --- | --- | --- |
@@ -111,7 +111,7 @@ The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`
 - `font-size-content.<step>` holds the size on large screens; `font-size-content-min.<step>`
   holds the size on small screens. Both are in rem and both sync to Figma as variables.
 - The build writes the step as `clamp(min, rem + vw, max)`, growing between the viewport widths
-  in `pilotlight.config.json` (`fluidType`, 360px to 1280px by default). The rem part of the
+  in `parley.config.json` (`fluidType`, 360px to 1280px by default). The rem part of the
   middle term keeps text resizable with browser zoom (WCAG 1.4.4).
 - Any `<group>.<step>` with a matching `<group>-min.<step>` is fluid. Give a step the same min
   and max to fix it.
@@ -151,7 +151,7 @@ The content type scale is the first mode. A compact density mode would be the se
 
 ## Themes
 
-**Pilotlight has one theme, the default.** A project that wants a different look changes the base
+**Parley has one theme, the default.** A project that wants a different look changes the base
 primitives in its own copy, usually through the variables in its Figma file. The wireframe and
 civic themes were removed in December 2026: keeping a characterful default good in three looks
 cost more than it gave.
@@ -169,7 +169,7 @@ tokens/themes/<name>/foundation/*.json   optional
 - Theme files only override tokens that exist in the base. The build refuses new tokens, and any
   folder other than `primitive/` and `foundation/`.
 - Every theme is checked for contrast on every surface, and every story is tested in every theme.
-- `pilotlight.config.json` sets the default theme (compiled onto `:root`) and, optionally, which
+- `parley.config.json` sets the default theme (compiled onto `:root`) and, optionally, which
   themes are compiled in. `npm run theme -- <name> [--only]` changes it.
 - Other themes apply with `data-theme="<name>"` on any element. An element with `data-theme`
   starts as a default surface; set `data-surface` on it or inside it as usual.
@@ -229,7 +229,7 @@ categorical set for charts with several series comes with the secondary palette.
 
 ## Density
 
-**Pilotlight is dense by default:** 14px text (see Type scales) and 32px controls. Control
+**Parley is dense by default:** 14px text (see Type scales) and 32px controls. Control
 heights come from the `touch-size` primitive scale:
 
 | Token | Size | Used for |

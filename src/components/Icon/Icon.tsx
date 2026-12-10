@@ -4,7 +4,7 @@ import generated from '../../generated/icons.json';
 
 /**
  * A role from the icon contract (icons/contract.json), such as "close" or "status-warning".
- * The project's icon set, chosen in pilotlight.config.json, decides how each one looks.
+ * The project's icon set, chosen in parley.config.json, decides how each one looks.
  */
 export type IconName = keyof typeof generated.icons;
 

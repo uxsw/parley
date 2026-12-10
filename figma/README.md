@@ -1,6 +1,6 @@
 # Setting up a Figma file
 
-A project's Figma file gets Pilotlight's variables from one generated file. Claude creates them
+A project's Figma file gets Parley's variables from one generated file. Claude creates them
 in the file through its Figma connection, or you import the file with the free version of
 Tokens Studio. No paid Figma or Tokens Studio plan is needed.
 
@@ -32,7 +32,7 @@ uses it follows.
 Give Claude the Figma file's URL and ask it to create the variables from
 `figma/tokens.<theme>.json`. It creates the four collections, each with one mode called Value,
 with the same names and links, and it updates variables that already exist rather than adding
-copies. This is how the Pilotlight file was set up (December 2026).
+copies. This is how the Parley file was set up (December 2026).
 
 Each variable is limited to the Figma fields it belongs in, so the pickers stay short: colours
 named `…/bg` only appear for fills, `…/fg` for text, `…/border` for strokes; spacing only for
@@ -98,10 +98,10 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
   an icon and no label.
 
-Icons live on the Icons page, drawn in IBM Carbon, Pilotlight's default icon set:
+Icons live on the Icons page, drawn in IBM Carbon, Parley's default icon set:
 
 - **Role icons** (`Icon/close`, `Icon/status-warning`): one component per role in
-  `icons/contract.json`, the icons Pilotlight's own components use. In code, `<Icon name="…" />`.
+  `icons/contract.json`, the icons Parley's own components use. In code, `<Icon name="…" />`.
 - **Other Carbon icons** (`Carbon/Add`): icons used in examples that aren't roles. In code they
   come from `@carbon/icons-react`.
 

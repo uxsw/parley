@@ -1,6 +1,6 @@
 // Cascade layer order. This must be the first thing in the compiled CSS:
 // layers listed later win, regardless of selector specificity.
-// Project CSS written outside these layers always beats Pilotlight.
+// Project CSS written outside these layers always beats Parley.
 // pl.proposals is only filled in Storybook, by design proposals (see docs/proposals.md):
 // it sits after components so a proposal can restyle one, and before utilities.
 @layer pl.reset, pl.tokens, pl.base, pl.layout, pl.components, pl.proposals, pl.utilities;

@@ -1,5 +1,5 @@
-// Baseline output for tests/prompts/icon-panel-header.json (written by Claude from pilotlight.md).
-import { Button, Icon, Stack } from 'pilotlight';
+// Baseline output for tests/prompts/icon-panel-header.json (written by Claude from parley.md).
+import { Button, Icon, Stack } from 'parley';
 
 export function PanelHeader({ onClose }: { onClose: () => void }) {
   return (

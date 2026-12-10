@@ -7,7 +7,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/400-italic.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@fontsource/ibm-plex-mono/700.css';
-import '../src/styles/pilotlight.scss';
+import '../src/styles/parley.scss';
 import './docs.css';
 import tokens from '../src/generated/tokens.json';
 

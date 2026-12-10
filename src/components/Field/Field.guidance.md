@@ -4,13 +4,13 @@ status: alpha
 summary: The label, hint and error message around a form control, connected so they are announced together.
 css: pl-field
 react: Field
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=34-527
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527
 ---
 
 ## When to use
 
 - You don't usually use Field directly: TextInput and Textarea include it.
-- Use it to wrap a control Pilotlight doesn't have yet, such as a date or file input, so it gets
+- Use it to wrap a control Parley doesn't have yet, such as a date or file input, so it gets
   the same label, hint and error treatment.
 
 ## When not to use

@@ -4,7 +4,7 @@ status: alpha
 summary: A modal window for a short, focused task or decision that needs an answer before carrying on.
 css: pl-dialog
 react: Dialog
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-334
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-334
 ---
 
 ## When to use

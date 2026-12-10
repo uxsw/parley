@@ -11,7 +11,7 @@ shape). Figma and the code both come from it:
                                                         ▼
                               src/styles/abstracts/*.scss, src/components/*/_*-tokens.scss
                                                         ▼
-                                            pilotlight.css ──▶ Storybook, apps
+                                            parley.css ──▶ Storybook, apps
 ```
 
 | Folder                           | Holds                                                             | Becomes in Figma                         |
@@ -50,7 +50,7 @@ so you can move the change into the JSON. CI catches it too.
 
 ## Themes
 
-Pilotlight has one theme, the default, so `themes/` is empty. To restyle a project, change the
+Parley has one theme, the default, so `themes/` is empty. To restyle a project, change the
 base primitives in its own copy (usually through its Figma variables).
 
 The build still supports extra themes, for a project that needs two looks in one codebase. Each
@@ -63,7 +63,7 @@ theme.
   `npm run tokens` checks contrast for it on every surface; `npm run parity` checks Tokens Studio
   knows it.
 - **Use a theme for a project:** `npm run theme -- <name>`. Add `--only` to compile just that
-  theme. This writes `pilotlight.config.json` and rebuilds.
+  theme. This writes `parley.config.json` and rebuilds.
 - **Use a theme for part of a page:** `data-theme="<name>"` on any element.
 - In Figma, a file holds one theme: generate its token file with `npm run figma:tokens -- <theme>`.
 
@@ -97,5 +97,5 @@ See [figma/README.md](../figma/README.md): generate the token file for the proje
 import it with Tokens Studio's free plan.
 
 `$themes.json` and `$metadata.json` describe the whole folder for Tokens Studio's paid
-multi-file GitHub sync. Pilotlight doesn't use that route for now, but keeps them up to date
+multi-file GitHub sync. Parley doesn't use that route for now, but keeps them up to date
 (`npm run parity` checks) so a project with a paid plan can.

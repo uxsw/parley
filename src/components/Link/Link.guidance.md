@@ -4,7 +4,7 @@ status: alpha
 summary: Takes people to another page, or another place on the same page.
 css: pl-link
 react: Link
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-132
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-132
 ---
 
 ## When to use

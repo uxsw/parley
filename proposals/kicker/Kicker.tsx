@@ -1,4 +1,4 @@
-// PROPOSAL: Kicker, a new component. Not exported from Pilotlight. See proposal.md.
+// PROPOSAL: Kicker, a new component. Not exported from Parley. See proposal.md.
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../src/utils/cx';
 

@@ -4,7 +4,7 @@ status: alpha
 summary: Turns a single setting on or off, taking effect straight away.
 css: pl-switch
 react: Switch
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=34-507
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-507
 ---
 
 ## When to use

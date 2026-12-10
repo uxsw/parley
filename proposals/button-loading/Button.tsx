@@ -1,5 +1,5 @@
 // PROPOSAL: Button with a loading state. A copy of src/components/Button/Button.tsx with the
-// proposed changes marked "Proposed". Not exported from Pilotlight. See proposal.md.
+// proposed changes marked "Proposed". Not exported from Parley. See proposal.md.
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, MouseEvent, ReactNode } from 'react';
 import { cx } from '../../src/utils/cx';
 
@@ -65,7 +65,7 @@ export function Button(props: ButtonProps) {
   const iconOnly = !children && Boolean(iconStart || iconEnd);
 
   if (import.meta.env.DEV && iconOnly && !rest['aria-label'] && !rest['aria-labelledby']) {
-    console.warn('Pilotlight Button: icon-only buttons need an aria-label.');
+    console.warn('Parley Button: icon-only buttons need an aria-label.');
   }
 
   const classes = cx(

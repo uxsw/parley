@@ -1,11 +1,11 @@
 {
   "id": "button-danger-confirm",
   "target": "tsx",
-  "prompt": "Using Pilotlight (read pilotlight.md), build a React component called RevokeKey. It shows a 'Revoke' button for an API key; pressing it opens a small dialog titled 'Revoke this key?' that explains requests using the key will fail. The dialog has a button that confirms the revoke and one that keeps the key.",
+  "prompt": "Using Parley (read parley.md), build a React component called RevokeKey. It shows a 'Revoke' button for an API key; pressing it opens a small dialog titled 'Revoke this key?' that explains requests using the key will fail. The dialog has a button that confirms the revoke and one that keeps the key.",
   "expect": [
     {
-      "pattern": "from ['\"](pilotlight|[./]+src)['\"]",
-      "description": "imports from Pilotlight"
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
     },
     {
       "pattern": "<DialogATTRS",

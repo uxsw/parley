@@ -1,4 +1,4 @@
-// Builds Pilotlight's design tokens with Style Dictionary.
+// Builds Parley's design tokens with Style Dictionary.
 // See docs/token-architecture.md for the layers and the rules between them.
 //
 // Input: W3C-format JSON in /tokens (also synced with Figma through Tokens Studio)
@@ -9,7 +9,7 @@
 //   component/<name>.json     every value a component uses
 //   themes/<name>/primitive|foundation/*.json   a theme: overrides for primitives and foundation only
 //
-// pilotlight.config.json chooses the default theme (on :root) and which themes are compiled in.
+// parley.config.json chooses the default theme (on :root) and which themes are compiled in.
 // Other themes apply under data-theme="<name>".
 //
 // Output (generated, never edit by hand):
@@ -27,7 +27,7 @@
 //
 // Fluid type: a token in any <group> with a matching <group>-min token (font-size-content.xl and
 // font-size-content-min.xl) becomes a clamp() that grows from the min size to the group's value
-// between the viewport widths set in pilotlight.config.json (fluidType). Figma gets both sizes.
+// between the viewport widths set in parley.config.json (fluidType). Figma gets both sizes.
 //
 // The build fails if:
 //   - a semantic or foundation token holds a raw value instead of referencing a primitive
@@ -53,8 +53,8 @@ const THEMES = [
     .map((d) => d.name)
     .sort(),
 ];
-const config = existsSync('pilotlight.config.json')
-  ? JSON.parse(readFileSync('pilotlight.config.json', 'utf8'))
+const config = existsSync('parley.config.json')
+  ? JSON.parse(readFileSync('parley.config.json', 'utf8'))
   : {};
 const DEFAULT_THEME = config.defaultTheme ?? 'default';
 const INCLUDED = config.themes ?? THEMES;
@@ -62,7 +62,7 @@ const FLUID = { minViewport: 360, maxViewport: 1280, ...config.fluidType };
 for (const t of [DEFAULT_THEME, ...INCLUDED]) {
   if (!THEMES.includes(t)) {
     console.error(
-      `\npilotlight.config.json names an unknown theme "${t}". Themes: ${THEMES.join(', ')}\n`,
+      `\nparley.config.json names an unknown theme "${t}". Themes: ${THEMES.join(', ')}\n`,
     );
     process.exit(1);
   }
@@ -565,7 +565,7 @@ for (const slug of proposalDirs) {
   proposalSummary.push(`${slug} (${lines.length} tokens, ${fresh} new values)`);
   proposalModules.push({
     path: `proposals/${slug}/_tokens.scss`,
-    content: `${HEADER}// Source: proposals/${slug}/tokens.json. Proposed tokens, not part of Pilotlight yet.
+    content: `${HEADER}// Source: proposals/${slug}/tokens.json. Proposed tokens, not part of Parley yet.
 
 @use '../../src/styles/abstracts/foundation' as fd;
 @use '../../src/styles/abstracts/semantic' as sem;

@@ -2,7 +2,7 @@
 title: Kicker
 component: new
 status: in-review
-question: Should Pilotlight have a kicker, a small mono label above a heading or a section?
+question: Should Parley have a kicker, a small mono label above a heading or a section?
 figma: Not drawn in Figma yet (made in code first, from the specimen critique)
 author: John Cowen
 opened: 2026-12-08
@@ -70,7 +70,7 @@ If this is accepted, as a new component:
    `scripts/build-tokens.js`.
 2. Create `src/components/Kicker/` with `_kicker.scss` (without the `@scope` wrapper, in
    `pl.components`), `Kicker.tsx`, stories, `Kicker.guidance.md` and `Kicker.mdx`. `@use` the
-   CSS in `src/styles/pilotlight.scss` and export the component from `src/index.ts`.
+   CSS in `src/styles/parley.scss` and export the component from `src/index.ts`.
 3. Draw the Figma component bound to `kicker/*` and put its URL in the guidance.
 4. Add a prompt test with a page heading and its kicker.
 5. Replace `.specimen-kicker` and `.specimen-sheet__label` in the specimens with `<Kicker>`.

@@ -1,5 +1,5 @@
 {
-  "name": "pilotlight",
+  "name": "parley",
   "version": "0.0.0",
   "private": true,
   "description": "An AI-enabled design system with design, code and docs in parity.",
@@ -12,8 +12,8 @@
     "tokens:report": "node scripts/build-tokens.js --report",
     "watch:tokens": "node --watch-path=tokens --watch-path=icons scripts/build-tokens.js",
     "prebuild:css": "npm run tokens",
-    "build:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --no-source-map",
-    "watch:css": "sass src/styles/pilotlight.scss dist/pilotlight.css --watch",
+    "build:css": "sass src/styles/parley.scss dist/parley.css --no-source-map",
+    "watch:css": "sass src/styles/parley.scss dist/parley.css --watch",
     "prestorybook": "npm run tokens && npm run ai-docs",
     "storybook": "storybook dev -p 6006",
     "prebuild:storybook": "npm run tokens",

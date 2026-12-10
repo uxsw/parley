@@ -1,10 +1,10 @@
 # Prompt test set
 
-Checks that AI tools build UI with Pilotlight correctly.
+Checks that AI tools build UI with Parley correctly.
 
 Each `<id>.json` holds a prompt and the patterns a good answer must contain.
 
-1. Paste the `prompt` into Claude Code, Cursor or Figma Make, with `pilotlight.md` available.
+1. Paste the `prompt` into Claude Code, Cursor or Figma Make, with `parley.md` available.
 2. Save the code it produces as `outputs/<id>.tsx` or `outputs/<id>.html` (see `target`).
 3. Run `npm run prompts`.
 

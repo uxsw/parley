@@ -1,6 +1,6 @@
 // Pre-commit hook (installed by simple-git-hooks on npm install).
 // 1. Refuses commits that edit generated files by hand: change the source instead.
-// 2. Rebuilds tokens, pilotlight.md and the default Figma token file, and adds them to the commit.
+// 2. Rebuilds tokens, parley.md and the default Figma token file, and adds them to the commit.
 // 3. Formats the staged files with Prettier, so CI's format check doesn't fail on push.
 
 import { execSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { execSync } from 'node:child_process';
 const GENERATED = [
   'src/styles/abstracts',
   'src/generated',
-  'pilotlight.md',
+  'parley.md',
   'src/components/*/_*-tokens.scss',
   'proposals/*/_tokens.scss',
   'figma/tokens.default.json',
@@ -16,7 +16,7 @@ const GENERATED = [
 const SOURCES = [
   'tokens',
   'icons',
-  'pilotlight.config.json',
+  'parley.config.json',
   'scripts',
   'src/components/*/*.guidance.md',
   'src/components/*/*.tsx',

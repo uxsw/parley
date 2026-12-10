@@ -4,7 +4,7 @@ status: alpha
 summary: Lets people switch between related panels of content without leaving the page.
 css: pl-tabs
 react: Tabs
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-256
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-256
 ---
 
 ## When to use
@@ -36,7 +36,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36
 ## Plain HTML
 
 The CSS works on any markup that follows the ARIA tabs pattern (`role="tablist"`, `role="tab"`
-with `aria-selected`, `role="tabpanel"`), but switching tabs needs JavaScript. Until Pilotlight
+with `aria-selected`, `role="tabpanel"`), but switching tabs needs JavaScript. Until Parley
 ships a small script for this, prefer headings and sections in plain HTML.
 
 ## Examples

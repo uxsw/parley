@@ -107,10 +107,10 @@ export function App() {
   return (
     <Stack as="main" gap={10} className="playground">
       <Stack gap={3}>
-        <h1>Pilotlight playground</h1>
+        <h1>Parley playground</h1>
         <p>
           Components tested together. See the{' '}
-          <Link href="https://pilotlight.johncowen.co.uk">Storybook</Link> for each one on its own.
+          <Link href="https://parley.johncowen.co.uk">Storybook</Link> for each one on its own.
         </p>
       </Stack>
 

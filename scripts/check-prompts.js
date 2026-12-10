@@ -1,4 +1,4 @@
-// Prompt test set: checks AI-generated UI against Pilotlight's rules.
+// Prompt test set: checks AI-generated UI against Parley's rules.
 //
 // Each tests/prompts/<id>.json holds a prompt and the patterns a good answer must contain.
 // Paste the prompt into Claude Code, Cursor or Figma Make, save the code it produces as
@@ -13,7 +13,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import * as sass from 'sass';
 
-const css = sass.compile('src/styles/pilotlight.scss').css;
+const css = sass.compile('src/styles/parley.scss').css;
 const knownClasses = new Set(css.match(/\.pl-[a-z0-9_-]+/g).map((c) => c.slice(1)));
 
 const RULES = [
@@ -77,9 +77,9 @@ function checkGeneral(src, isTsx) {
   }
   for (const c of new Set(classesIn(src))) {
     if (c.startsWith('pl-')) {
-      if (!knownClasses.has(c)) errors.push(`unknown Pilotlight class: ${c}`);
+      if (!knownClasses.has(c)) errors.push(`unknown Parley class: ${c}`);
     } else if (UTILITY.test(c)) errors.push(`utility (Tailwind-style) class: ${c}`);
-    else warnings.push(`non-Pilotlight class: ${c}`);
+    else warnings.push(`non-Parley class: ${c}`);
   }
   errors.push(...iconOnlyWithoutLabel(src));
   if (isTsx && /<button\b/.test(src)) warnings.push('raw <button> in React: prefer <Button>');

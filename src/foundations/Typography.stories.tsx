@@ -65,8 +65,8 @@ const HeadingSample = () => (
     <h4>Heading 4</h4>
     <h5>Heading 5</h5>
     <p>
-      Body paragraph. Pilotlight sets no margins on text: spacing between elements comes from
-      layout, such as Stack, so components can be dropped anywhere. <a href="#t">Links</a> use the
+      Body paragraph. Parley sets no margins on text: spacing between elements comes from layout,
+      such as Stack, so components can be dropped anywhere. <a href="#t">Links</a> use the
       surface&apos;s link colour.
     </p>
   </div>

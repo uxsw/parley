@@ -1,7 +1,7 @@
 // Icon: one icon from the project's icon set (see Icon.guidance.md).
 // Every set draws in currentColor, so icons take the text colour on every surface and in
 // forced-colour modes. How they're drawn (outline or filled, the drawings) belongs to the set.
-// Icon is @use'd before the components in pilotlight.scss, so a component that needs an icon of
+// Icon is @use'd before the components in parley.scss, so a component that needs an icon of
 // another size can set width and height on its own class (.pl-link__icon) and win.
 @use 'icon-tokens' as tokens;
 

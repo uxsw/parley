@@ -1,10 +1,10 @@
 ---
 name: Icon
 status: alpha
-summary: Shows an icon by what it means, such as close or status-warning, drawn from the project's icon set. Pilotlight uses IBM's Carbon icons by default.
+summary: Shows an icon by what it means, such as close or status-warning, drawn from the project's icon set. Parley uses IBM's Carbon icons by default.
 css: pl-icon
 react: Icon
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=7-2
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=7-2
 ---
 
 ## When to use
@@ -16,14 +16,14 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=7-
 
 ## When not to use
 
-- For an icon Pilotlight doesn't name. Use the icon set's own package instead: with Carbon,
+- For an icon Parley doesn't name. Use the icon set's own package instead: with Carbon,
   `import { Add } from '@carbon/icons-react'`. Button and other components size it the same way.
 - In place of words. An icon helps a label; it rarely replaces one.
 - For checkbox and radio marks: those are drawn by the components themselves.
 
 ## Roles
 
-Pilotlight names its icons by what they mean, not what they look like. These are the roles its
+Parley names its icons by what they mean, not what they look like. These are the roles its
 own components use (`icons/contract.json`):
 
 | Role             | Meaning                             | Used by |
@@ -57,7 +57,7 @@ own components use (`icons/contract.json`):
 
 ## Icon sets
 
-The icon set is chosen per project in `pilotlight.config.json` (`"iconSet": "carbon"`). Each set
+The icon set is chosen per project in `parley.config.json` (`"iconSet": "carbon"`). Each set
 in `icons/sets/` maps every role to a drawing from one library. Carbon is the default; Lucide is
 there too, to show another set can replace it. `npm run tokens` builds the chosen set and fails if
 any set misses a role.
