@@ -12,8 +12,8 @@
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
-        "$value": "{color.white}",
-        "$description": "Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper."
+        "$value": "{color.neutral.50}",
+        "$description": "Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white."
       }
     },
     "text": {
@@ -41,6 +41,10 @@
         "$value": "{color.neutral.600}",
         "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
       },
+      "hover": {
+        "$value": "{color.neutral.800}",
+        "$description": "Field and control boundary on hover: a step darker than border.strong."
+      },
       "error": {
         "$value": "{color.red.600}",
         "$description": "Border of a field with an error. Meets 3:1."
@@ -67,10 +71,10 @@
     "action": {
       "primary": {
         "background": {
-          "$value": "{color.brand.600}"
+          "$value": "{color.emphasis.on-light.strong}"
         },
         "background-hover": {
-          "$value": "{color.brand.700}"
+          "$value": "{color.emphasis.on-light.strong-hover}"
         },
         "text": {
           "$value": "{color.white}"
@@ -82,15 +86,15 @@
           "$description": "Fill of secondary actions: the surface shows through."
         },
         "background-hover": {
-          "$value": "{color.brand.50}",
+          "$value": "{color.emphasis.on-light.tint}",
           "$description": "Hover fill for secondary actions."
         },
         "text": {
-          "$value": "{color.brand.700}",
+          "$value": "{color.emphasis.on-light.text}",
           "$description": "Label of secondary actions."
         },
         "border": {
-          "$value": "{color.brand.600}",
+          "$value": "{color.emphasis.on-light.border}",
           "$description": "Outline of secondary actions. Meets 3:1."
         }
       },
@@ -99,11 +103,25 @@
           "$value": "{color.transparent}"
         },
         "background-hover": {
-          "$value": "{color.brand.50}"
+          "$value": "{color.emphasis.on-light.tint}"
         },
         "text": {
-          "$value": "{color.brand.700}",
+          "$value": "{color.emphasis.on-light.text}",
           "$description": "Label of tertiary (text-only) actions."
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.700}",
+          "$description": "Fill of the button that confirms a destructive action. Red, never ember."
+        },
+        "background-hover": {
+          "$value": "{color.red.600}",
+          "$description": "Hover fill of a destructive action: a step lighter, like the primary."
+        },
+        "text": {
+          "$value": "{color.white}",
+          "$description": "Label of a destructive action. Meets 4.5:1 on its fill and its hover fill."
         }
       },
       "disabled": {
@@ -120,8 +138,23 @@
       }
     },
     "focus": {
-      "$value": "{color.brand.600}",
+      "$value": "{color.emphasis.on-light.focus}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
+    },
+    "signature": {
+      "$value": "{color.brand.600}",
+      "$description": "The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status."
+    },
+    "data": {
+      "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
+      "rest": {
+        "$value": "{color.neutral.500}",
+        "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
+      },
+      "emphasis": {
+        "$value": "{color.neutral.950}",
+        "$description": "The one value that matters, such as the current period."
+      }
     },
     "control": {
       "background": {
@@ -133,7 +166,7 @@
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.brand.600}",
+        "$value": "{color.emphasis.on-light.strong}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {

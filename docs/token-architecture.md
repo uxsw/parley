@@ -100,6 +100,9 @@ Pilotlight is dense by default. There are two type scales, both primitives:
   This is a mode (see Modes below).
 - The UI steps are hand-tuned (14 → 16 → 18 → 21…), not a ratio.
 - Never use `font-size-ui` or `font-size-content` directly.
+- Headings step down sharply: h1 uses `4xl` with `line-height.display` (1.1), then h2 `xl`,
+  h3 `lg`, h4–h6 `md`. One big title, then section headings near body size that lean on weight,
+  and on a hairline above them where they start a section, not on size.
 
 ### Fluid steps
 
@@ -115,6 +118,18 @@ The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`
 - The content scale steps from a 1.2 ratio on small screens to 1.333 (a perfect fourth) on
   large, off a 16px base, rounded to whole pixels. Themes override either end like any other
   primitive.
+
+## Motion
+
+Motion tokens are primitives in `tokens/primitive/motion.json`: `duration.fast` (120ms, colour
+changes), `duration.base` (180ms, small movements), `duration.slow` (240ms), and two easings,
+`easing.standard` and `easing.enter` (cubic Béziers). Each component that moves gets its own
+duration and easing tokens.
+
+Reduced motion is handled in component CSS, not by a mode: colour fades stay, because nothing
+moves, and anything that changes position or size (a tick growing, a switch thumb sliding, a
+dialog rising) is only transitioned inside `@media (prefers-reduced-motion: no-preference)`.
+Figma gets these tokens as plain values: Tokens Studio has no motion types.
 
 ## Modes
 
@@ -168,21 +183,30 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 
 | Token ramp | Default palette | Used for |
 | --- | --- | --- |
-| `neutral` | Stone, warm greys | Text, borders, backgrounds. 50 is the page paper. |
-| `brand` | Ember (600 `#c43d17`, 700 `#a3300f`) | Primary actions, focus, checked controls. Used sparingly. |
+| `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper, 50 the card. |
+| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The signature mark (`color.signature`: one per screen, such as the selected tab) and the brand surface, on 600 with white text. Rare by design. |
 | `petrol` | Deep blue-teal | Info messages, calm tinted areas |
 | `amber` | Ochre | Warnings, warm highlights |
 | `green` | Moss | Success |
 | `red` | Red, cooler than ember | Danger and errors only |
 | `damson` | Plum | Editorial or feature moments (no semantic role yet) |
 
-Two small primitive groups are switches, so a theme can change a choice that semantic tokens make
+A few small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):
 
 - `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
   stays rare; a project can point it at a blue.
-- `color.page.default` / `subtle`: the default surface's background. Stone 50 paper in the default
-  theme; a project can make it white.
+- `color.emphasis.on-light` / `on-dark`: the colours of primary actions, checked controls, focus
+  and secondary-action labels. Ink (stone 950) in the default theme, so ember stays for the
+  signature mark; a project can point it at its brand ramp.
+- `font-weight.heading`: the weight of headings and component titles. Semibold in the default
+  theme; a project with a plainer face might use bold.
+- `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and
+  titles (−0.01em). A project using a face that shouldn't be tightened, such as Arial or a
+  monospace, sets both to 0. Figma gets them as percentages.
+- `color.page.default` / `subtle`: the default surface's background. Stone 25 paper in the default
+  theme; a project can make it white. Cards (`color.background.raised`) sit a step darker, on
+  stone 50, and fields stay white.
 
 ## Surfaces, colour schemes and density
 
@@ -195,6 +219,13 @@ on every surface without editing them (theme files may only override primitives)
 | `data-density="compact"` | A global compact mode, only if a project needs one. See Density below. | Reserved |
 
 Keep these separate: dark mode is a colour scheme, not a surface or a theme name.
+
+### Data colours
+
+`color.data.rest` and `color.data.emphasis` colour the marks of a single-series chart: bars,
+lines and dots. Ordinary values recede in stone; the one that matters (the current period) is
+ink. Both meet 3:1 on every surface and in cards. Labels and values stay in text colours. A
+categorical set for charts with several series comes with the secondary palette.
 
 ## Density
 

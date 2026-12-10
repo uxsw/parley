@@ -111,10 +111,38 @@
     },
     "bold": {
       "$value": 700
+    },
+    "heading": {
+      "$value": "{font-weight.semibold}",
+      "$description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; a project with a plainer face might use bold."
+    }
+  },
+  "letter-spacing": {
+    "$type": "letterSpacing",
+    "$description": "Tracking, in em so it scales with the text. Negative values tighten large headings; themes whose typeface should not be tightened set them to 0.",
+    "tight": {
+      "$value": "-0.02em",
+      "$description": "Large headings, 28px and up (h1, h2)."
+    },
+    "snug": {
+      "$value": "-0.01em",
+      "$description": "Smaller headings and titles, 18–24px (h3, h4, card and dialog titles)."
+    },
+    "normal": {
+      "$value": "0em",
+      "$description": "Body text and small headings."
+    },
+    "wide": {
+      "$value": "0.06em",
+      "$description": "Small uppercase labels (overlines)."
     }
   },
   "line-height": {
     "$type": "number",
+    "display": {
+      "$value": 1.1,
+      "$description": "Page titles: set close, so a two-line title reads as one block."
+    },
     "tight": {
       "$value": 1.2
     },

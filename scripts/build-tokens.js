@@ -80,7 +80,13 @@ const CONTRAST_PAIRS = [
   ['color.text.link', 'color.background.raised', 4.5, 'link text in cards and panels'],
   ['color.text.link', 'color.background.default', 4.5, 'link text'],
   ['color.border.strong', 'color.background.default', 3, 'form field boundaries (1.4.11)'],
+  ['color.border.hover', 'color.background.default', 3, 'field boundaries on hover'],
   ['color.focus', 'color.background.default', 3, 'focus indicator (2.4.13)'],
+  ['color.signature', 'color.background.default', 3, 'signature mark: selected tab (1.4.11)'],
+  ['color.data.rest', 'color.background.default', 3, 'chart marks (1.4.11)'],
+  ['color.data.rest', 'color.background.raised', 3, 'chart marks in cards (1.4.11)'],
+  ['color.data.emphasis', 'color.background.default', 3, 'emphasised chart mark (1.4.11)'],
+  ['color.data.emphasis', 'color.background.raised', 3, 'emphasised chart mark in cards (1.4.11)'],
   ['color.feedback.info.text', 'color.feedback.info.background', 4.5, 'info message text'],
   ['color.feedback.success.text', 'color.feedback.success.background', 4.5, 'success text'],
   ['color.feedback.warning.text', 'color.feedback.warning.background', 4.5, 'warning text'],
@@ -106,10 +112,14 @@ const CONTRAST_PAIRS = [
   ['button.border.secondary', 'color.background.default', 3, 'secondary button boundary (1.4.11)'],
   ['button.fg.tertiary', 'color.background.default', 4.5, 'tertiary button label'],
   ['button.fg.tertiary', 'button.bg.tertiary-hover', 4.5, 'tertiary button label on hover'],
+  ['button.fg.danger', 'button.bg.danger', 4.5, 'danger button label'],
+  ['button.fg.danger', 'button.bg.danger-hover', 4.5, 'danger button label on hover'],
+  ['button.bg.danger', 'color.background.default', 3, 'danger button boundary (1.4.11)'],
+  ['button.bg.danger', 'color.background.raised', 3, 'danger button boundary on a raised panel'],
   // Alert
   ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
     [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],
-    [`alert.${v}.border`, `alert.${v}.bg`, 3, `${v} alert border`],
+    [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
   ]),
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
@@ -344,11 +354,20 @@ const fluid = (min, max) => {
   const intercept = a - (slope * FLUID.minViewport) / 16;
   return `clamp(${a}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${b}rem)`;
 };
+// Shadows are W3C composite tokens: one layer or a list of them. Easings are cubic Béziers.
+const shadowCss = (v) =>
+  [v]
+    .flat()
+    .map((l) => `${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${l.color}`)
+    .join(', ');
 const cssValue = (t, map) => {
   const min = minOf(t, map);
   if (min) return fluid(min.$value, t.$value);
   const ref = refOf(t);
-  return ref && map.has(ref) ? `var(--${map.get(ref).name})` : String(t.$value);
+  if (ref && map.has(ref)) return `var(--${map.get(ref).name})`;
+  if (Array.isArray(t.$value) && t.$value.every((n) => typeof n === 'number'))
+    return `cubic-bezier(${t.$value.join(', ')})`;
+  return t.$value && typeof t.$value === 'object' ? shadowCss(t.$value) : String(t.$value);
 };
 const decls = (tokens, map) =>
   tokens.map((t) => `    --${t.name}: ${cssValue(t, map)};`).join('\n');

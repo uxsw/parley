@@ -18,6 +18,7 @@
     border-radius: tokens.$switch-radius;
     background-color: tokens.$switch-track-off;
     appearance: none;
+    transition: background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
     cursor: pointer;
 
     // The thumb, centred vertically in the track.
@@ -52,7 +53,9 @@
 
     @media (prefers-reduced-motion: no-preference) {
       &::before {
-        transition: translate 0.15s ease;
+        transition:
+          translate tokens.$switch-thumb-duration tokens.$switch-thumb-easing,
+          background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
       }
     }
 

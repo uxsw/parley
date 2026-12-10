@@ -34,7 +34,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=29
 
 - Always has a visible label (the `label` prop is required).
 - Placeholder text meets contrast but is never a substitute for a label or hint.
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
 
 ## Examples

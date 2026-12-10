@@ -1,0 +1,641 @@
+/*
+ * Specimen pages only. Not part of Pilotlight.
+ *
+ * Page scaffolding for the specimens: app shell, sidebar, grids, a data table and status tags.
+ * Pilotlight has no components for these yet, so they are stand-ins, kept plain and drawn only
+ * from tokens so they follow every theme and surface. Judge the real components, not these.
+ */
+
+/* Overview: a contact sheet of every component */
+
+.specimen-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-10);
+  max-width: 80rem;
+}
+
+.specimen-sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: var(--pl-space-12) var(--pl-space-10);
+}
+
+/* Trial: hairline plus mono label as the structure, instead of a bordered box. Each section is
+   ruled above, like the Dashboard stats, so cards inside it sit on the page, not in a frame. */
+.specimen-sheet__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-5);
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+.specimen-sheet__label {
+  color: var(--pl-color-text-subtle);
+  font-family: var(--pl-font-family-mono);
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-regular);
+  letter-spacing: var(--pl-letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+.specimen-sheet__surfaces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--pl-space-4);
+}
+
+.specimen-sheet__surface {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  padding: var(--pl-space-6);
+  border-radius: var(--pl-radius-md);
+}
+
+/* App shell: header, sidebar and main area */
+
+.specimen-app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+.specimen-app__header {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-8);
+  padding: var(--pl-space-2) var(--pl-space-6);
+  border-bottom: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-app__brand {
+  color: inherit;
+  font-weight: var(--pl-font-weight-bold);
+  text-decoration: none;
+}
+
+.specimen-app__header-end {
+  margin-inline-start: auto;
+}
+
+.specimen-app__body {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+}
+
+.specimen-app__sidebar {
+  padding: var(--pl-space-6) var(--pl-space-3);
+  border-right: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-app__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-8);
+  padding: var(--pl-space-8);
+  min-width: 0;
+}
+
+.specimen-app__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--pl-space-4);
+}
+
+/* Navigation lists, used in the header and the sidebar */
+
+.specimen-nav {
+  display: flex;
+  gap: var(--pl-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specimen-nav--vertical {
+  flex-direction: column;
+}
+
+.specimen-nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-2);
+  min-height: var(--pl-touch-size-md);
+  padding: 0 var(--pl-space-3);
+  border-radius: var(--pl-radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.specimen-nav__link:hover {
+  background-color: var(--pl-color-action-tertiary-background-hover);
+}
+
+.specimen-nav__link[aria-current='page'] {
+  font-weight: var(--pl-font-weight-semibold);
+  box-shadow: inset 0 calc(-1 * var(--pl-border-width-thick)) 0 currentColor;
+}
+
+.specimen-nav--vertical .specimen-nav__link[aria-current='page'] {
+  box-shadow: inset var(--pl-border-width-thick) 0 0 currentColor;
+}
+
+.specimen-nav__heading {
+  padding: var(--pl-space-4) var(--pl-space-3) var(--pl-space-2);
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+/* Grids of cards or stats */
+
+/* Stats on hairlines, not cards: a rule above each one, so the row wraps cleanly. */
+.specimen-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--pl-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specimen-stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+.specimen-stat__label {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+  letter-spacing: var(--pl-letter-spacing-normal);
+}
+
+.specimen-stat {
+  font-size: var(--pl-font-size-4xl);
+  font-weight: var(--pl-font-weight-heading);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--pl-letter-spacing-tight);
+  line-height: var(--pl-line-height-tight);
+}
+
+/* A stat's note with a direction or status: an icon first, then the words. */
+.specimen-delta {
+  display: flex;
+  gap: var(--pl-space-1);
+  align-items: center;
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+
+  > svg {
+    flex-shrink: 0;
+  }
+}
+
+/* Text keeps the text colour on every surface; the icon carries the status. */
+.specimen-delta--danger {
+  color: var(--pl-color-text-default);
+
+  > svg {
+    color: var(--pl-color-feedback-danger-icon);
+  }
+}
+
+.specimen-delta--success {
+  color: var(--pl-color-text-default);
+
+  > svg {
+    color: var(--pl-color-feedback-success-icon);
+  }
+}
+
+/* Weekly columns: thin bars on one baseline, past weeks recede, this week is the accent. */
+.specimen-chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  margin: 0;
+  padding-block-start: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+.specimen-chart__caption {
+  display: flex;
+  gap: var(--pl-space-2);
+  align-items: baseline;
+}
+
+.specimen-chart__plot {
+  position: relative;
+
+  /* Room for the gridline's label, which sits above the plot. */
+  margin-block-start: var(--pl-space-4);
+  display: flex;
+  gap: var(--pl-space-1);
+  align-items: flex-end;
+  block-size: var(--pl-space-20);
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+/* One gridline at the top of the scale, with its value: enough to read any bar against. */
+.specimen-chart__gridline {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--pl-line-height-tight);
+
+  /* The label sits above the plot; its bottom border is the line at the top of the scale. */
+  translate: 0 -100%;
+}
+
+.specimen-chart__slot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  block-size: 100%;
+
+  /* The hover readout: the week's value at the top of the plot. This week is labelled already. */
+  &:not(.specimen-chart__slot--current):hover::after {
+    content: attr(data-value);
+    position: absolute;
+    inset-block-start: 0;
+    padding: 0 var(--pl-space-1);
+    border-radius: var(--pl-radius-sm);
+    background-color: var(--pl-color-data-emphasis);
+    color: var(--pl-color-background-default);
+    font-size: var(--pl-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.specimen-chart__bar {
+  inline-size: 100%;
+  /* Thin bars: the gaps between them do as much work as the bars. */
+  max-inline-size: var(--pl-space-4);
+  border-start-start-radius: var(--pl-radius-md);
+  border-start-end-radius: var(--pl-radius-md);
+  background-color: var(--pl-color-data-rest);
+  transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
+}
+
+/* The week under the pointer takes the emphasis colour, like the current week. */
+.specimen-chart__slot:hover .specimen-chart__bar {
+  background-color: var(--pl-color-data-emphasis);
+}
+
+.specimen-chart__bar--current {
+  background-color: var(--pl-color-data-emphasis);
+}
+
+.specimen-chart__value {
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-chart__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-xs);
+}
+
+.specimen-muted {
+  color: var(--pl-color-text-subtle);
+}
+
+/* Data table */
+
+.specimen-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-table th,
+.specimen-table td {
+  height: var(--pl-touch-size-lg);
+  padding: 0 var(--pl-space-3);
+  border-bottom: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* The row under the pointer or holding focus takes the card tint, so its action is clearly that
+   row's. Actions are always shown, and only on rows where they apply. */
+.specimen-table tbody tr {
+  transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
+
+  &:hover,
+  &:focus-within {
+    background-color: var(--pl-color-background-raised);
+  }
+}
+
+.specimen-table th {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+.specimen-table__ref {
+  font-family: var(--pl-font-family-mono);
+}
+
+/* Status tag */
+
+.specimen-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--pl-space-2);
+  border: var(--pl-border-width-thin) solid var(--pl-color-feedback-info-border);
+  border-radius: var(--pl-radius-full);
+  background-color: var(--pl-color-feedback-info-background);
+  color: var(--pl-color-feedback-info-text);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-medium);
+}
+
+.specimen-tag--success {
+  border-color: var(--pl-color-feedback-success-border);
+  background-color: var(--pl-color-feedback-success-background);
+  color: var(--pl-color-feedback-success-text);
+}
+
+.specimen-tag--warning {
+  border-color: var(--pl-color-feedback-warning-border);
+  background-color: var(--pl-color-feedback-warning-background);
+  color: var(--pl-color-feedback-warning-text);
+}
+
+.specimen-tag--danger {
+  border-color: var(--pl-color-feedback-danger-border);
+  background-color: var(--pl-color-feedback-danger-background);
+  color: var(--pl-color-feedback-danger-text);
+}
+
+/* Form page */
+
+/* Settings page: on the page itself, no card. Sections ruled with hairlines, two columns when
+   there is room: what the section is on the left, its fields on the right. */
+.specimen-settings {
+  container-type: inline-size;
+  max-width: var(--pl-size-lg);
+  margin-inline: auto;
+  padding: var(--pl-space-12) var(--pl-space-6);
+}
+
+.specimen-settings__sections {
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-settings__section {
+  display: grid;
+  gap: var(--pl-space-4) var(--pl-space-10);
+  padding-block: var(--pl-space-8);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+@container (min-width: 40rem) {
+  .specimen-settings__section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+/* A mono label, like the page kicker but in the main text colour: the hairline and the column
+   say "new section", so the title doesn't need size to do it. */
+.specimen-settings__title {
+  font-family: var(--pl-font-family-mono);
+  font-size: var(--pl-font-size-xs);
+  font-weight: var(--pl-font-weight-regular);
+  letter-spacing: var(--pl-letter-spacing-wide);
+  line-height: var(--pl-line-height-tight);
+  text-transform: uppercase;
+}
+
+.specimen-settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--pl-space-3);
+}
+
+/* "Optional" after a label: quieter than the label, so required is the unmarked default. */
+.specimen-optional {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+  font-weight: var(--pl-font-weight-regular);
+}
+
+/* Article page */
+
+.specimen-article {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* The text column, and an "On this page" rail beside it when there is room. */
+.specimen-article__main {
+  display: grid;
+  gap: var(--pl-space-12);
+  align-items: start;
+  width: 100%;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: var(--pl-space-12) var(--pl-space-6);
+}
+
+@container (min-width: 52rem) {
+  .specimen-article__main {
+    grid-template-columns: minmax(0, var(--pl-size-prose)) minmax(0, 1fr);
+  }
+}
+
+.specimen-article__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-8);
+  min-width: 0;
+  max-width: var(--pl-size-prose);
+}
+
+.specimen-article__body ul:not(.specimen-ruled) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  margin: 0;
+  padding-inline-start: var(--pl-space-6);
+}
+
+/* Each section starts with a hairline, then its heading: the rule, not the size, says "new
+   section". */
+.specimen-article__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-4);
+  padding-block-start: var(--pl-space-4);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+}
+
+/* Numbered steps, ruled between, with the number in mono beside each step. */
+.specimen-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  > li {
+    display: grid;
+    grid-template-columns: var(--pl-space-8) 1fr;
+    gap: var(--pl-space-1) 0;
+    padding-block: var(--pl-space-4);
+    border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+    counter-increment: step;
+
+    &::before {
+      content: counter(step, decimal-leading-zero);
+      grid-row: span 2;
+      color: var(--pl-color-text-subtle);
+      font-family: var(--pl-font-family-mono);
+      font-size: var(--pl-font-size-sm);
+      line-height: var(--pl-line-height-snug);
+    }
+  }
+}
+
+.specimen-article__rail {
+  position: sticky;
+  inset-block-start: var(--pl-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-2);
+  font-size: var(--pl-font-size-sm);
+}
+
+.specimen-article__lede {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-lg);
+  line-height: var(--pl-line-height-snug);
+}
+
+/* A list ruled with hairlines, for related links: lighter than a row of cards. */
+.specimen-ruled {
+  margin: 0;
+  padding: 0;
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  list-style: none;
+}
+
+.specimen-ruled > li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-1);
+  padding-block: var(--pl-space-3);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+/* The ember signature: one mark per page, never for actions or status. In the Article it marks
+   where you are in the contents. */
+.specimen-ruled > li:has([aria-current]) {
+  padding-inline-start: var(--pl-space-3);
+  box-shadow: inset var(--pl-border-width-thick) 0 0 var(--pl-color-signature);
+}
+
+.specimen-ruled [aria-current] {
+  color: var(--pl-color-text-default);
+  font-weight: var(--pl-font-weight-semibold);
+}
+
+/* A small mono label above a title: what kind of page this is. */
+.specimen-kicker {
+  color: var(--pl-color-text-subtle);
+  font-family: var(--pl-font-family-mono);
+  font-size: var(--pl-font-size-xs);
+  letter-spacing: var(--pl-letter-spacing-wide);
+  text-transform: uppercase;
+}
+
+/* The ember signature on a page with no tabs: a short rule above the kicker. */
+.specimen-kicker--signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+}
+
+.specimen-kicker--signature::before {
+  width: var(--pl-space-6);
+  height: var(--pl-border-width-thick);
+  background-color: var(--pl-color-signature);
+  content: '';
+}
+
+.specimen-article__breadcrumbs {
+  display: flex;
+  gap: var(--pl-space-2);
+  margin: 0;
+  padding: 0;
+  font-size: var(--pl-font-size-sm);
+  list-style: none;
+}
+
+.specimen-article__breadcrumbs li + li::before {
+  content: '/';
+  margin-inline-end: var(--pl-space-2);
+  color: var(--pl-color-text-subtle);
+}
+
+/* A light footer with a hairline above, aligned to the main column. */
+.specimen-article__footer {
+  margin-top: auto;
+  padding-block: var(--pl-space-8);
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+}
+
+.specimen-article__footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pl-space-6);
+  max-width: 64rem;
+  margin-inline: auto;
+  padding-inline: var(--pl-space-6);
+  font-size: var(--pl-font-size-sm);
+}
+
+/* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */
+
+.specimen-type {
+  font-weight: var(--pl-font-weight-heading);
+  line-height: var(--pl-line-height-tight);
+}
+
+/* Match the h1–h3 rules in base/_base.scss. */
+.specimen-type--h1 {
+  font-size: var(--pl-font-size-4xl);
+  line-height: var(--pl-line-height-display);
+  letter-spacing: var(--pl-letter-spacing-tight);
+}
+
+.specimen-type--h2 {
+  font-size: var(--pl-font-size-xl);
+  letter-spacing: var(--pl-letter-spacing-snug);
+}
+
+.specimen-type--h3 {
+  font-size: var(--pl-font-size-lg);
+}

@@ -55,13 +55,14 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | ----- | --- |
 | `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
-| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper. |
+| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
 | `--pl-color-text-link` |  |
 | `--pl-color-text-error` | Error messages. Meets 4.5:1 on the surface. |
 | `--pl-color-border-default` | Decorative dividers. No contrast requirement. |
 | `--pl-color-border-strong` | Boundaries users must see, e.g. form fields. Meets 3:1. |
+| `--pl-color-border-hover` | Field and control boundary on hover: a step darker than border.strong. |
 | `--pl-color-border-error` | Border of a field with an error. Meets 3:1. |
 | `--pl-color-field-background` | Fill of text inputs, textareas and selects. |
 | `--pl-color-field-text` | Text typed into a field. |
@@ -77,10 +78,16 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-tertiary-background` |  |
 | `--pl-color-action-tertiary-background-hover` |  |
 | `--pl-color-action-tertiary-text` | Label of tertiary (text-only) actions. |
+| `--pl-color-action-danger-background` | Fill of the button that confirms a destructive action. Red, never ember. |
+| `--pl-color-action-danger-background-hover` | Hover fill of a destructive action: a step lighter, like the primary. |
+| `--pl-color-action-danger-text` | Label of a destructive action. Meets 4.5:1 on its fill and its hover fill. |
 | `--pl-color-action-disabled-background` | Disabled controls. Exempt from contrast rules, so deliberately muted. |
 | `--pl-color-action-disabled-text` |  |
 | `--pl-color-action-disabled-border` |  |
 | `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |
+| `--pl-color-signature` | The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status. |
+| `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |
+| `--pl-color-data-emphasis` | The one value that matters, such as the current period. |
 | `--pl-color-control-background` | Fill of an unchecked checkbox or radio. |
 | `--pl-color-control-border` | Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1. |
 | `--pl-color-control-checked` | Fill of a checked checkbox or radio, and the track of a switch that is on. |
@@ -96,8 +103,8 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Control heights (touch sizes): `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-lg`, `--pl-touch-size-xl`
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
-- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`
-- Line height: `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
+- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`
+- Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
 
 ## Components
@@ -195,8 +202,11 @@ Lets people take an action, such as saving, submitting or starting a task. Can a
 
 ```ts
 interface ButtonOwnProps {
-  /** Visual emphasis. Use one primary per view. */
-  variant?: 'primary' | 'secondary' | 'tertiary';
+  /**
+   * Visual emphasis. Use one primary per view.
+   * danger: the button that confirms a destructive action, in place of the primary.
+   */
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   /** default: small radius. round: a pill, or a circle when icon-only. */
   shape?: 'default' | 'round';
@@ -230,6 +240,21 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `primary`   | The single most important action in a view. Usually only one. |
 | `secondary` | Alternative actions next to a primary, such as Cancel.        |
 | `tertiary`  | Low-emphasis actions, such as Skip or Show more.              |
+| `danger`    | The button that confirms a destructive action. See below.     |
+
+#### Destructive actions
+
+- Use `variant="danger"` for the button that confirms something that can't easily be undone:
+  delete, revoke, cancel a running job. It takes the place of the primary, so the view still
+  has only one strong button.
+- It usually sits in a dialog that has already said what will happen. The button that opens
+  that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.
+- Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
+  choice a clear label too ("Keep key").
+- There is no red tertiary or red text link. Red is for danger and errors only, never for
+  emphasis; the signature colour is ember.
+- Avoid destructive actions on the brand surface. The variant works there, but a pale red on
+  ember is hard to read as danger.
 
 #### Size and shape
 
@@ -274,6 +299,12 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
   <Button variant="secondary">Cancel</Button>
 </Stack>
 
+// In the footer of the dialog that explains what will happen
+<Stack direction="row" gap={3}>
+  <Button variant="danger">Delete key</Button>
+  <Button variant="secondary">Keep key</Button>
+</Stack>
+
 // Icons Pilotlight names (see Icon), or any icon from the project's icon set package
 <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />
 <Button href="/apply" size="lg" iconEnd={<ArrowRight />}>Start now</Button>
@@ -296,6 +327,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `pl-button`              | Base, primary by default            |
 | `pl-button--secondary`   | Secondary variant                   |
 | `pl-button--tertiary`    | Tertiary variant                    |
+| `pl-button--danger`      | Confirms a destructive action       |
 | `pl-button--sm` / `--lg` | Size (md has no modifier)           |
 | `pl-button--round`       | Pill, or circle with `--icon-only`  |
 | `pl-button--icon-only`   | Square (or circle) icon-only button |
@@ -591,7 +623,7 @@ interface FieldProps {
   label: ReactNode;
   /** Help text shown under the label. */
   hint?: ReactNode;
-  /** Error message. Also marks the control as invalid. */
+  /** Error message, shown under the control. Also marks the control as invalid. */
   error?: ReactNode;
   /** id for the control. Generated if not given. */
   id?: string;
@@ -623,9 +655,10 @@ interface FieldProps {
 
 - Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.
 - The hint and error are linked to the control with `aria-describedby`, so they are read with it.
-- An error sets `aria-invalid="true"`, thickens the border and adds "Error:" for screen reader
-  users, so it is not shown by colour alone.
-- The error message sits above the control, so it is seen before typing.
+- An error sets `aria-invalid="true"`, turns the border red and shows the message with an icon,
+  plus "Error:" for screen reader users, so it is not shown by colour alone.
+- The error message sits under the control, next to what it describes. The border stays 1px, so
+  nothing on the page moves when an error appears.
 
 #### Examples
 
@@ -639,9 +672,6 @@ interface FieldProps {
 <div class="pl-field">
   <label class="pl-field__label" for="dob">Date of birth</label>
   <p class="pl-field__hint" id="dob-hint">For example, 27 3 1985</p>
-  <p class="pl-field__error" id="dob-error">
-    <span class="pl-visually-hidden">Error: </span>Enter your date of birth
-  </p>
   <input
     class="pl-text-input"
     type="date"
@@ -649,6 +679,12 @@ interface FieldProps {
     aria-describedby="dob-hint dob-error"
     aria-invalid="true"
   />
+  <p class="pl-field__error" id="dob-error">
+    <span class="pl-icon pl-field__error-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+    ></span>
+    <span><span class="pl-visually-hidden">Error: </span>Enter your date of birth</span>
+  </p>
 </div>
 ```
 
@@ -664,7 +700,7 @@ interface FieldsetOwnProps {
   legend: ReactNode;
   /** Help text under the legend. */
   hint?: ReactNode;
-  /** Error message for the group as a whole. */
+  /** Error message for the group as a whole, shown under the options. */
   error?: ReactNode;
   /** Lay the options out in a wrapping row. Only for two or three short options. */
   inline?: boolean;
@@ -694,8 +730,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
 - Hint and error are linked to the group with `aria-describedby`.
-- An error adds a bar beside the group and "Error:" for screen reader users, so it is not shown
-  by colour alone.
+- An error shows its message under the options with an icon, plus "Error:" for screen reader
+  users, so it is not shown by colour alone.
 
 #### Examples
 
@@ -707,12 +743,15 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 ```
 
 ```html
-<fieldset class="pl-fieldset pl-fieldset--error" aria-describedby="address-error">
+<fieldset class="pl-fieldset" aria-describedby="address-error">
   <legend class="pl-fieldset__legend">What is your address?</legend>
-  <p class="pl-fieldset__error" id="address-error">
-    <span class="pl-visually-hidden">Error: </span>Enter your address
-  </p>
   <div class="pl-fieldset__content">â€¦</div>
+  <p class="pl-fieldset__error" id="address-error">
+    <span class="pl-icon pl-fieldset__error-icon" aria-hidden="true"
+      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+    ></span>
+    <span><span class="pl-visually-hidden">Error: </span>Enter your address</span>
+  </p>
 </fieldset>
 ```
 
@@ -1337,7 +1376,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - Always has a visible label (the `label` prop is required).
 - Placeholder text meets contrast but is never a substitute for a label or hint.
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
 
 #### Examples
@@ -1399,7 +1439,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Accessibility
 
 - Always has a visible label (the `label` prop is required).
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 
 #### Examples
 

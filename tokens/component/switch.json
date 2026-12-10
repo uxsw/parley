@@ -60,6 +60,23 @@
     "fg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.text}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "thumb-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "The thumb sliding across. Skipped with reduced motion."
+    },
+    "thumb-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

@@ -8,14 +8,17 @@ $radio-group-size: fd.$selection-control-size; // Box size: 16px in the default 
 $radio-group-target: fd.$touch-size-sm; // Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too.
 $radio-group-dot: fd.$selection-control-dot; // The dot when selected.
 $radio-group-gap: fd.$space-sm; // Space between the control and its label.
-$radio-group-border-width: fd.$border-width-thick;
+$radio-group-border-width: fd.$border-width-thin;
 $radio-group-hint-fg: sem.$color-text-subtle;
 $radio-group-hint-font-size: fd.$font-size-sm;
 $radio-group-radius: fd.$radius-full;
 $radio-group-bg: sem.$color-control-background;
 $radio-group-border: sem.$color-control-border;
+$radio-group-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $radio-group-border-error: sem.$color-border-error;
 $radio-group-checked: sem.$color-control-checked;
 $radio-group-mark: sem.$color-control-mark;
 $radio-group-bg-disabled: sem.$color-action-disabled-background;
 $radio-group-fg-disabled: sem.$color-action-disabled-text;
+$radio-group-transition-duration: fd.$duration-fast; // The dot closing in. Colour and size change together.
+$radio-group-transition-easing: fd.$easing-standard;

@@ -7,22 +7,17 @@
 $alert-padding: fd.$space-md;
 $alert-gap: fd.$space-sm;
 $alert-radius: fd.$radius-md;
-$alert-border-width: fd.$border-width-thin;
-$alert-accent-width: fd.$space-1; // Thick border on the leading edge.
-$alert-title-font-weight: fd.$font-weight-bold;
+$alert-border-width: fd.$border-width-thin; // A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge.
+$alert-title-font-weight: fd.$font-weight-heading;
 $alert-info-bg: sem.$color-feedback-info-background;
 $alert-info-fg: sem.$color-feedback-info-text;
-$alert-info-border: sem.$color-feedback-info-border;
 $alert-info-icon: sem.$color-feedback-info-icon;
 $alert-success-bg: sem.$color-feedback-success-background;
 $alert-success-fg: sem.$color-feedback-success-text;
-$alert-success-border: sem.$color-feedback-success-border;
 $alert-success-icon: sem.$color-feedback-success-icon;
 $alert-warning-bg: sem.$color-feedback-warning-background;
 $alert-warning-fg: sem.$color-feedback-warning-text;
-$alert-warning-border: sem.$color-feedback-warning-border;
 $alert-warning-icon: sem.$color-feedback-warning-icon;
 $alert-danger-bg: sem.$color-feedback-danger-background;
 $alert-danger-fg: sem.$color-feedback-danger-text;
-$alert-danger-border: sem.$color-feedback-danger-border;
 $alert-danger-icon: sem.$color-feedback-danger-icon;

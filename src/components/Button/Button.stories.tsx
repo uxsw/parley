@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, waitFor, within } from 'storybook/test';
 import { Add, ArrowRight } from '@carbon/icons-react';
+import { Dialog } from '../Dialog/Dialog';
 import { Icon } from '../Icon/Icon';
 import { Stack } from '../Stack/Stack';
 import { Button } from './Button';
@@ -16,7 +19,7 @@ const meta = {
     fullWidth: false,
   },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'tertiary'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'tertiary', 'danger'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     shape: { control: 'inline-radio', options: ['default', 'round'] },
     iconStart: { control: false },
@@ -34,6 +37,9 @@ export const Secondary: Story = { args: { variant: 'secondary', children: 'Cance
 
 export const Tertiary: Story = { args: { variant: 'tertiary', children: 'Skip for now' } };
 
+/** Confirms a destructive action, usually inside the dialog that has explained it. */
+export const Danger: Story = { args: { variant: 'danger', children: 'Delete key' } };
+
 export const Variants: Story = {
   render: (args) => (
     <Stack direction="row" gap={3}>
@@ -46,8 +52,58 @@ export const Variants: Story = {
       <Button {...args} variant="tertiary">
         Tertiary
       </Button>
+      <Button {...args} variant="danger">
+        Danger
+      </Button>
     </Stack>
   ),
+};
+
+function DeleteKeyDemo() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button variant="tertiary" onClick={() => setOpen(true)}>
+        Delete key
+      </Button>
+      <Dialog
+        open={open}
+        onClose={close}
+        title="Delete this API key?"
+        size="sm"
+        footer={
+          <Stack direction="row" gap={3}>
+            <Button variant="danger" onClick={close}>
+              Delete key
+            </Button>
+            <Button variant="secondary" onClick={close}>
+              Keep key
+            </Button>
+          </Stack>
+        }
+      >
+        <p>Requests signed with this key will fail straight away. You can’t undo this.</p>
+      </Dialog>
+    </>
+  );
+}
+
+/** The trigger stays neutral; only the button that confirms is red. */
+export const ConfirmingADestructiveAction: Story = {
+  name: 'Confirming a destructive action',
+  parameters: { controls: { disable: true } },
+  render: () => <DeleteKeyDemo />,
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('button', { name: 'Delete key' });
+    await userEvent.click(trigger);
+    const dialog = await canvas.findByRole('dialog', { name: 'Delete this API key?' });
+    const confirm = within(dialog).getByRole('button', { name: 'Delete key' });
+    await expect(confirm).toHaveClass('pl-button--danger');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep key' }));
+    await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
+    await expect(trigger).toHaveFocus();
+  },
 };
 
 export const Sizes: Story = {
@@ -113,6 +169,9 @@ export const Disabled: Story = {
       <Button variant="tertiary" disabled>
         Tertiary
       </Button>
+      <Button variant="danger" disabled>
+        Danger
+      </Button>
     </Stack>
   ),
 };
@@ -143,6 +202,7 @@ export const OnEverySurface: Story = {
             <Button>Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="tertiary">Tertiary</Button>
+            <Button variant="danger">Danger</Button>
             <Button shape="round" iconStart={<Add />} aria-label="Add" />
             <Button disabled>Disabled</Button>
           </Stack>

@@ -41,6 +41,9 @@
         "$value": "{color.neutral.400}",
         "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
       },
+      "hover": {
+        "$value": "{color.neutral.200}"
+      },
       "error": {
         "$value": "{color.red.400}",
         "$description": "Border of a field with an error. Meets 3:1."
@@ -67,10 +70,10 @@
     "action": {
       "primary": {
         "background": {
-          "$value": "{color.brand.300}"
+          "$value": "{color.emphasis.on-dark.strong}"
         },
         "background-hover": {
-          "$value": "{color.brand.200}"
+          "$value": "{color.emphasis.on-dark.strong-hover}"
         },
         "text": {
           "$value": "{color.neutral.950}"
@@ -86,11 +89,11 @@
           "$description": "Hover fill for secondary actions."
         },
         "text": {
-          "$value": "{color.brand.300}",
+          "$value": "{color.emphasis.on-dark.text}",
           "$description": "Label of secondary actions."
         },
         "border": {
-          "$value": "{color.brand.300}",
+          "$value": "{color.emphasis.on-dark.border}",
           "$description": "Outline of secondary actions. Meets 3:1."
         }
       },
@@ -102,8 +105,22 @@
           "$value": "{color.neutral.900}"
         },
         "text": {
-          "$value": "{color.brand.300}",
+          "$value": "{color.emphasis.on-dark.text}",
           "$description": "Label of tertiary (text-only) actions."
+        }
+      },
+      "danger": {
+        "background": {
+          "$value": "{color.red.300}",
+          "$description": "Fill of the button that confirms a destructive action. Red, never ember."
+        },
+        "background-hover": {
+          "$value": "{color.red.400}",
+          "$description": "Hover fill of a destructive action: a step lighter, like the primary."
+        },
+        "text": {
+          "$value": "{color.neutral.950}",
+          "$description": "Label of a destructive action. Meets 4.5:1 on its fill and its hover fill."
         }
       },
       "disabled": {
@@ -120,8 +137,22 @@
       }
     },
     "focus": {
-      "$value": "{color.brand.300}",
+      "$value": "{color.emphasis.on-dark.focus}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
+    },
+    "signature": {
+      "$value": "{color.brand.400}"
+    },
+    "data": {
+      "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
+      "rest": {
+        "$value": "{color.neutral.500}",
+        "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
+      },
+      "emphasis": {
+        "$value": "{color.neutral.50}",
+        "$description": "The one value that matters, such as the current period."
+      }
     },
     "control": {
       "background": {
@@ -133,7 +164,7 @@
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.brand.300}",
+        "$value": "{color.emphasis.on-dark.strong}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {

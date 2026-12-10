@@ -12,6 +12,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  // A section that switches type scale re-applies the body size, so its text follows the scale
+  // too, not only its headings.
+  [data-type-scale] {
+    font-size: fd.$font-size-md;
+  }
+
   // Any element can become a surface. Nested surfaces work because each one
   // redefines the semantic colour tokens for everything inside it.
   body,
@@ -27,30 +33,33 @@
   h4,
   h5,
   h6 {
-    font-weight: fd.$font-weight-bold;
+    font-weight: fd.$font-weight-heading;
     line-height: fd.$line-height-tight;
     text-wrap: balance;
   }
 
+  // One big title, then a sharp drop: section headings sit close to the body size and lean on
+  // weight, not size. Large headings are tracked in a little; small ones keep the typeface's own
+  // spacing.
   h1 {
     font-size: fd.$font-size-4xl;
+    line-height: fd.$line-height-display;
+    letter-spacing: fd.$letter-spacing-tight;
   }
 
   h2 {
-    font-size: fd.$font-size-3xl;
+    font-size: fd.$font-size-xl;
+    letter-spacing: fd.$letter-spacing-snug;
   }
 
   h3 {
-    font-size: fd.$font-size-2xl;
+    font-size: fd.$font-size-lg;
   }
 
-  h4 {
-    font-size: fd.$font-size-xl;
-  }
-
+  h4,
   h5,
   h6 {
-    font-size: fd.$font-size-lg;
+    font-size: fd.$font-size-md;
   }
 
   p {
@@ -72,6 +81,13 @@
   pre,
   samp {
     font-family: fd.$font-family-mono;
+  }
+
+  // Inline code sits on a small tint, so it reads as a value, not as a typo in the sentence.
+  :not(pre) > code {
+    padding-inline: fd.$space-1;
+    border-radius: fd.$radius-sm;
+    background-color: sem.$color-background-subtle;
   }
 
   // One focus style everywhere. Colour comes from the surface so it always meets 3:1.

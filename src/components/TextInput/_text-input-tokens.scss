@@ -6,7 +6,6 @@
 
 $text-input-radius: fd.$radius-sm;
 $text-input-border-width: fd.$border-width-thin;
-$text-input-border-width-error: fd.$border-width-thick; // Thicker border on error, so it is not shown by colour alone.
 $text-input-line-height: fd.$line-height-normal;
 $text-input-height-sm: fd.$touch-size-sm;
 $text-input-height-md: fd.$touch-size-md;
@@ -21,6 +20,9 @@ $text-input-bg: sem.$color-field-background;
 $text-input-fg: sem.$color-field-text;
 $text-input-placeholder: sem.$color-field-placeholder;
 $text-input-border: sem.$color-border-strong;
+$text-input-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $text-input-border-error: sem.$color-border-error;
 $text-input-bg-disabled: sem.$color-action-disabled-background;
 $text-input-fg-disabled: sem.$color-action-disabled-text;
+$text-input-transition-duration: fd.$duration-fast; // The border darkening on hover.
+$text-input-transition-easing: fd.$easing-standard;

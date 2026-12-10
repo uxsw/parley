@@ -9,7 +9,8 @@ $card-gap: fd.$space-md;
 $card-radius: fd.$radius-md;
 $card-border-width: fd.$border-width-thin;
 $card-title-font-size: fd.$font-size-xl;
-$card-title-font-weight: fd.$font-weight-bold;
+$card-title-font-weight: fd.$font-weight-heading;
+$card-title-letter-spacing: fd.$letter-spacing-snug;
 $card-title-line-height: fd.$line-height-tight;
 $card-bg: sem.$color-background-raised; // Fill of a card sitting on a surface: lifts it slightly off the page.
 $card-bg-surface: sem.$color-background-default; // Fill of a card given its own surface with the surface prop.
@@ -19,3 +20,5 @@ $card-title-fg: sem.$color-text-default;
 $card-focus-width: fd.$focus-width;
 $card-focus-offset: fd.$focus-offset;
 $card-focus: sem.$color-focus; // Focus ring drawn around a linked card.
+$card-transition-duration: fd.$duration-fast; // The border change when a linked card is hovered.
+$card-transition-easing: fd.$easing-standard;

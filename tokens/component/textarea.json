@@ -9,11 +9,6 @@
       "$type": "dimension",
       "$value": "{border-width.thin}"
     },
-    "border-width-error": {
-      "$type": "dimension",
-      "$value": "{border-width.thick}",
-      "$description": "Thicker border on error, so it is not shown by colour alone."
-    },
     "line-height": {
       "$type": "number",
       "$value": "{line-height.normal}"
@@ -46,6 +41,11 @@
       "$type": "color",
       "$value": "{color.border.strong}"
     },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.hover}",
+      "$description": "Boundary on hover. Errors keep their colour."
+    },
     "border-error": {
       "$type": "color",
       "$value": "{color.border.error}"
@@ -57,6 +57,15 @@
     "fg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.text}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The border darkening on hover."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

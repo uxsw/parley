@@ -19,9 +19,22 @@
     font-size: tokens.$fieldset-hint-font-size;
   }
 
+  // Below the control, small and regular weight: the icon carries the alarm, so the message
+  // can stay quiet. The icon means the error is never shown by colour alone.
   .pl-fieldset__error {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: tokens.$fieldset-error-gap;
     color: tokens.$fieldset-error-fg;
+    font-size: tokens.$fieldset-error-font-size;
     font-weight: tokens.$fieldset-error-font-weight;
+  }
+
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  .pl-fieldset__error-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
   }
 
   .pl-fieldset__content {
@@ -33,11 +46,5 @@
   .pl-fieldset__content--row {
     flex-flow: row wrap;
     column-gap: tokens.$fieldset-gap;
-  }
-
-  // A bar beside the group, so the error is not shown by colour alone.
-  .pl-fieldset--error {
-    padding-inline-start: tokens.$fieldset-error-indent;
-    border-inline-start: tokens.$fieldset-error-border-width solid tokens.$fieldset-error-border;
   }
 }

@@ -25,6 +25,21 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
 | `primary`   | The single most important action in a view. Usually only one. |
 | `secondary` | Alternative actions next to a primary, such as Cancel.        |
 | `tertiary`  | Low-emphasis actions, such as Skip or Show more.              |
+| `danger`    | The button that confirms a destructive action. See below.     |
+
+## Destructive actions
+
+- Use `variant="danger"` for the button that confirms something that can't easily be undone:
+  delete, revoke, cancel a running job. It takes the place of the primary, so the view still
+  has only one strong button.
+- It usually sits in a dialog that has already said what will happen. The button that opens
+  that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.
+- Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
+  choice a clear label too ("Keep key").
+- There is no red tertiary or red text link. Red is for danger and errors only, never for
+  emphasis; the signature colour is ember.
+- Avoid destructive actions on the brand surface. The variant works there, but a pale red on
+  ember is hard to read as danger.
 
 ## Size and shape
 
@@ -69,6 +84,12 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
   <Button variant="secondary">Cancel</Button>
 </Stack>
 
+// In the footer of the dialog that explains what will happen
+<Stack direction="row" gap={3}>
+  <Button variant="danger">Delete key</Button>
+  <Button variant="secondary">Keep key</Button>
+</Stack>
+
 // Icons Pilotlight names (see Icon), or any icon from the project's icon set package
 <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />
 <Button href="/apply" size="lg" iconEnd={<ArrowRight />}>Start now</Button>
@@ -91,6 +112,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=8-
 | `pl-button`              | Base, primary by default            |
 | `pl-button--secondary`   | Secondary variant                   |
 | `pl-button--tertiary`    | Tertiary variant                    |
+| `pl-button--danger`      | Confirms a destructive action       |
 | `pl-button--sm` / `--lg` | Size (md has no modifier)           |
 | `pl-button--round`       | Pill, or circle with `--icon-only`  |
 | `pl-button--icon-only`   | Square (or circle) icon-only button |

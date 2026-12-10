@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { Icon } from '../Icon/Icon';
 
 /** Props a Field passes to its control so the label, hint and error are announced. */
 export interface FieldControlProps {
@@ -13,7 +14,7 @@ export interface FieldProps {
   label: ReactNode;
   /** Help text shown under the label. */
   hint?: ReactNode;
-  /** Error message. Also marks the control as invalid. */
+  /** Error message, shown under the control. Also marks the control as invalid. */
   error?: ReactNode;
   /** id for the control. Generated if not given. */
   id?: string;
@@ -40,17 +41,20 @@ export function Field({ label, hint, error, id, className, children }: FieldProp
           {hint}
         </p>
       )}
-      {error && (
-        <p className="pl-field__error" id={errorId}>
-          <span className="pl-visually-hidden">Error: </span>
-          {error}
-        </p>
-      )}
       {children({
         id: controlId,
         'aria-describedby': describedBy,
         ...(error ? { 'aria-invalid': true as const } : {}),
       })}
+      {error && (
+        <p className="pl-field__error" id={errorId}>
+          <Icon name="status-danger" className="pl-field__error-icon" />
+          <span>
+            <span className="pl-visually-hidden">Error: </span>
+            {error}
+          </span>
+        </p>
+      )}
     </div>
   );
 }

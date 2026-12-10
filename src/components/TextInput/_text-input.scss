@@ -19,6 +19,13 @@
     color: tokens.$text-input-fg;
     font-size: var(--_text-input-font-size);
     line-height: tokens.$text-input-line-height;
+    transition: border-color tokens.$text-input-transition-duration
+      tokens.$text-input-transition-easing;
+
+    // A step darker on hover. Errors and disabled fields keep their own border.
+    &:hover:not(:disabled, [aria-invalid='true'], .pl-text-input--error) {
+      border-color: tokens.$text-input-border-hover;
+    }
 
     &::placeholder {
       color: tokens.$text-input-placeholder;
@@ -47,6 +54,5 @@
   .pl-text-input--error,
   .pl-text-input[aria-invalid='true'] {
     --_text-input-border: #{tokens.$text-input-border-error};
-    --_text-input-border-width: #{tokens.$text-input-border-width-error};
   }
 }

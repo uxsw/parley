@@ -5,15 +5,15 @@
   .pl-alert {
     --_alert-bg: #{tokens.$alert-info-bg};
     --_alert-fg: #{tokens.$alert-info-fg};
-    --_alert-border: #{tokens.$alert-info-border};
     --_alert-icon: #{tokens.$alert-info-icon};
 
     display: grid;
     grid-template-columns: auto 1fr;
     gap: tokens.$alert-gap;
     padding: tokens.$alert-padding;
-    border: tokens.$alert-border-width solid var(--_alert-border);
-    border-inline-start-width: tokens.$alert-accent-width;
+
+    // Grouped by its tint, not outlined. The transparent border shows in forced-colours modes.
+    border: tokens.$alert-border-width solid transparent;
     border-radius: tokens.$alert-radius;
     background-color: var(--_alert-bg);
     color: var(--_alert-fg);
@@ -27,21 +27,18 @@
   .pl-alert--success {
     --_alert-bg: #{tokens.$alert-success-bg};
     --_alert-fg: #{tokens.$alert-success-fg};
-    --_alert-border: #{tokens.$alert-success-border};
     --_alert-icon: #{tokens.$alert-success-icon};
   }
 
   .pl-alert--warning {
     --_alert-bg: #{tokens.$alert-warning-bg};
     --_alert-fg: #{tokens.$alert-warning-fg};
-    --_alert-border: #{tokens.$alert-warning-border};
     --_alert-icon: #{tokens.$alert-warning-icon};
   }
 
   .pl-alert--danger {
     --_alert-bg: #{tokens.$alert-danger-bg};
     --_alert-fg: #{tokens.$alert-danger-fg};
-    --_alert-border: #{tokens.$alert-danger-border};
     --_alert-icon: #{tokens.$alert-danger-icon};
   }
 

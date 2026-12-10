@@ -1,0 +1,30 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "How long transitions take. Short, so the interface feels quick and tuned, never slow.",
+    "fast": {
+      "$value": "120ms",
+      "$description": "Colour changes: hover, press, selection."
+    },
+    "base": {
+      "$value": "180ms",
+      "$description": "Small movements: a switch thumb, a tick appearing, a dialog arriving."
+    },
+    "slow": {
+      "$value": "240ms",
+      "$description": "Larger movements, such as a panel sliding in."
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "How transitions accelerate.",
+    "standard": {
+      "$value": [0.2, 0, 0, 1],
+      "$description": "State changes: starts quickly and settles gently."
+    },
+    "enter": {
+      "$value": [0.16, 1, 0.3, 1],
+      "$description": "Things arriving: a fast start and a long, soft landing."
+    }
+  }
+}

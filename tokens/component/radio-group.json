@@ -23,7 +23,7 @@
     },
     "border-width": {
       "$type": "dimension",
-      "$value": "{border-width.thick}"
+      "$value": "{border-width.thin}"
     },
     "hint-fg": {
       "$type": "color",
@@ -45,6 +45,11 @@
       "$type": "color",
       "$value": "{color.control.border}"
     },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.hover}",
+      "$description": "Boundary on hover. Errors keep their colour."
+    },
     "border-error": {
       "$type": "color",
       "$value": "{color.border.error}"
@@ -64,6 +69,15 @@
     "fg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.text}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The dot closing in. Colour and size change together."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

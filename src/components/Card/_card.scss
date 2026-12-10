@@ -12,6 +12,7 @@
     padding: tokens.$card-padding;
     border: tokens.$card-border-width solid var(--_card-border);
     border-radius: tokens.$card-radius;
+    transition: border-color tokens.$card-transition-duration tokens.$card-transition-easing;
     background-color: tokens.$card-bg;
 
     // With its own surface, the card takes that surface's fill.
@@ -34,6 +35,7 @@
     color: tokens.$card-title-fg;
     font-size: tokens.$card-title-font-size;
     font-weight: tokens.$card-title-font-weight;
+    letter-spacing: tokens.$card-title-letter-spacing;
     line-height: tokens.$card-title-line-height;
   }
 

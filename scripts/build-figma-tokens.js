@@ -84,6 +84,21 @@ function figmaFamily(token) {
   return name.replace(/ Variable$/, '');
 }
 
+// Tokens Studio reads letter spacing as a percentage of the font size, which is what em means.
+const emToPercent = (v) =>
+  typeof v === 'string' && /^-?[\d.]+em$/.test(v) ? `${+(parseFloat(v) * 100).toFixed(2)}%` : v;
+
+// Tokens Studio's box shadow: x, y, blur, spread, color and a type, per layer.
+const studioShadow = (v) =>
+  [v].flat().map((l) => ({
+    x: remToPx(l.offsetX),
+    y: remToPx(l.offsetY),
+    blur: remToPx(l.blur),
+    spread: remToPx(l.spread),
+    color: l.color,
+    type: 'dropShadow',
+  }));
+
 const remToPx = (v) =>
   typeof v === 'string' && /^-?[\d.]+r?em$/.test(v) ? `${parseFloat(v) * BASE_PX}px` : v;
 
@@ -94,6 +109,9 @@ function prepare(node, inherited) {
     const out = { $type: type, $value: node.$value };
     if (type === 'fontFamily') out.$value = figmaFamily(node);
     else if (type === 'dimension') out.$value = remToPx(node.$value);
+    else if (type === 'letterSpacing') out.$value = emToPercent(node.$value);
+    else if (type === 'shadow' && typeof node.$value === 'object')
+      out.$value = studioShadow(node.$value);
     if (node.$description) out.$description = node.$description;
     return out;
   }
@@ -140,7 +158,14 @@ if (broken.length) {
 // Write Tokens Studio's own format (value, type, description, with its type names). Its file
 // import can read the W3C format ($value) as this format and import empty sets, so we never
 // give it the choice.
-const STUDIO_TYPES = { fontFamily: 'fontFamilies', fontWeight: 'fontWeights' };
+const STUDIO_TYPES = {
+  fontFamily: 'fontFamilies',
+  fontWeight: 'fontWeights',
+  shadow: 'boxShadow',
+  // Tokens Studio has no motion types; it keeps these as plain values.
+  duration: 'other',
+  cubicBezier: 'other',
+};
 function toStudio(node) {
   if (isToken(node)) {
     const out = { value: node.$value, type: STUDIO_TYPES[node.$type] ?? node.$type };

@@ -7,14 +7,19 @@
 $checkbox-size: fd.$selection-control-size; // Box size: 16px in the default theme.
 $checkbox-target: fd.$touch-size-sm; // Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too.
 $checkbox-gap: fd.$space-sm; // Space between the control and its label.
-$checkbox-border-width: fd.$border-width-thick;
+$checkbox-border-width: fd.$border-width-thin;
 $checkbox-hint-fg: sem.$color-text-subtle;
 $checkbox-hint-font-size: fd.$font-size-sm;
 $checkbox-radius: fd.$radius-sm;
 $checkbox-bg: sem.$color-control-background;
 $checkbox-border: sem.$color-control-border;
+$checkbox-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $checkbox-border-error: sem.$color-border-error;
 $checkbox-checked: sem.$color-control-checked;
 $checkbox-mark: sem.$color-control-mark;
 $checkbox-bg-disabled: sem.$color-action-disabled-background;
 $checkbox-fg-disabled: sem.$color-action-disabled-text;
+$checkbox-transition-duration: fd.$duration-fast;
+$checkbox-transition-easing: fd.$easing-standard;
+$checkbox-mark-duration: fd.$duration-base; // The tick growing in. Skipped with reduced motion.
+$checkbox-mark-easing: fd.$easing-enter;

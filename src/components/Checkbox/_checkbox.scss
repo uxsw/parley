@@ -24,6 +24,19 @@
     background-color: tokens.$checkbox-bg;
     appearance: none;
     cursor: pointer;
+    transition-property: background-color, border-color;
+    transition-duration: tokens.$checkbox-transition-duration;
+    transition-timing-function: tokens.$checkbox-transition-easing;
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition: transform tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
+      }
+    }
+
+    &:hover:not(:checked, :indeterminate, :disabled, [aria-invalid='true']) {
+      border-color: tokens.$checkbox-border-hover;
+    }
 
     &:checked {
       border-color: tokens.$checkbox-checked;

@@ -125,7 +125,8 @@
     "$type": "dimension",
     "$description": "Focus ring geometry. Colour comes from the surface (color.focus).",
     "width": {
-      "$value": "3px"
+      "$value": "2px",
+      "$description": "2px: crisp next to hairline borders, and still the 2px minimum for a visible focus indicator."
     },
     "offset": {
       "$value": "2px"
@@ -141,11 +142,34 @@
       "$value": "32rem"
     },
     "prose": {
-      "$value": "40rem",
-      "$description": "A comfortable line length for reading."
+      "$value": "36rem",
+      "$description": "A comfortable line length for reading: 60 to 75 characters a line of body text on the content scale. 40rem gave up to 88."
     },
     "lg": {
       "$value": "48rem"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Only things that float over the page (dialogs, menus, popovers) get a shadow; sections use borders and tints.",
+    "float": {
+      "$value": [
+        {
+          "color": "{color.shadow.near}",
+          "offsetX": "0rem",
+          "offsetY": "0.0625rem",
+          "blur": "0.125rem",
+          "spread": "0rem"
+        },
+        {
+          "color": "{color.shadow.far}",
+          "offsetX": "0rem",
+          "offsetY": "0.75rem",
+          "blur": "2rem",
+          "spread": "-0.25rem"
+        }
+      ],
+      "$description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."
     }
   }
 }

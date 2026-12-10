@@ -34,6 +34,9 @@
     text-decoration: none;
     cursor: pointer;
     user-select: none;
+    transition-property: background-color, border-color, color;
+    transition-duration: tokens.$button-transition-duration;
+    transition-timing-function: tokens.$button-transition-easing;
 
     &:hover {
       background-color: var(--_button-bg-hover);
@@ -81,6 +84,14 @@
       --_button-bg: #{tokens.$button-bg-tertiary};
       --_button-bg-hover: #{tokens.$button-bg-tertiary};
     }
+  }
+
+  // Confirms a destructive action. The disabled rule above still wins: it is more specific.
+  .pl-button--danger {
+    --_button-bg: #{tokens.$button-bg-danger};
+    --_button-bg-hover: #{tokens.$button-bg-danger-hover};
+    --_button-fg: #{tokens.$button-fg-danger};
+    --_button-border: #{tokens.$button-border-danger};
   }
 
   // Sizes

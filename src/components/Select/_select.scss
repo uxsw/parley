@@ -26,6 +26,12 @@
     text-align: start;
     cursor: pointer;
     appearance: none;
+    transition: border-color tokens.$select-transition-duration tokens.$select-transition-easing;
+
+    // A step darker on hover. Errors and disabled selects keep their own border.
+    &:hover:not(:disabled, [data-disabled], [aria-invalid='true']) {
+      border-color: tokens.$select-border-hover;
+    }
 
     &[data-placeholder] {
       color: tokens.$select-placeholder;
@@ -33,7 +39,6 @@
 
     &[aria-invalid='true'] {
       --_select-border: #{tokens.$select-border-error};
-      --_select-border-width: #{tokens.$select-border-width-error};
     }
 
     &:disabled,

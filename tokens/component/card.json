@@ -23,7 +23,11 @@
     },
     "title-font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.bold}"
+      "$value": "{font-weight.heading}"
+    },
+    "title-letter-spacing": {
+      "$type": "letterSpacing",
+      "$value": "{letter-spacing.snug}"
     },
     "title-line-height": {
       "$type": "number",
@@ -64,6 +68,15 @@
       "$type": "color",
       "$value": "{color.focus}",
       "$description": "Focus ring drawn around a linked card."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The border change when a linked card is hovered."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

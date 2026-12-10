@@ -15,25 +15,41 @@
         "description": "Fully transparent. Used for fills that show the surface through."
       },
       "scrim": {
-        "value": "#1c1916b3",
+        "value": "#1c191673",
         "type": "color",
-        "description": "Dark translucent wash behind modal dialogs."
+        "description": "Translucent ink wash behind modal dialogs, 45%: dims the page without blacking it out."
+      },
+      "shadow": {
+        "near": {
+          "value": "#1c191614",
+          "type": "color",
+          "description": "8%: the tight contact shadow."
+        },
+        "far": {
+          "value": "#1c19162e",
+          "type": "color",
+          "description": "18%: the soft lift shadow."
+        }
       },
       "neutral": {
+        "25": {
+          "value": "#fbfaf9",
+          "type": "color"
+        },
         "50": {
-          "value": "#f3f0ee",
+          "value": "#f4f3f1",
           "type": "color"
         },
         "100": {
-          "value": "#e9e5e3",
+          "value": "#ebe9e6",
           "type": "color"
         },
         "200": {
-          "value": "#dbd6d4",
+          "value": "#dfdcd8",
           "type": "color"
         },
         "300": {
-          "value": "#c5c0bc",
+          "value": "#c9c5c0",
           "type": "color"
         },
         "400": {
@@ -91,11 +107,11 @@
           "type": "color"
         },
         "600": {
-          "value": "#c43d17",
+          "value": "#cf4824",
           "type": "color"
         },
         "700": {
-          "value": "#a3300f",
+          "value": "#b63611",
           "type": "color"
         },
         "800": {
@@ -353,11 +369,77 @@
           "description": "Links on the inverse surface."
         }
       },
+      "emphasis": {
+        "on-light": {
+          "strong": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Primary action fill and checked controls on light surfaces."
+          },
+          "strong-hover": {
+            "value": "{color.neutral.800}",
+            "type": "color",
+            "description": "Primary action fill on hover."
+          },
+          "text": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Labels of secondary and tertiary actions."
+          },
+          "tint": {
+            "value": "{color.neutral.100}",
+            "type": "color",
+            "description": "Hover fill of secondary and tertiary actions on the default surface."
+          },
+          "tint-on-subtle": {
+            "value": "{color.neutral.200}",
+            "type": "color",
+            "description": "Hover fill of secondary and tertiary actions on the subtle surface."
+          },
+          "border": {
+            "value": "{color.neutral.600}",
+            "type": "color",
+            "description": "Boundary of secondary actions."
+          },
+          "focus": {
+            "value": "{color.neutral.950}",
+            "type": "color",
+            "description": "Focus indicator on light surfaces."
+          }
+        },
+        "on-dark": {
+          "strong": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Primary action fill and checked controls on the inverse surface."
+          },
+          "strong-hover": {
+            "value": "{color.neutral.200}",
+            "type": "color",
+            "description": "Primary action fill on hover."
+          },
+          "text": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Labels of secondary and tertiary actions."
+          },
+          "border": {
+            "value": "{color.neutral.400}",
+            "type": "color",
+            "description": "Boundary of secondary actions."
+          },
+          "focus": {
+            "value": "{color.neutral.50}",
+            "type": "color",
+            "description": "Focus indicator on the inverse surface."
+          }
+        }
+      },
       "page": {
         "default": {
-          "value": "{color.neutral.50}",
+          "value": "{color.neutral.25}",
           "type": "color",
-          "description": "Stone 50: an off-white paper. Fields stay white, so they sit slightly above it."
+          "description": "Stone 25: a near-white paper. Cards sit a step darker on it; fields stay white."
         },
         "subtle": {
           "value": "{color.neutral.100}",
@@ -510,8 +592,9 @@
     },
     "focus": {
       "width": {
-        "value": "3px",
-        "type": "dimension"
+        "value": "2px",
+        "type": "dimension",
+        "description": "2px: crisp next to hairline borders, and still the 2px minimum for a visible focus indicator."
       },
       "offset": {
         "value": "2px",
@@ -528,13 +611,76 @@
         "type": "dimension"
       },
       "prose": {
-        "value": "640px",
+        "value": "576px",
         "type": "dimension",
-        "description": "A comfortable line length for reading."
+        "description": "A comfortable line length for reading: 60 to 75 characters a line of body text on the content scale. 40rem gave up to 88."
       },
       "lg": {
         "value": "768px",
         "type": "dimension"
+      }
+    },
+    "shadow": {
+      "float": {
+        "value": [
+          {
+            "x": "0px",
+            "y": "1px",
+            "blur": "2px",
+            "spread": "0px",
+            "color": "{color.shadow.near}",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0px",
+            "y": "12px",
+            "blur": "32px",
+            "spread": "-4px",
+            "color": "{color.shadow.far}",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow",
+        "description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."
+      }
+    },
+    "duration": {
+      "fast": {
+        "value": "120ms",
+        "type": "other",
+        "description": "Colour changes: hover, press, selection."
+      },
+      "base": {
+        "value": "180ms",
+        "type": "other",
+        "description": "Small movements: a switch thumb, a tick appearing, a dialog arriving."
+      },
+      "slow": {
+        "value": "240ms",
+        "type": "other",
+        "description": "Larger movements, such as a panel sliding in."
+      }
+    },
+    "easing": {
+      "standard": {
+        "value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "type": "other",
+        "description": "State changes: starts quickly and settles gently."
+      },
+      "enter": {
+        "value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "type": "other",
+        "description": "Things arriving: a fast start and a long, soft landing."
       }
     },
     "font-family": {
@@ -670,9 +816,41 @@
       "bold": {
         "value": 700,
         "type": "fontWeights"
+      },
+      "heading": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights",
+        "description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; a project with a plainer face might use bold."
+      }
+    },
+    "letter-spacing": {
+      "tight": {
+        "value": "-2%",
+        "type": "letterSpacing",
+        "description": "Large headings, 28px and up (h1, h2)."
+      },
+      "snug": {
+        "value": "-1%",
+        "type": "letterSpacing",
+        "description": "Smaller headings and titles, 18–24px (h3, h4, card and dialog titles)."
+      },
+      "normal": {
+        "value": "0%",
+        "type": "letterSpacing",
+        "description": "Body text and small headings."
+      },
+      "wide": {
+        "value": "6%",
+        "type": "letterSpacing",
+        "description": "Small uppercase labels (overlines)."
       }
     },
     "line-height": {
+      "display": {
+        "value": 1.1,
+        "type": "number",
+        "description": "Page titles: set close, so a two-line title reads as one block."
+      },
       "tight": {
         "value": 1.2,
         "type": "number"
@@ -842,9 +1020,9 @@
           "description": "A slightly different area inside the surface, e.g. table stripes or code."
         },
         "raised": {
-          "value": "{color.white}",
+          "value": "{color.neutral.50}",
           "type": "color",
-          "description": "Fill of cards and panels that sit on this surface. White, so they lift slightly off the paper."
+          "description": "Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white."
         }
       },
       "text": {
@@ -878,6 +1056,11 @@
           "type": "color",
           "description": "Boundaries users must see, e.g. form fields. Meets 3:1."
         },
+        "hover": {
+          "value": "{color.neutral.800}",
+          "type": "color",
+          "description": "Field and control boundary on hover: a step darker than border.strong."
+        },
         "error": {
           "value": "{color.red.600}",
           "type": "color",
@@ -909,11 +1092,11 @@
       "action": {
         "primary": {
           "background": {
-            "value": "{color.brand.600}",
+            "value": "{color.emphasis.on-light.strong}",
             "type": "color"
           },
           "background-hover": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.strong-hover}",
             "type": "color"
           },
           "text": {
@@ -928,17 +1111,17 @@
             "description": "Fill of secondary actions: the surface shows through."
           },
           "background-hover": {
-            "value": "{color.brand.50}",
+            "value": "{color.emphasis.on-light.tint}",
             "type": "color",
             "description": "Hover fill for secondary actions."
           },
           "text": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.text}",
             "type": "color",
             "description": "Label of secondary actions."
           },
           "border": {
-            "value": "{color.brand.600}",
+            "value": "{color.emphasis.on-light.border}",
             "type": "color",
             "description": "Outline of secondary actions. Meets 3:1."
           }
@@ -949,13 +1132,30 @@
             "type": "color"
           },
           "background-hover": {
-            "value": "{color.brand.50}",
+            "value": "{color.emphasis.on-light.tint}",
             "type": "color"
           },
           "text": {
-            "value": "{color.brand.700}",
+            "value": "{color.emphasis.on-light.text}",
             "type": "color",
             "description": "Label of tertiary (text-only) actions."
+          }
+        },
+        "danger": {
+          "background": {
+            "value": "{color.red.700}",
+            "type": "color",
+            "description": "Fill of the button that confirms a destructive action. Red, never ember."
+          },
+          "background-hover": {
+            "value": "{color.red.600}",
+            "type": "color",
+            "description": "Hover fill of a destructive action: a step lighter, like the primary."
+          },
+          "text": {
+            "value": "{color.white}",
+            "type": "color",
+            "description": "Label of a destructive action. Meets 4.5:1 on its fill and its hover fill."
           }
         },
         "disabled": {
@@ -975,9 +1175,26 @@
         }
       },
       "focus": {
-        "value": "{color.brand.600}",
+        "value": "{color.emphasis.on-light.focus}",
         "type": "color",
         "description": "Focus ring colour. Meets 3:1 against the surface."
+      },
+      "signature": {
+        "value": "{color.brand.600}",
+        "type": "color",
+        "description": "The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status."
+      },
+      "data": {
+        "rest": {
+          "value": "{color.neutral.500}",
+          "type": "color",
+          "description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
+        },
+        "emphasis": {
+          "value": "{color.neutral.950}",
+          "type": "color",
+          "description": "The one value that matters, such as the current period."
+        }
       },
       "control": {
         "background": {
@@ -991,7 +1208,7 @@
           "description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
         },
         "checked": {
-          "value": "{color.brand.600}",
+          "value": "{color.emphasis.on-light.strong}",
           "type": "color",
           "description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
         },
@@ -1031,15 +1248,11 @@
       },
       "border-width": {
         "value": "{border-width.thin}",
-        "type": "dimension"
-      },
-      "accent-width": {
-        "value": "{space.1}",
         "type": "dimension",
-        "description": "Thick border on the leading edge."
+        "description": "A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge."
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
       },
       "info": {
@@ -1049,10 +1262,6 @@
         },
         "fg": {
           "value": "{color.feedback.info.text}",
-          "type": "color"
-        },
-        "border": {
-          "value": "{color.feedback.info.border}",
           "type": "color"
         },
         "icon": {
@@ -1069,10 +1278,6 @@
           "value": "{color.feedback.success.text}",
           "type": "color"
         },
-        "border": {
-          "value": "{color.feedback.success.border}",
-          "type": "color"
-        },
         "icon": {
           "value": "{color.feedback.success.icon}",
           "type": "color"
@@ -1087,10 +1292,6 @@
           "value": "{color.feedback.warning.text}",
           "type": "color"
         },
-        "border": {
-          "value": "{color.feedback.warning.border}",
-          "type": "color"
-        },
         "icon": {
           "value": "{color.feedback.warning.icon}",
           "type": "color"
@@ -1103,10 +1304,6 @@
         },
         "fg": {
           "value": "{color.feedback.danger.text}",
-          "type": "color"
-        },
-        "border": {
-          "value": "{color.feedback.danger.border}",
           "type": "color"
         },
         "icon": {
@@ -1217,6 +1414,15 @@
           "value": "{color.action.tertiary.background-hover}",
           "type": "color"
         },
+        "danger": {
+          "value": "{color.action.danger.background}",
+          "type": "color",
+          "description": "variant=danger: confirms a destructive action."
+        },
+        "danger-hover": {
+          "value": "{color.action.danger.background-hover}",
+          "type": "color"
+        },
         "disabled": {
           "value": "{color.action.disabled.background}",
           "type": "color"
@@ -1233,6 +1439,10 @@
         },
         "tertiary": {
           "value": "{color.action.tertiary.text}",
+          "type": "color"
+        },
+        "danger": {
+          "value": "{color.action.danger.text}",
           "type": "color"
         },
         "disabled": {
@@ -1253,10 +1463,23 @@
           "value": "{color.action.tertiary.background}",
           "type": "color"
         },
+        "danger": {
+          "value": "{color.action.danger.background}",
+          "type": "color"
+        },
         "disabled": {
           "value": "{color.action.disabled.border}",
           "type": "color"
         }
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Hover and press colour changes."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "card": {
@@ -1281,8 +1504,12 @@
         "type": "dimension"
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
+      },
+      "title-letter-spacing": {
+        "value": "{letter-spacing.snug}",
+        "type": "letterSpacing"
       },
       "title-line-height": {
         "value": "{line-height.tight}",
@@ -1323,6 +1550,15 @@
         "value": "{color.focus}",
         "type": "color",
         "description": "Focus ring drawn around a linked card."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border change when a linked card is hovered."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "checkbox": {
@@ -1342,7 +1578,7 @@
         "description": "Space between the control and its label."
       },
       "border-width": {
-        "value": "{border-width.thick}",
+        "value": "{border-width.thin}",
         "type": "dimension"
       },
       "hint-fg": {
@@ -1365,6 +1601,11 @@
         "value": "{color.control.border}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1384,6 +1625,23 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "mark-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The tick growing in. Skipped with reduced motion."
+      },
+      "mark-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
       }
     },
     "dialog": {
@@ -1415,20 +1673,29 @@
         "type": "dimension"
       },
       "radius": {
-        "value": "{radius.lg}",
+        "value": "{radius.md}",
         "type": "dimension"
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
       },
+      "shadow": {
+        "value": "{shadow.float}",
+        "type": "boxShadow",
+        "description": "Dialogs float over the page, so they get the float shadow."
+      },
       "title-font-size": {
         "value": "{font-size.2xl}",
         "type": "dimension"
       },
       "title-font-weight": {
-        "value": "{font-weight.bold}",
+        "value": "{font-weight.heading}",
         "type": "fontWeights"
+      },
+      "title-letter-spacing": {
+        "value": "{letter-spacing.snug}",
+        "type": "letterSpacing"
       },
       "title-line-height": {
         "value": "{line-height.tight}",
@@ -1450,6 +1717,29 @@
       "backdrop": {
         "value": "{color.overlay.backdrop}",
         "type": "color"
+      },
+      "enter-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "Fading and rising in."
+      },
+      "enter-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "exit-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Fading out: quicker than arriving."
+      },
+      "exit-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "enter-offset": {
+        "value": "{space.2}",
+        "type": "dimension",
+        "description": "How far the dialog rises as it arrives. Skipped with reduced motion."
       }
     },
     "field": {
@@ -1476,11 +1766,22 @@
       },
       "error-fg": {
         "value": "{color.text.error}",
-        "type": "color"
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
       },
       "error-font-weight": {
-        "value": "{font-weight.semibold}",
-        "type": "fontWeights"
+        "value": "{font-weight.regular}",
+        "type": "fontWeights",
+        "description": "Regular weight: the icon and colour mark the error, so the message stays quiet."
+      },
+      "error-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Space between the error icon and its message."
       }
     },
     "fieldset": {
@@ -1511,24 +1812,22 @@
       },
       "error-fg": {
         "value": "{color.text.error}",
-        "type": "color"
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
       },
       "error-font-weight": {
-        "value": "{font-weight.semibold}",
-        "type": "fontWeights"
+        "value": "{font-weight.regular}",
+        "type": "fontWeights",
+        "description": "Regular weight: the icon and colour mark the error, so the message stays quiet."
       },
-      "error-border": {
-        "value": "{color.border.error}",
-        "type": "color",
-        "description": "Bar beside a group with an error."
-      },
-      "error-border-width": {
-        "value": "{border-width.thick}",
+      "error-font-size": {
+        "value": "{font-size.sm}",
         "type": "dimension"
       },
-      "error-indent": {
-        "value": "{space.md}",
-        "type": "dimension"
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Space between the error icon and its message."
       }
     },
     "icon": {
@@ -1599,7 +1898,7 @@
         "description": "Space between the control and its label."
       },
       "border-width": {
-        "value": "{border-width.thick}",
+        "value": "{border-width.thin}",
         "type": "dimension"
       },
       "hint-fg": {
@@ -1622,6 +1921,11 @@
         "value": "{color.control.border}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1641,6 +1945,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The dot closing in. Colour and size change together."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "select": {
@@ -1694,10 +2007,6 @@
         "value": "{border-width.thin}",
         "type": "dimension"
       },
-      "border-width-error": {
-        "value": "{border-width.thick}",
-        "type": "dimension"
-      },
       "gap": {
         "value": "{space.sm}",
         "type": "dimension"
@@ -1739,6 +2048,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1772,6 +2086,15 @@
         "value": "{color.text.link}",
         "type": "color",
         "description": "Tick beside the selected option."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "switch": {
@@ -1834,6 +2157,23 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "thumb-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The thumb sliding across. Skipped with reduced motion."
+      },
+      "thumb-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "tabs": {
@@ -1885,8 +2225,17 @@
         "type": "color"
       },
       "indicator": {
-        "value": "{color.action.primary.background}",
-        "type": "color"
+        "value": "{color.signature}",
+        "type": "color",
+        "description": "Underline of the selected tab: the ember signature in the default theme."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other"
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "text-input": {
@@ -1897,11 +2246,6 @@
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
-      },
-      "border-width-error": {
-        "value": "{border-width.thick}",
-        "type": "dimension",
-        "description": "Thicker border on error, so it is not shown by colour alone."
       },
       "line-height": {
         "value": "{line-height.normal}",
@@ -1965,6 +2309,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -1976,6 +2325,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "textarea": {
@@ -1986,11 +2344,6 @@
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
-      },
-      "border-width-error": {
-        "value": "{border-width.thick}",
-        "type": "dimension",
-        "description": "Thicker border on error, so it is not shown by colour alone."
       },
       "line-height": {
         "value": "{line-height.normal}",
@@ -2024,6 +2377,11 @@
         "value": "{color.border.strong}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Boundary on hover. Errors keep their colour."
+      },
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
@@ -2035,6 +2393,15 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The border darkening on hover."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     }
   },

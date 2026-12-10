@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Specimens/About specimens" />
+
+# About specimens
+
+Specimen pages put the components together in realistic layouts, so the visual language can be
+judged as a whole rather than one component at a time. Use them when reviewing or changing how
+the system looks.
+
+- **Overview**: every component and its main variants on one screen.
+- **Dashboard**: a dense app screen with navigation, stats, a table, tabs and a dialog.
+- **Form**: a settings page (create an API key) with every field type, in two-column sections ruled with hairlines, and one field in error.
+- **Article**: a developer guide on the content type scale: ruled sections, numbered steps, an "On this page" rail and a ruled list of related links.
+
+Switch **Theme** and **Surface** in the toolbar to check each page everywhere. A change to the
+default theme should still work in every other theme.
+
+## Stand-ins
+
+Pilotlight has no components yet for the app header, navigation, data table or status tags. The
+specimens draw them with plain, token-based scaffolding (`src/specimens/specimens.css`). Judge the
+real components, not these. Each stand-in is a candidate for a future component.
+
+Specimens are not examples to copy: build UI from the components and their guidance.

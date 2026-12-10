@@ -2,8 +2,11 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cx } from '../../utils/cx';
 
 interface ButtonOwnProps {
-  /** Visual emphasis. Use one primary per view. */
-  variant?: 'primary' | 'secondary' | 'tertiary';
+  /**
+   * Visual emphasis. Use one primary per view.
+   * danger: the button that confirms a destructive action, in place of the primary.
+   */
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
   size?: 'sm' | 'md' | 'lg';
   /** default: small radius. round: a pill, or a circle when icon-only. */
   shape?: 'default' | 'round';

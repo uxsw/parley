@@ -27,7 +27,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=31
 ## Accessibility
 
 - Always has a visible label (the `label` prop is required).
-- Errors are announced with the field and shown with a thicker border as well as colour.
+- Errors are announced with the field, and shown with a red border and a message with an icon
+  under it, not by colour alone.
 
 ## Examples
 
