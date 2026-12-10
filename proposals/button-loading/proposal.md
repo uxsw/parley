@@ -41,7 +41,7 @@ From `tokens.json`. Three are new values with no token yet:
 
 ## Open questions
 
-- **Motion tokens.** Pilotlight has none. Accepting this means adding a small `duration` scale
+- **Motion tokens.** Parley has none. Accepting this means adding a small `duration` scale
   first, not a one-off value for Button.
 - **Announcing progress.** The button's accessible name doesn't change, so screen reader users
   hear nothing when loading starts. Should the guidance require a status message (such as an

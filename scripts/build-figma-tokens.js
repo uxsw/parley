@@ -1,7 +1,7 @@
 // Builds a Tokens Studio file for one theme, to set up a project's Figma file.
 // See figma/README.md for how to import it.
 //
-// Usage: npm run figma:tokens                  the default theme (pilotlight.config.json)
+// Usage: npm run figma:tokens                  the default theme (parley.config.json)
 //        npm run figma:tokens -- <theme>       another theme
 //        npm run figma:tokens -- <theme> --surfaces   every surface as a mode (needs paid plans)
 //
@@ -22,20 +22,20 @@
 // For Figma: rem and em become px (Figma has no relative units; em is taken at 16px), $type is
 // set on every token rather than its group, and a font stack becomes one family name Figma can
 // use: the first that isn't generic, without Fontsource's " Variable" suffix, or
-// $extensions["uk.co.pilotlight"].figma if set.
+// $extensions["uk.co.parley"].figma if set.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const args = process.argv.slice(2);
-const config = existsSync('pilotlight.config.json')
-  ? JSON.parse(readFileSync('pilotlight.config.json', 'utf8'))
+const config = existsSync('parley.config.json')
+  ? JSON.parse(readFileSync('parley.config.json', 'utf8'))
   : {};
 const theme = args.find((a) => !a.startsWith('--')) ?? config.defaultTheme ?? 'default';
 const withSurfaces = args.includes('--surfaces');
 const SURFACES = ['default', 'subtle', 'inverse', 'brand'];
 const BASE_PX = 16;
-const EXT = 'uk.co.pilotlight';
+const EXT = 'uk.co.parley';
 
 const themes = ['default', ...readdirSync('tokens/themes')];
 if (!themes.includes(theme)) {

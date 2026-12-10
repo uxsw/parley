@@ -1,5 +1,5 @@
 {
-  "$description": "IBM Carbon icons (carbondesignsystem.com), Apache 2.0 licence. Pilotlight's default set: filled, on a 32-unit grid, with a separate 16px drawing for some icons (used at size sm). For other icons in React, use @carbon/icons-react.",
+  "$description": "IBM Carbon icons (carbondesignsystem.com), Apache 2.0 licence. Parley's default set: filled, on a 32-unit grid, with a separate 16px drawing for some icons (used at size sm). For other icons in React, use @carbon/icons-react.",
   "name": "Carbon",
   "package": "@carbon/icons",
   "style": "filled",

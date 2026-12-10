@@ -1,6 +1,6 @@
-// Baseline output for tests/prompts/settings-controls.json (written by Claude from pilotlight.md).
+// Baseline output for tests/prompts/settings-controls.json (written by Claude from parley.md).
 import { useState } from 'react';
-import { Button, CheckboxGroup, Dialog, RadioGroup, Select, Stack, Switch } from 'pilotlight';
+import { Button, CheckboxGroup, Dialog, RadioGroup, Select, Stack, Switch } from 'parley';
 
 export function NotificationSettings({ onReset }: { onReset: () => void }) {
   const [confirming, setConfirming] = useState(false);

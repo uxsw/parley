@@ -1,4 +1,4 @@
-// Storybook helpers for design proposals (see docs/proposals.md). Not part of Pilotlight.
+// Storybook helpers for design proposals (see docs/proposals.md). Not part of Parley.
 import type { Decorator } from '@storybook/react-vite';
 import { parseGuidance } from './guidance';
 

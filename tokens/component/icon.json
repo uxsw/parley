@@ -1,6 +1,6 @@
 {
   "icon": {
-    "$description": "Icon sizes. How icons are drawn (outline or filled, grid, the drawings themselves) belongs to the icon set in /icons, chosen in pilotlight.config.json.",
+    "$description": "Icon sizes. How icons are drawn (outline or filled, grid, the drawings themselves) belongs to the icon set in /icons, chosen in parley.config.json.",
     "size": {
       "$type": "dimension",
       "inherit": {

@@ -44,7 +44,7 @@
   },
   "font-size-content": {
     "$type": "dimension",
-    "$description": "Content scale: a 16px base with fluid headings, for long-form and article pages. Opt in with data-type-scale=\"content\". xs–lg are fixed; xl–5xl are this size on large screens and font-size-content-min on small, as a clamp() between the two (viewport range in pilotlight.config.json).",
+    "$description": "Content scale: a 16px base with fluid headings, for long-form and article pages. Opt in with data-type-scale=\"content\". xs–lg are fixed; xl–5xl are this size on large screens and font-size-content-min on small, as a clamp() between the two (viewport range in parley.config.json).",
     "xs": {
       "$value": "0.75rem"
     },

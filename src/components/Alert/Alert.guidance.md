@@ -4,7 +4,7 @@ status: alpha
 summary: Tells people something important about the page or what just happened: information, success, a warning or an error.
 css: pl-alert
 react: Alert
-figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=36-178
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178
 ---
 
 ## When to use

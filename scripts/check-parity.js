@@ -1,7 +1,7 @@
 // Parity check: every component has all its parts, so design, code and docs stay in step.
 // For each folder in src/components/<Name>/ it checks for:
 //   <Name>.tsx, <Name>.stories.tsx, <Name>.mdx, <Name>.guidance.md (with required fields and sections),
-//   _<name>.scss, @use'd in pilotlight.scss, and an export in src/index.ts.
+//   _<name>.scss, @use'd in parley.scss, and an export in src/index.ts.
 // If tokens/component/<name>.json exists, _<name>.scss must take every value from its generated
 // _<name>-tokens.scss (no fd./sem. imports), so everything it uses is also a Figma variable.
 // The guidance figma field becomes a URL once the Figma component exists.
@@ -14,7 +14,7 @@ const REQUIRED_FIELDS = ['name', 'status', 'summary', 'css', 'react', 'figma'];
 const REQUIRED_SECTIONS = ['When to use', 'When not to use', 'Accessibility', 'Examples'];
 
 const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-const entry = await readFile('src/styles/pilotlight.scss', 'utf8');
+const entry = await readFile('src/styles/parley.scss', 'utf8');
 const index = await readFile('src/index.ts', 'utf8');
 const names = (await readdir('src/components', { withFileTypes: true }))
   .filter((d) => d.isDirectory())
@@ -35,7 +35,7 @@ for (const name of names) {
   if (!existsSync(partialPath)) problems.push(`missing _${slug}.scss`);
   else {
     if (!entry.includes(`@use '../components/${name}/${slug}'`)) {
-      problems.push(`_${slug}.scss not @use'd in src/styles/pilotlight.scss`);
+      problems.push(`_${slug}.scss not @use'd in src/styles/parley.scss`);
     }
     if (existsSync(`tokens/component/${slug}.json`)) {
       const scss = await readFile(partialPath, 'utf8');

@@ -1,11 +1,11 @@
 {
   "id": "icon-panel-header",
   "target": "tsx",
-  "prompt": "Using Pilotlight (read pilotlight.md), build a React component called PanelHeader for a side panel. It shows the heading 'Filters', a warning icon with the text 'Some filters are unavailable', a secondary 'Help' button that opens guidance in another site, and an icon-only button that closes the panel. Use Pilotlight's icons.",
+  "prompt": "Using Parley (read parley.md), build a React component called PanelHeader for a side panel. It shows the heading 'Filters', a warning icon with the text 'Some filters are unavailable', a secondary 'Help' button that opens guidance in another site, and an icon-only button that closes the panel. Use Parley's icons.",
   "expect": [
     {
-      "pattern": "import \\{[^}]*\\bIcon\\b[^}]*\\} from ['\"](pilotlight|[./]+src)['\"]",
-      "description": "imports Icon from Pilotlight"
+      "pattern": "import \\{[^}]*\\bIcon\\b[^}]*\\} from ['\"](parley|[./]+src)['\"]",
+      "description": "imports Icon from Parley"
     },
     {
       "pattern": "<IconATTRSname=\"status-warning\"",

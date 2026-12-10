@@ -50,7 +50,7 @@ export function Button(props: ButtonProps) {
   const iconOnly = !children && Boolean(iconStart || iconEnd);
 
   if (import.meta.env.DEV && iconOnly && !rest['aria-label'] && !rest['aria-labelledby']) {
-    console.warn('Pilotlight Button: icon-only buttons need an aria-label.');
+    console.warn('Parley Button: icon-only buttons need an aria-label.');
   }
 
   const classes = cx(

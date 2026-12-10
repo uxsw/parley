@@ -1,4 +1,4 @@
-// Pilotlight public API. Import CSS once: dist/pilotlight.css (or src/styles/pilotlight.scss).
+// Parley public API. Import CSS once: dist/parley.css (or src/styles/parley.scss).
 export { Alert } from './components/Alert/Alert';
 export type { AlertProps } from './components/Alert/Alert';
 export { Button } from './components/Button/Button';

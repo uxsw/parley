@@ -1,9 +1,9 @@
 {
   "id": "settings-controls",
   "target": "tsx",
-  "prompt": "Using Pilotlight (read pilotlight.md), build a React NotificationSettings component: a switch for email notifications, a group of checkboxes asking which topics to hear about (deadlines, changes, news), a yes/no radio question asking whether we can contact them by phone, and a select for preferred language (English, Welsh, Gaelic). Add a 'Reset settings' button that opens a confirmation dialog with 'Reset' and 'Cancel' buttons.",
+  "prompt": "Using Parley (read parley.md), build a React NotificationSettings component: a switch for email notifications, a group of checkboxes asking which topics to hear about (deadlines, changes, news), a yes/no radio question asking whether we can contact them by phone, and a select for preferred language (English, Welsh, Gaelic). Add a 'Reset settings' button that opens a confirmation dialog with 'Reset' and 'Cancel' buttons.",
   "expect": [
-    { "pattern": "from ['\"](pilotlight|[./]+src)['\"]", "description": "imports from Pilotlight" },
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
     { "pattern": "<SwitchATTRSlabel=", "description": "uses Switch with a label" },
     { "pattern": "<CheckboxGroupATTRSlegend=", "description": "checkbox group with a legend" },
     { "pattern": "<RadioGroupATTRSinline", "description": "yes/no radios are inline" },

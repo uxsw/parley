@@ -1,7 +1,7 @@
 # Design proposals
 
 How a design idea, usually explored in Figma, gets built in code and judged before it can change
-Pilotlight. A token value tried in Figma comes back as a change to `/tokens`. Everything else
+Parley. A token value tried in Figma comes back as a change to `/tokens`. Everything else
 (a new variant, state, part or component) comes back as a proposal, and a person decides.
 
 **Nothing is promoted automatically.** A proposal shows an idea working for real. The decision,
@@ -15,8 +15,8 @@ A folder in `proposals/<slug>/`, shown in Storybook under **Proposals**, that as
 
 It sits apart from the system:
 
-- not exported from `src/index.ts`, not compiled into `dist/pilotlight.css`, not in
-  `pilotlight.md`, so no team or AI tool builds with an undecided idea
+- not exported from `src/index.ts`, not compiled into `dist/parley.css`, not in
+  `parley.md`, so no team or AI tool builds with an undecided idea
 - its CSS is wrapped in `@scope ([data-proposal='<slug>'])` and its stories render inside that
   attribute, so it can never restyle the real component elsewhere in Storybook
 - nothing in `src/` or `playground/` may import from `proposals/` (`npm run parity` checks)

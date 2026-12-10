@@ -33,7 +33,7 @@ export function Card({
 }: CardProps) {
   const Heading = `h${headingLevel}` as const;
   if (import.meta.env.DEV && href && footer) {
-    console.warn('Pilotlight Card: a linked card cannot have a footer with its own actions.');
+    console.warn('Parley Card: a linked card cannot have a footer with its own actions.');
   }
   return (
     <Tag className={cx('pl-card', className)} data-surface={surface} {...rest}>

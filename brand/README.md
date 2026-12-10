@@ -1,4 +1,4 @@
-# Pilotlight mark
+# Parley mark
 
 **Ignition:** a ring with a gap, and the spark sitting in it. The moment before something lights.
 Chosen in December 2026 from the logo exploration canvas
@@ -7,12 +7,12 @@ much like parking signs.
 
 ## Files
 
-| File                          | Use                                                                                                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `pilotlight-mark.svg`         | The mark, ember and ink, on light backgrounds. 32px and up.                                                   |
-| `pilotlight-mark-on-dark.svg` | The mark on dark backgrounds: paper ring, brighter ember spark.                                               |
-| `pilotlight-mark-small.svg`   | The heavy cut for 16–24px, where the base ring gets too thin.                                                 |
-| `favicon.svg`                 | The heavy cut, switching to the dark colours in a dark browser theme. Served by Storybook and the playground. |
+| File                      | Use                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `parley-mark.svg`         | The mark, ember and ink, on light backgrounds. 32px and up.                                                   |
+| `parley-mark-on-dark.svg` | The mark on dark backgrounds: paper ring, brighter ember spark.                                               |
+| `parley-mark-small.svg`   | The heavy cut for 16–24px, where the base ring gets too thin.                                                 |
+| `favicon.svg`             | The heavy cut, switching to the dark colours in a dark browser theme. Served by Storybook and the playground. |
 
 ## Construction
 
@@ -35,11 +35,11 @@ Ember is only ever the spark. Colours are the primitive palette's values:
 | Ember               | white                   | `neutral-950`         |
 | One colour          | any                     | same as the ring      |
 
-These are fixed asset files, not Pilotlight CSS, so the hex values are written in directly. If
+These are fixed asset files, not Parley CSS, so the hex values are written in directly. If
 the brand palette changes, update them by hand.
 
 ## Not done yet
 
-- **Lockup with the name.** "Pilotlight" in IBM Plex Sans SemiBold, mark about 1.4 × the type
+- **Lockup with the name.** "Parley" in IBM Plex Sans SemiBold, mark about 1.4 × the type
   size (a 48px mark with 34px type). It needs the type outlined in Figma before it can be a file here.
 - **Figma component** for the mark, and a PNG app icon if one is ever needed.

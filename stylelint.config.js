@@ -1,4 +1,4 @@
-// Pilotlight Stylelint config.
+// Parley Stylelint config.
 // 1. Class names must be prefixed BEM: pl-block, pl-block__element, pl-block--modifier.
 // 2. Custom properties are public (--pl-*) or private to a component (--_button-*).
 // 3. No hard-coded colours, spacing, radius, border widths or type values: use tokens.

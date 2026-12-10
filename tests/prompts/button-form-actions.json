@@ -1,11 +1,11 @@
 {
   "id": "button-form-actions",
   "target": "tsx",
-  "prompt": "Using Pilotlight (read pilotlight.md), build a React component called FormActions for the bottom of a multi-step form. It needs a primary 'Save and continue' button, a secondary 'Cancel' button, and a round icon-only button that adds another item (use any plus icon). Put the whole bar on the subtle surface.",
+  "prompt": "Using Parley (read parley.md), build a React component called FormActions for the bottom of a multi-step form. It needs a primary 'Save and continue' button, a secondary 'Cancel' button, and a round icon-only button that adds another item (use any plus icon). Put the whole bar on the subtle surface.",
   "expect": [
     {
-      "pattern": "from ['\"](pilotlight|[./]+src)['\"]",
-      "description": "imports from Pilotlight"
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
     },
     {
       "pattern": "<ButtonATTRS>\\s*Save and continue",

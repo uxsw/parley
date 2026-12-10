@@ -1,5 +1,5 @@
-// Baseline output for tests/prompts/button-form-actions.json (written by Claude from pilotlight.md).
-import { Button, Stack } from 'pilotlight';
+// Baseline output for tests/prompts/button-form-actions.json (written by Claude from parley.md).
+import { Button, Stack } from 'parley';
 
 const PlusIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round">

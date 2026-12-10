@@ -9,7 +9,7 @@ figma: Stack
 
 ## When to use
 
-- Any time you need space between elements. Pilotlight sets no margins on text or components,
+- Any time you need space between elements. Parley sets no margins on text or components,
   so Stack is how vertical rhythm and groups of buttons get their spacing.
 
 ## When not to use

@@ -2,7 +2,7 @@
 
 **Status: first pass, built to change.** Last reviewed 7 December 2026.
 
-Everything here is a first-pass position, written before Pilotlight has a Figma library or page
+Everything here is a first-pass position, written before Parley has a Figma library or page
 templates. These are working decisions, not rules.
 
 - **Expect change.** Most of these choices will be revised once we see how the system behaves in
@@ -16,7 +16,7 @@ templates. These are working decisions, not rules.
 
 ## Purpose and audience
 
-Pilotlight has two goals, in this order:
+Parley has two goals, in this order:
 
 1. **Learning (primary, now).** A hands-on way to learn how to build a design system well: what
    works, what doesn't, and which tools and techniques help.
@@ -24,12 +24,12 @@ Pilotlight has two goals, in this order:
    prototype out quickly with a familiar design language. Projects may later grow it towards
    their own end users.
 
-While learning is the main goal, we lean towards opinionated choices. If Pilotlight becomes a
+While learning is the main goal, we lean towards opinionated choices. If Parley becomes a
 shared tool, we revisit how much of that opinion stays in the system and how much moves into the
 default theme.
 
-**System vs. default theme.** Pilotlight the system is the tokens, components and behaviour. The
-default theme (name to be decided) carries Pilotlight's own voice through colour and rhythm. Other
+**System vs. default theme.** Parley the system is the tokens, components and behaviour. The
+default theme (name to be decided) carries Parley's own voice through colour and rhythm. Other
 themes and client re-skins may change that voice, and that's fine, as long as the toolkit
 underneath is strong.
 
@@ -40,7 +40,7 @@ work against them. They are a first draft too.
 
 ### 1. Dense by default, calm by design
 
-Pilotlight is for data-led software that people work in all day. We fit a lot of information on
+Parley is for data-led software that people work in all day. We fit a lot of information on
 screen, then use rhythm, hierarchy and spacing to keep it readable.
 
 - Does this show the information a working user needs without extra clicks or scrolling?
@@ -49,7 +49,7 @@ screen, then use rhythm, hierarchy and spacing to keep it readable.
 
 ### 2. Colour with purpose, used generously
 
-Pilotlight uses more colour than most enterprise systems. Colour adds richness and structure, but
+Parley uses more colour than most enterprise systems. Colour adds richness and structure, but
 every hue has a defined job.
 
 - Could you say what job each colour on this screen is doing?
@@ -90,7 +90,7 @@ which suits a system that audits itself.
 
 Agreed on 7 December 2026 in a short interview. This is the default theme's character, not a rule
 for every theme (principle 3). Use it as the yardstick for specimen pages and critiques: the
-question is "does this feel like Pilotlight?", not "is this tasteful?".
+question is "does this feel like Parley?", not "is this tasteful?".
 
 **In a sentence:** a well-made instrument. Crafted and warm, crisp and precise. The first thing
 people notice is how orderly it is; the warmth is in the details.
@@ -191,7 +191,7 @@ These are deliberately undecided. Each one gets settled when real work forces th
 
 | Decision                 | The question                                                                                                                                                                             | Revisit when                                                                 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much only in the default theme? Current lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Pilotlight |
+| Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much only in the default theme? Current lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Parley |
 | Density vs. calm         | Where is the line between packing information in and keeping screens calm?                                                                                                              | Building the first data-heavy page templates                                 |
 | Default theme name       | What is the default theme called?                                                                                                                                                        | Any time                                                                     |
 | Colour usage             | What job does each secondary hue do?                                                                                                                                                     | Building labels, chips and the first charts                                  |

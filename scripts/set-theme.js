@@ -2,7 +2,7 @@
 //   npm run theme                     list themes and show the current default
 //   npm run theme -- <name>          make <name> the default (others still switchable)
 //   npm run theme -- <name> --only   compile only <name> into the CSS
-// Writes pilotlight.config.json, then rebuilds tokens and pilotlight.md.
+// Writes parley.config.json, then rebuilds tokens and parley.md.
 
 import { execSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ const themes = [
     .map((d) => d.name)
     .sort(),
 ];
-const path = 'pilotlight.config.json';
+const path = 'parley.config.json';
 const config = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
 const [name] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const only = process.argv.includes('--only');

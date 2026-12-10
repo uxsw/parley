@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dialog, Stack } from 'pilotlight';
+import { Button, Dialog, Stack } from 'parley';
 
 export function RevokeKey() {
   const [open, setOpen] = useState(false);

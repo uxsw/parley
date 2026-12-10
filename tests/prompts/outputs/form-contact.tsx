@@ -1,5 +1,5 @@
-// Baseline output for tests/prompts/form-contact.json (written by Claude from pilotlight.md).
-import { Alert, Button, Stack, Textarea, TextInput } from 'pilotlight';
+// Baseline output for tests/prompts/form-contact.json (written by Claude from parley.md).
+import { Alert, Button, Stack, Textarea, TextInput } from 'parley';
 
 export function ContactForm() {
   return (

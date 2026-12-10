@@ -55,7 +55,7 @@ Newest first. One entry per proposal:
 
 ## Icon set (2026-12-07)
 
-- **Question:** Should Pilotlight name its icons by role, so each project can choose its icon
+- **Question:** Should Parley name its icons by role, so each project can choose its icon
   set, with Lucide as the default?
 - **Outcome:** New component, with Carbon as the default set instead of Lucide.
 - **Why:** Naming icons by role lets a project change its icons the way a theme changes its fonts
@@ -64,7 +64,7 @@ Newest first. One entry per proposal:
   as a second set, to keep proving the contract works with another library.
 - **Open questions, as decided:**
   - Optical size: not needed with one set in use. Revisit if a project switches sets.
-  - Where the set is chosen: `pilotlight.config.json` (`iconSet`), for the whole project.
+  - Where the set is chosen: `parley.config.json` (`iconSet`), for the whole project.
   - Loading: React draws each icon inline from `src/generated/icons.json`, so nothing needs
     serving. Plain HTML uses the `dist/icons.svg` sprite.
   - The contract's size: only the 8 roles components use. Product icons come from the set's own
@@ -74,4 +74,4 @@ Newest first. One entry per proposal:
   `src/components/Icon/`, icon-size primitives and `tokens/component/icon.json`, a Button
   icon-size token, and Alert, Dialog, Link and Select now draw with `<Icon>`. The native select's
   chevron is an Icon after the `<select>` instead of a CSS mask.
-- **Figma:** the Icons page, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Pilotlight?node-id=7-2
+- **Figma:** the Icons page, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=7-2
