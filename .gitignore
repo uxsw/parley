@@ -10,3 +10,6 @@ playground/dist/
 # Figma token files: only the default theme's is committed. Generate others on demand.
 figma/tokens.*.json
 !figma/tokens.default.json
+
+# Design system inspection reports: working notes about this copy, kept locally
+ds-inspection/
