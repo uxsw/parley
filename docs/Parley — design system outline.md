@@ -17,7 +17,7 @@ Ten decisions are agreed. Each can be refined as we work through its workstream.
 | # | Area | Decision |
 | --- | --- | --- |
 | 1 | CSS architecture | Sass compiled to one CSS file. BEM classes prefixed `pl-`, organised in cascade layers. React components are thin wrappers that apply these classes, with Radix for behaviour. No CSS Modules, no Tailwind. |
-| 2 | Tokens | Code first: W3C-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. A generated file per theme brings them into Figma variables through Tokens Studio's free plan (revised Dec 2026: two-way sync and modes need paid Figma and Tokens Studio plans). |
+| 2 | Tokens | Code first: W3C-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. `/figma-sync` in Claude Code keeps Figma's variables in step, either way (revised Dec 2026: replaces Tokens Studio). |
 | 3 | Figma | Start in John's personal Figma account (free plan). One theme per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
 | 4 | Theming | One reference brand with nested surfaces (`data-surface`). Light mode only to start; dark mode later as a separate setting. |
 | 5 | Distribution | Teams take a clean copy from a GitHub template repo, with a light "edit these files to rebrand" guide. |
@@ -39,7 +39,7 @@ Eight workstreams cover the project. Each gets its own deeper dive when we reach
    - Surfaces: semantic tokens redefined per `data-surface`, with contrast checks at build time.
 3. **Components.** Build the first 12 to one repeatable pattern: BEM CSS, a React wrapper, stories, a guidance file.
    - Plain HTML components first to set the pattern, then the Radix ones.
-4. **Figma library.** Import variables with Tokens Studio's free plan from a generated file, one theme per Figma file (`figma/README.md`), then build matching Figma components from Storybook.
+4. **Figma library.** Create variables with `/figma-sync`, one theme per Figma file (`figma/README.md`), then build matching Figma components from Storybook.
    - Identical component and property names in both. Each component links to its Storybook page.
    - Token values flow from code to Figma; changes tried in Figma come back through a pull request. Other design changes come back
      as proposals in Storybook, and a person decides what happens to them (`docs/proposals.md`).
@@ -58,7 +58,7 @@ Eight workstreams cover the project. Each gets its own deeper dive when we reach
 Work in five phases, getting one component through the whole loop before scaling to twelve.
 
 1. **Set up.** Repo, build, Storybook and Vercel deploy to the subdomain, with an empty playground.
-2. **Foundations.** Token tiers, surfaces, type, spacing and focus styles, with Tokens Studio syncing to Figma.
+2. **Foundations.** Token tiers, surfaces, type, spacing and focus styles, with `/figma-sync` keeping Figma in step.
 3. **One component end to end.** Take Button through everything: CSS, React, stories, guidance file, Figma component, AI guidelines, and a first prompt test. This sets the pattern for the rest.
 4. **The other eleven.** Plain HTML components first, then Radix. Each follows the Button pattern, and they come together in the playground.
 5. **Close the loop.** Grow the prompt test set and parity checks, write the rebrand guide, and decide on the user-guide site.

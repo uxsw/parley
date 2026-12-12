@@ -29,8 +29,7 @@ uses it follows.
 
 ### Ask Claude (recommended)
 
-Give Claude the Figma file's URL and ask it to create the variables from
-`figma/tokens.<theme>.json`. It creates the four collections, each with one mode called Value,
+In Claude Code, run `/figma-sync` and give it the Figma file's URL. It creates the four collections, each with one mode called Value,
 with the same names and links, and it updates variables that already exist rather than adding
 copies. This is how the Parley file was set up (December 2026).
 
@@ -128,7 +127,7 @@ Dev Mode and satisfies Figma lint:
 - On each variant whose state needs explaining: what that state does, for example focus,
   hover, disabled, error, checked or selected (Interaction, Accessibility or Content).
 
-Figma lint's hard-coded value warnings on the focus ring corners (7px on most controls) are
+Figma lint's hard-coded value warnings on the focus ring corners (6px on most controls) are
 expected, for the same reason as the third part.
 
 Corners: set a speaking component's top-right corner to its `beak` variable and the other three to
@@ -148,8 +147,39 @@ Figma's free plan allows one mode per collection, so a Figma file has:
   both ends, `font-size-content/xl` (large screens) and `font-size-content-min/xl` (small).
 - **No `rem`.** Sizes are in pixels at a 16px base.
 
-## Changing a value from Figma
+## Keeping Figma and code in step
 
-Not automated yet. For now, tell Claude which variable changed and to what; it updates the
-right file in `/tokens` (the base, or the theme's override), and the usual checks run. Don't
-rename variables: names are shared with the CSS and Sass.
+The code is the source of truth, but changes can start on either side. In Claude Code, run:
+
+```
+/figma-sync
+```
+
+It compares the two, shows you what changed and where, asks what to copy, and then copies it. It
+needs Claude's Figma connection, with edit access to the file.
+
+**You changed variables in Figma.** Change them in the Variables panel as normal, then run
+`/figma-sync`. The new values go into the right files in `/tokens`, the contrast and layer checks
+run, and you review the result as a pull request. Anyone with edit access to the file can make the
+change; only the person running the sync needs Claude Code.
+
+**The code changed.** A commit or pull request that changes tokens ends with a reminder, "Figma is
+behind", and the list. Run `/figma-sync` once the change is agreed. The reminder never blocks
+anything.
+
+**Both changed the same variable.** It asks you which to keep.
+
+Some changes in Figma need a conversation first, so they are listed and not copied:
+
+- **New, renamed or deleted variables.** Names are shared with the CSS and Sass.
+- **A plain value where there was a link**, such as a hex colour typed into `card/bg`. Outside
+  Primitives, every variable points at another one.
+- **Font families.** The code also needs the fallback fonts and the font files.
+
+What it doesn't cover: component drawings (only their variables), motion, shadows and letter
+spacing (Figma variables can't hold them), and the subtle, inverse and brand surfaces. Nothing
+watches Figma, so a change made there is only noticed when someone runs the sync.
+
+`synced.<theme>.json` in this folder records the values both sides had at the last sync. That is
+how it tells which side changed. Commit it with the token changes; never edit it by hand. The work
+is done by `scripts/figma-sync.js`, which explains its own commands.

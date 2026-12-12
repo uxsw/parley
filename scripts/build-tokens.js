@@ -1,7 +1,7 @@
 // Builds Parley's design tokens with Style Dictionary.
 // See docs/token-architecture.md for the layers and the rules between them.
 //
-// Input: W3C-format JSON in /tokens (also synced with Figma through Tokens Studio)
+// Input: W3C-format JSON in /tokens (kept in step with Figma by /figma-sync)
 //   primitive/*.json          raw values: palettes and scales
 //   foundation/*.json         reusable aliases: space-md, touch-size-default…
 //   semantic/feedback.json    status colours, the same on every surface
@@ -509,7 +509,7 @@ const componentModules = componentFiles.map((file) => {
   });
   return {
     path: `src/components/${folder}/_${slug}-tokens.scss`,
-    content: `${HEADER}// Source: tokens/component/${file}. Edit there, or in Figma through Tokens Studio.
+    content: `${HEADER}// Source: tokens/component/${file}. Edit there, or in Figma and run /figma-sync.
 
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;

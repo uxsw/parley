@@ -26,9 +26,11 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git status --short
             echo "Generated files are out of date. Run 'npm run tokens && npm run ai-docs && npm run figma:tokens -- default' and commit the result."
-            echo "(If this is a Tokens Studio change from Figma, that commit is the review step.)"
             exit 1
           fi
+      # A reminder on the pull request, not a failure: Figma is updated once the change is agreed.
+      - name: Figma is up to date (reminder only)
+        run: npm run --silent figma:sync -- status --ci --theme=default
       - name: Parity (every component has code, CSS, stories, docs and guidance)
         run: npm run parity
       - name: Prompt test set

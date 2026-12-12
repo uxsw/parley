@@ -46,6 +46,10 @@ execSync(
 );
 execSync(`git add -- ${GENERATED.map((p) => `'${p}'`).join(' ')}`, { stdio: 'inherit' });
 
+// A reminder, never a refusal: say so if this commit leaves Figma behind.
+if (changed(['tokens', 'figma/synced.default.json']))
+  execSync('npm run --silent figma:sync -- status --theme=default', { stdio: 'inherit' });
+
 // Format staged files. A file with unstaged changes too is only checked, not rewritten, so
 // work you haven't staged never slips into the commit.
 // -z gives raw, NUL-separated paths. Without it git quotes paths with non-ASCII characters
