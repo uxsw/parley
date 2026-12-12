@@ -106,7 +106,8 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
    `src/styles/parley.scss`. Add contrast pairs for new colour pairings in
    `scripts/build-tokens.js`.
 3. `<Name>.tsx`: thin React wrapper that maps props to classes. Prop names match the Figma
-   component properties. Export it from `src/index.ts`.
+   component properties. Export it from `src/index.ts`. A prop that hands back a value is
+   `onValueChange`; `onChange` is only for the browser's own event, as on TextInput and Switch.
 4. `<Name>.stories.tsx`: one story per variant, size, state, plus "On every surface". Stories are
    examples AI tools learn from: keep them clean and idiomatic. Give interactive behaviour a
    `play` function (open, choose, toggle, close, focus returns) so it is tested on every push.

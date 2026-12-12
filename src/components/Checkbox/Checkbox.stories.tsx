@@ -43,7 +43,7 @@ export const Group: Story = {
         name="contact"
         options={contactOptions}
         value={value}
-        onChange={setValue}
+        onValueChange={setValue}
       />
     );
   },
@@ -51,7 +51,7 @@ export const Group: Story = {
 
 const onUncontrolledChange = fn();
 
-/** Give a defaultValue to let the group keep track of its own choices. onChange still reports them. */
+/** Give a defaultValue to let the group keep track of its own choices. onValueChange still reports them. */
 export const GroupUncontrolled: Story = {
   name: 'Group with a default value',
   render: () => (
@@ -61,7 +61,7 @@ export const GroupUncontrolled: Story = {
       name="contact-default"
       options={contactOptions}
       defaultValue={['email']}
-      onChange={onUncontrolledChange}
+      onValueChange={onUncontrolledChange}
     />
   ),
   play: async ({ canvas, userEvent }) => {
