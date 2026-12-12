@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
+import { markAutofocus } from '../../utils/autofocus';
 import { cx } from '../../utils/cx';
 import { Field } from '../Field/Field';
 
@@ -31,6 +32,7 @@ export function TextInput({
     <Field label={label} hint={hint} error={error} id={id}>
       {(control) => (
         <input
+          ref={rest.autoFocus ? markAutofocus : undefined}
           type={type}
           className={cx('pl-text-input', size !== 'md' && `pl-text-input--${size}`, className)}
           {...control}

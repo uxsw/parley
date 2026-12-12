@@ -21,7 +21,7 @@ function DialogDemo(props: Partial<DialogProps> & { trigger: string }) {
             <Button variant="danger" onClick={close}>
               Delete draft
             </Button>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" autoFocus onClick={close}>
               Keep draft
             </Button>
           </Stack>
@@ -50,13 +50,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => <DialogDemo trigger="Delete draft" size={args.size} title={args.title} />,
-  // Opens as a modal with focus inside, closes from the close button, and returns focus.
+  // Opens as a modal with focus on the safe choice, closes from the close button, and returns focus.
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'Delete draft' });
     await userEvent.click(trigger);
     const dialog = await canvas.findByRole('dialog', { name: 'Delete this draft?' });
     await expect(dialog.matches(':modal')).toBe(true);
-    await expect(dialog.contains(document.activeElement)).toBe(true);
+    await expect(within(dialog).getByRole('button', { name: 'Keep draft' })).toHaveFocus();
     await userEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
     await expect(trigger).toHaveFocus();
@@ -74,7 +74,7 @@ export const WithForm: Story = {
       footer={null}
     >
       <form method="dialog" className="pl-stack">
-        <TextInput label="File name" defaultValue="Annual report.pdf" />
+        <TextInput label="File name" autoFocus defaultValue="Annual report.pdf" />
         <Stack direction="row" gap={3}>
           <Button type="submit">Save</Button>
         </Stack>

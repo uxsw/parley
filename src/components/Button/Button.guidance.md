@@ -35,7 +35,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - It usually sits in a dialog that has already said what will happen. The button that opens
   that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
-  choice a clear label too ("Keep key").
+  choice a clear label too ("Keep key"). Put `autoFocus` on the safe choice, so the dialog opens
+  with focus there and not on the button that destroys something.
 - There is no red tertiary or red text link. Red is for danger and errors only, never for
   emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on

@@ -39,7 +39,7 @@ jobs:
       - run: npm run typecheck
       - name: Install test browser
         run: npx playwright install --with-deps chromium
-      - name: Story tests (render, interactions, accessibility on every surface)
+      - name: Story tests (render, interactions, accessibility on every surface) and keyboard tests
         run: npm test
       # Proposals are explorations: their results inform the decision but never block a merge.
       - name: Proposal tests (report only)

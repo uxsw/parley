@@ -1,4 +1,5 @@
 import type { ReactNode, TextareaHTMLAttributes } from 'react';
+import { markAutofocus } from '../../utils/autofocus';
 import { cx } from '../../utils/cx';
 import { Field } from '../Field/Field';
 
@@ -19,7 +20,13 @@ export function Textarea({ label, hint, error, id, rows = 5, className, ...rest 
   return (
     <Field label={label} hint={hint} error={error} id={id}>
       {(control) => (
-        <textarea rows={rows} className={cx('pl-textarea', className)} {...control} {...rest} />
+        <textarea
+          ref={rest.autoFocus ? markAutofocus : undefined}
+          rows={rows}
+          className={cx('pl-textarea', className)}
+          {...control}
+          {...rest}
+        />
       )}
     </Field>
   );

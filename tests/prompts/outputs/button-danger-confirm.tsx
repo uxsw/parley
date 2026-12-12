@@ -20,7 +20,7 @@ export function RevokeKey() {
             <Button variant="danger" onClick={close}>
               Revoke key
             </Button>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" autoFocus onClick={close}>
               Keep key
             </Button>
           </Stack>

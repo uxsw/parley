@@ -77,7 +77,7 @@ function DeleteKeyDemo() {
             <Button variant="danger" onClick={close}>
               Delete key
             </Button>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" autoFocus onClick={close}>
               Keep key
             </Button>
           </Stack>
@@ -89,7 +89,7 @@ function DeleteKeyDemo() {
   );
 }
 
-/** The trigger stays neutral; only the button that confirms is red. */
+/** The trigger stays neutral; only the button that confirms is red. Focus starts on the safe choice. */
 export const ConfirmingADestructiveAction: Story = {
   name: 'Confirming a destructive action',
   parameters: { controls: { disable: true } },
@@ -100,7 +100,9 @@ export const ConfirmingADestructiveAction: Story = {
     const dialog = await canvas.findByRole('dialog', { name: 'Delete this API key?' });
     const confirm = within(dialog).getByRole('button', { name: 'Delete key' });
     await expect(confirm).toHaveClass('pl-button--danger');
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Keep key' }));
+    const keep = within(dialog).getByRole('button', { name: 'Keep key' });
+    await expect(keep).toHaveFocus();
+    await userEvent.click(keep);
     await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
     await expect(trigger).toHaveFocus();
   },

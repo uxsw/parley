@@ -22,6 +22,10 @@
     {
       "pattern": "<ButtonATTRSvariant=\"secondary\"ATTRS>\\s*Keep",
       "description": "the safe choice is secondary and says what it does"
+    },
+    {
+      "pattern": "<ButtonATTRSautoFocus(?!=\\{false)ATTRS>\\s*Keep",
+      "description": "focus starts on the safe choice"
     }
   ]
 }

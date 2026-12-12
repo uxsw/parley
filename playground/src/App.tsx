@@ -93,7 +93,7 @@ function Settings() {
             <Button variant="danger" onClick={() => setOpen(false)}>
               Delete account
             </Button>
-            <Button variant="secondary" onClick={() => setOpen(false)}>
+            <Button variant="secondary" autoFocus onClick={() => setOpen(false)}>
               Keep account
             </Button>
           </Stack>
