@@ -776,6 +776,11 @@
         "type": "fontFamilies",
         "description": "Default theme: IBM Plex Sans (variable, 100–700, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'IBM Plex Sans' covers other loading methods, such as Google Fonts."
       },
+      "heading": {
+        "value": "Bricolage Grotesque",
+        "type": "fontFamilies",
+        "description": "Headings, and card and dialog titles. Bricolage Grotesque in the default theme: more character than Plex Sans, but wider, so never for body text, labels, controls or data. A project that wants one typeface points this at the same font as sans."
+      },
       "mono": {
         "value": "IBM Plex Mono",
         "type": "fontFamilies",
@@ -1410,6 +1415,11 @@
         "type": "dimension",
         "description": "Space either side of the icon in its solid block."
       },
+      "title-font-family": {
+        "value": "{font-family.sans}",
+        "type": "fontFamilies",
+        "description": "The body typeface, even when the title is a heading element: an alert title is a message at text size."
+      },
       "title-font-weight": {
         "value": "{font-weight.heading}",
         "type": "fontWeights"
@@ -1770,6 +1780,10 @@
         "value": "{border-width.thin}",
         "type": "dimension"
       },
+      "title-font-family": {
+        "value": "{font-family.heading}",
+        "type": "fontFamilies"
+      },
       "title-font-size": {
         "value": "{font-size.xl}",
         "type": "dimension"
@@ -1993,6 +2007,10 @@
         "value": "{shadow.float}",
         "type": "boxShadow",
         "description": "Dialogs float over the page, so they get the float shadow."
+      },
+      "title-font-family": {
+        "value": "{font-family.heading}",
+        "type": "fontFamilies"
       },
       "title-font-size": {
         "value": "{font-size.2xl}",

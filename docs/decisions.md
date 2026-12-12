@@ -16,6 +16,19 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## A typeface for headings (2026-12-12)
+
+- **Question:** Should headings have their own typeface, to give Parley more character?
+- **Outcome:** Yes: Bricolage Grotesque, for headings and for card and dialog titles. Decided by John
+  directly rather than through a proposal folder.
+- **Why:** It is less space-efficient than IBM Plex Sans, which matters in dense UI but not in
+  headings. Everything else stays in Plex, including alert titles, labels, controls and figures.
+- **Changed:** the `font-family.heading` primitive, used by h1–h6, and `title-font-family` tokens on
+  Card, Dialog and Alert (Alert's points at `sans`, so its title looks the same whether or not it is
+  a heading element). The Parley name beside the mark uses it too. The font is self-hosted from Fontsource, like Plex.
+- **Figma:** not updated yet. It needs `/figma-sync`, then the new variables applied to the Card,
+  Dialog and Alert titles.
+
 ## Keeping Figma and code in step (2026-12-12)
 
 - **Question:** How should token changes move between Figma and the code, so that people can change

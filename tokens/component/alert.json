@@ -33,6 +33,11 @@
       "$value": "{space.3}",
       "$description": "Space either side of the icon in its solid block."
     },
+    "title-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.sans}",
+      "$description": "The body typeface, even when the title is a heading element: an alert title is a message at text size."
+    },
     "title-font-weight": {
       "$type": "fontWeight",
       "$value": "{font-weight.heading}"

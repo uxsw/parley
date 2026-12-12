@@ -11,6 +11,7 @@ $alert-beak: fd.$beak-lg; // Top end corner: an alert is Parley speaking.
 $alert-border-width: fd.$border-width-thin; // A thin edge in the status colour, continuing the icon block around the message.
 $alert-icon-size: fd.$icon-size-md; // 20px: the icon is the first thing seen.
 $alert-icon-padding: fd.$space-3; // Space either side of the icon in its solid block.
+$alert-title-font-family: fd.$font-family-sans; // The body typeface, even when the title is a heading element: an alert title is a message at text size.
 $alert-title-font-weight: fd.$font-weight-heading;
 $alert-info-bg: sem.$color-feedback-info-background;
 $alert-info-fg: sem.$color-feedback-info-text;

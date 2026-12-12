@@ -127,7 +127,9 @@ people notice is how orderly it is; the warmth is in the details.
   From the Guardian: rules between things, and small labels above them.
 - **Controls: light and crisp.** Hairline borders; solid fills only for the primary and danger
   buttons and checked controls.
-- **Type:** semibold headings with slightly tighter letter-spacing at large sizes. One big title
+- **Type:** Bricolage Grotesque for headings and for card and dialog titles, and IBM Plex Sans for
+  everything else. Bricolage brings character but takes more room, so it stays out of body text,
+  labels, controls, alerts and data. Semibold headings with slightly tighter letter-spacing at large sizes. One big title
   set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
   IBM Plex Mono for data, IDs, codes and small labels above titles.
 - **Errors:** small, regular weight, under the field, with an icon. No bold red text above the
@@ -241,7 +243,7 @@ test questions above, in every theme.
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
-| Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data. Chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
+| Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data, and Bricolage Grotesque for headings (added 12 Dec 2026, for character). Plex was chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
 | Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |

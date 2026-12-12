@@ -74,6 +74,6 @@ made of. `parley-mark-inline.svg` exposes the parts for this: set `color` for on
 ## Not done yet
 
 - **Whole parrot** for larger uses.
-- **Lockup with the name.** "Parley" in IBM Plex Sans SemiBold, mark about 1.4 × the type
+- **Lockup with the name.** "Parley" in Bricolage Grotesque SemiBold, mark about 1.4 × the type
   size. It needs the type outlined in Figma before it can be a file here.
 - **Figma component** for the mark, and a PNG app icon if one is ever needed.

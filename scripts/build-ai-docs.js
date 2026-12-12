@@ -131,6 +131,7 @@ Status colours (the same on every surface): ${list('color.feedback.')}.
 - Radius: ${list('radius.')}
 - Beak: ${list('beak.')} (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: ${list('font-size.')} (follows the type scale in use; never use \`font-size-ui\` or \`font-size-content\` directly)
+- Font family: ${list('font-family.')} (headings already use \`heading\`; never use it for body text, labels, controls or data)
 - Font weight: ${list('font-weight.')}
 - Line height: ${list('line-height.')}
 - Border width: ${list('border-width.')}

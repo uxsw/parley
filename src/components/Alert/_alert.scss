@@ -110,6 +110,7 @@
   }
 
   .pl-alert__title {
+    font-family: tokens.$alert-title-font-family;
     font-size: inherit;
     font-weight: tokens.$alert-title-font-weight;
   }
