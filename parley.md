@@ -565,7 +565,10 @@ interface DialogProps {
 
 - The title asks the question or names the task: "Delete this draft?", "Rename file".
 - Explain consequences briefly in the body.
-- Button labels say what they do ("Delete draft"), not "Yes" or "OK". Put the primary action first.
+- Button labels say what they do ("Delete draft"), not "Yes" or "OK". Put the main action first.
+- If the dialog confirms something destructive, use `variant="danger"` for that button and name the
+  safe choice too ("Keep draft"). The button that opens the dialog stays `secondary` or `tertiary`.
+  See Destructive actions in Button.
 
 #### Accessibility
 
@@ -587,15 +590,15 @@ A form with `method="dialog"` inside closes it on submit.
 ```tsx
 const [open, setOpen] = useState(false);
 
-<Button onClick={() => setOpen(true)}>Delete draft</Button>
+<Button variant="secondary" onClick={() => setOpen(true)}>Delete draft</Button>
 <Dialog
   open={open}
   onClose={() => setOpen(false)}
   title="Delete this draft?"
   footer={
     <Stack direction="row" gap={3}>
-      <Button onClick={deleteDraft}>Delete draft</Button>
-      <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="danger" onClick={deleteDraft}>Delete draft</Button>
+      <Button variant="secondary" onClick={() => setOpen(false)}>Keep draft</Button>
     </Stack>
   }
 >
@@ -616,8 +619,8 @@ const [open, setOpen] = useState(false);
     </div>
     <div class="pl-dialog__body"><p>You can’t undo this.</p></div>
     <form method="dialog" class="pl-dialog__footer pl-stack pl-stack--row pl-stack--gap-3">
-      <button class="pl-button" value="delete">Delete draft</button>
-      <button class="pl-button pl-button--secondary" value="cancel">Cancel</button>
+      <button class="pl-button pl-button--danger" value="delete">Delete draft</button>
+      <button class="pl-button pl-button--secondary" value="cancel">Keep draft</button>
     </form>
   </div>
 </dialog>

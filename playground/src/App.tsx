@@ -90,9 +90,11 @@ function Settings() {
         size="sm"
         footer={
           <Stack direction="row" gap={3}>
-            <Button onClick={() => setOpen(false)}>Delete account</Button>
+            <Button variant="danger" onClick={() => setOpen(false)}>
+              Delete account
+            </Button>
             <Button variant="secondary" onClick={() => setOpen(false)}>
-              Cancel
+              Keep account
             </Button>
           </Stack>
         }

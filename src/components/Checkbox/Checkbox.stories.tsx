@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { useState } from 'react';
 import { Stack } from '../Stack/Stack';
 import { Checkbox, CheckboxGroup } from './Checkbox';
@@ -46,6 +46,31 @@ export const Group: Story = {
         onChange={setValue}
       />
     );
+  },
+};
+
+const onUncontrolledChange = fn();
+
+/** Give a defaultValue to let the group keep track of its own choices. onChange still reports them. */
+export const GroupUncontrolled: Story = {
+  name: 'Group with a default value',
+  render: () => (
+    <CheckboxGroup
+      legend="How can we contact you?"
+      hint="Select all that apply"
+      name="contact-default"
+      options={contactOptions}
+      defaultValue={['email']}
+      onChange={onUncontrolledChange}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    onUncontrolledChange.mockClear();
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Post' }));
+    await expect(onUncontrolledChange).toHaveBeenLastCalledWith(['email', 'post']);
+    await userEvent.click(canvas.getByRole('checkbox', { name: 'Email' }));
+    await expect(onUncontrolledChange).toHaveBeenLastCalledWith(['post']);
+    await expect(canvas.getByRole('checkbox', { name: 'Post' })).toBeChecked();
   },
 };
 
