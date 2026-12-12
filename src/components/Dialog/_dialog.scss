@@ -89,6 +89,7 @@
   }
 
   .pl-dialog__title {
+    font-family: tokens.$dialog-title-font-family;
     font-size: tokens.$dialog-title-font-size;
     font-weight: tokens.$dialog-title-font-weight;
     letter-spacing: tokens.$dialog-title-letter-spacing;

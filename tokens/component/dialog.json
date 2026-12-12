@@ -44,6 +44,10 @@
       "$value": "{shadow.float}",
       "$description": "Dialogs float over the page, so they get the float shadow."
     },
+    "title-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}"
+    },
     "title-font-size": {
       "$type": "dimension",
       "$value": "{font-size.2xl}"

@@ -30,6 +30,7 @@
 
   .pl-card__title {
     color: tokens.$card-title-fg;
+    font-family: tokens.$card-title-font-family;
     font-size: tokens.$card-title-font-size;
     font-weight: tokens.$card-title-font-weight;
     letter-spacing: tokens.$card-title-letter-spacing;

@@ -216,6 +216,7 @@
 
 .specimen-stat__label {
   color: var(--pl-color-text-subtle);
+  font-family: var(--pl-font-family-sans);
   font-size: var(--pl-font-size-sm);
   font-weight: var(--pl-font-weight-medium);
   letter-spacing: var(--pl-letter-spacing-normal);
@@ -663,6 +664,7 @@
 /* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */
 
 .specimen-type {
+  font-family: var(--pl-font-family-heading);
   font-weight: var(--pl-font-weight-heading);
   line-height: var(--pl-line-height-tight);
 }

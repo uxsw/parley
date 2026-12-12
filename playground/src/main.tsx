@@ -8,6 +8,9 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/400-italic.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@fontsource/ibm-plex-mono/700.css';
+// Bricolage Grotesque for headings (variable, 200–800). opsz.css includes its optical sizes, which
+// the browser picks by itself: plainer when small, more characterful when large.
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
 import '../../src/styles/parley.scss';
 import './playground.css';
 import { App } from './App';

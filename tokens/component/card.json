@@ -51,6 +51,10 @@
       "$type": "dimension",
       "$value": "{border-width.thin}"
     },
+    "title-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}"
+    },
     "title-font-size": {
       "$type": "dimension",
       "$value": "{font-size.xl}"

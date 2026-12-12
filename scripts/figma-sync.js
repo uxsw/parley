@@ -301,6 +301,7 @@ function scopes(name) {
   if (/beak|radius/.test(part)) return ['CORNER_RADIUS'];
   if (/underline-hover/.test(part)) return ['WIDTH_HEIGHT', 'STROKE_FLOAT'];
   if (/border-width|focus-width/.test(part)) return ['STROKE_FLOAT'];
+  if (/font-family/.test(part)) return ['FONT_FAMILY'];
   if (/font-weight/.test(part)) return ['FONT_WEIGHT'];
   if (/font-size/.test(part)) return ['FONT_SIZE'];
   if (/gap|padding|focus-(offset|inset)|icon-space/.test(part)) return ['GAP'];

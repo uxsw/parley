@@ -61,7 +61,10 @@ either palette, because people will read it as an error.
 3. Replace the `@fontsource` lines in `.storybook/preview.tsx`, `.storybook/manager.ts` and
    `playground/src/main.tsx`.
 
-`mono` works the same way. If your font looks cramped in headings, set `letter-spacing.tight` and
+`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. To use
+one font throughout, give `heading` the same value as `sans`.
+
+ If your font looks cramped in headings, set `letter-spacing.tight` and
 `letter-spacing.snug` to `0em`.
 
 ### Shape: `tokens/primitive/dimension.json`
