@@ -471,7 +471,8 @@ interface CheckboxGroupProps {
   value?: string[];
   /** Selected values to start with (uncontrolled). */
   defaultValue?: string[];
-  onChange?: (value: string[]) => void;
+  /** Called with every selected value. */
+  onValueChange?: (value: string[]) => void;
   /** Lay the options out in a row. Only for two or three short options. */
   inline?: boolean;
 }
@@ -993,7 +994,8 @@ interface RadioGroupProps {
   value?: string;
   /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */
   defaultValue?: string;
-  onChange?: (value: string) => void;
+  /** Called with the chosen value. */
+  onValueChange?: (value: string) => void;
   /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */
   inline?: boolean;
 }

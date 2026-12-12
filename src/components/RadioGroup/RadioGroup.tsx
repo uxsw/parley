@@ -20,7 +20,8 @@ export interface RadioGroupProps {
   value?: string;
   /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */
   defaultValue?: string;
-  onChange?: (value: string) => void;
+  /** Called with the chosen value. */
+  onValueChange?: (value: string) => void;
   /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */
   inline?: boolean;
 }
@@ -34,7 +35,7 @@ export function RadioGroup({
   options,
   value,
   defaultValue,
-  onChange,
+  onValueChange,
   inline,
 }: RadioGroupProps) {
   const id = `pl-${useId()}`;
@@ -55,10 +56,10 @@ export function RadioGroup({
               aria-describedby={hintId}
               aria-invalid={error ? true : undefined}
               {...(value !== undefined
-                ? { checked: value === o.value, onChange: () => onChange?.(o.value) }
+                ? { checked: value === o.value, onChange: () => onValueChange?.(o.value) }
                 : {
                     defaultChecked: defaultValue === o.value,
-                    onChange: () => onChange?.(o.value),
+                    onChange: () => onValueChange?.(o.value),
                   })}
             />
             <label className="pl-radio__label" htmlFor={inputId}>
