@@ -24,6 +24,8 @@
     "prebuild:playground": "npm run tokens",
     "build:playground": "vite build --config playground/vite.config.ts",
     "build": "npm run build:css && npm run build:storybook && npm run build:playground",
+    "presite": "npm run tokens",
+    "site": "vite --config site/vite.config.ts --open /404.html",
     "typecheck": "tsc --noEmit",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
     "lint:js": "eslint .",

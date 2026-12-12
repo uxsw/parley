@@ -145,6 +145,8 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run watch:tokens` — rebuild tokens on save
 - `npm run storybook` — Storybook on :6006 (use the Surface toolbar to test every surface)
 - `npm run playground` — prototype playground app
+- `npm run site` — the live site's 404 page (`site/`), built along with Storybook. A showpiece, not
+  part of Parley: never copy its CSS or drawing into components
 - `npm run build` — CSS, Storybook and playground
 - `npm run ai-docs` — regenerate `parley.md`
 - `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file

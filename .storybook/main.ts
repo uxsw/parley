@@ -1,4 +1,25 @@
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
+import { build, type Plugin } from 'vite';
+
+// The live site is Storybook's build, so its 404 page (site/) is built along with it, into the same
+// folder. The web host serves 404.html for any address that doesn't exist.
+const sitePages = (): Plugin => {
+  let outDir: string;
+  return {
+    name: 'parley-site-pages',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    async closeBundle() {
+      await build({
+        configFile: fileURLToPath(new URL('../site/vite.config.ts', import.meta.url)),
+        build: { outDir },
+      });
+    },
+  };
+};
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
@@ -16,6 +37,7 @@ const config: StorybookConfig = {
     // The AI guidelines, so any AI tool can be given one link: <site>/parley.md.
     { from: '../parley.md', to: '/parley.md' },
   ],
+  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), sitePages()] }),
 };
 
 export default config;

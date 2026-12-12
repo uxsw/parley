@@ -73,7 +73,9 @@ made of. `parley-mark-inline.svg` exposes the parts for this: set `color` for on
 
 ## Not done yet
 
-- **Whole parrot** for larger uses.
+- **Whole parrot** as a brand file. There is a first one on the live site's 404 page
+  (`site/404.html`), in blue-and-gold macaw colours: the mark is its head, unchanged, and the seam
+  runs on down the body. It is drawn for that page, so it isn't a file here yet.
 - **Lockup with the name.** "Parley" in Bricolage Grotesque SemiBold, mark about 1.4 × the type
   size. It needs the type outlined in Figma before it can be a file here.
 - **Figma component** for the mark, and a PNG app icon if one is ever needed.
