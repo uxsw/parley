@@ -1,6 +1,7 @@
 node_modules/
 dist/
 storybook-static/
+.vitest/
 playground/dist/
 *.log
 .DS_Store

@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
+import { markAutofocus } from '../../utils/autofocus';
 import { cx } from '../../utils/cx';
 
 interface ButtonOwnProps {
@@ -89,7 +90,12 @@ export function Button(props: ButtonProps) {
 
   const { type = 'button', ...buttonRest } = rest as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button type={type} className={classes} {...buttonRest}>
+    <button
+      ref={buttonRest.autoFocus ? markAutofocus : undefined}
+      type={type}
+      className={classes}
+      {...buttonRest}
+    >
       {content}
     </button>
   );

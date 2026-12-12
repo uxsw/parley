@@ -1,0 +1,276 @@
+// Every keyboard behaviour the component guidance promises, tested with real key presses.
+// Story tests simulate keys, which can't trigger what the browser itself does, such as Escape
+// closing a native <dialog> or arrow keys moving between native radios. These can.
+
+import { useState } from 'react';
+import { flushSync } from 'react-dom';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/styles/parley.scss';
+import {
+  Button,
+  Checkbox,
+  Dialog,
+  RadioGroup,
+  Select,
+  Stack,
+  Switch,
+  Tabs,
+  Textarea,
+  TextInput,
+} from '../../src';
+
+let root: Root;
+let container: HTMLElement;
+
+beforeEach(() => {
+  container = document.body.appendChild(document.createElement('div'));
+  root = createRoot(container);
+});
+
+afterEach(() => {
+  root.unmount();
+  container.remove();
+});
+
+const render = (ui: React.ReactNode) => flushSync(() => root.render(ui));
+const button = (name: string) => page.getByRole('button', { name, exact: true });
+
+describe('Dialog', () => {
+  function DeleteDraft({ onDelete }: { onDelete: () => void }) {
+    const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
+          Open
+        </Button>
+        <Button variant="secondary">Behind</Button>
+        <Dialog
+          open={open}
+          onClose={close}
+          title="Delete this draft?"
+          footer={
+            <Stack direction="row" gap={3}>
+              <Button variant="danger" onClick={onDelete}>
+                Delete draft
+              </Button>
+              <Button variant="secondary" autoFocus onClick={close}>
+                Keep draft
+              </Button>
+            </Stack>
+          }
+        />
+      </>
+    );
+  }
+
+  const dialog = page.getByRole('dialog', { name: 'Delete this draft?' });
+
+  async function openWithKeyboard() {
+    await userEvent.keyboard('{Tab}');
+    await expect.element(button('Open')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(dialog).toBeVisible();
+  }
+
+  test('starts on the safe choice, so Enter does not delete', async () => {
+    const onDelete = vi.fn();
+    render(<DeleteDraft onDelete={onDelete} />);
+    // Twice: focus must go to the safe choice every time, not only the first.
+    for (let i = 0; i < 2; i++) {
+      (document.activeElement as HTMLElement).blur();
+      button('Open').element().focus();
+      await userEvent.keyboard('{Enter}');
+      await expect.element(button('Keep draft')).toHaveFocus();
+      await userEvent.keyboard('{Enter}');
+      await expect.element(dialog).not.toBeInTheDocument();
+    }
+    expect(onDelete).not.toHaveBeenCalled();
+  });
+
+  test('plain HTML starts on the button with autofocus', async () => {
+    // React drops a lowercase autofocus, so this is real HTML, as in the guidance.
+    container.innerHTML = `
+      <button commandfor="delete" command="show-modal">Open</button>
+      <dialog class="pl-dialog" id="delete" aria-label="Delete this draft?">
+        <form method="dialog">
+          <button value="delete">Delete draft</button>
+          <button value="cancel" autofocus>Keep draft</button>
+        </form>
+      </dialog>`;
+    await openWithKeyboard();
+    await expect.element(button('Keep draft')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(container.querySelector('dialog')!.returnValue).toBe('cancel');
+  });
+
+  test('Escape closes it and focus returns to the button that opened it', async () => {
+    render(<DeleteDraft onDelete={() => {}} />);
+    await openWithKeyboard();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    await expect.element(button('Open')).toHaveFocus();
+  });
+
+  test('Tab never reaches the page behind', async () => {
+    render(<DeleteDraft onDelete={() => {}} />);
+    await openWithKeyboard();
+    const behind = button('Behind').query() ?? container.querySelectorAll('button')[1];
+    for (let i = 0; i < 6; i++) {
+      await userEvent.keyboard('{Tab}');
+      expect(document.activeElement).not.toBe(behind);
+    }
+  });
+
+  test.each([
+    ['TextInput', <TextInput key="i" label="Name" autoFocus />],
+    ['Textarea', <Textarea key="t" label="Name" autoFocus />],
+  ])('starts on a %s with autoFocus', async (_name, field) => {
+    const ui = (open: boolean) => (
+      <Dialog open={open} onClose={() => {}} title="Rename file">
+        {field}
+      </Dialog>
+    );
+    render(ui(false));
+    render(ui(true));
+    await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+  });
+});
+
+describe('Select', () => {
+  const onValueChange = vi.fn();
+  const trigger = page.getByRole('combobox', { name: 'Where do you live?' });
+  const option = (name: string) => page.getByRole('option', { name, exact: true });
+
+  beforeEach(async () => {
+    onValueChange.mockClear();
+    render(
+      <Select
+        label="Where do you live?"
+        placeholder="Choose a country"
+        onValueChange={onValueChange}
+        options={[
+          { value: 'england', label: 'England' },
+          { value: 'scotland', label: 'Scotland' },
+          { value: 'wales', label: 'Wales' },
+        ]}
+      />,
+    );
+    await userEvent.keyboard('{Tab}');
+    await expect.element(trigger).toHaveFocus();
+  });
+
+  test('arrow keys move through the options and Enter chooses one', async () => {
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(option('England')).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(option('Scotland')).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}');
+    await expect.element(option('England')).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(option('Scotland')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(trigger).toHaveTextContent('Scotland');
+    await expect.element(trigger).toHaveFocus();
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('scotland');
+  });
+
+  test('typing jumps to a matching option', async () => {
+    await userEvent.keyboard('{Enter}');
+    await expect.element(option('England')).toHaveFocus();
+    await userEvent.keyboard('w');
+    await expect.element(option('Wales')).toHaveFocus();
+  });
+
+  test('Escape closes the list without choosing', async () => {
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(option('England')).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}{Escape}');
+    await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
+    await expect.element(trigger).toHaveFocus();
+    await expect.element(trigger).toHaveTextContent('Choose a country');
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('Tabs', () => {
+  const tab = (name: string) => page.getByRole('tab', { name });
+
+  test('one Tab stop; arrows, Home and End move; Tab goes into the panel', async () => {
+    render(
+      <Tabs
+        label="Sections"
+        items={['One', 'Two', 'Three'].map((label) => ({
+          value: label,
+          label,
+          content: <p>Panel {label}</p>,
+        }))}
+      />,
+    );
+    await userEvent.keyboard('{Tab}');
+    await expect.element(tab('One')).toHaveFocus();
+    for (const [key, name] of [
+      ['ArrowRight', 'Two'],
+      ['ArrowLeft', 'One'],
+      ['End', 'Three'],
+      ['Home', 'One'],
+    ]) {
+      await userEvent.keyboard(`{${key}}`);
+      await expect.element(tab(name)).toHaveFocus();
+      await expect.element(tab(name)).toHaveAttribute('aria-selected', 'true');
+    }
+    await userEvent.keyboard('{Tab}');
+    await expect.element(page.getByRole('tabpanel', { name: 'One' })).toHaveFocus();
+  });
+});
+
+test('RadioGroup: one Tab stop, and arrow keys choose', async () => {
+  const onValueChange = vi.fn();
+  render(
+    <>
+      <RadioGroup
+        legend="Contact"
+        name="contact"
+        defaultValue="email"
+        onValueChange={onValueChange}
+        options={[
+          { value: 'email', label: 'Email' },
+          { value: 'phone', label: 'Phone' },
+        ]}
+      />
+      <Button>After</Button>
+    </>,
+  );
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('radio', { name: 'Email' })).toHaveFocus();
+  await userEvent.keyboard('{ArrowDown}');
+  await expect.element(page.getByRole('radio', { name: 'Phone' })).toBeChecked();
+  expect(onValueChange).toHaveBeenLastCalledWith('phone');
+  await userEvent.keyboard('{Tab}');
+  await expect.element(button('After')).toHaveFocus();
+});
+
+test.each([
+  ['Checkbox', 'checkbox', <Checkbox key="c" label="Updates" />],
+  ['Switch', 'switch', <Switch key="s" label="Updates" />],
+] as const)('%s: Space turns it on and off', async (_name, role, ui) => {
+  render(ui);
+  const control = page.getByRole(role, { name: 'Updates' });
+  await userEvent.keyboard('{Tab}');
+  await expect.element(control).toHaveFocus();
+  await userEvent.keyboard(' ');
+  await expect.element(control).toBeChecked();
+  await userEvent.keyboard(' ');
+  await expect.element(control).not.toBeChecked();
+});
+
+test('Button: Enter and Space press it', async () => {
+  const onClick = vi.fn();
+  render(<Button onClick={onClick}>Save</Button>);
+  await userEvent.keyboard('{Tab}{Enter}');
+  expect(onClick).toHaveBeenCalledTimes(1);
+  await userEvent.keyboard(' ');
+  expect(onClick).toHaveBeenCalledTimes(2);
+});

@@ -1,0 +1,79 @@
+# VoiceOver checklist
+
+The automated tests check names, roles and key presses. They can't tell you whether what a screen
+reader says makes sense, so this is a check by ear. You don't need to have used a screen reader.
+
+It's a basic check. Only someone who relies on a screen reader can say whether Parley is pleasant
+to use with one.
+
+## Set up
+
+1. Run `npm run storybook` and open `localhost:6006` in **Safari**, which VoiceOver works best with.
+2. In Safari's settings, under Advanced, turn on "Press Tab to highlight each item on a webpage".
+3. Open the story, then use the toolbar button that opens it on its own. Otherwise you'll hear
+   Storybook's menus too.
+4. Turn VoiceOver on: hold **Command** and press **Touch ID** three times, or press **Cmd + F5**. Do
+   the same to turn it off. It's also in System Settings > Accessibility > VoiceOver.
+
+VoiceOver says a lot, including hints you can ignore. Press **Control** to hush it, and read the box
+at the bottom of the screen if that's easier than listening.
+
+## What to listen for
+
+Each time you land on something, you should be able to tell:
+
+1. **What it's called**, such as "Keep key"
+2. **What it is**, such as "button"
+3. **What state it's in**, if it has one, such as "ticked" or "selected"
+
+The order and exact words vary between versions and don't matter. It's a problem if one is missing
+or wrong.
+
+## Short check
+
+About 5 minutes. Do it when a component changes how it behaves.
+
+| Story                                   | Do this                                             | It passes if                                                                        |
+| --------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Button: Confirming a destructive action | Tab to "Delete key", press Enter, then press Escape | You hear the question and "Keep key", then "Delete key" again after Escape          |
+| Select: With a hint and an error        | Tab to it and wait a few seconds                    | You hear the label, the hint and the error                                          |
+| Tabs: Default                           | Tab in, then press Right Arrow                      | You hear the new tab's name and that it's selected                                  |
+
+If the component that changed isn't here, do its rows from the full check as well.
+
+## Full check
+
+About 20 minutes. Do it before a release, and add a row when a component is added. VO means
+**Control + Option** held together.
+
+| Story                                  | Do this                                                  | You should hear                                                                       |
+| -------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Button: Confirming a destructive action | Tab to "Delete key" and press Enter                      | The dialog's title, then "Keep key, button". Not "Delete key"                         |
+|                                        | VO + Left Arrow and Right Arrow around the dialog        | The message, both buttons and "Close". Nothing from the page behind                   |
+|                                        | Press Escape                                             | "Delete key, button": you're back where you started                                   |
+| Dialog: With a form                    | Open it                                                  | The title, then the "File name" field and what's in it                                |
+| Select: Default                        | Tab to it                                                | The label, the placeholder, and that it opens a list                                  |
+|                                        | Press Down Arrow, then move through the options          | Each option as you reach it                                                           |
+|                                        | Press Enter                                              | The field again, with the option you chose                                            |
+| Select: With a hint and an error       | Tab to it and wait                                       | The label, then the hint and the error                                                |
+| TextInput: With an error           | Tab to it and wait                                       | The label, that it's invalid, then the hint and the error                             |
+| RadioGroup: Default                    | Tab in, then press Down Arrow                            | The question, then each option, whether it's chosen, and its place in the set         |
+| Checkbox: Group                        | Tab through it                                           | The question, the hint, then each option and whether it's ticked                      |
+| Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |
+| Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
+|                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
+| Link: External      | Tab to it                                                | The link text, then "opens in new tab"                                                |
+
+For every story, ask:
+
+- Could you tell what it is, what it's called and what state it's in, without looking?
+- Was anything read twice, or read when it should have been silent, such as an icon?
+- Did you always know where you were after something opened or closed?
+
+## Record it
+
+Add a row each time, and open an issue for anything that failed.
+
+| Date | macOS | Checked by | Result |
+| ---- | ----- | ---------- | ------ |
+| 2026-12-12 | macOS 27.2.1 | John | Short check: no problems noticed |

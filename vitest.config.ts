@@ -1,6 +1,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 
@@ -22,6 +23,23 @@ const RUNS = THEMES.flatMap((theme) => SURFACES.map((surface) => ({ theme, surfa
 // merge. `npm run test:proposals` sets PL_PROPOSALS and runs them on their own, as a report.
 const PROPOSALS = Boolean(process.env.PL_PROPOSALS);
 
+// A function, because Vitest changes the object it's given: projects can't share one.
+const browser = () => ({
+  enabled: true,
+  headless: true,
+  // PW_CHROMIUM_PATH lets you point at an existing Chromium instead of downloading one.
+  provider: playwright({
+    launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH || undefined },
+  }),
+  instances: [{ browser: 'chromium' as const }],
+});
+
+// Keyboard behaviour, tested with real key presses. Once is enough: surfaces don't change it.
+const keyboard = {
+  plugins: [react()],
+  test: { name: 'keyboard', include: ['tests/keyboard/**/*.test.tsx'], browser: browser() },
+};
+
 const project = (kind: 'storybook' | 'proposals', theme: string, surface: string) => ({
   extends: true as const,
   plugins: [
@@ -36,23 +54,18 @@ const project = (kind: 'storybook' | 'proposals', theme: string, surface: string
   },
   test: {
     name: `${kind}:${theme}:${surface}`,
-    browser: {
-      enabled: true,
-      headless: true,
-      // PW_CHROMIUM_PATH lets you point at an existing Chromium instead of downloading one.
-      provider: playwright({
-        launchOptions: { executablePath: process.env.PW_CHROMIUM_PATH || undefined },
-      }),
-      instances: [{ browser: 'chromium' as const }],
-    },
+    browser: browser(),
   },
 });
 
 export default defineConfig({
   test: {
-    projects: RUNS.flatMap(({ theme, surface }) => [
-      project('storybook', theme, surface),
-      ...(PROPOSALS ? [project('proposals', theme, surface)] : []),
-    ]),
+    projects: [
+      keyboard,
+      ...RUNS.flatMap(({ theme, surface }) => [
+        project('storybook', theme, surface),
+        ...(PROPOSALS ? [project('proposals', theme, surface)] : []),
+      ]),
+    ],
   },
 });

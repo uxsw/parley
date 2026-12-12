@@ -260,7 +260,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - It usually sits in a dialog that has already said what will happen. The button that opens
   that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
-  choice a clear label too ("Keep key").
+  choice a clear label too ("Keep key"). Put `autoFocus` on the safe choice, so the dialog opens
+  with focus there and not on the button that destroys something.
 - There is no red tertiary or red text link. Red is for danger and errors only, never for
   emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
@@ -571,11 +572,16 @@ interface DialogProps {
 - If the dialog confirms something destructive, use `variant="danger"` for that button and name the
   safe choice too ("Keep draft"). The button that opens the dialog stays `secondary` or `tertiary`.
   See Destructive actions in Button.
+- Put `autoFocus` on that safe choice (`autofocus` in HTML), so pressing Enter straight away doesn't
+  destroy anything. The main action still comes first in the row.
 
 #### Accessibility
 
 - A native `<dialog>` opened with `showModal()`: focus moves into it, the page behind is inert,
   Escape closes it, and focus returns to the button that opened it.
+- Focus starts on the element with `autoFocus`: the safe choice when confirming something
+  destructive, or the first field in a form. Without one it starts on the first control, which is
+  the close button in React.
 - The title is the dialog's accessible name.
 - The close button is labelled for screen readers (`closeLabel`, default "Close").
 - Set `closeOnBackdrop={false}` when a stray click could lose what someone typed.
@@ -600,7 +606,7 @@ const [open, setOpen] = useState(false);
   footer={
     <Stack direction="row" gap={3}>
       <Button variant="danger" onClick={deleteDraft}>Delete draft</Button>
-      <Button variant="secondary" onClick={() => setOpen(false)}>Keep draft</Button>
+      <Button variant="secondary" autoFocus onClick={() => setOpen(false)}>Keep draft</Button>
     </Stack>
   }
 >
@@ -622,7 +628,7 @@ const [open, setOpen] = useState(false);
     <div class="pl-dialog__body"><p>You can’t undo this.</p></div>
     <form method="dialog" class="pl-dialog__footer pl-stack pl-stack--row pl-stack--gap-3">
       <button class="pl-button pl-button--danger" value="delete">Delete draft</button>
-      <button class="pl-button pl-button--secondary" value="cancel">Keep draft</button>
+      <button class="pl-button pl-button--secondary" value="cancel" autofocus>Keep draft</button>
     </form>
   </div>
 </dialog>

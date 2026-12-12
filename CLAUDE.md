@@ -111,6 +111,8 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
 4. `<Name>.stories.tsx`: one story per variant, size, state, plus "On every surface". Stories are
    examples AI tools learn from: keep them clean and idiomatic. Give interactive behaviour a
    `play` function (open, choose, toggle, close, focus returns) so it is tested on every push.
+   Every key the guidance promises also gets a test in `tests/keyboard/`, which presses real keys:
+   simulated ones in `play` can't trigger native behaviour, such as Escape closing a dialog.
 5. `<Name>.guidance.md`: frontmatter (`name`, `status`, `summary`, `css`, `react`, `figma`) and
    sections: When to use, When not to use, Accessibility, Examples, plus any others needed.
    `summary` starts the Figma component description (see `figma/README.md`).
@@ -148,7 +150,8 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file
 - `npm run figma:sync -- status` — token changes Figma doesn't have yet (`/figma-sync` copies them)
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
-  `play` function, and has no axe accessibility violations (`test:watch` to keep it running)
+  `play` function, and has no axe accessibility violations (`test:watch` to keep it running).
+  Also runs the keyboard tests (on their own: `npx vitest run --project keyboard`)
 - `npm run test:proposals` — proposal stories, the same way, as a report (never blocks CI)
 - `npm run parity` — check every component has all its parts
 - `npm run prompts` — check AI-generated outputs in `tests/prompts/outputs/`

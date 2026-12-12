@@ -450,7 +450,7 @@ function DeploymentsTable() {
             <Button variant="danger" onClick={close}>
               Cancel build
             </Button>
-            <Button variant="secondary" onClick={close}>
+            <Button variant="secondary" autoFocus onClick={close}>
               Keep building
             </Button>
           </Stack>
