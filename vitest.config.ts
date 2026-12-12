@@ -40,6 +40,9 @@ const keyboard = {
   test: { name: 'keyboard', include: ['tests/keyboard/**/*.test.tsx'], browser: browser() },
 };
 
+// The 404 page's parrot. Plain functions, so no browser is needed.
+const site = { test: { name: 'site', include: ['tests/site/**/*.test.ts'] } };
+
 const project = (kind: 'storybook' | 'proposals', theme: string, surface: string) => ({
   extends: true as const,
   plugins: [
@@ -62,6 +65,7 @@ export default defineConfig({
   test: {
     projects: [
       keyboard,
+      site,
       ...RUNS.flatMap(({ theme, surface }) => [
         project('storybook', theme, surface),
         ...(PROPOSALS ? [project('proposals', theme, surface)] : []),

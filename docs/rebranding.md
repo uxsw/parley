@@ -127,6 +127,9 @@ You can delete these. They record how Parley was made, and your copy works witho
 - `.impeccable/`: saved design reviews.
 - `docs/Parley — design system outline.md`: Parley's plan. Also remove the "Full plan" line near the
   top of `CLAUDE.md`.
+- `site/`: the 404 page, which is a talking parrot. Redraw it or delete it. If you delete it, also
+  remove `sitePages` from `.storybook/main.ts`, `site` from `package.json`, `tsconfig.json`,
+  `vitest.config.ts` and `.claude/launch.json`, and the `tests/site/` folder.
 - The entries in `docs/decisions.md`. Keep the file and its template for your own.
 - `proposals/button-loading/` and `proposals/kicker/`: design ideas Parley hasn't decided on.
   Look at them first in case you want one. If you delete them, also remove the mentions of

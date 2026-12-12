@@ -6,6 +6,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["storybook", "dev", "-p", "6006", "--no-open"],
       "port": 6006
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "site/vite.config.ts", "--strictPort"],
+      "port": 5174
     }
   ]
 }

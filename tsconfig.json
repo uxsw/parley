@@ -15,5 +15,14 @@
     "types": ["vite/client", "node"],
     "resolveJsonModule": true
   },
-  "include": ["src", "proposals", "playground", ".storybook", "scripts", "tests/keyboard"]
+  "include": [
+    "src",
+    "proposals",
+    "playground",
+    "site",
+    ".storybook",
+    "scripts",
+    "tests/keyboard",
+    "tests/site"
+  ]
 }

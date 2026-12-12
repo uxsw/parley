@@ -48,6 +48,7 @@ Claude Code also reads [`CLAUDE.md`](CLAUDE.md), which is about changing Parley 
 | `figma/`          | How the Figma file is set up and kept in step                                    |
 | `icons/`          | Which icons the components use, and the sets to draw them from                   |
 | `playground/`     | An app for prototypes                                                            |
+| `site/`           | The live site's 404 page. Bring a cracker for the parrot                         |
 | `proposals/`      | Design ideas being tried out, not part of the system                             |
 | `tests/prompts/`  | Prompts that check AI tools use Parley correctly                                 |
 | `docs/`           | Design principles, how tokens work, and decisions                                |
