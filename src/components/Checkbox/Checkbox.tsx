@@ -92,10 +92,16 @@ export function CheckboxGroup({
   onChange,
   inline,
 }: CheckboxGroupProps) {
-  const toggle = (v: string, checked: boolean) => {
+  const toggle = (v: string, input: HTMLInputElement) => {
     if (!onChange) return;
-    const current = value ?? [];
-    onChange(checked ? [...current, v] : current.filter((x) => x !== v));
+    if (value !== undefined) {
+      onChange(input.checked ? [...value, v] : value.filter((x) => x !== v));
+      return;
+    }
+    // Uncontrolled: the browser holds the choices, so read them from the group. This stays right
+    // after a form reset, which a copy kept in state would miss.
+    const boxes = input.closest('fieldset')?.querySelectorAll<HTMLInputElement>('input') ?? [];
+    onChange([...boxes].filter((box) => box.name === name && box.checked).map((box) => box.value));
   };
   return (
     <Fieldset legend={legend} hint={hint} error={error} inline={inline}>
@@ -108,11 +114,9 @@ export function CheckboxGroup({
           hint={o.hint}
           disabled={o.disabled}
           invalid={Boolean(error)}
+          onChange={(e) => toggle(o.value, e.target)}
           {...(value !== undefined
-            ? {
-                checked: value.includes(o.value),
-                onChange: (e) => toggle(o.value, e.target.checked),
-              }
+            ? { checked: value.includes(o.value) }
             : { defaultChecked: defaultValue?.includes(o.value) })}
         />
       ))}

@@ -11,14 +11,18 @@ function DialogDemo(props: Partial<DialogProps> & { trigger: string }) {
   const close = () => setOpen(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>{props.trigger}</Button>
+      <Button variant="secondary" onClick={() => setOpen(true)}>
+        {props.trigger}
+      </Button>
       <Dialog
         title="Delete this draft?"
         footer={
           <Stack direction="row" gap={3}>
-            <Button onClick={close}>Delete draft</Button>
+            <Button variant="danger" onClick={close}>
+              Delete draft
+            </Button>
             <Button variant="secondary" onClick={close}>
-              Cancel
+              Keep draft
             </Button>
           </Stack>
         }
