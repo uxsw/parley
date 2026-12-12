@@ -30,7 +30,8 @@ To try components together in a real page, edit `playground/src/App.tsx` and run
 
 ## Build screens with AI
 
-Give your AI tool [`parley.md`](parley.md), which has the rules and tokens, and every component with
+Give your AI tool [`parley.md`](parley.md), or the link to it if it can't read your files:
+<https://parley.johncowen.co.uk/parley.md>. It has the rules and tokens, and every component with
 its props and examples. Then ask for what you want:
 
 > Using Parley (read parley.md), build a settings page with a switch for email notifications and a

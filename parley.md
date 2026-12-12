@@ -32,6 +32,10 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 
 ## Setup
 
+- Parley isn't a package you can install. Each project has its own copy of the code, from
+  https://github.com/uxsw/parley, and `'parley'` in the examples stands for that copy's
+  `src/index.ts`: import from the real path. If the project has no copy, say so and ask. Don't run
+  `npm install parley` or rebuild the components yourself.
 - CSS: include `parley.css` once. React components only add classes; they need the CSS.
 - The page is the `default` surface. Headings and body text are styled by default.
 - Never restyle components yourself to change the look: the look comes from the tokens.
