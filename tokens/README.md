@@ -4,9 +4,8 @@
 shape). Figma and the code both come from it:
 
 ```
-                 npm run figma:tokens -- <theme>
-   Figma variables  ◀─────────────────────────────  tokens/*.json
-   (one theme, via Tokens Studio's free import)           │
+   Figma variables  ◀────────────────────────────▶  tokens/*.json
+   /figma-sync, either way                                │
                                   npm run tokens (automatic on commit)
                                                         ▼
                               src/styles/abstracts/*.scss, src/components/*/_*-tokens.scss
@@ -33,9 +32,9 @@ How the layers relate, and the rules between them: [docs/token-architecture.md](
 `npm run ai-docs` and adds the results to the same commit. Run `npm run tokens` first to see the
 result, or `npm run tokens:report` for every contrast ratio.
 
-**From Figma:** values flow from this folder to Figma, not back, for now. To change a value a
-designer tried in Figma, change it here (or ask Claude to), on a branch with a pull request. CI
-then runs the contrast checks and the accessibility tests against the new values.
+**From Figma:** change the variable there, then run `/figma-sync` in Claude Code. It writes the new
+value here, on a branch, and CI runs the contrast checks and the accessibility tests against it.
+See [Keeping Figma and code in step](../figma/README.md#keeping-figma-and-code-in-step).
 
 **What a designer might change:**
 
@@ -93,8 +92,7 @@ component that uses them. Treat a rename as a code change, done in a pull reques
 
 ## Setting up a Figma file
 
-See [figma/README.md](../figma/README.md): generate the token file for the project's theme and
-import it with Tokens Studio's free plan.
+See [figma/README.md](../figma/README.md).
 
 `$themes.json` and `$metadata.json` describe the whole folder for Tokens Studio's paid
 multi-file GitHub sync. Parley doesn't use that route for now, but keeps them up to date

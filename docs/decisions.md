@@ -16,6 +16,21 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Keeping Figma and code in step (2026-12-12)
+
+- **Question:** How should token changes move between Figma and the code, so that people can change
+  either and nothing drifts?
+- **Outcome:** A saved command, `/figma-sync`, instead of Tokens Studio.
+- **Why:** The code stays the source of truth because that is where contrast and the layer rules are
+  checked. Tokens Studio is another tool to learn and remember, and its two-way sync is a paid plan.
+  Figma's own way for a script to read variables needs its Enterprise plan. Claude's Figma
+  connection does both directions on the plan we have. A record of the last sync shows which side
+  changed, so neither overwrites the other.
+- **Changed:** `scripts/figma-sync.js`, `.claude/skills/figma-sync/`, `figma/synced.default.json`,
+  and a "Figma is behind" reminder on commits and pull requests. It never copies new, renamed or
+  deleted variables from Figma, and never deletes one there without asking.
+- **Figma:** matches the code as of this date (543 variables).
+
 ## The beak marks whose turn it is to speak (2026-12-12)
 
 - **Question:** The system is well built but generic. What makes a component recognisably Parley?
@@ -38,8 +53,8 @@ Newest first. One entry per proposal:
   - Motion: button hover fill sweeps across, live alerts open from their icon block, a linked
     card's panel opens by 8px, and the focus ring closes in on its target. All of it stops with
     reduced motion.
-- **Figma:** not updated yet. Import `figma/tokens.default.json`, then set the top-right corner of
-  each component to its `beak` variable and redraw Tabs, Radio and Switch.
+- **Figma:** every component updated (2026-12-12): top-right corners are bound to the `beak` variables,
+  and Tabs, Radio and Switch are redrawn.
 
 ## Ember acts, petrol is chosen (2026-12-12)
 
@@ -66,8 +81,8 @@ Newest first. One entry per proposal:
   - Fields: the focus ring sits on the border. Disabled fields have a faint edge. Group legends
     are the same size as field labels. Selected text uses petrol. The select menu gets the float
     shadow.
-- **Figma:** not updated yet. Import `figma/tokens.default.json`, then redraw Alert (icon block) and
-  Card (footer band, arrow panel), and add the `go` icon.
+- **Figma:** updated (2026-12-12): Alert, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178; Card,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224; and the `go` icon.
 
 ## Button danger variant (2026-12-08)
 
@@ -85,8 +100,8 @@ Newest first. One entry per proposal:
   `pl-button--danger`; Danger and "Confirming a destructive action" stories; a Destructive
   actions section in the guidance; the `button-danger-confirm` prompt test. The Dashboard
   specimen's "Cancel build" uses it. `proposals/button-danger/` is deleted.
-- **Figma:** not drawn yet. The Button component needs a `danger` variant bound to
-  `button/bg/danger`, `button/fg/danger` and `button/border/danger`.
+- **Figma:** the `danger` variant of Button and Button (icon only),
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 
 ## Field errors below the control (2026-12-08)
 
@@ -104,7 +119,8 @@ Newest first. One entry per proposal:
   icon; `field` and `fieldset` error tokens (size, weight, gap); the `border-width-error` tokens
   on TextInput, Textarea and Select, and Fieldset's bar tokens and `pl-fieldset--error`, are
   removed. Guidance updated.
-- **Figma:** the Field component needs updating to match.
+- **Figma:** updated (2026-12-12): Field, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527,
+  and the error variants of every field and group.
 
 ## Icon set (2026-12-07)
 
