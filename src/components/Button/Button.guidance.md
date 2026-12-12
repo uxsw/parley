@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
   choice a clear label too ("Keep key").
 - There is no red tertiary or red text link. Red is for danger and errors only, never for
-  emphasis; the signature colour is ember.
+  emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
   ember is hard to read as danger.
 
@@ -45,7 +45,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 
 - `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
   call to action.
-- `shape="default"` has small corners and is the standard button.
+- `shape="default"` is the standard button: three sharp corners and the beak, a deep curve at the
+  top-end corner that says it is speaking. A disabled button is square.
 - `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
   floating actions and icon buttons, and keep shapes consistent within a group.
 

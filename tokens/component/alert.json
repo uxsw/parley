@@ -11,12 +11,27 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
+    },
+    "beak": {
+      "$type": "dimension",
+      "$value": "{beak.lg}",
+      "$description": "Top end corner: an alert is Parley speaking."
     },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}",
-      "$description": "A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge."
+      "$description": "A thin edge in the status colour, continuing the icon block around the message."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{icon-size.md}",
+      "$description": "20px: the icon is the first thing seen."
+    },
+    "icon-padding": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Space either side of the icon in its solid block."
     },
     "title-font-weight": {
       "$type": "fontWeight",
@@ -30,8 +45,12 @@
       "fg": {
         "$value": "{color.feedback.info.text}"
       },
+      "solid": {
+        "$value": "{color.feedback.info.solid}",
+        "$description": "The block behind the icon, and the alert’s edge."
+      },
       "icon": {
-        "$value": "{color.feedback.info.icon}"
+        "$value": "{color.feedback.info.on-solid}"
       }
     },
     "success": {
@@ -42,8 +61,12 @@
       "fg": {
         "$value": "{color.feedback.success.text}"
       },
+      "solid": {
+        "$value": "{color.feedback.success.solid}",
+        "$description": "The block behind the icon, and the alert’s edge."
+      },
       "icon": {
-        "$value": "{color.feedback.success.icon}"
+        "$value": "{color.feedback.success.on-solid}"
       }
     },
     "warning": {
@@ -54,8 +77,12 @@
       "fg": {
         "$value": "{color.feedback.warning.text}"
       },
+      "solid": {
+        "$value": "{color.feedback.warning.solid}",
+        "$description": "The block behind the icon, and the alert’s edge."
+      },
       "icon": {
-        "$value": "{color.feedback.warning.icon}"
+        "$value": "{color.feedback.warning.on-solid}"
       }
     },
     "danger": {
@@ -66,9 +93,31 @@
       "fg": {
         "$value": "{color.feedback.danger.text}"
       },
+      "solid": {
+        "$value": "{color.feedback.danger.solid}",
+        "$description": "The block behind the icon, and the alert’s edge."
+      },
       "icon": {
-        "$value": "{color.feedback.danger.icon}"
+        "$value": "{color.feedback.danger.on-solid}"
       }
+    },
+    "arrive-duration": {
+      "$type": "duration",
+      "$value": "{duration.speak}",
+      "$description": "A live alert opening out from its icon block. Skipped with reduced motion."
+    },
+    "arrive-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    },
+    "blink-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The icon of a live alert blinking once, after the alert has opened. Skipped with reduced motion."
+    },
+    "blink-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     }
   }
 }

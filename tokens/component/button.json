@@ -5,11 +5,24 @@
       "$type": "dimension",
       "default": {
         "$value": "{radius.sm}",
-        "$description": "Small corners."
+        "$description": "Three of the corners, and the fourth while the button is pressed or disabled."
       },
       "round": {
         "$value": "{radius.full}",
         "$description": "shape=round: a pill, or a circle when icon-only."
+      }
+    },
+    "beak": {
+      "$type": "dimension",
+      "$description": "The top end corner. Closes to radius.default on press.",
+      "sm": {
+        "$value": "{beak.sm}"
+      },
+      "md": {
+        "$value": "{beak.md}"
+      },
+      "lg": {
+        "$value": "{beak.lg}"
       }
     },
     "height": {
@@ -124,14 +137,23 @@
       "primary": {
         "$value": "{color.action.primary.background}"
       },
+      "primary-hover": {
+        "$value": "{color.action.primary.background-hover}"
+      },
       "secondary": {
         "$value": "{color.action.secondary.border}"
       },
       "tertiary": {
         "$value": "{color.action.tertiary.background}"
       },
+      "tertiary-hover": {
+        "$value": "{color.action.tertiary.background-hover}"
+      },
       "danger": {
         "$value": "{color.action.danger.background}"
+      },
+      "danger-hover": {
+        "$value": "{color.action.danger.background-hover}"
       },
       "disabled": {
         "$value": "{color.action.disabled.border}"
@@ -145,6 +167,20 @@
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "sweep-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The hover fill sweeping across from the start edge. A plain fade with reduced motion."
+    },
+    "beak-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "The beak opening again after a press."
+    },
+    "beak-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
     }
   }
 }

@@ -22,7 +22,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 5. **Space things with Stack.** Parley elements have no margins.
 6. **Use surfaces for coloured sections.** Put `data-surface="subtle | inverse | brand"` on a
    container and everything inside adapts. Do not set background or text colours yourself.
-7. **Dense by default.** Text is 14px and controls 32px tall. For long-form reading pages
+7. **Dense by default.** Text is 14px and controls 36px tall. For long-form reading pages
    (articles, guides, policies), put `data-type-scale="content"` on the page or section: text
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
@@ -40,7 +40,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 
 | Surface   | Use for                                    |
 | --------- | ------------------------------------------ |
-| `default` | The page (white). No attribute needed.     |
+| `default` | The page (paper). No attribute needed.     |
 | `subtle`  | A quieter panel or section (light grey).   |
 | `inverse` | A dark section, such as a footer or hero.  |
 | `brand`   | A brand-coloured section or banner.        |
@@ -55,7 +55,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | ----- | --- |
 | `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
-| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white. |
+| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a white sheet on the paper. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
 | `--pl-color-text-link` |  |
@@ -73,6 +73,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-primary-text` |  |
 | `--pl-color-action-secondary-background` | Fill of secondary actions: the surface shows through. |
 | `--pl-color-action-secondary-background-hover` | Hover fill for secondary actions. |
+| `--pl-color-action-secondary-background-active` | One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel. |
 | `--pl-color-action-secondary-text` | Label of secondary actions. |
 | `--pl-color-action-secondary-border` | Outline of secondary actions. Meets 3:1. |
 | `--pl-color-action-tertiary-background` |  |
@@ -85,7 +86,7 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-disabled-text` |  |
 | `--pl-color-action-disabled-border` |  |
 | `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |
-| `--pl-color-signature` | The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status. |
+| `--pl-color-signature` | The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status. |
 | `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |
 | `--pl-color-data-emphasis` | The one value that matters, such as the current period. |
 | `--pl-color-control-background` | Fill of an unchecked checkbox or radio. |
@@ -94,14 +95,17 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-control-mark` | The tick, radio dot, or thumb of a switch that is on. |
 | `--pl-color-control-thumb` | Thumb of a switch that is off. |
 | `--pl-color-overlay-backdrop` | Wash behind modal dialogs. |
+| `--pl-color-text-selection-background` | Highlight behind text people select. |
+| `--pl-color-text-selection-text` | Selected text. Meets 4.5:1 on its highlight. |
 
-Status colours (the same on every surface): `--pl-color-feedback-info-background`, `--pl-color-feedback-info-border`, `--pl-color-feedback-info-text`, `--pl-color-feedback-info-icon`, `--pl-color-feedback-success-background`, `--pl-color-feedback-success-border`, `--pl-color-feedback-success-text`, `--pl-color-feedback-success-icon`, `--pl-color-feedback-warning-background`, `--pl-color-feedback-warning-border`, `--pl-color-feedback-warning-text`, `--pl-color-feedback-warning-icon`, `--pl-color-feedback-danger-background`, `--pl-color-feedback-danger-border`, `--pl-color-feedback-danger-text`, `--pl-color-feedback-danger-icon`.
+Status colours (the same on every surface): `--pl-color-feedback-info-background`, `--pl-color-feedback-info-border`, `--pl-color-feedback-info-text`, `--pl-color-feedback-info-icon`, `--pl-color-feedback-info-solid`, `--pl-color-feedback-info-on-solid`, `--pl-color-feedback-success-background`, `--pl-color-feedback-success-border`, `--pl-color-feedback-success-text`, `--pl-color-feedback-success-icon`, `--pl-color-feedback-success-solid`, `--pl-color-feedback-success-on-solid`, `--pl-color-feedback-warning-background`, `--pl-color-feedback-warning-border`, `--pl-color-feedback-warning-text`, `--pl-color-feedback-warning-icon`, `--pl-color-feedback-warning-solid`, `--pl-color-feedback-warning-on-solid`, `--pl-color-feedback-danger-background`, `--pl-color-feedback-danger-border`, `--pl-color-feedback-danger-text`, `--pl-color-feedback-danger-icon`, `--pl-color-feedback-danger-solid`, `--pl-color-feedback-danger-on-solid`.
 
 ### Scales
 
 - Space (4px grid, number Ã— 4 = px): `--pl-space-0`, `--pl-space-1`, `--pl-space-2`, `--pl-space-3`, `--pl-space-4`, `--pl-space-5`, `--pl-space-6`, `--pl-space-8`, `--pl-space-10`, `--pl-space-12`, `--pl-space-16`, `--pl-space-20`, `--pl-space-xs`, `--pl-space-sm`, `--pl-space-md`, `--pl-space-lg`, `--pl-space-xl`
-- Control heights (touch sizes): `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-lg`, `--pl-touch-size-xl`
+- Control heights (touch sizes): `--pl-touch-size-xs`, `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-lg`, `--pl-touch-size-xl`
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
+- Beak: `--pl-beak-xs`, `--pl-beak-sm`, `--pl-beak-md`, `--pl-beak-lg`, `--pl-beak-xl` (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
 - Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`
 - Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
@@ -155,6 +159,9 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `warning` | Something could go wrong if they carry on. |
 | `danger`  | Something has gone wrong and needs fixing. |
 
+Each alert is a solid block of the status colour holding the icon, beside the message on a tint of
+the same colour. That makes it easy to spot, so use few of them.
+
 #### Content
 
 - Lead with what happened or what to do, in a short `title`. Add detail in the body only if needed.
@@ -169,6 +176,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
   `live="polite"` (announced when convenient) or `live="assertive"` (interrupts: errors only).
 - Move focus to an error summary when a form submission fails, so it is read first.
 - Use `headingLevel` when the title should be a heading, such as an error summary.
+- A live alert opens out from its icon block when it appears, and its icon blinks once. With reduced motion it simply appears.
+  Either way its text is there from the start, so it is announced straight away.
 
 #### Examples
 
@@ -252,7 +261,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
   choice a clear label too ("Keep key").
 - There is no red tertiary or red text link. Red is for danger and errors only, never for
-  emphasis; the signature colour is ember.
+  emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
   ember is hard to read as danger.
 
@@ -260,7 +269,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
   call to action.
-- `shape="default"` has small corners and is the standard button.
+- `shape="default"` is the standard button: three sharp corners and the beak, a deep curve at the
+  top-end corner that says it is speaking. A disabled button is square.
 - `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
   floating actions and icon buttons, and keep shapes consistent within a group.
 
@@ -374,12 +384,14 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Linked cards
 
 - With `href`, the title becomes a link whose hit area covers the whole card.
+- An arrow panel at the end of the card (the `go` icon role) shows that it leads somewhere, and
+  deepens a step when the card is hovered. React adds it; in plain HTML, add `pl-card--linked` and the icon.
 - A linked card can't also have buttons or links inside it (two things to click in one place is
   confusing, and invalid when nested). Use a footer with actions, or a linked card, not both.
 
 #### Surfaces
 
-- A card lifts slightly off the surface it sits on (white on light surfaces), so it needs no
+- A card lifts slightly off the surface it sits on (a white sheet on light surfaces), so it needs no
   surface of its own. Set `surface="inverse"` or `surface="brand"` to make a card stand out; it
   then takes that surface's fill, and everything inside adapts.
 
@@ -394,6 +406,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - Titles are real headings, so screen reader users can jump between cards.
 - A linked card is a single link named by its title, not a click handler on a `div`.
 - The focus ring goes around the whole linked card.
+- On hover or focus the arrow panel opens a little and deepens one step. With reduced motion only
+  the colour changes.
 
 #### Examples
 
@@ -410,9 +424,12 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 ```
 
 ```html
-<div class="pl-card">
+<div class="pl-card pl-card--linked">
   <h3 class="pl-card__title"><a class="pl-card__link" href="/renew">Renew a licence</a></h3>
   <div class="pl-card__body"><p>Renew online in about 10 minutes.</p></div>
+  <span class="pl-icon pl-card__go" aria-hidden="true"
+    ><svg><use href="/icons.svg#pl-icon-go" /></svg
+  ></span>
 </div>
 ```
 
@@ -480,10 +497,11 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Accessibility
 
 - A native `<input type="checkbox">`, so it works without JavaScript, submits with the form and
-  is fully keyboard accessible. The 16px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
+  is fully keyboard accessible. The 18px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
 - Groups use a fieldset and legend (CheckboxGroup does this).
 - Errors go on the group; every checkbox in it is marked `aria-invalid`.
 - `indeterminate` shows a dash, for a "select all" box when only some items are selected.
+- A ticked box also takes the beak corner, so its shape changes as well as its colour.
 
 #### Examples
 
@@ -805,6 +823,7 @@ own components use (`icons/contract.json`):
 | `close`          | Closes or dismisses something.      | Dialog  |
 | `chevron-down`   | Opens a list below.                 | Select  |
 | `check`          | The chosen option.                  | Select  |
+| `go`             | Leads to another page.              | Card    |
 | `external-link`  | Opens in a new tab or another site. | Link    |
 | `status-info`    | Information.                        | Alert   |
 | `status-success` | Something worked.                   | Alert   |
@@ -1000,6 +1019,8 @@ interface RadioGroupProps {
   and they work without JavaScript.
 - Grouped in a fieldset with the question as its legend.
 - Errors go on the group; every radio in it is marked `aria-invalid`.
+- The selected radio is a filled disc with an open pupil, so it is not shown by colour
+  alone. The pupil shuts while pressed and opens again, except with reduced motion.
 
 #### Examples
 
@@ -1092,6 +1113,8 @@ the open list is the browser's own.
   announced as a combobox with its label, hint and error.
 - The option list opens on the trigger's surface, so it matches inverse or brand sections.
 - Plain HTML: a native `<select>` is accessible by default.
+- While it has focus or is open the field takes the beak corner, and the arrow turns over when
+  the list is open.
 
 #### Examples
 
@@ -1218,7 +1241,9 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - A native checkbox with `role="switch"`, announced as "switch, on" or "off". Works without
   JavaScript and toggles with the Space key.
 - The thumb moves and the track changes colour, so state is not shown by colour alone.
-- The thumb movement is skipped for people who prefer reduced motion.
+- The thumb is an eye: its pupil looks towards the side the switch is set to, so on and off differ by
+  more than colour. It blinks when pressed. The movement is skipped for people who prefer reduced
+  motion.
 - If switching something has a visible effect elsewhere on the page, consider announcing it.
 
 #### Examples
@@ -1287,7 +1312,9 @@ interface TabsProps {
 - Built on Radix Tabs: the tab list is one Tab stop; arrow keys move between tabs and
   Home and End jump to the first and last. Tab then moves into the panel.
 - Give the set a `label` that describes it, such as "Account settings".
-- The selected tab has a thick underline and darker text, so it is not shown by colour alone.
+- The selected tab is a solid block with the beak corner, which the others don't have, so it is not
+  shown by colour alone. The block slides to the tab you choose, except for people who prefer
+  reduced motion.
 
 #### Plain HTML
 
@@ -1379,6 +1406,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - Errors are announced with the field, and shown with a red border and a message with an icon
   under it, not by colour alone.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
+- While it has focus the field takes the beak corner as well as the focus ring.
 
 #### Examples
 
@@ -1441,6 +1469,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - Always has a visible label (the `label` prop is required).
 - Errors are announced with the field, and shown with a red border and a message with an icon
   under it, not by colour alone.
+- While it has focus the field takes the beak corner as well as the focus ring.
 
 #### Examples
 

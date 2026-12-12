@@ -40,10 +40,10 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - Sass modules: `fd.` (foundation: every non-colour token, e.g. `fd.$space-md`), `sem.` (semantic
   colours, e.g. `sem.$color-text-default`), `scales.` (maps for loops), and each component's
   own `tokens.` module.
-- **Dense by default:** 14px text and 32px controls. Components use the `font-size.*` aliases,
+- **Dense by default:** 14px text and 36px controls. Components use the `font-size.*` aliases,
   which point at the fixed UI scale (`font-size-ui`). `data-type-scale="content"` switches a page
   or section to the 16px content scale with fluid headings (`font-size-content`). Never use
-  either scale directly. Control heights are the `touch-size` primitive scale (24, 32, 40, 48px).
+  either scale directly. Control heights are the `touch-size` primitive scale (24, 28, 36, 44, 52px).
   See Type scales and Density in `docs/token-architecture.md`.
 - **Modes** (`tokens/modes/<attribute>/<value>/foundation/`) remap foundation tokens under
   `data-<attribute>="<value>"`. They override foundation tokens only.
@@ -59,6 +59,16 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   can't express, add a token.
 - `parley.config.json` sets the default theme; `data-theme` applies another to part of a page.
   Every story is tested in every theme.
+
+- **Colour roles in the default theme:** ember acts (the primary button, the brand surface);
+  petrol marks what is chosen or interactive (checked controls, selected tab, links, focus, quiet
+  buttons); red is danger and errors only. Never swap these. See `docs/design-foundations.md`.
+
+- **The beak marks whose turn it is to speak.** Things that speak (buttons, alerts, cards, dialogs,
+  menus, the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
+  Fields take it only while focused, a checkbox only when ticked, disabled things never. All other
+  corners are 2px. It is never the only signal of a state. Read "Whose turn is it?" in
+  `docs/design-foundations.md` before designing a component or its motion.
 
 ## Surfaces
 

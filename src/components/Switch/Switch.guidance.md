@@ -27,7 +27,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-507
 - A native checkbox with `role="switch"`, announced as "switch, on" or "off". Works without
   JavaScript and toggles with the Space key.
 - The thumb moves and the track changes colour, so state is not shown by colour alone.
-- The thumb movement is skipped for people who prefer reduced motion.
+- The thumb is an eye: its pupil looks towards the side the switch is set to, so on and off differ by
+  more than colour. It blinks when pressed. The movement is skipped for people who prefer reduced
+  motion.
 - If switching something has a visible effect elsewhere on the page, consider announcing it.
 
 ## Examples

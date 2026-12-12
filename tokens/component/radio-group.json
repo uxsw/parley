@@ -4,17 +4,17 @@
     "size": {
       "$type": "dimension",
       "$value": "{selection-control.size}",
-      "$description": "Box size: 16px in the default theme."
+      "$description": "Box size: 18px in the default theme."
     },
     "target": {
       "$type": "dimension",
-      "$value": "{touch-size.sm}",
+      "$value": "{touch-size.xs}",
       "$description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
     },
     "dot": {
       "$type": "dimension",
       "$value": "{selection-control.dot}",
-      "$description": "The dot when selected."
+      "$description": "The pupil when selected."
     },
     "gap": {
       "$type": "dimension",
@@ -73,11 +73,25 @@
     "transition-duration": {
       "$type": "duration",
       "$value": "{duration.fast}",
-      "$description": "The dot closing in. Colour and size change together."
+      "$description": "Colour changes."
     },
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "open-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The eye opening when selected. Skipped with reduced motion."
+    },
+    "open-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    },
+    "open-delay": {
+      "$type": "duration",
+      "$value": "{duration.beat}",
+      "$description": "The fill leads, then the eye opens."
     }
   }
 }

@@ -1,20 +1,41 @@
 // Alert. See Alert.guidance.md.
+// Two parts split by a vertical seam, like the Parley mark: a solid block holding the icon, and the
+// message on a tint. The block is full height, so the alert reads as one flag, not a striped box.
 @use 'alert-tokens' as tokens;
 
 @layer pl.components {
+  @keyframes pl-alert-arrive {
+    // Holds on the icon block for a beat, then opens.
+    0%,
+    15% {
+      clip-path: inset(
+        0 calc(100% - #{tokens.$alert-icon-size} - 2 * #{tokens.$alert-icon-padding}) 0 0 round 0
+          tokens.$alert-beak 0 0
+      );
+    }
+
+    100% {
+      clip-path: inset(0 round 0 tokens.$alert-beak 0 0);
+    }
+  }
+
+  @keyframes pl-alert-blink {
+    50% {
+      scale: 1 0.1;
+    }
+  }
+
   .pl-alert {
     --_alert-bg: #{tokens.$alert-info-bg};
     --_alert-fg: #{tokens.$alert-info-fg};
     --_alert-icon: #{tokens.$alert-info-icon};
+    --_alert-solid: #{tokens.$alert-info-solid};
 
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: tokens.$alert-gap;
-    padding: tokens.$alert-padding;
-
-    // Grouped by its tint, not outlined. The transparent border shows in forced-colours modes.
-    border: tokens.$alert-border-width solid transparent;
+    border: tokens.$alert-border-width solid var(--_alert-solid);
     border-radius: tokens.$alert-radius;
+    border-start-end-radius: tokens.$alert-beak;
     background-color: var(--_alert-bg);
     color: var(--_alert-fg);
 
@@ -22,38 +43,70 @@
     a {
       color: inherit;
     }
+
+    // A live alert arrives while someone is working, so it opens out from its icon block: first
+    // the status, then the message. Alerts that load with the page are simply there.
+    &[role='status'],
+    &[role='alert'] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pl-alert-arrive tokens.$alert-arrive-duration tokens.$alert-arrive-easing;
+
+        // Once it is open, its icon blinks once: the eye in the mark, looking up at you.
+        > .pl-alert__icon > svg {
+          animation: pl-alert-blink tokens.$alert-blink-duration tokens.$alert-blink-easing
+            tokens.$alert-arrive-duration;
+        }
+      }
+    }
   }
 
   .pl-alert--success {
     --_alert-bg: #{tokens.$alert-success-bg};
     --_alert-fg: #{tokens.$alert-success-fg};
     --_alert-icon: #{tokens.$alert-success-icon};
+    --_alert-solid: #{tokens.$alert-success-solid};
   }
 
   .pl-alert--warning {
     --_alert-bg: #{tokens.$alert-warning-bg};
     --_alert-fg: #{tokens.$alert-warning-fg};
     --_alert-icon: #{tokens.$alert-warning-icon};
+    --_alert-solid: #{tokens.$alert-warning-solid};
   }
 
   .pl-alert--danger {
     --_alert-bg: #{tokens.$alert-danger-bg};
     --_alert-fg: #{tokens.$alert-danger-fg};
     --_alert-icon: #{tokens.$alert-danger-icon};
+    --_alert-solid: #{tokens.$alert-danger-solid};
   }
 
-  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  // On the Icon, which becomes the block: it stretches to the alert's height, and the drawing
+  // centres on the first line of text.
   .pl-alert__icon {
-    display: inline-flex;
-    align-items: center;
-    height: 1lh;
+    --_alert-block-radius: calc(#{tokens.$alert-radius} - #{tokens.$alert-border-width});
+
+    box-sizing: content-box;
+    width: tokens.$alert-icon-size;
+    height: auto;
+    padding-block: tokens.$alert-padding;
+    padding-inline: tokens.$alert-icon-padding;
+    border-start-start-radius: var(--_alert-block-radius);
+    border-end-start-radius: var(--_alert-block-radius);
+    background-color: var(--_alert-solid);
     color: var(--_alert-icon);
+
+    > svg {
+      height: 1lh;
+    }
   }
 
   .pl-alert__content {
     display: flex;
     flex-direction: column;
     gap: tokens.$alert-gap;
+    min-width: 0;
+    padding: tokens.$alert-padding;
   }
 
   .pl-alert__title {

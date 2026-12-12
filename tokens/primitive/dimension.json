@@ -1,7 +1,5 @@
 {
   "space": {
-    "$type": "dimension",
-    "$description": "Spacing scale on a 4px (0.25rem) grid. Token number × 4 = pixels.",
     "0": {
       "$value": "0rem"
     },
@@ -37,38 +35,48 @@
     },
     "20": {
       "$value": "5rem"
-    }
+    },
+    "$type": "dimension",
+    "$description": "Spacing scale on a 4px (0.25rem) grid. Token number × 4 = pixels."
   },
   "touch-size": {
     "$type": "dimension",
     "$description": "Heights for interactive controls. All meet the 24px minimum target size (WCAG 2.5.8). A primitive scale, so a theme can change it.",
-    "sm": {
+    "xs": {
       "$value": "1.5rem",
-      "$description": "24px. The minimum: dense UI, and checkbox, radio and switch size."
+      "$description": "24px. The minimum: the target around checkboxes and radios, and the height of a switch."
+    },
+    "sm": {
+      "$value": "1.75rem",
+      "$description": "28px. Dense UI: table rows, toolbars."
     },
     "md": {
-      "$value": "2rem",
-      "$description": "32px. Standard controls."
+      "$value": "2.25rem",
+      "$description": "36px. Standard controls."
     },
     "lg": {
-      "$value": "2.5rem",
-      "$description": "40px. Prominent controls."
+      "$value": "2.75rem",
+      "$description": "44px. Prominent controls."
     },
     "xl": {
-      "$value": "3rem",
-      "$description": "48px. Not used by components yet; themes with roomier controls use it."
+      "$value": "3.25rem",
+      "$description": "52px. Not used by components yet; themes with roomier controls use it."
     }
   },
   "selection-control": {
     "$type": "dimension",
-    "$description": "Checkbox and radio boxes. Drawn smaller than the 24px target (touch-size.sm) so they sit with 14px text; the target stays 24px. Even sizes, so the radio dot centres exactly.",
+    "$description": "Checkbox and radio boxes. Drawn smaller than the 24px target (touch-size.xs) so they sit with 14px text; the target stays 24px. Even sizes, so the radio dot centres exactly.",
     "size": {
-      "$value": "1rem",
-      "$description": "16px box."
+      "$value": "1.125rem",
+      "$description": "18px box."
     },
     "dot": {
+      "$value": "0.5rem",
+      "$description": "8px radio dot."
+    },
+    "pupil": {
       "$value": "0.375rem",
-      "$description": "6px radio dot."
+      "$description": "6px pupil in the switch thumb."
     }
   },
   "icon-size": {
@@ -110,6 +118,30 @@
     },
     "full": {
       "$value": "9999px"
+    }
+  },
+  "beak": {
+    "$type": "dimension",
+    "$description": "The beak: one deep curve on the top end corner, with the other three corners sharp, from the Parley mark. It marks whose turn it is to speak. About 0.42 of the height, as in the mark. Set every step to radius.sm in a theme to switch it off.",
+    "xs": {
+      "$value": "0.5rem",
+      "$description": "8px. A ticked checkbox, a tag."
+    },
+    "sm": {
+      "$value": "0.75rem",
+      "$description": "12px. Small controls."
+    },
+    "md": {
+      "$value": "1rem",
+      "$description": "16px. Standard controls."
+    },
+    "lg": {
+      "$value": "1.25rem",
+      "$description": "20px. Large controls, alerts."
+    },
+    "xl": {
+      "$value": "2rem",
+      "$description": "32px. Cards and dialogs."
     }
   },
   "border-width": {

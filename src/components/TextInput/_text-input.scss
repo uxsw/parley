@@ -7,6 +7,7 @@
     --_text-input-padding-inline: #{tokens.$text-input-padding-inline-md};
     --_text-input-font-size: #{tokens.$text-input-font-size-md};
     --_text-input-border: #{tokens.$text-input-border};
+    --_text-input-beak: #{tokens.$text-input-beak-md};
     --_text-input-border-width: #{tokens.$text-input-border-width};
 
     width: 100%;
@@ -17,10 +18,17 @@
     border-radius: tokens.$text-input-radius;
     background-color: tokens.$text-input-bg;
     color: tokens.$text-input-fg;
+    caret-color: tokens.$text-input-focus;
     font-size: var(--_text-input-font-size);
     line-height: tokens.$text-input-line-height;
     transition: border-color tokens.$text-input-transition-duration
       tokens.$text-input-transition-easing;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color tokens.$text-input-transition-duration tokens.$text-input-transition-easing,
+        border-radius tokens.$text-input-beak-duration tokens.$text-input-beak-easing;
+    }
 
     // A step darker on hover. Errors and disabled fields keep their own border.
     &:hover:not(:disabled, [aria-invalid='true'], .pl-text-input--error) {
@@ -32,7 +40,19 @@
       opacity: 1;
     }
 
+    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
+    // and steps 1px outside it, so the field's whole edge changes.
+    &:focus-visible {
+      border-start-end-radius: var(--_text-input-beak);
+      outline: tokens.$text-input-focus-width solid tokens.$text-input-focus;
+      outline-offset: calc(-1 * #{tokens.$text-input-border-width});
+
+      // The ring doesn't fly in here: it would hide the beak opening.
+      animation: none;
+    }
+
     &:disabled {
+      border-color: tokens.$text-input-border-disabled;
       background-color: tokens.$text-input-bg-disabled;
       color: tokens.$text-input-fg-disabled;
       cursor: not-allowed;
@@ -43,12 +63,14 @@
     --_text-input-height: #{tokens.$text-input-height-sm};
     --_text-input-padding-inline: #{tokens.$text-input-padding-inline-sm};
     --_text-input-font-size: #{tokens.$text-input-font-size-sm};
+    --_text-input-beak: #{tokens.$text-input-beak-sm};
   }
 
   .pl-text-input--lg {
     --_text-input-height: #{tokens.$text-input-height-lg};
     --_text-input-padding-inline: #{tokens.$text-input-padding-inline-lg};
     --_text-input-font-size: #{tokens.$text-input-font-size-lg};
+    --_text-input-beak: #{tokens.$text-input-beak-lg};
   }
 
   .pl-text-input--error,

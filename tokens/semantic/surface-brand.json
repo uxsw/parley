@@ -63,7 +63,7 @@
         "$description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
       },
       "highlight": {
-        "$value": "{color.brand.50}",
+        "$value": "{color.petrol.100}",
         "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
       }
     },
@@ -87,6 +87,10 @@
         "background-hover": {
           "$value": "{color.brand.700}",
           "$description": "Hover fill for secondary actions."
+        },
+        "background-active": {
+          "$value": "{color.brand.750}",
+          "$description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
         },
         "text": {
           "$value": "{color.white}",
@@ -180,6 +184,16 @@
       "backdrop": {
         "$value": "{color.scrim}",
         "$description": "Wash behind modal dialogs."
+      }
+    },
+    "text-selection": {
+      "background": {
+        "$value": "{color.white}",
+        "$description": "Highlight behind text people select."
+      },
+      "text": {
+        "$value": "{color.brand.700}",
+        "$description": "Selected text. Meets 4.5:1 on its highlight."
       }
     }
   }

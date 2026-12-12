@@ -3,6 +3,12 @@
 
 // Document defaults. Spacing between elements is set by layout (Stack), not margins.
 @layer pl.base {
+  @keyframes pl-focus-arrive {
+    from {
+      outline-offset: fd.$space-2;
+    }
+  }
+
   // [data-theme]: a themed section re-applies its theme's type, rather than inheriting the page's.
   body,
   [data-theme] {
@@ -90,9 +96,19 @@
     background-color: sem.$color-background-subtle;
   }
 
+  ::selection {
+    background-color: sem.$color-text-selection-background;
+    color: sem.$color-text-selection-text;
+  }
+
   // One focus style everywhere. Colour comes from the surface so it always meets 3:1.
   :focus-visible {
     outline: fd.$focus-width solid sem.$color-focus;
     outline-offset: fd.$focus-offset;
+
+    // The ring closes in on its target, so the eye can follow focus across the page.
+    @media (prefers-reduced-motion: no-preference) {
+      animation: pl-focus-arrive fd.$duration-base fd.$easing-enter;
+    }
   }
 }

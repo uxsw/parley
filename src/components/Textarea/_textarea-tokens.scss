@@ -5,7 +5,9 @@
 @use '../../styles/abstracts/semantic' as sem;
 
 $textarea-radius: fd.$radius-sm;
+$textarea-beak: fd.$beak-md; // Top end corner while the field has focus: your turn to speak.
 $textarea-border-width: fd.$border-width-thin;
+$textarea-focus-width: fd.$focus-width;
 $textarea-line-height: fd.$line-height-normal;
 $textarea-padding-block: fd.$space-sm;
 $textarea-padding-inline: fd.$space-3;
@@ -16,7 +18,11 @@ $textarea-placeholder: sem.$color-field-placeholder;
 $textarea-border: sem.$color-border-strong;
 $textarea-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $textarea-border-error: sem.$color-border-error;
+$textarea-border-disabled: sem.$color-border-default; // A disabled field keeps a faint edge.
+$textarea-focus: sem.$color-focus; // The focus ring sits on the border, so the whole edge changes colour.
 $textarea-bg-disabled: sem.$color-action-disabled-background;
 $textarea-fg-disabled: sem.$color-action-disabled-text;
 $textarea-transition-duration: fd.$duration-fast; // The border darkening on hover.
 $textarea-transition-easing: fd.$easing-standard;
+$textarea-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.
+$textarea-beak-easing: fd.$easing-unfold;

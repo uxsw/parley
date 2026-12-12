@@ -5,8 +5,10 @@
 @use '../../styles/abstracts/semantic' as sem;
 
 $switch-track-width: fd.$space-10; // 40px.
-$switch-track-height: fd.$touch-size-sm; // 24px.
+$switch-track-height: fd.$touch-size-xs; // 24px.
 $switch-thumb-size: fd.$space-4; // 16px. Centred in the track.
+$switch-pupil-size: fd.$selection-control-pupil; // The thumb is an eye: its pupil looks the way the switch is set.
+$switch-pupil-shift: fd.$border-width-thick; // How far the pupil sits from the centre of the thumb.
 $switch-radius: fd.$radius-full;
 $switch-gap: fd.$space-sm;
 $switch-border-width: fd.$border-width-thin; // Outline in forced-colour (high contrast) mode.
@@ -20,5 +22,6 @@ $switch-bg-disabled: sem.$color-action-disabled-background;
 $switch-fg-disabled: sem.$color-action-disabled-text;
 $switch-transition-duration: fd.$duration-fast;
 $switch-transition-easing: fd.$easing-standard;
-$switch-thumb-duration: fd.$duration-base; // The thumb sliding across. Skipped with reduced motion.
-$switch-thumb-easing: fd.$easing-standard;
+$switch-thumb-duration: fd.$duration-slow; // The thumb sliding across. Skipped with reduced motion.
+$switch-thumb-easing: fd.$easing-enter;
+$switch-blink-duration: fd.$duration-fast; // The pupil closing while the switch is pressed. It opens again as it looks across. Skipped with reduced motion.

@@ -11,6 +11,12 @@
   }
 
   .pl-switch__input {
+    --_switch-inset: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
+    --_switch-pupil-inset: calc(
+      (#{tokens.$switch-track-height} - #{tokens.$switch-pupil-size}) / 2
+    );
+    --_switch-travel: calc(#{tokens.$switch-track-width} - #{tokens.$switch-track-height});
+
     position: relative;
     width: tokens.$switch-track-width;
     height: tokens.$switch-track-height;
@@ -21,16 +27,29 @@
     transition: background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
     cursor: pointer;
 
-    // The thumb, centred vertically in the track.
-    &::before {
+    // The thumb is an eye. ::before is the eyeball, centred vertically in the track, and ::after
+    // its pupil, which looks the way the switch is set.
+    &::before,
+    &::after {
       content: '';
       position: absolute;
-      inset-block-start: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
-      inset-inline-start: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
+      border-radius: tokens.$switch-radius;
+    }
+
+    &::before {
+      inset-block-start: var(--_switch-inset);
+      inset-inline-start: var(--_switch-inset);
       width: tokens.$switch-thumb-size;
       height: tokens.$switch-thumb-size;
-      border-radius: tokens.$switch-radius;
       background-color: tokens.$switch-thumb-off;
+    }
+
+    &::after {
+      inset-block-start: var(--_switch-pupil-inset);
+      inset-inline-start: calc(var(--_switch-pupil-inset) - #{tokens.$switch-pupil-shift});
+      width: tokens.$switch-pupil-size;
+      height: tokens.$switch-pupil-size;
+      background-color: tokens.$switch-track-off;
     }
 
     &:checked {
@@ -38,7 +57,12 @@
 
       &::before {
         background-color: tokens.$switch-thumb-on;
-        translate: calc(#{tokens.$switch-track-width} - #{tokens.$switch-track-height}) 0;
+        translate: var(--_switch-travel) 0;
+      }
+
+      &::after {
+        background-color: tokens.$switch-track-on;
+        translate: calc(var(--_switch-travel) + 2 * #{tokens.$switch-pupil-shift}) 0;
       }
     }
 
@@ -49,6 +73,10 @@
       &::before {
         background-color: tokens.$switch-fg-disabled;
       }
+
+      &::after {
+        background-color: tokens.$switch-bg-disabled;
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -57,6 +85,19 @@
           translate tokens.$switch-thumb-duration tokens.$switch-thumb-easing,
           background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
       }
+
+      // The blink: the eye shuts while it is pressed and opens again as it looks across.
+      &::after {
+        transition:
+          translate tokens.$switch-thumb-duration tokens.$switch-thumb-easing,
+          scale tokens.$switch-thumb-duration tokens.$switch-transition-easing,
+          background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
+      }
+
+      &:active:not(:disabled)::after {
+        scale: 1 0.1;
+        transition-duration: tokens.$switch-blink-duration;
+      }
     }
 
     @media (forced-colors: active) {
@@ -64,6 +105,10 @@
 
       &::before {
         background-color: CanvasText;
+      }
+
+      &::after {
+        background-color: Canvas;
       }
     }
   }

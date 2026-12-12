@@ -37,6 +37,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370
 - Errors are announced with the field, and shown with a red border and a message with an icon
   under it, not by colour alone.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
+- While it has focus the field takes the beak corner as well as the focus ring.
 
 ## Examples
 

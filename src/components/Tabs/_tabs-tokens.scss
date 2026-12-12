@@ -7,14 +7,19 @@
 $tabs-gap: fd.$space-md; // Space between the tab list and the panel.
 $tabs-tab-padding-block: fd.$space-3;
 $tabs-tab-padding-inline: fd.$space-md;
+$tabs-radius: fd.$radius-sm;
+$tabs-beak: fd.$beak-sm; // Top end corner of the block: the panel that is speaking.
 $tabs-tab-font-weight: fd.$font-weight-semibold;
-$tabs-indicator-width: fd.$border-width-thick; // Underline of the selected tab.
 $tabs-list-border-width: fd.$border-width-thin;
 $tabs-focus-inset: fd.$focus-width; // The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it.
 $tabs-list-border: sem.$color-border-default;
 $tabs-tab-fg: sem.$color-text-subtle;
-$tabs-tab-fg-selected: sem.$color-text-default;
+$tabs-tab-fg-selected: sem.$color-control-mark; // Label on the block.
 $tabs-tab-bg-hover: sem.$color-action-secondary-background-hover;
-$tabs-indicator: sem.$color-signature; // Underline of the selected tab: the ember signature in the default theme.
+$tabs-indicator: sem.$color-control-checked; // Block behind the selected tab. Slides between tabs.
 $tabs-transition-duration: fd.$duration-fast;
 $tabs-transition-easing: fd.$easing-standard;
+$tabs-slide-duration: fd.$duration-slow; // The block sliding to the tab you choose. Skipped with reduced motion.
+$tabs-slide-easing: fd.$easing-enter;
+$tabs-label-duration: fd.$duration-beat; // The label changing colour as the block passes under it.
+$tabs-focus: sem.$color-focus;

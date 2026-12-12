@@ -8,10 +8,12 @@
     gap: tokens.$tabs-gap;
   }
 
-  // The list's bottom line is an inset shadow, not a border, so the selected tab's underline can
-  // sit on top of it without overhanging. Nothing overflows vertically, so only a horizontal
-  // scrollbar appears when the tabs don't fit.
+  // The list's bottom line is an inset shadow, not a border, so the selected tab's block can sit on
+  // top of it without overhanging. Nothing overflows vertically, so only a horizontal scrollbar
+  // appears when the tabs don't fit.
   .pl-tabs__list {
+    position: relative;
+    isolation: isolate;
     display: flex;
     overflow: auto hidden;
     box-shadow: inset 0 calc(-1 * #{tokens.$tabs-list-border-width}) 0 tokens.$tabs-list-border;
@@ -22,12 +24,14 @@
     padding-block: tokens.$tabs-tab-padding-block;
     padding-inline: tokens.$tabs-tab-padding-inline;
     border: 0;
-    border-block-end: tokens.$tabs-indicator-width solid transparent;
+    border-radius: tokens.$tabs-radius tokens.$tabs-radius 0 0;
+    border-start-end-radius: tokens.$tabs-beak;
     background: none;
     color: tokens.$tabs-tab-fg;
     font-weight: tokens.$tabs-tab-font-weight;
     cursor: pointer;
-    transition-property: background-color, border-color, color;
+    outline-color: tokens.$tabs-focus;
+    transition-property: background-color, color;
     transition-duration: tokens.$tabs-transition-duration;
     transition-timing-function: tokens.$tabs-transition-easing;
 
@@ -37,16 +41,59 @@
 
     &:focus-visible {
       outline-offset: calc(-1 * #{tokens.$tabs-focus-inset});
+      animation: none;
     }
 
+    // The panel that is speaking: a solid block with the beak.
     &[aria-selected='true'] {
-      border-block-end-color: tokens.$tabs-indicator;
+      background-color: tokens.$tabs-indicator;
       color: tokens.$tabs-tab-fg-selected;
+
+      // Inside the block, the ring takes the label's colour so it shows against the fill.
+      &:focus-visible {
+        outline-color: tokens.$tabs-tab-fg-selected;
+        outline-offset: calc(-2 * #{tokens.$tabs-focus-inset});
+      }
     }
 
     @media (forced-colors: active) {
       &[aria-selected='true'] {
-        border-block-end-color: Highlight;
+        forced-color-adjust: none;
+        background-color: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+
+  // Where the browser has anchor positioning, one block belongs to the list and slides to whichever
+  // tab is selected. Elsewhere each tab colours its own background, as above, and nothing slides.
+  @supports (anchor-scope: --_tabs-selected) {
+    @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+      .pl-tabs__list {
+        anchor-scope: --_tabs-selected;
+
+        &::before {
+          content: '';
+          position: absolute;
+          inset: anchor(--_tabs-selected top) anchor(--_tabs-selected right)
+            anchor(--_tabs-selected bottom) anchor(--_tabs-selected left);
+          z-index: -1;
+          border-radius: tokens.$tabs-radius tokens.$tabs-radius 0 0;
+          border-start-end-radius: tokens.$tabs-beak;
+          background-color: tokens.$tabs-indicator;
+          transition: inset tokens.$tabs-slide-duration tokens.$tabs-slide-easing;
+        }
+      }
+
+      .pl-tabs__tab[aria-selected='true'] {
+        anchor-name: --_tabs-selected;
+        background-color: transparent;
+
+        // The label and its ring change as the block passes under them, not before: light text needs
+        // the block behind it.
+        transition-property: color, outline-color;
+        transition-duration: tokens.$tabs-label-duration;
+        transition-delay: calc(#{tokens.$tabs-label-duration} / 2);
       }
     }
   }

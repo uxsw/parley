@@ -1,5 +1,6 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
+import { Icon } from '../Icon/Icon';
 
 interface CardOwnProps {
   /** Card heading. */
@@ -36,7 +37,11 @@ export function Card({
     console.warn('Parley Card: a linked card cannot have a footer with its own actions.');
   }
   return (
-    <Tag className={cx('pl-card', className)} data-surface={surface} {...rest}>
+    <Tag
+      className={cx('pl-card', href && 'pl-card--linked', className)}
+      data-surface={surface}
+      {...rest}
+    >
       {title && (
         <Heading className="pl-card__title">
           {href ? (
@@ -49,6 +54,7 @@ export function Card({
         </Heading>
       )}
       {children && <div className="pl-card__body">{children}</div>}
+      {href && <Icon name="go" className="pl-card__go" />}
       {footer && !href && <div className="pl-card__footer">{footer}</div>}
     </Tag>
   );

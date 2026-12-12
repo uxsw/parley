@@ -11,13 +11,14 @@
     padding: 0;
     border: tokens.$dialog-border-width solid tokens.$dialog-border;
     border-radius: tokens.$dialog-radius;
+    border-start-end-radius: tokens.$dialog-beak;
     box-shadow: tokens.$dialog-shadow;
     background-color: tokens.$dialog-bg;
     color: tokens.$dialog-fg;
 
     // Leaving: a quick fade. display and overlay are allow-discrete, so the dialog stays in the
     // top layer until the fade ends.
-    transition-property: opacity, translate, display, overlay;
+    transition-property: opacity, translate, border-radius, display, overlay;
     transition-duration: tokens.$dialog-exit-duration;
     transition-timing-function: tokens.$dialog-exit-easing;
     transition-behavior: allow-discrete;
@@ -26,7 +27,7 @@
       opacity: 0;
     }
 
-    // Arriving: a fade, and a small rise when motion is allowed.
+    // Arriving: a fade, and when motion is allowed a small rise while the beak opens.
     &[open] {
       transition-duration: tokens.$dialog-enter-duration;
       transition-timing-function: tokens.$dialog-enter-easing;
@@ -37,6 +38,7 @@
 
       @media (prefers-reduced-motion: no-preference) {
         @starting-style {
+          border-start-end-radius: tokens.$dialog-radius;
           translate: 0 tokens.$dialog-enter-offset;
         }
       }

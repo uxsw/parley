@@ -31,7 +31,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-256
 - Built on Radix Tabs: the tab list is one Tab stop; arrow keys move between tabs and
   Home and End jump to the first and last. Tab then moves into the panel.
 - Give the set a `label` that describes it, such as "Account settings".
-- The selected tab has a thick underline and darker text, so it is not shown by colour alone.
+- The selected tab is a solid block with the beak corner, which the others don't have, so it is not
+  shown by colour alone. The block slides to the tab you choose, except for people who prefer
+  reduced motion.
 
 ## Plain HTML
 

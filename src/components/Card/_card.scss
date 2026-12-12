@@ -3,25 +3,22 @@
 
 @layer pl.components {
   .pl-card {
-    --_card-border: #{tokens.$card-border};
+    --_card-inner-beak: calc(#{tokens.$card-beak} - #{tokens.$card-border-width});
+    --_card-inner-radius: calc(#{tokens.$card-radius} - #{tokens.$card-border-width});
 
     position: relative;
     display: flex;
     flex-direction: column;
     gap: tokens.$card-gap;
     padding: tokens.$card-padding;
-    border: tokens.$card-border-width solid var(--_card-border);
+    border: tokens.$card-border-width solid tokens.$card-border;
     border-radius: tokens.$card-radius;
-    transition: border-color tokens.$card-transition-duration tokens.$card-transition-easing;
+    border-start-end-radius: tokens.$card-beak;
     background-color: tokens.$card-bg;
 
     // With its own surface, the card takes that surface's fill.
     &[data-surface] {
       background-color: tokens.$card-bg-surface;
-    }
-
-    &:has(.pl-card__link:hover) {
-      --_card-border: #{tokens.$card-border-hover};
     }
 
     // The link's outline is hidden; the ring goes round the whole card instead.
@@ -42,11 +39,23 @@
   .pl-card__body {
     display: flex;
     flex-direction: column;
-    gap: tokens.$card-gap;
+    gap: tokens.$card-body-gap;
   }
 
+  // Space between the body and the footer band below it.
+  .pl-card__body:has(+ .pl-card__footer) {
+    padding-block-end: tokens.$card-body-gap;
+  }
+
+  // A band across the foot of the card, split from the body by a hairline. The negative margins
+  // take it out through the card's padding to the edges.
   .pl-card__footer {
-    margin-block-start: auto;
+    margin: auto calc(-1 * #{tokens.$card-padding}) calc(-1 * #{tokens.$card-padding});
+    padding-block: tokens.$card-footer-padding-block;
+    padding-inline: tokens.$card-padding;
+    border-block-start: tokens.$card-border-width solid tokens.$card-border;
+    border-radius: 0 0 var(--_card-inner-radius) var(--_card-inner-radius);
+    background-color: tokens.$card-footer-bg;
   }
 
   // Linked card: the title link's hit area covers the whole card.
@@ -67,6 +76,59 @@
 
     &:focus-visible {
       outline: none;
+    }
+  }
+
+  // Leaves room for the arrow panel.
+  .pl-card--linked {
+    padding-inline-end: calc(#{tokens.$card-padding} + #{tokens.$card-go-width});
+  }
+
+  // The arrow panel is the beak itself: the far side of the seam, under the card's deep curve. On
+  // hover or focus it opens a little and deepens one step.
+  .pl-card__go {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    width: tokens.$card-go-width;
+    height: auto;
+    border-start-end-radius: var(--_card-inner-beak);
+    border-end-end-radius: var(--_card-inner-radius);
+    background-color: tokens.$card-go-bg;
+    color: tokens.$card-go-fg;
+    clip-path: inset(0 0 0 tokens.$card-go-closed);
+    transition: background-color tokens.$card-transition-duration tokens.$card-transition-easing;
+
+    > svg {
+      width: tokens.$card-go-icon-size;
+      height: tokens.$card-go-icon-size;
+
+      // Centred in the part of the panel that shows.
+      translate: calc(#{tokens.$card-go-closed} / 2) 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color tokens.$card-transition-duration tokens.$card-transition-easing,
+        clip-path tokens.$card-go-duration tokens.$card-go-easing;
+
+      > svg {
+        transition: translate tokens.$card-go-duration tokens.$card-go-easing;
+      }
+
+      .pl-card:has(.pl-card__link:is(:hover, :focus-visible)) & {
+        clip-path: inset(0);
+
+        > svg {
+          translate: calc(#{tokens.$card-go-closed} / 2 + #{tokens.$card-go-shift}) 0;
+        }
+      }
+    }
+
+    .pl-card:has(.pl-card__link:is(:hover, :focus-visible)) & {
+      background-color: tokens.$card-go-bg-hover;
     }
   }
 }

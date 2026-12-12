@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect } from 'storybook/test';
+import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { Alert } from './Alert';
 
@@ -41,6 +44,33 @@ export const Variants: Story = {
 export const WithoutTitle: Story = {
   name: 'Without a title',
   args: { title: undefined, variant: 'success', children: 'Your changes have been saved.' },
+};
+
+function ArrivingDemo() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <Stack gap={4}>
+      <div>
+        <Button onClick={() => setSaved(!saved)}>{saved ? 'Undo' : 'Save changes'}</Button>
+      </div>
+      {saved && (
+        <Alert variant="success" live="polite" title="Changes saved">
+          Everyone in your workspace can see them now.
+        </Alert>
+      )}
+    </Stack>
+  );
+}
+
+/** A live alert opens out from its icon block. With reduced motion it simply appears. */
+export const Arriving: Story = {
+  name: 'Arriving (live)',
+  parameters: { controls: { disable: true } },
+  render: () => <ArrivingDemo />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }));
+    await expect(canvas.getByRole('status')).toHaveTextContent('Changes saved');
+  },
 };
 
 export const ErrorSummary: Story = {

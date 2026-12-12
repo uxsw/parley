@@ -14,14 +14,18 @@
       "$type": "dimension",
       "$value": "{space.md}"
     },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "beak": {
+      "$type": "dimension",
+      "$value": "{beak.sm}",
+      "$description": "Top end corner of the block: the panel that is speaking."
+    },
     "tab-font-weight": {
       "$type": "fontWeight",
       "$value": "{font-weight.semibold}"
-    },
-    "indicator-width": {
-      "$type": "dimension",
-      "$value": "{border-width.thick}",
-      "$description": "Underline of the selected tab."
     },
     "list-border-width": {
       "$type": "dimension",
@@ -42,7 +46,8 @@
     },
     "tab-fg-selected": {
       "$type": "color",
-      "$value": "{color.text.default}"
+      "$value": "{color.control.mark}",
+      "$description": "Label on the block."
     },
     "tab-bg-hover": {
       "$type": "color",
@@ -50,8 +55,8 @@
     },
     "indicator": {
       "$type": "color",
-      "$value": "{color.signature}",
-      "$description": "Underline of the selected tab: the ember signature in the default theme."
+      "$value": "{color.control.checked}",
+      "$description": "Block behind the selected tab. Slides between tabs."
     },
     "transition-duration": {
       "$type": "duration",
@@ -60,6 +65,24 @@
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "slide-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The block sliding to the tab you choose. Skipped with reduced motion."
+    },
+    "slide-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    },
+    "label-duration": {
+      "$type": "duration",
+      "$value": "{duration.beat}",
+      "$description": "The label changing colour as the block passes under it."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}"
     }
   }
 }

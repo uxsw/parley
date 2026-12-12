@@ -84,7 +84,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 5. **Space things with Stack.** Parley elements have no margins.
 6. **Use surfaces for coloured sections.** Put \`data-surface="subtle | inverse | brand"\` on a
    container and everything inside adapts. Do not set background or text colours yourself.
-7. **Dense by default.** Text is 14px and controls 32px tall. For long-form reading pages
+7. **Dense by default.** Text is 14px and controls 36px tall. For long-form reading pages
    (articles, guides, policies), put \`data-type-scale="content"\` on the page or section: text
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
@@ -107,7 +107,7 @@ ${
 
 | Surface   | Use for                                    |
 | --------- | ------------------------------------------ |
-| \`default\` | The page (white). No attribute needed.     |
+| \`default\` | The page (paper). No attribute needed.     |
 | \`subtle\`  | A quieter panel or section (light grey).   |
 | \`inverse\` | A dark section, such as a footer or hero.  |
 | \`brand\`   | A brand-coloured section or banner.        |
@@ -129,6 +129,7 @@ Status colours (the same on every surface): ${list('color.feedback.')}.
 - Space (4px grid, number × 4 = px): ${list('space.')}
 - Control heights (touch sizes): ${list('touch-size.')}
 - Radius: ${list('radius.')}
+- Beak: ${list('beak.')} (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: ${list('font-size.')} (follows the type scale in use; never use \`font-size-ui\` or \`font-size-content\` directly)
 - Font weight: ${list('font-weight.')}
 - Line height: ${list('line-height.')}

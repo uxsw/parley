@@ -121,15 +121,31 @@ The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`
 
 ## Motion
 
-Motion tokens are primitives in `tokens/primitive/motion.json`: `duration.fast` (120ms, colour
-changes), `duration.base` (180ms, small movements), `duration.slow` (240ms), and two easings,
-`easing.standard` and `easing.enter` (cubic Béziers). Each component that moves gets its own
-duration and easing tokens.
+Motion tokens are primitives in `tokens/primitive/motion.json`:
+
+- `duration.beat` (60ms): a pause before a mark follows its fill
+- `duration.fast` (120ms): colour changes
+- `duration.base` (180ms): small movements
+- `duration.slow` (240ms): a signature detail, such as a tab block sliding
+- `duration.unfold` (320ms): a shape changing while you watch, such as a field's beak opening
+- `duration.speak` (420ms): only for something arriving to speak, like a live alert
+- `easing.standard` for state changes, `easing.enter` for things arriving, `easing.unfold` for
+  shapes changing
+
+Each component that moves gets its own duration and easing tokens.
 
 Reduced motion is handled in component CSS, not by a mode: colour fades stay, because nothing
 moves, and anything that changes position or size (a tick growing, a switch thumb sliding, a
 dialog rising) is only transitioned inside `@media (prefers-reduced-motion: no-preference)`.
 Figma gets these tokens as plain values: Tokens Studio has no motion types.
+
+## The beak
+
+`beak.xs` to `beak.xl` (8 to 32px) in `tokens/primitive/dimension.json` are the sizes of the one deep
+corner that marks what is speaking. `design-foundations.md` says what it means and where it goes. In
+components it is always a token called `beak` next to the component's `radius`, applied with
+`border-start-end-radius` so it flips in right-to-left languages. A theme that wants plain corners
+sets the scale to its normal radius.
 
 ## Modes
 
@@ -183,30 +199,32 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 
 | Token ramp | Default palette | Used for |
 | --- | --- | --- |
-| `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper, 50 the card. |
-| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The signature mark (`color.signature`: one per screen, such as the selected tab) and the brand surface, on 600 with white text. Rare by design. |
-| `petrol` | Deep blue-teal | Info messages, calm tinted areas |
-| `amber` | Ochre | Warnings, warm highlights |
-| `green` | Moss | Success |
+| `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper; cards and fields on it are white. |
+| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The primary action, the signature mark (`color.signature`) and the brand surface, on 600 with white text. |
+| `petrol` | Deep blue-teal | Checked controls, the selected tab, links, focus, tertiary buttons, info messages, the emphasised value in a chart |
+| `amber` | Gold (light steps) to ochre (dark) | Warnings, warm highlights |
+| `green` | Leaf | Success |
 | `red` | Red, cooler than ember | Danger and errors only |
 | `damson` | Plum | Editorial or feature moments (no semantic role yet) |
 
 A few small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):
 
-- `color.link.on-light` / `on-dark`: link colour. Stone in the default theme, so the brand colour
-  stays rare; a project can point it at a blue.
-- `color.emphasis.on-light` / `on-dark`: the colours of primary actions, checked controls, focus
-  and secondary-action labels. Ink (stone 950) in the default theme, so ember stays for the
-  signature mark; a project can point it at its brand ramp.
+- `color.link.on-light` / `on-dark`: link colour. Petrol in the default theme, like everything else
+  that is interactive but not the main action.
+- `color.emphasis.on-light` / `on-dark`: the colours of emphasis. `strong` is the primary action
+  (ember in the default theme), `selected` is checked controls and the selected tab (petrol),
+  `focus` the focus ring (petrol), `text` the label of secondary actions (ink) and `text-quiet`
+  the label of tertiary actions (petrol). To make actions ink again, or another colour, change
+  these references and nothing else.
 - `font-weight.heading`: the weight of headings and component titles. Semibold in the default
   theme; a project with a plainer face might use bold.
 - `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and
   titles (−0.01em). A project using a face that shouldn't be tightened, such as Arial or a
   monospace, sets both to 0. Figma gets them as percentages.
 - `color.page.default` / `subtle`: the default surface's background. Stone 25 paper in the default
-  theme; a project can make it white. Cards (`color.background.raised`) sit a step darker, on
-  stone 50, and fields stay white.
+  theme; a project can make it white. Cards (`color.background.raised`) and fields are white
+  sheets on it.
 
 ## Surfaces, colour schemes and density
 
@@ -224,26 +242,27 @@ Keep these separate: dark mode is a colour scheme, not a surface or a theme name
 
 `color.data.rest` and `color.data.emphasis` colour the marks of a single-series chart: bars,
 lines and dots. Ordinary values recede in stone; the one that matters (the current period) is
-ink. Both meet 3:1 on every surface and in cards. Labels and values stay in text colours. A
+petrol. Both meet 3:1 on every surface and in cards. Labels and values stay in text colours. A
 categorical set for charts with several series comes with the secondary palette.
 
 ## Density
 
-**Parley is dense by default:** 14px text (see Type scales) and 32px controls. Control
+**Parley is dense by default:** 14px text (see Type scales) and 36px controls. Control
 heights come from the `touch-size` primitive scale:
 
 | Token | Size | Used for |
 | --- | --- | --- |
-| `touch-size.sm` | 24px | `size="sm"` controls, the switch, and the target around checkbox and radio boxes. The WCAG 2.5.8 minimum. |
-| `touch-size.md` | 32px | `size="md"`, the default |
-| `touch-size.lg` | 40px | `size="lg"` |
-| `touch-size.xl` | 48px | Not used by components; themes with roomier controls use it |
+| `touch-size.xs` | 24px | The switch, and the target around checkbox and radio boxes. The WCAG 2.5.8 minimum. |
+| `touch-size.sm` | 28px | `size="sm"` |
+| `touch-size.md` | 36px | `size="md"`, the default |
+| `touch-size.lg` | 44px | `size="lg"` |
+| `touch-size.xl` | 52px | Not used by components; themes with roomier controls use it |
 
 It is a primitive scale, not foundation aliases of `space`, so a project can change it, for
 example to 32, 40, 48 and 56px to suit larger body text.
 
 Checkbox and radio boxes are drawn smaller than their target, from the `selection-control`
-primitives: a 16px box with a 6px radio dot, centred in a 24px target. A project with larger text might set 24px and 10px.
+primitives: an 18px box with an 8px radio dot, centred in a 24px target. A project with larger text might set 24px and 10px.
 Keep both even, so the dot centres on whole pixels.
 
 **Beyond that, density is handled by component size, not a global multiplier.** Components that

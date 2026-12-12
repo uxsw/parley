@@ -26,10 +26,11 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=33-262
 ## Accessibility
 
 - A native `<input type="checkbox">`, so it works without JavaScript, submits with the form and
-  is fully keyboard accessible. The 16px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
+  is fully keyboard accessible. The 18px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.
 - Groups use a fieldset and legend (CheckboxGroup does this).
 - Errors go on the group; every checkbox in it is marked `aria-invalid`.
 - `indeterminate` shows a dash, for a "select all" box when only some items are selected.
+- A ticked box also takes the beak corner, so its shape changes as well as its colour.
 
 ## Examples
 

@@ -12,8 +12,8 @@
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
-        "$value": "{color.neutral.100}",
-        "$description": "Fill of cards and panels that sit on this surface: a step darker than the surface."
+        "$value": "{color.white}",
+        "$description": "Fill of cards and panels that sit on this surface: a white sheet on the paper."
       }
     },
     "text": {
@@ -38,7 +38,7 @@
         "$description": "Decorative dividers. No contrast requirement."
       },
       "strong": {
-        "$value": "{color.neutral.600}",
+        "$value": "{color.neutral.500}",
         "$description": "Boundaries users must see, e.g. form fields. Meets 3:1."
       },
       "hover": {
@@ -63,7 +63,7 @@
         "$description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
       },
       "highlight": {
-        "$value": "{color.brand.50}",
+        "$value": "{color.petrol.100}",
         "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
       }
     },
@@ -88,6 +88,10 @@
           "$value": "{color.emphasis.on-light.tint-on-subtle}",
           "$description": "Hover fill for secondary actions."
         },
+        "background-active": {
+          "$value": "{color.petrol.200}",
+          "$description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+        },
         "text": {
           "$value": "{color.emphasis.on-light.text}",
           "$description": "Label of secondary actions."
@@ -105,7 +109,7 @@
           "$value": "{color.emphasis.on-light.tint-on-subtle}"
         },
         "text": {
-          "$value": "{color.emphasis.on-light.text}",
+          "$value": "{color.emphasis.on-light.text-quiet}",
           "$description": "Label of tertiary (text-only) actions."
         }
       },
@@ -125,7 +129,7 @@
       },
       "disabled": {
         "background": {
-          "$value": "{color.neutral.300}",
+          "$value": "{color.neutral.200}",
           "$description": "Disabled controls. Exempt from contrast rules, so deliberately muted."
         },
         "text": {
@@ -146,11 +150,11 @@
     "data": {
       "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
       "rest": {
-        "$value": "{color.neutral.600}",
+        "$value": "{color.neutral.500}",
         "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
       },
       "emphasis": {
-        "$value": "{color.neutral.950}",
+        "$value": "{color.petrol.600}",
         "$description": "The one value that matters, such as the current period."
       }
     },
@@ -160,11 +164,11 @@
         "$description": "Fill of an unchecked checkbox or radio."
       },
       "border": {
-        "$value": "{color.neutral.600}",
+        "$value": "{color.neutral.500}",
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.emphasis.on-light.strong}",
+        "$value": "{color.emphasis.on-light.selected}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {
@@ -180,6 +184,16 @@
       "backdrop": {
         "$value": "{color.scrim}",
         "$description": "Wash behind modal dialogs."
+      }
+    },
+    "text-selection": {
+      "background": {
+        "$value": "{color.petrol.200}",
+        "$description": "Highlight behind text people select."
+      },
+      "text": {
+        "$value": "{color.neutral.950}",
+        "$description": "Selected text. Meets 4.5:1 on its highlight."
       }
     }
   }

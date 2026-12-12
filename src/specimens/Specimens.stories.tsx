@@ -53,18 +53,38 @@ function Tile({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+/** brand/parley-mark-inline.svg, with classes so it can take the surface's colours and blink. */
+function ParleyMark() {
+  return (
+    <svg className="specimen-mark" viewBox="0 0 160 160" aria-hidden="true">
+      <path d="M89.95,5c-83.2,0 -83.2,130 -83.2,150h83.2v-22.53c0,0 -64.45,-3.47 -60.2,-69.47c1.5,-23.31 22,-55 60.2,-58z" />
+      <path
+        className="specimen-mark__eye"
+        fillRule="evenodd"
+        d="M53.87 56.27a12 12 0 1 0 24 0a12 12 0 1 0 -24 0ZM56.17 55.08a7.36 7.36 0 1 0 14.72 0a7.36 7.36 0 1 0 -14.72 0Z"
+      />
+      <path
+        className="specimen-mark__beak"
+        d="M89.95,5c35.36,0 63.3,33 63.3,63c0,30 -14.78,42.33 -14.78,42.33c0,-42.33 -28.22,-36.33 -48.52,-23.18zM89.95,132.47c0,0 14.3,0 25.05,-6.55c6.52,-3.98 9.58,-10.69 12.53,-22.45c-12.53,9.69 -16.52,-15.48 -37.58,-18.37z"
+      />
+    </svg>
+  );
+}
+
 /** Every component and its main variants on one screen, so they can be compared directly. */
 export const Overview: Story = {
   parameters: { bleed: false },
   render: () => (
     <main className="specimen-sheet">
-      <Stack gap={2}>
-        <p className="specimen-kicker">Specimen · Default theme</p>
-        <h1>Overview</h1>
-        <p className="specimen-muted">
-          Every component at a glance. Compare weight, shape and colour.
-        </p>
-      </Stack>
+      <div className="specimen-sheet__header">
+        <ParleyMark />
+        <Stack gap={2}>
+          <h1>Overview</h1>
+          <p className="specimen-muted">
+            Every component at a glance. Compare weight, shape and colour.
+          </p>
+        </Stack>
+      </div>
 
       <div className="specimen-sheet__grid">
         <Tile label="Type">
@@ -85,6 +105,7 @@ export const Overview: Story = {
             <Button>Primary</Button>
             <Button variant="secondary">Secondary</Button>
             <Button variant="tertiary">Tertiary</Button>
+            <Button variant="danger">Danger</Button>
           </Stack>
           <Stack direction="row" gap={2}>
             <Button size="sm">Small</Button>
@@ -170,6 +191,9 @@ export const Overview: Story = {
             }
           >
             <p>With an action below.</p>
+          </Card>
+          <Card title="Brand card" headingLevel={3} surface="brand" href="#cards">
+            <p>The one to notice first.</p>
           </Card>
         </Tile>
 

@@ -2,6 +2,10 @@
   "duration": {
     "$type": "duration",
     "$description": "How long transitions take. Short, so the interface feels quick and tuned, never slow.",
+    "beat": {
+      "$value": "60ms",
+      "$description": "A pause, not a movement: how long a mark waits for the colour behind it, so the two can be seen one after the other."
+    },
     "fast": {
       "$value": "120ms",
       "$description": "Colour changes: hover, press, selection."
@@ -13,6 +17,14 @@
     "slow": {
       "$value": "240ms",
       "$description": "Larger movements, such as a panel sliding in."
+    },
+    "unfold": {
+      "$value": "320ms",
+      "$description": "A shape changing while you watch it: a field's beak opening. Long enough to see, and nothing waits for it."
+    },
+    "speak": {
+      "$value": "420ms",
+      "$description": "The one longer moment: an alert or dialog arriving to say something. Never for hover or selection."
     }
   },
   "easing": {
@@ -25,6 +37,10 @@
     "enter": {
       "$value": [0.16, 1, 0.3, 1],
       "$description": "Things arriving: a fast start and a long, soft landing."
+    },
+    "unfold": {
+      "$value": [0.45, 0, 0.15, 1],
+      "$description": "Shapes changing: eases in as well as out, so the change is seen from its start."
     }
   }
 }

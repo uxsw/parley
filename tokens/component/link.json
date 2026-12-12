@@ -19,6 +19,19 @@
     "icon-gap": {
       "$type": "dimension",
       "$value": "{space.xs}"
+    },
+    "icon-shift": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "How far the external icon moves up and out on hover."
+    },
+    "icon-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "icon-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
     }
   }
 }

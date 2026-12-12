@@ -31,6 +31,7 @@ own components use (`icons/contract.json`):
 | `close`          | Closes or dismisses something.      | Dialog  |
 | `chevron-down`   | Opens a list below.                 | Select  |
 | `check`          | The chosen option.                  | Select  |
+| `go`             | Leads to another page.              | Card    |
 | `external-link`  | Opens in a new tab or another site. | Link    |
 | `status-info`    | Information.                        | Alert   |
 | `status-success` | Something worked.                   | Alert   |

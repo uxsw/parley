@@ -28,7 +28,12 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
+    },
+    "beak": {
+      "$type": "dimension",
+      "$value": "{beak.xl}",
+      "$description": "Top end corner, curving around the close button."
     },
     "border-width": {
       "$type": "dimension",
