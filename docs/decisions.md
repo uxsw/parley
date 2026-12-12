@@ -26,8 +26,7 @@ Newest first. One entry per proposal:
 - **Changed:** the `font-family.heading` primitive, used by h1–h6, and `title-font-family` tokens on
   Card, Dialog and Alert (Alert's points at `sans`, so its title looks the same whether or not it is
   a heading element). The Parley name beside the mark uses it too. The font is self-hosted from Fontsource, like Plex.
-- **Figma:** not updated yet. It needs `/figma-sync`, then the new variables applied to the Card,
-  Dialog and Alert titles.
+- **Figma:** updated (2026-12-12): the four variables, applied to the Card, Dialog and Alert titles.
 
 ## Keeping Figma and code in step (2026-12-12)
 
