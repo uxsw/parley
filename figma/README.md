@@ -131,6 +131,10 @@ Dev Mode and satisfies Figma lint:
 Figma lint's hard-coded value warnings on the focus ring corners (7px on most controls) are
 expected, for the same reason as the third part.
 
+Corners: set a speaking component's top-right corner to its `beak` variable and the other three to
+its `radius` variable (use independent corners). Fields only have the beak in their focus variant,
+and Checkbox only when checked.
+
 ## What a Figma file doesn't have
 
 Figma's free plan allows one mode per collection, so a Figma file has:

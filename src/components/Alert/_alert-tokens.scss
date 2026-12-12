@@ -6,18 +6,29 @@
 
 $alert-padding: fd.$space-md;
 $alert-gap: fd.$space-sm;
-$alert-radius: fd.$radius-md;
-$alert-border-width: fd.$border-width-thin; // A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge.
+$alert-radius: fd.$radius-sm;
+$alert-beak: fd.$beak-lg; // Top end corner: an alert is Parley speaking.
+$alert-border-width: fd.$border-width-thin; // A thin edge in the status colour, continuing the icon block around the message.
+$alert-icon-size: fd.$icon-size-md; // 20px: the icon is the first thing seen.
+$alert-icon-padding: fd.$space-3; // Space either side of the icon in its solid block.
 $alert-title-font-weight: fd.$font-weight-heading;
 $alert-info-bg: sem.$color-feedback-info-background;
 $alert-info-fg: sem.$color-feedback-info-text;
-$alert-info-icon: sem.$color-feedback-info-icon;
+$alert-info-solid: sem.$color-feedback-info-solid; // The block behind the icon, and the alert’s edge.
+$alert-info-icon: sem.$color-feedback-info-on-solid;
 $alert-success-bg: sem.$color-feedback-success-background;
 $alert-success-fg: sem.$color-feedback-success-text;
-$alert-success-icon: sem.$color-feedback-success-icon;
+$alert-success-solid: sem.$color-feedback-success-solid; // The block behind the icon, and the alert’s edge.
+$alert-success-icon: sem.$color-feedback-success-on-solid;
 $alert-warning-bg: sem.$color-feedback-warning-background;
 $alert-warning-fg: sem.$color-feedback-warning-text;
-$alert-warning-icon: sem.$color-feedback-warning-icon;
+$alert-warning-solid: sem.$color-feedback-warning-solid; // The block behind the icon, and the alert’s edge.
+$alert-warning-icon: sem.$color-feedback-warning-on-solid;
 $alert-danger-bg: sem.$color-feedback-danger-background;
 $alert-danger-fg: sem.$color-feedback-danger-text;
-$alert-danger-icon: sem.$color-feedback-danger-icon;
+$alert-danger-solid: sem.$color-feedback-danger-solid; // The block behind the icon, and the alert’s edge.
+$alert-danger-icon: sem.$color-feedback-danger-on-solid;
+$alert-arrive-duration: fd.$duration-speak; // A live alert opening out from its icon block. Skipped with reduced motion.
+$alert-arrive-easing: fd.$easing-enter;
+$alert-blink-duration: fd.$duration-slow; // The icon of a live alert blinking once, after the alert has opened. Skipped with reduced motion.
+$alert-blink-easing: fd.$easing-standard;

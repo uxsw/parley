@@ -16,6 +16,59 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## The beak marks whose turn it is to speak (2026-12-12)
+
+- **Question:** The system is well built but generic. What makes a component recognisably Parley?
+- **Outcome:** Replace. Decided in a review of the Overview specimen, not through a proposal folder.
+- **Why:** The mark has a seam, one deep curve and an eye, and the name means a conversation. Giving
+  the curve a meaning (this one is speaking) lets one shape identify the system and carry
+  information: fields are square until it's your turn, and disabled things never speak. It settles
+  the open question "Shape as a signal": yes, but never as the only signal.
+- **Changed:**
+  - New primitives: the `beak.*` scale (8, 12, 16, 20, 32px), `duration.speak` (420ms) and
+    `selection-control.pupil`.
+  - Button, Alert, Card, Dialog and the Select menu have the beak. Text input, Textarea and Select
+    open it on focus; Checkbox opens it when ticked. Disabled buttons are square.
+  - Tabs: the selected tab is a solid petrol block that slides between tabs, replacing the
+    underline (`tabs.indicator-width` is removed). Sliding needs CSS anchor positioning; without
+    it the block simply changes place.
+  - Radio: a petrol disc with a pupil that opens. Switch: the thumb is an eye that looks the way
+    it is set. Both blink when pressed, and a live alert's icon blinks once after it opens. Closing a
+    dialog was considered for a blink too, and held back so the effect stays special.
+  - Motion: button hover fill sweeps across, live alerts open from their icon block, a linked
+    card's panel opens by 8px, and the focus ring closes in on its target. All of it stops with
+    reduced motion.
+- **Figma:** not updated yet. Import `figma/tokens.default.json`, then set the top-right corner of
+  each component to its `beak` variable and redraw Tabs, Radio and Switch.
+
+## Ember acts, petrol is chosen (2026-12-12)
+
+- **Question:** The default theme is orderly but plain. How should it use more colour and get an
+  identity?
+- **Outcome:** Replace. Decided in a review of the Overview specimen, not through a proposal folder.
+- **Why:** Ink actions and one ember mark per screen left almost no colour on the page. The parrot
+  mark gave two things to use: its colours and its vertical seam. Ember is the primary action.
+  Checked controls, links and focus are petrol instead, because an ember "on" state next to red
+  errors looks like a problem, and two colours with one job each read more clearly than one colour
+  doing everything. 32px controls looked slim around 14px text, so the default is now 36px.
+- **Changed:**
+  - `color.emphasis.*` splits into `strong` (ember), `selected`, `focus` and `text-quiet` (petrol),
+    with `text` still ink. `color.link.*` is petrol. Field borders are a step lighter.
+  - `touch-size` is now 24, 28, 36, 44 and 52px, with a new `xs` step for checkbox, radio and
+    switch. Checkbox and radio boxes are 18px.
+  - Alert: a solid icon block (`feedback.*.solid`, `on-solid`) beside a stronger tint, with an edge.
+    The green and amber palettes are more vivid.
+  - Card: white, with a closer title and body and a footer band. Linked cards get an arrow panel
+    and the new `go` icon role. On hover the panel deepens by one step
+    (`color.action.secondary.background-active`); a full flip to solid petrol or white was too big a
+    jump. Ember has a 750 half step for this.
+  - Alerts, cards, dialogs and the select menu have 2px corners, like buttons and fields.
+  - Fields: the focus ring sits on the border. Disabled fields have a faint edge. Group legends
+    are the same size as field labels. Selected text uses petrol. The select menu gets the float
+    shadow.
+- **Figma:** not updated yet. Import `figma/tokens.default.json`, then redraw Alert (icon block) and
+  Card (footer band, arrow panel), and add the `go` icon.
+
 ## Button danger variant (2026-12-08)
 
 - **Question:** Should Button have a danger variant for the button that confirms a destructive

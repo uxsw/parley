@@ -4,8 +4,11 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$button-radius-default: fd.$radius-sm; // Small corners.
+$button-radius-default: fd.$radius-sm; // Three of the corners, and the fourth while the button is pressed or disabled.
 $button-radius-round: fd.$radius-full; // shape=round: a pill, or a circle when icon-only.
+$button-beak-sm: fd.$beak-sm;
+$button-beak-md: fd.$beak-md;
+$button-beak-lg: fd.$beak-lg;
 $button-height-sm: fd.$touch-size-sm;
 $button-height-md: fd.$touch-size-md;
 $button-height-lg: fd.$touch-size-lg;
@@ -35,9 +38,15 @@ $button-fg-tertiary: sem.$color-action-tertiary-text;
 $button-fg-danger: sem.$color-action-danger-text;
 $button-fg-disabled: sem.$color-action-disabled-text;
 $button-border-primary: sem.$color-action-primary-background;
+$button-border-primary-hover: sem.$color-action-primary-background-hover;
 $button-border-secondary: sem.$color-action-secondary-border;
 $button-border-tertiary: sem.$color-action-tertiary-background;
+$button-border-tertiary-hover: sem.$color-action-tertiary-background-hover;
 $button-border-danger: sem.$color-action-danger-background;
+$button-border-danger-hover: sem.$color-action-danger-background-hover;
 $button-border-disabled: sem.$color-action-disabled-border;
 $button-transition-duration: fd.$duration-fast; // Hover and press colour changes.
 $button-transition-easing: fd.$easing-standard;
+$button-sweep-duration: fd.$duration-slow; // The hover fill sweeping across from the start edge. A plain fade with reduced motion.
+$button-beak-duration: fd.$duration-base; // The beak opening again after a press.
+$button-beak-easing: fd.$easing-enter;

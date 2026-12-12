@@ -63,7 +63,7 @@
       "950": {
         "$value": "#1c1916"
       },
-      "$description": "Stone. Warm greys for text, borders and backgrounds. The light steps (25–300) are low in chroma and lean yellow rather than peach, so the page reads as paper, not beige. 25 is the page; 50 is the card."
+      "$description": "Stone. Warm greys for text, borders and backgrounds. The light steps (25–300) are low in chroma and lean yellow rather than peach, so the page reads as paper, not beige. 25 is the page; cards and fields on it are white."
     },
     "brand": {
       "50": {
@@ -90,6 +90,10 @@
       "700": {
         "$value": "#b63611"
       },
+      "750": {
+        "$value": "#a22c0a",
+        "$description": "A half step, for hovering something already on 700, where 800 is too big a jump."
+      },
       "800": {
         "$value": "#821d00"
       },
@@ -99,7 +103,7 @@
       "950": {
         "$value": "#340602"
       },
-      "$description": "Ember. The brand colour, used sparingly: the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1, and is the brand surface; 700 is its raised panels and hovers. Swap this palette to rebrand."
+      "$description": "Ember, the beak. The brand colour and the colour of action: the one main button on a screen, the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1; 700 is its hover and raised panels. Swap this palette to rebrand."
     },
     "petrol": {
       "50": {
@@ -135,7 +139,7 @@
       "950": {
         "$value": "#001d2a"
       },
-      "$description": "Petrol. Deep blue-teal, opposite ember. Info messages and calm tinted areas."
+      "$description": "Petrol, the plumage. Deep blue-teal, opposite ember. Everything chosen or interactive that is not the main action: checked controls, the selected tab, links, focus. Also info messages and the emphasised value in a chart."
     },
     "damson": {
       "50": {
@@ -211,19 +215,19 @@
     },
     "amber": {
       "50": {
-        "$value": "#fbf6ec"
+        "$value": "#fdf6e8"
       },
       "100": {
-        "$value": "#f6ecd7"
+        "$value": "#fbebcc"
       },
       "200": {
-        "$value": "#f0d9b2"
+        "$value": "#f6d89a"
       },
       "300": {
-        "$value": "#e4be7e"
+        "$value": "#f4b93c"
       },
       "400": {
-        "$value": "#d1993a"
+        "$value": "#d69718"
       },
       "500": {
         "$value": "#b97d02"
@@ -243,106 +247,122 @@
       "950": {
         "$value": "#291400"
       },
-      "$description": "Ochre. Warnings and warm highlights."
+      "$description": "Gold in the light steps, ochre in the dark. Warnings and warm highlights."
     },
     "green": {
       "50": {
-        "$value": "#f4f8f0"
+        "$value": "#f2f9ef"
       },
       "100": {
-        "$value": "#e7f0e0"
+        "$value": "#e3f2df"
       },
       "200": {
-        "$value": "#d2e3c5"
+        "$value": "#cae6c3"
       },
       "300": {
-        "$value": "#b2cf9f"
+        "$value": "#a4d39c"
       },
       "400": {
-        "$value": "#8bb273"
+        "$value": "#76b870"
       },
       "500": {
-        "$value": "#6c9a52"
+        "$value": "#50a04e"
       },
       "600": {
-        "$value": "#528139"
+        "$value": "#328735"
       },
       "700": {
-        "$value": "#3f6b2b"
+        "$value": "#1e7028"
       },
       "800": {
-        "$value": "#2d531e"
+        "$value": "#0c571c"
       },
       "900": {
-        "$value": "#1c3913"
+        "$value": "#033c12"
       },
       "950": {
-        "$value": "#0c1f08"
+        "$value": "#002108"
       },
-      "$description": "Moss. Success."
+      "$description": "Leaf. Success."
     },
     "link": {
       "$description": "Which palette links use. A switch at primitive level so a theme can change it.",
       "on-light": {
-        "$value": "{color.neutral.950}",
-        "$description": "Links on light surfaces. Stone, so the brand colour stays rare; links are underlined."
+        "$value": "{color.petrol.700}",
+        "$description": "Links on light surfaces. Petrol, the interactive colour; links are underlined too."
       },
       "on-dark": {
-        "$value": "{color.neutral.50}",
+        "$value": "{color.petrol.300}",
         "$description": "Links on the inverse surface."
       }
     },
     "emphasis": {
-      "$description": "Which colours carry emphasis: primary actions, selected controls, focus and the labels of secondary actions. A switch at primitive level so a theme can change it. Ink in the default theme, so ember stays for brand moments; a project can point it at its brand ramp.",
+      "$description": "Which colours carry emphasis. A switch at primitive level so a theme can change it. In the default theme ember acts (the primary button) and petrol marks what is chosen or interactive (checked controls, selection, focus, quiet actions).",
       "on-light": {
         "strong": {
-          "$value": "{color.neutral.950}",
-          "$description": "Primary action fill and checked controls on light surfaces."
+          "$value": "{color.brand.600}",
+          "$description": "Primary action fill on light surfaces."
         },
         "strong-hover": {
-          "$value": "{color.neutral.800}",
+          "$value": "{color.brand.700}",
           "$description": "Primary action fill on hover."
+        },
+        "selected": {
+          "$value": "{color.petrol.600}",
+          "$description": "Checked controls, the selected tab and other marks of what is chosen."
         },
         "text": {
           "$value": "{color.neutral.950}",
-          "$description": "Labels of secondary and tertiary actions."
+          "$description": "Labels of secondary actions."
+        },
+        "text-quiet": {
+          "$value": "{color.petrol.700}",
+          "$description": "Labels of tertiary actions: the colour of links, because they carry the same weight."
         },
         "tint": {
-          "$value": "{color.neutral.100}",
+          "$value": "{color.petrol.100}",
           "$description": "Hover fill of secondary and tertiary actions on the default surface."
         },
         "tint-on-subtle": {
-          "$value": "{color.neutral.200}",
+          "$value": "{color.petrol.100}",
           "$description": "Hover fill of secondary and tertiary actions on the subtle surface."
         },
         "border": {
-          "$value": "{color.neutral.600}",
+          "$value": "{color.neutral.500}",
           "$description": "Boundary of secondary actions."
         },
         "focus": {
-          "$value": "{color.neutral.950}",
+          "$value": "{color.petrol.600}",
           "$description": "Focus indicator on light surfaces."
         }
       },
       "on-dark": {
         "strong": {
-          "$value": "{color.neutral.50}",
-          "$description": "Primary action fill and checked controls on the inverse surface."
+          "$value": "{color.brand.500}",
+          "$description": "Primary action fill on the inverse surface."
         },
         "strong-hover": {
-          "$value": "{color.neutral.200}",
+          "$value": "{color.brand.400}",
           "$description": "Primary action fill on hover."
+        },
+        "selected": {
+          "$value": "{color.petrol.400}",
+          "$description": "Checked controls, the selected tab and other marks of what is chosen."
         },
         "text": {
           "$value": "{color.neutral.50}",
-          "$description": "Labels of secondary and tertiary actions."
+          "$description": "Labels of secondary actions."
+        },
+        "text-quiet": {
+          "$value": "{color.petrol.300}",
+          "$description": "Labels of tertiary actions."
         },
         "border": {
           "$value": "{color.neutral.400}",
           "$description": "Boundary of secondary actions."
         },
         "focus": {
-          "$value": "{color.neutral.50}",
+          "$value": "{color.petrol.300}",
           "$description": "Focus indicator on the inverse surface."
         }
       }
@@ -351,7 +371,7 @@
       "$description": "The page background of the default surface. A switch at primitive level so a theme can change it.",
       "default": {
         "$value": "{color.neutral.25}",
-        "$description": "Stone 25: a near-white paper. Cards sit a step darker on it; fields stay white."
+        "$description": "Stone 25: a near-white paper. Cards and fields are white sheets on it."
       },
       "subtle": {
         "$value": "{color.neutral.100}",

@@ -31,6 +31,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-381
   and they work without JavaScript.
 - Grouped in a fieldset with the question as its legend.
 - Errors go on the group; every radio in it is marked `aria-invalid`.
+- The selected radio is a filled disc with an open pupil, so it is not shown by colour
+  alone. The pupil shuts while pressed and opens again, except with reduced motion.
 
 ## Examples
 

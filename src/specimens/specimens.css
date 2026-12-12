@@ -15,9 +15,54 @@
   max-width: 80rem;
 }
 
+/* The Parley mark beside the title. It blinks once on arrival and whenever it is pointed at. */
+.specimen-sheet__header {
+  display: flex;
+  align-items: center;
+  gap: var(--pl-space-5);
+}
+
+.specimen-mark {
+  flex-shrink: 0;
+  inline-size: var(--pl-space-20);
+  block-size: var(--pl-space-20);
+  fill: currentColor;
+}
+
+.specimen-mark__beak {
+  fill: var(--pl-color-signature);
+}
+
+.specimen-mark__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .specimen-mark__eye {
+    animation: specimen-blink var(--pl-duration-slow) var(--pl-duration-speak);
+  }
+
+  .specimen-mark:hover .specimen-mark__eye {
+    animation: specimen-blink-again var(--pl-duration-slow);
+  }
+}
+
+@keyframes specimen-blink {
+  50% {
+    scale: 1 0.1;
+  }
+}
+
+@keyframes specimen-blink-again {
+  50% {
+    scale: 1 0.1;
+  }
+}
+
 .specimen-sheet__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
   gap: var(--pl-space-12) var(--pl-space-10);
 }
 
@@ -51,7 +96,8 @@
   flex-direction: column;
   gap: var(--pl-space-4);
   padding: var(--pl-space-6);
-  border-radius: var(--pl-radius-md);
+  border-radius: var(--pl-radius-sm);
+  border-start-end-radius: var(--pl-beak-xl);
 }
 
 /* App shell: header, sidebar and main area */
@@ -127,6 +173,7 @@
   min-height: var(--pl-touch-size-md);
   padding: 0 var(--pl-space-3);
   border-radius: var(--pl-radius-sm);
+  border-start-end-radius: var(--pl-beak-sm);
   color: inherit;
   text-decoration: none;
 }
@@ -137,11 +184,7 @@
 
 .specimen-nav__link[aria-current='page'] {
   font-weight: var(--pl-font-weight-semibold);
-  box-shadow: inset 0 calc(-1 * var(--pl-border-width-thick)) 0 currentColor;
-}
-
-.specimen-nav--vertical .specimen-nav__link[aria-current='page'] {
-  box-shadow: inset var(--pl-border-width-thick) 0 0 currentColor;
+  background-color: var(--pl-color-action-tertiary-background-hover);
 }
 
 .specimen-nav__heading {
@@ -287,8 +330,8 @@
   inline-size: 100%;
   /* Thin bars: the gaps between them do as much work as the bars. */
   max-inline-size: var(--pl-space-4);
-  border-start-start-radius: var(--pl-radius-md);
-  border-start-end-radius: var(--pl-radius-md);
+  border-start-start-radius: var(--pl-radius-sm);
+  border-start-end-radius: var(--pl-beak-xs);
   background-color: var(--pl-color-data-rest);
   transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
 }
@@ -336,14 +379,14 @@
   white-space: nowrap;
 }
 
-/* The row under the pointer or holding focus takes the card tint, so its action is clearly that
+/* The row under the pointer or holding focus takes the hover tint, so its action is clearly that
    row's. Actions are always shown, and only on rows where they apply. */
 .specimen-table tbody tr {
   transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
 
   &:hover,
   &:focus-within {
-    background-color: var(--pl-color-background-raised);
+    background-color: var(--pl-color-action-tertiary-background-hover);
   }
 }
 
@@ -364,7 +407,8 @@
   align-items: center;
   padding: 0 var(--pl-space-2);
   border: var(--pl-border-width-thin) solid var(--pl-color-feedback-info-border);
-  border-radius: var(--pl-radius-full);
+  border-radius: var(--pl-radius-sm);
+  border-start-end-radius: var(--pl-beak-xs);
   background-color: var(--pl-color-feedback-info-background);
   color: var(--pl-color-feedback-info-text);
   font-size: var(--pl-font-size-sm);
@@ -550,11 +594,10 @@
   border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
 }
 
-/* The ember signature: one mark per page, never for actions or status. In the Article it marks
-   where you are in the contents. */
+/* Where you are in the contents: petrol, like every other selected state. */
 .specimen-ruled > li:has([aria-current]) {
   padding-inline-start: var(--pl-space-3);
-  box-shadow: inset var(--pl-border-width-thick) 0 0 var(--pl-color-signature);
+  box-shadow: inset var(--pl-border-width-thick) 0 0 var(--pl-color-control-checked);
 }
 
 .specimen-ruled [aria-current] {
@@ -571,7 +614,7 @@
   text-transform: uppercase;
 }
 
-/* The ember signature on a page with no tabs: a short rule above the kicker. */
+/* The ember signature: a short rule above the kicker. */
 .specimen-kicker--signature {
   display: flex;
   flex-direction: column;

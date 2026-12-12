@@ -5,20 +5,32 @@
 @use '../../styles/abstracts/semantic' as sem;
 
 $card-padding: fd.$space-lg;
-$card-gap: fd.$space-md;
-$card-radius: fd.$radius-md;
+$card-gap: fd.$space-sm; // Between the title and the body: close, so they read as one thing.
+$card-body-gap: fd.$space-md; // Between paragraphs or items in the body.
+$card-footer-padding-block: fd.$space-3;
+$card-go-width: fd.$space-12; // Width of the arrow panel on a linked card, when open.
+$card-go-closed: fd.$space-2; // How much of the panel is hidden until the card is hovered or focused.
+$card-go-icon-size: fd.$icon-size-md;
+$card-go-shift: fd.$space-1; // How far the arrow moves on hover. Skipped with reduced motion.
+$card-radius: fd.$radius-sm;
+$card-beak: fd.$beak-xl; // Top end corner.
 $card-border-width: fd.$border-width-thin;
 $card-title-font-size: fd.$font-size-xl;
 $card-title-font-weight: fd.$font-weight-heading;
 $card-title-letter-spacing: fd.$letter-spacing-snug;
 $card-title-line-height: fd.$line-height-tight;
-$card-bg: sem.$color-background-raised; // Fill of a card sitting on a surface: lifts it slightly off the page.
+$card-bg: sem.$color-background-raised; // Fill of a card sitting on a surface: a white sheet on the paper.
 $card-bg-surface: sem.$color-background-default; // Fill of a card given its own surface with the surface prop.
 $card-border: sem.$color-border-default;
-$card-border-hover: sem.$color-border-strong; // Border of a linked card on hover.
 $card-title-fg: sem.$color-text-default;
+$card-footer-bg: sem.$color-background-default; // The footer is a band of the page colour, split from the body by a hairline.
+$card-go-bg: sem.$color-action-secondary-background-hover; // The arrow panel of a linked card.
+$card-go-fg: sem.$color-text-link;
+$card-go-bg-hover: sem.$color-action-secondary-background-active; // The panel on hover: one step stronger, not a change of colour.
 $card-focus-width: fd.$focus-width;
 $card-focus-offset: fd.$focus-offset;
 $card-focus: sem.$color-focus; // Focus ring drawn around a linked card.
-$card-transition-duration: fd.$duration-fast; // The border change when a linked card is hovered.
+$card-transition-duration: fd.$duration-fast; // The arrow panel deepening when a linked card is hovered.
 $card-transition-easing: fd.$easing-standard;
+$card-go-duration: fd.$duration-slow; // The arrow panel opening on hover.
+$card-go-easing: fd.$easing-enter;

@@ -5,7 +5,11 @@
 @use '../../styles/abstracts/semantic' as sem;
 
 $text-input-radius: fd.$radius-sm;
+$text-input-beak-sm: fd.$beak-sm;
+$text-input-beak-md: fd.$beak-md;
+$text-input-beak-lg: fd.$beak-lg;
 $text-input-border-width: fd.$border-width-thin;
+$text-input-focus-width: fd.$focus-width;
 $text-input-line-height: fd.$line-height-normal;
 $text-input-height-sm: fd.$touch-size-sm;
 $text-input-height-md: fd.$touch-size-md;
@@ -22,7 +26,11 @@ $text-input-placeholder: sem.$color-field-placeholder;
 $text-input-border: sem.$color-border-strong;
 $text-input-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $text-input-border-error: sem.$color-border-error;
+$text-input-border-disabled: sem.$color-border-default; // A disabled field keeps a faint edge.
+$text-input-focus: sem.$color-focus; // The focus ring sits on the border, so the whole edge changes colour.
 $text-input-bg-disabled: sem.$color-action-disabled-background;
 $text-input-fg-disabled: sem.$color-action-disabled-text;
 $text-input-transition-duration: fd.$duration-fast; // The border darkening on hover.
 $text-input-transition-easing: fd.$easing-standard;
+$text-input-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.
+$text-input-beak-easing: fd.$easing-unfold;

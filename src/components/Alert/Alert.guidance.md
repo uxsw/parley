@@ -28,6 +28,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178
 | `warning` | Something could go wrong if they carry on. |
 | `danger`  | Something has gone wrong and needs fixing. |
 
+Each alert is a solid block of the status colour holding the icon, beside the message on a tint of
+the same colour. That makes it easy to spot, so use few of them.
+
 ## Content
 
 - Lead with what happened or what to do, in a short `title`. Add detail in the body only if needed.
@@ -42,6 +45,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178
   `live="polite"` (announced when convenient) or `live="assertive"` (interrupts: errors only).
 - Move focus to an error summary when a form submission fails, so it is read first.
 - Use `headingLevel` when the title should be a heading, such as an error summary.
+- A live alert opens out from its icon block when it appears, and its icon blinks once. With reduced motion it simply appears.
+  Either way its text is there from the start, so it is announced straight away.
 
 ## Examples
 

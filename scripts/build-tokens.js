@@ -82,7 +82,8 @@ const CONTRAST_PAIRS = [
   ['color.border.strong', 'color.background.default', 3, 'form field boundaries (1.4.11)'],
   ['color.border.hover', 'color.background.default', 3, 'field boundaries on hover'],
   ['color.focus', 'color.background.default', 3, 'focus indicator (2.4.13)'],
-  ['color.signature', 'color.background.default', 3, 'signature mark: selected tab (1.4.11)'],
+  ['color.signature', 'color.background.default', 3, 'signature mark (1.4.11)'],
+  ['color.text-selection.text', 'color.text-selection.background', 4.5, 'selected text'],
   ['color.data.rest', 'color.background.default', 3, 'chart marks (1.4.11)'],
   ['color.data.rest', 'color.background.raised', 3, 'chart marks in cards (1.4.11)'],
   ['color.data.emphasis', 'color.background.default', 3, 'emphasised chart mark (1.4.11)'],
@@ -119,11 +120,18 @@ const CONTRAST_PAIRS = [
   // Alert
   ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
     [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],
-    [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
+    [`alert.${v}.icon`, `alert.${v}.solid`, 3, `${v} alert icon on its block (1.4.11)`],
+    [`color.feedback.${v}.icon`, 'color.white', 3, `${v} icon on its own (1.4.11)`],
   ]),
+  // Card
+  ['card.go-fg', 'card.go-bg', 3, 'linked card arrow (1.4.11)'],
+  ['card.go-fg', 'card.go-bg-hover', 3, 'linked card arrow on hover'],
+  ['card.title-fg', 'card.bg', 4.5, 'card title'],
+  ['color.text.default', 'card.footer-bg', 4.5, 'card footer text'],
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
   ['text-input.border', 'color.background.default', 3, 'text input boundary (1.4.11)'],
+  ['text-input.focus', 'color.background.default', 3, 'focused field ring'],
   ['text-input.border-error', 'color.background.default', 3, 'text input error boundary'],
   ['field.error-fg', 'color.background.default', 4.5, 'field error message'],
   ['field.hint-fg', 'color.background.default', 4.5, 'field hint'],
@@ -143,6 +151,7 @@ const CONTRAST_PAIRS = [
   ['select.option-fg', 'select.option-bg-highlight', 4.5, 'highlighted option'],
   ['tabs.tab-fg', 'color.background.default', 4.5, 'unselected tab label'],
   ['tabs.tab-fg', 'tabs.tab-bg-hover', 4.5, 'tab label on hover'],
+  ['tabs.tab-fg-selected', 'tabs.indicator', 4.5, 'selected tab label'],
   ['tabs.indicator', 'color.background.default', 3, 'selected tab indicator (1.4.11)'],
   ['dialog.fg', 'dialog.bg', 4.5, 'dialog text'],
 ];

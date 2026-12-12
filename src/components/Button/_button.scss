@@ -13,7 +13,10 @@
     --_button-height: #{tokens.$button-height-md};
     --_button-padding-inline: #{tokens.$button-padding-inline-md};
     --_button-font-size: #{tokens.$button-font-size-md};
+    --_button-border-hover: #{tokens.$button-border-primary-hover};
     --_button-radius: #{tokens.$button-radius-default};
+    --_button-beak: #{tokens.$button-beak-md};
+    --_button-beak-closed: #{tokens.$button-radius-default};
 
     display: inline-flex;
     align-items: center;
@@ -24,7 +27,9 @@
     padding-inline: var(--_button-padding-inline);
     border: tokens.$button-border-width solid var(--_button-border);
     border-radius: var(--_button-radius);
-    background-color: var(--_button-bg);
+    border-start-end-radius: var(--_button-beak);
+    background: linear-gradient(var(--_button-bg-hover), var(--_button-bg-hover)) no-repeat
+      border-box 0 0 / 0 100% var(--_button-bg);
     color: var(--_button-fg);
     font-family: inherit;
     font-size: var(--_button-font-size);
@@ -34,21 +39,44 @@
     text-decoration: none;
     cursor: pointer;
     user-select: none;
-    transition-property: background-color, border-color, color;
-    transition-duration: tokens.$button-transition-duration;
-    transition-timing-function: tokens.$button-transition-easing;
+    transition:
+      background-color tokens.$button-transition-duration tokens.$button-transition-easing,
+      border-color tokens.$button-transition-duration tokens.$button-transition-easing;
 
     &:hover {
+      border-color: var(--_button-border-hover);
       background-color: var(--_button-bg-hover);
     }
 
-    // Disabled. Use sparingly: see guidance.
+    // The beak closes on press and opens again on release: the button has said its piece.
+    &:active {
+      border-start-end-radius: var(--_button-beak-closed);
+      transition-duration: tokens.$button-transition-duration;
+    }
+
+    // With motion allowed, the hover fill sweeps across from the start edge instead of fading in.
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-size tokens.$button-sweep-duration tokens.$button-beak-easing,
+        border-color tokens.$button-transition-duration tokens.$button-transition-easing,
+        border-radius tokens.$button-beak-duration tokens.$button-beak-easing;
+
+      &:hover {
+        background-color: var(--_button-bg);
+        background-size: 100% 100%;
+      }
+    }
+
+    // Disabled. Use sparingly: see guidance. No beak: a disabled button has nothing to say, and the
+    // square shape means it isn't shown by colour alone.
     &:disabled,
     &[aria-disabled='true'] {
       --_button-bg: #{tokens.$button-bg-disabled};
       --_button-bg-hover: #{tokens.$button-bg-disabled};
       --_button-fg: #{tokens.$button-fg-disabled};
       --_button-border: #{tokens.$button-border-disabled};
+      --_button-border-hover: #{tokens.$button-border-disabled};
+      --_button-beak: var(--_button-beak-closed);
 
       cursor: not-allowed;
     }
@@ -56,6 +84,7 @@
     // Windows high contrast and other forced-colour modes.
     @media (forced-colors: active) {
       border-color: ButtonText;
+      background-image: none;
 
       &:disabled,
       &[aria-disabled='true'] {
@@ -71,6 +100,7 @@
     --_button-bg-hover: #{tokens.$button-bg-secondary-hover};
     --_button-fg: #{tokens.$button-fg-secondary};
     --_button-border: #{tokens.$button-border-secondary};
+    --_button-border-hover: #{tokens.$button-border-secondary};
   }
 
   .pl-button--tertiary {
@@ -78,9 +108,11 @@
     --_button-bg-hover: #{tokens.$button-bg-tertiary-hover};
     --_button-fg: #{tokens.$button-fg-tertiary};
     --_button-border: #{tokens.$button-border-tertiary};
+    --_button-border-hover: #{tokens.$button-border-tertiary-hover};
 
     &:disabled,
     &[aria-disabled='true'] {
+      --_button-border-hover: #{tokens.$button-border-tertiary};
       --_button-bg: #{tokens.$button-bg-tertiary};
       --_button-bg-hover: #{tokens.$button-bg-tertiary};
     }
@@ -92,6 +124,7 @@
     --_button-bg-hover: #{tokens.$button-bg-danger-hover};
     --_button-fg: #{tokens.$button-fg-danger};
     --_button-border: #{tokens.$button-border-danger};
+    --_button-border-hover: #{tokens.$button-border-danger-hover};
   }
 
   // Sizes
@@ -99,17 +132,21 @@
     --_button-height: #{tokens.$button-height-sm};
     --_button-padding-inline: #{tokens.$button-padding-inline-sm};
     --_button-font-size: #{tokens.$button-font-size-sm};
+    --_button-beak: #{tokens.$button-beak-sm};
   }
 
   .pl-button--lg {
     --_button-height: #{tokens.$button-height-lg};
     --_button-padding-inline: #{tokens.$button-padding-inline-lg};
     --_button-font-size: #{tokens.$button-font-size-lg};
+    --_button-beak: #{tokens.$button-beak-lg};
   }
 
   // Shape and layout
   .pl-button--round {
     --_button-radius: #{tokens.$button-radius-round};
+    --_button-beak: #{tokens.$button-radius-round};
+    --_button-beak-closed: #{tokens.$button-radius-round};
   }
 
   .pl-button--icon-only {

@@ -6,7 +6,7 @@
 
 $fieldset-gap: fd.$space-md;
 $fieldset-options-gap: fd.$space-3; // Space between options in a group.
-$fieldset-legend-font-size: fd.$font-size-lg;
+$fieldset-legend-font-size: fd.$font-size-md; // The same size as a field label: both name what follows.
 $fieldset-legend-font-weight: fd.$font-weight-semibold;
 $fieldset-hint-fg: sem.$color-text-subtle;
 $fieldset-hint-font-size: fd.$font-size-sm;

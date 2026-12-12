@@ -29,6 +29,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=31-194
 - Always has a visible label (the `label` prop is required).
 - Errors are announced with the field, and shown with a red border and a message with an icon
   under it, not by colour alone.
+- While it has focus the field takes the beak corner as well as the focus ring.
 
 ## Examples
 

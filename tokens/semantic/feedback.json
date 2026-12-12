@@ -5,7 +5,7 @@
       "$description": "Status colours for alerts and messages. The same on every surface; components using them supply their own background.",
       "info": {
         "background": {
-          "$value": "{color.petrol.50}"
+          "$value": "{color.petrol.100}"
         },
         "border": {
           "$value": "{color.petrol.600}"
@@ -15,11 +15,19 @@
         },
         "icon": {
           "$value": "{color.petrol.700}"
+        },
+        "solid": {
+          "$value": "{color.petrol.600}",
+          "$description": "Solid block behind the status icon."
+        },
+        "on-solid": {
+          "$value": "{color.white}",
+          "$description": "Icon on the solid block. Meets 3:1."
         }
       },
       "success": {
         "background": {
-          "$value": "{color.green.50}"
+          "$value": "{color.green.100}"
         },
         "border": {
           "$value": "{color.green.600}"
@@ -29,11 +37,19 @@
         },
         "icon": {
           "$value": "{color.green.700}"
+        },
+        "solid": {
+          "$value": "{color.green.600}",
+          "$description": "Solid block behind the status icon."
+        },
+        "on-solid": {
+          "$value": "{color.white}",
+          "$description": "Icon on the solid block. Meets 3:1."
         }
       },
       "warning": {
         "background": {
-          "$value": "{color.amber.50}"
+          "$value": "{color.amber.100}"
         },
         "border": {
           "$value": "{color.amber.600}"
@@ -43,11 +59,19 @@
         },
         "icon": {
           "$value": "{color.amber.700}"
+        },
+        "solid": {
+          "$value": "{color.amber.300}",
+          "$description": "Solid block behind the status icon."
+        },
+        "on-solid": {
+          "$value": "{color.amber.950}",
+          "$description": "Icon on the solid block. Meets 3:1."
         }
       },
       "danger": {
         "background": {
-          "$value": "{color.red.50}"
+          "$value": "{color.red.100}"
         },
         "border": {
           "$value": "{color.red.600}"
@@ -57,6 +81,14 @@
         },
         "icon": {
           "$value": "{color.red.700}"
+        },
+        "solid": {
+          "$value": "{color.red.600}",
+          "$description": "Solid block behind the status icon."
+        },
+        "on-solid": {
+          "$value": "{color.white}",
+          "$description": "Icon on the solid block. Meets 3:1."
         }
       }
     }

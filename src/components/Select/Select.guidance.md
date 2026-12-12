@@ -37,6 +37,8 @@ the open list is the browser's own.
   announced as a combobox with its label, hint and error.
 - The option list opens on the trigger's surface, so it matches inverse or brand sections.
 - Plain HTML: a native `<select>` is accessible by default.
+- While it has focus or is open the field takes the beak corner, and the arrow turns over when
+  the list is open.
 
 ## Examples
 

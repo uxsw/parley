@@ -10,7 +10,8 @@ $dialog-width-lg: fd.$size-lg;
 $dialog-viewport-margin: fd.$space-md; // Minimum space between the dialog and the edge of the screen.
 $dialog-padding: fd.$space-lg;
 $dialog-gap: fd.$space-md;
-$dialog-radius: fd.$radius-md;
+$dialog-radius: fd.$radius-sm;
+$dialog-beak: fd.$beak-xl; // Top end corner, curving around the close button.
 $dialog-border-width: fd.$border-width-thin;
 $dialog-shadow: fd.$shadow-float; // Dialogs float over the page, so they get the float shadow.
 $dialog-title-font-size: fd.$font-size-2xl;

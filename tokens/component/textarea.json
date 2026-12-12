@@ -5,9 +5,18 @@
       "$type": "dimension",
       "$value": "{radius.sm}"
     },
+    "beak": {
+      "$type": "dimension",
+      "$value": "{beak.md}",
+      "$description": "Top end corner while the field has focus: your turn to speak."
+    },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}"
     },
     "line-height": {
       "$type": "number",
@@ -50,6 +59,16 @@
       "$type": "color",
       "$value": "{color.border.error}"
     },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "A disabled field keeps a faint edge."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}",
+      "$description": "The focus ring sits on the border, so the whole edge changes colour."
+    },
     "bg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.background}"
@@ -66,6 +85,15 @@
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "beak-duration": {
+      "$type": "duration",
+      "$value": "{duration.unfold}",
+      "$description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+    },
+    "beak-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.unfold}"
     }
   }
 }

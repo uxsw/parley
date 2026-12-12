@@ -14,10 +14,17 @@
     border-radius: tokens.$textarea-radius;
     background-color: tokens.$textarea-bg;
     color: tokens.$textarea-fg;
+    caret-color: tokens.$textarea-focus;
     font-size: tokens.$textarea-font-size;
     line-height: tokens.$textarea-line-height;
     resize: vertical;
     transition: border-color tokens.$textarea-transition-duration tokens.$textarea-transition-easing;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color tokens.$textarea-transition-duration tokens.$textarea-transition-easing,
+        border-radius tokens.$textarea-beak-duration tokens.$textarea-beak-easing;
+    }
 
     // A step darker on hover. Errors and disabled fields keep their own border.
     &:hover:not(:disabled, [aria-invalid='true']) {
@@ -29,7 +36,19 @@
       opacity: 1;
     }
 
+    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
+    // and steps 1px outside it, so the field's whole edge changes.
+    &:focus-visible {
+      border-start-end-radius: tokens.$textarea-beak;
+      outline: tokens.$textarea-focus-width solid tokens.$textarea-focus;
+      outline-offset: calc(-1 * #{tokens.$textarea-border-width});
+
+      // The ring doesn't fly in here: it would hide the beak opening.
+      animation: none;
+    }
+
     &:disabled {
+      border-color: tokens.$textarea-border-disabled;
       background-color: tokens.$textarea-bg-disabled;
       color: tokens.$textarea-fg-disabled;
       cursor: not-allowed;

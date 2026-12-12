@@ -8,6 +8,7 @@
     --_select-padding-inline: #{tokens.$select-padding-inline-md};
     --_select-font-size: #{tokens.$select-font-size-md};
     --_select-border: #{tokens.$select-border};
+    --_select-beak: #{tokens.$select-beak-md};
     --_select-border-width: #{tokens.$select-border-width};
 
     display: flex;
@@ -28,6 +29,12 @@
     appearance: none;
     transition: border-color tokens.$select-transition-duration tokens.$select-transition-easing;
 
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        border-color tokens.$select-transition-duration tokens.$select-transition-easing,
+        border-radius tokens.$select-beak-duration tokens.$select-beak-easing;
+    }
+
     // A step darker on hover. Errors and disabled selects keep their own border.
     &:hover:not(:disabled, [data-disabled], [aria-invalid='true']) {
       border-color: tokens.$select-border-hover;
@@ -41,8 +48,29 @@
       --_select-border: #{tokens.$select-border-error};
     }
 
+    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
+    // and steps 1px outside it, so the field's whole edge changes.
+    &:focus-visible {
+      border-start-end-radius: var(--_select-beak);
+      outline: tokens.$select-focus-width solid tokens.$select-focus;
+      outline-offset: calc(-1 * #{tokens.$select-border-width});
+
+      // The ring doesn't fly in here: it would hide the beak opening.
+      animation: none;
+    }
+
+    // The list is open: the field still has the floor, and the chevron points back at it.
+    &[data-state='open'] {
+      border-start-end-radius: var(--_select-beak);
+
+      > .pl-select__icon {
+        rotate: 180deg;
+      }
+    }
+
     &:disabled,
     &[data-disabled] {
+      border-color: tokens.$select-border-disabled;
       background-color: tokens.$select-bg-disabled;
       color: tokens.$select-fg-disabled;
       cursor: not-allowed;
@@ -53,17 +81,23 @@
     --_select-height: #{tokens.$select-height-sm};
     --_select-padding-inline: #{tokens.$select-padding-inline-sm};
     --_select-font-size: #{tokens.$select-font-size-sm};
+    --_select-beak: #{tokens.$select-beak-sm};
   }
 
   .pl-select--lg {
     --_select-height: #{tokens.$select-height-lg};
     --_select-padding-inline: #{tokens.$select-padding-inline-lg};
     --_select-font-size: #{tokens.$select-font-size-lg};
+    --_select-beak: #{tokens.$select-beak-lg};
   }
 
   .pl-select__icon {
     display: inline-flex;
     flex-shrink: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate tokens.$select-beak-duration tokens.$select-beak-easing;
+    }
   }
 
   // Plain HTML: wrap a native <select class="pl-select"> with the chevron icon after it.
@@ -93,7 +127,9 @@
     overflow: hidden;
     border: tokens.$select-border-width solid tokens.$select-menu-border;
     border-radius: tokens.$select-menu-radius;
+    border-start-end-radius: tokens.$select-menu-beak;
     background-color: tokens.$select-menu-bg;
+    box-shadow: tokens.$select-menu-shadow;
   }
 
   .pl-select__option {
@@ -107,6 +143,10 @@
     color: tokens.$select-option-fg;
     cursor: pointer;
     user-select: none;
+
+    &:first-child {
+      border-start-end-radius: tokens.$select-option-beak;
+    }
 
     &[data-highlighted] {
       outline: none;

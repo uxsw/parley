@@ -41,9 +41,26 @@
       "$type": "dimension",
       "$value": "{radius.sm}"
     },
+    "beak": {
+      "$type": "dimension",
+      "$description": "Top end corner while the field has focus: your turn to speak.",
+      "sm": {
+        "$value": "{beak.sm}"
+      },
+      "md": {
+        "$value": "{beak.md}"
+      },
+      "lg": {
+        "$value": "{beak.lg}"
+      }
+    },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}"
     },
     "gap": {
       "$type": "dimension",
@@ -60,7 +77,21 @@
     },
     "menu-radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
+    },
+    "menu-beak": {
+      "$type": "dimension",
+      "$value": "{beak.md}"
+    },
+    "option-beak": {
+      "$type": "dimension",
+      "$value": "{beak.sm}",
+      "$description": "Top end corner of the first option, so its highlight follows the menu’s curve."
+    },
+    "menu-shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.float}",
+      "$description": "The menu floats over the page."
     },
     "option-padding-block": {
       "$type": "dimension",
@@ -94,6 +125,16 @@
     "border-error": {
       "$type": "color",
       "$value": "{color.border.error}"
+    },
+    "border-disabled": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "A disabled field keeps a faint edge."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}",
+      "$description": "The focus ring sits on the border, so the whole edge changes colour."
     },
     "bg-disabled": {
       "$type": "color",
@@ -133,6 +174,15 @@
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "beak-duration": {
+      "$type": "duration",
+      "$value": "{duration.unfold}",
+      "$description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+    },
+    "beak-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.unfold}"
     }
   }
 }

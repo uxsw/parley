@@ -4,6 +4,10 @@
     "close": { "description": "Closes or dismisses something.", "usedBy": ["Dialog"] },
     "chevron-down": { "description": "Opens a list below.", "usedBy": ["Select"] },
     "check": { "description": "The chosen option.", "usedBy": ["Select"] },
+    "go": {
+      "description": "Leads to another page. Points the way the text runs.",
+      "usedBy": ["Card"]
+    },
     "external-link": { "description": "Opens in a new tab or another site.", "usedBy": ["Link"] },
     "status-info": { "description": "Information.", "usedBy": ["Alert"] },
     "status-success": { "description": "Something worked.", "usedBy": ["Alert"] },

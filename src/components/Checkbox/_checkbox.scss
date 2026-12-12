@@ -29,8 +29,18 @@
     transition-timing-function: tokens.$checkbox-transition-easing;
 
     @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color tokens.$checkbox-transition-duration tokens.$checkbox-transition-easing,
+        border-color tokens.$checkbox-transition-duration tokens.$checkbox-transition-easing,
+        border-radius tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
+
       &::before {
-        transition: transform tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
+        transition: clip-path tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
+      }
+
+      // The fill leads and the tick follows. Clearing the box doesn't wait.
+      &:is(:checked, :indeterminate)::before {
+        transition-delay: tokens.$checkbox-mark-delay;
       }
     }
 
@@ -38,12 +48,15 @@
       border-color: tokens.$checkbox-border-hover;
     }
 
+    // Square while it waits; once ticked you have answered, so it takes the beak.
     &:checked {
+      border-start-end-radius: tokens.$checkbox-beak;
       border-color: tokens.$checkbox-checked;
       background-color: tokens.$checkbox-checked;
     }
 
-    // The tick: a mask filled with the mark colour, so it follows the tokens.
+    // The tick: a mask filled with the mark colour, so it follows the tokens. It is uncovered from
+    // the start edge, so it looks drawn.
     &::before {
       content: '';
       width: 75%;
@@ -51,11 +64,11 @@
       background-color: tokens.$checkbox-mark;
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")
         center / contain no-repeat;
-      transform: scale(0);
+      clip-path: inset(0 100% 0 0);
     }
 
     &:checked::before {
-      transform: scale(1);
+      clip-path: inset(0);
     }
 
     &:indeterminate {
@@ -64,7 +77,7 @@
 
       &::before {
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M6 12h12'/%3E%3C/svg%3E");
-        transform: scale(1);
+        clip-path: inset(0);
       }
     }
 

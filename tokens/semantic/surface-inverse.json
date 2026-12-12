@@ -88,6 +88,10 @@
           "$value": "{color.neutral.900}",
           "$description": "Hover fill for secondary actions."
         },
+        "background-active": {
+          "$value": "{color.neutral.800}",
+          "$description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+        },
         "text": {
           "$value": "{color.emphasis.on-dark.text}",
           "$description": "Label of secondary actions."
@@ -105,7 +109,7 @@
           "$value": "{color.neutral.900}"
         },
         "text": {
-          "$value": "{color.emphasis.on-dark.text}",
+          "$value": "{color.emphasis.on-dark.text-quiet}",
           "$description": "Label of tertiary (text-only) actions."
         }
       },
@@ -150,7 +154,7 @@
         "$description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
       },
       "emphasis": {
-        "$value": "{color.neutral.50}",
+        "$value": "{color.petrol.300}",
         "$description": "The one value that matters, such as the current period."
       }
     },
@@ -164,7 +168,7 @@
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.emphasis.on-dark.strong}",
+        "$value": "{color.emphasis.on-dark.selected}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {
@@ -180,6 +184,16 @@
       "backdrop": {
         "$value": "{color.scrim}",
         "$description": "Wash behind modal dialogs."
+      }
+    },
+    "text-selection": {
+      "background": {
+        "$value": "{color.petrol.700}",
+        "$description": "Highlight behind text people select."
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$description": "Selected text. Meets 4.5:1 on its highlight."
       }
     }
   }

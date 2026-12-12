@@ -1,6 +1,6 @@
 # Design foundations: first pass
 
-**Status: first pass, built to change.** Last reviewed 7 December 2026.
+**Status: first pass, built to change.** Last reviewed 12 December 2026.
 
 Everything here is a first-pass position, written before Parley has a Figma library or page
 templates. These are working decisions, not rules.
@@ -103,20 +103,30 @@ people notice is how orderly it is; the warmth is in the details.
 
 ### Visual direction
 
-- **Colour: neutral chrome, rich data.** The interface chrome stays warm-neutral and quiet. Colour
-  is generous where it carries meaning: data, tags, categories and status. Actions, selected
-  controls and focus are ink. Ember is kept for one signature mark per screen (the selected tab's
-  underline, the current item in a contents list, a short rule above a page's kicker) and the
-  brand surface, which sits on ember 600 with white text. This is how principle 2 applies to the default theme.
+- **Colour: ember acts, petrol is chosen.** Two colours carry the identity, taken from the parrot,
+  and each has one job. *Ember* (the beak) is the primary action, the signature mark and the brand
+  surface. *Petrol* (the plumage) is everything interactive or chosen that isn't the main action:
+  checked controls, the selected tab, the current page, links, focus, tertiary buttons, and the
+  value that matters in a chart. Selected is never ember: beside red errors, an ember "on" state
+  reads as a problem. The chrome around them stays warm-neutral, and status, tags and data are
+  generous with colour. This is how principle 2 applies to the default theme. *Replaced "ink
+  actions, ember once per screen" on 12 Dec 2026: it was orderly but too plain to have an identity.*
+- **The seam.** The mark is a head split by a vertical line into two parts. Components with two
+  parts split the same way, and the smaller part takes the colour: an alert is a solid icon block
+  beside its message, a linked card is its content beside an arrow panel. The block is full height
+  and holds something; a thin coloured stripe down one side is not a seam.
+- **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the
+  top-end corner marks who has the floor. See "Whose turn is it?" below. *Added 12 Dec 2026.*
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
-- **Shape:** tight, 2–4px. Fully round only for avatars, status dots, badges and chips.
+- **Shape:** sharp, 2px corners, plus the beak where something speaks. Fully round only for avatars, status dots, badges, chips, and the controls that act as eyes (radio, switch).
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
   hairline, with a small mono label or a heading under it. Boxes are only for things that are
   objects in their own right: cards, dialogs, alerts, fields. So boxes never sit inside boxes.
   From the Guardian: rules between things, and small labels above them.
-- **Controls: light and crisp.** Hairline borders; a solid fill only for the primary button.
+- **Controls: light and crisp.** Hairline borders; solid fills only for the primary and danger
+  buttons and checked controls.
 - **Type:** semibold headings with slightly tighter letter-spacing at large sizes. One big title
   set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
   IBM Plex Mono for data, IDs, codes and small labels above titles.
@@ -128,6 +138,55 @@ people notice is how orderly it is; the warmth is in the details.
 - **Motion: functional and tuned, with a little delight.** Short, consistent transitions on hover,
   focus, open and close, plus a few signature moments. Always respects reduced motion.
 
+### Whose turn is it?
+
+The mark has three parts: a straight seam, one deep curve (the beak) and a round eye. Every Parley
+component is drawn from those three, and each part says something about the conversation between
+the product and the person using it. Agreed as a first pass on 12 December 2026.
+
+| Part     | Means                  | Where                                                                                     |
+| -------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| **Beak** | This one is speaking   | Always on buttons, alerts, cards, dialogs, menus and the selected tab. On fields, only while they have focus: it's your turn. On a checkbox, once it's ticked: you've answered. |
+| **Square** | Listening, or silent | Fields and checkboxes at rest; anything disabled.                                          |
+| **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. See the blink, below. |
+| **Seam** | Two parts, one thing   | An alert's icon block, a linked card's arrow panel.                                        |
+
+Rules that keep it a language rather than a decoration:
+
+- **One beak per object, always at the top-end corner** (top right in English; it flips in
+  right-to-left languages). Never two curved corners, and never a different corner.
+- **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a
+  card or dialog. The other three corners stay at 2px.
+- **Never the only signal.** State always shows in another way too: a fill, a tick, a ring, a
+  label. Someone who never notices the beak loses nothing.
+- **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
+  seam. Nothing loops, bounces, or moves before it is asked to.
+- **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
+  reasons: you pressed it (switch, radio), or it has just arrived to tell you something (a live
+  alert, once, after it opens). Never on hover, never on keyboard focus, never repeating. The one
+  exception is the mark itself, where it is shown large.
+- **One long moment.** `duration.speak` (420ms) is only for something arriving to tell you
+  something, which today means a live alert. A field's
+  corner opens over `duration.unfold` (320ms), because it is a shape changing, not a response you
+  wait for: the focus ring is there at once. Everything else stays within 240ms.
+- **With reduced motion** the shapes and colours still change, and nothing travels.
+- **A theme can turn it down.** Every beak comes from the `beak.*` tokens, so a project that
+  wants plain corners sets them to 2px (principle 3).
+
+#### Where this goes next
+
+Directions for components that don't exist yet, not designs. Test each against the table.
+
+- **Toast:** an alert that arrives, so it opens from its icon block in the same way.
+- **Tooltip and popover:** they speak, so they have the beak, but quickly and without the long moment.
+- **Loading:** the eye, half closed, rather than another spinner. It needs a still version.
+- **Empty states:** nothing has been said yet. Square, quiet, with one button to start.
+- **Avatars and presence:** round, because they are people: an open eye for present, shut for away.
+- **Comments and chat:** the beak points towards whoever is speaking. This is the one place it
+  may need a second corner.
+- **Charts:** the bar that matters is petrol; bars have one curved corner.
+- **Success after a long task:** the mark itself may blink. Once, and only there.
+
 ### Voice
 
 Plain, with warmth. Short sentences, active voice, and say exactly what happens. Human where it
@@ -136,6 +195,7 @@ helps ("We'll save your answers as you go"), never jokey.
 ### Test questions
 
 - Is order and precision the first thing you notice?
+- Can you tell what is speaking and what is waiting for you, with the colour removed?
 - Is each colour on the screen doing a job, or is it decorating the chrome?
 - Could this be mistaken for Bootstrap, Material or a generic SaaS template?
 - Does the warmth come from details (neutrals, type, small touches) rather than decoration?
@@ -150,22 +210,24 @@ test questions above, in every theme.
 1. Warm the neutrals and check the background and surface steps. *Revised 8 Dec 2026: the first
    pass read beige. The light stone steps now lean yellow with less chroma; the page is a
    near-white (stone 25) and cards a step darker "dirty white" (stone 50), with white fields.
+   12 Dec: cards are white too; the grey made them look dull.
    Ember 600 is the lightest that keeps white text at 4.5:1 (`#cf4824`).*
-2. Tighten the default radius to 2–4px.
+2. Tighten the default radius to 2–4px. *Done 12 Dec 2026: 2px on every component.*
 3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
    `font-weight.heading` and `letter-spacing.*` tokens.*
 4. Lighten controls: hairline borders on secondary buttons and fields. *Done 8 Dec 2026: 1px
    checkbox and radio borders, and fields, checkboxes and radios darken their border on hover
    (`color.border.hover`). Inline code sits on a subtle tint.*
 5. Apply the border and tint roles across the specimens. *Started 7 Dec 2026: alerts are a tint with no
-   border or stripe; dialogs float with the `shadow.float` token, 4px corners and a lighter
+   border or stripe (*12 Dec: too faint; now a solid icon block and a stronger tint, see The seam*); dialogs float with the `shadow.float` token and a lighter
    backdrop.*
 6. Add motion tokens (durations and easing). *Done 8 Dec 2026: colour fades on controls, a
-   tick, thumb and dot that move, and a dialog that fades and rises. No signature moment yet.*
+   tick, thumb and dot that move, and a dialog that fades and rises. 12 Dec: signature moments added, see
+   "Whose turn is it?".*
 7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the
    selected tab (the `color.signature` role). 8 Dec: the brand surface moved to the lighter 600,
    with all its text white (no tint passes there), and every specimen page has exactly one
-   ember mark.*
+   ember mark. 12 Dec: replaced by "ember acts, petrol is chosen".*
 
 ## Visual language: working decisions
 
@@ -173,16 +235,16 @@ test questions above, in every theme.
 
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| Density             | Dense by default: 14px text and 32px controls (24px small, 40px large). Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
-| Colour              | Neutral chrome, rich data: warm-neutral chrome, generous colour for data, tags, categories and status. Ink for actions, selected controls, focus and the emphasised value in a chart (`color.data.*`); ember only for the signature mark and the brand surface; petrol for info; stone greys for links. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning |
-| Shape               | Tight radius, 2–4px, by default. Round shape for avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
+| Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, links, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
 | Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data. Chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements; `easing.standard` and `easing.enter`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
 | Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions
@@ -195,7 +257,6 @@ These are deliberately undecided. Each one gets settled when real work forces th
 | Density vs. calm         | Where is the line between packing information in and keeping screens calm?                                                                                                              | Building the first data-heavy page templates                                 |
 | Default theme name       | What is the default theme called?                                                                                                                                                        | Any time                                                                     |
 | Colour usage             | What job does each secondary hue do?                                                                                                                                                     | Building labels, chips and the first charts                                  |
-| Shape as a signal        | Should shape carry meaning across the system? Not a principle for now.                                                                                                                   | A pattern appears in page templates                                          |
 | Beyond AA                | Any accessibility commitments past WCAG 2.2 AA?                                                                                                                                          | After the core components are built                                          |
 
 ## References

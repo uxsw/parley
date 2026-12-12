@@ -8,13 +8,23 @@
     },
     "track-height": {
       "$type": "dimension",
-      "$value": "{touch-size.sm}",
+      "$value": "{touch-size.xs}",
       "$description": "24px."
     },
     "thumb-size": {
       "$type": "dimension",
       "$value": "{space.4}",
       "$description": "16px. Centred in the track."
+    },
+    "pupil-size": {
+      "$type": "dimension",
+      "$value": "{selection-control.pupil}",
+      "$description": "The thumb is an eye: its pupil looks the way the switch is set."
+    },
+    "pupil-shift": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "How far the pupil sits from the centre of the thumb."
     },
     "radius": {
       "$type": "dimension",
@@ -71,12 +81,17 @@
     },
     "thumb-duration": {
       "$type": "duration",
-      "$value": "{duration.base}",
+      "$value": "{duration.slow}",
       "$description": "The thumb sliding across. Skipped with reduced motion."
     },
     "thumb-easing": {
       "$type": "cubicBezier",
-      "$value": "{easing.standard}"
+      "$value": "{easing.enter}"
+    },
+    "blink-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The pupil closing while the switch is pressed. It opens again as it looks across. Skipped with reduced motion."
     }
   }
 }

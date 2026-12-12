@@ -21,12 +21,14 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224
 ## Linked cards
 
 - With `href`, the title becomes a link whose hit area covers the whole card.
+- An arrow panel at the end of the card (the `go` icon role) shows that it leads somewhere, and
+  deepens a step when the card is hovered. React adds it; in plain HTML, add `pl-card--linked` and the icon.
 - A linked card can't also have buttons or links inside it (two things to click in one place is
   confusing, and invalid when nested). Use a footer with actions, or a linked card, not both.
 
 ## Surfaces
 
-- A card lifts slightly off the surface it sits on (white on light surfaces), so it needs no
+- A card lifts slightly off the surface it sits on (a white sheet on light surfaces), so it needs no
   surface of its own. Set `surface="inverse"` or `surface="brand"` to make a card stand out; it
   then takes that surface's fill, and everything inside adapts.
 
@@ -41,6 +43,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224
 - Titles are real headings, so screen reader users can jump between cards.
 - A linked card is a single link named by its title, not a click handler on a `div`.
 - The focus ring goes around the whole linked card.
+- On hover or focus the arrow panel opens a little and deepens one step. With reduced motion only
+  the colour changes.
 
 ## Examples
 
@@ -57,8 +61,11 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224
 ```
 
 ```html
-<div class="pl-card">
+<div class="pl-card pl-card--linked">
   <h3 class="pl-card__title"><a class="pl-card__link" href="/renew">Renew a licence</a></h3>
   <div class="pl-card__body"><p>Renew online in about 10 minutes.</p></div>
+  <span class="pl-icon pl-card__go" aria-hidden="true"
+    ><svg><use href="/icons.svg#pl-icon-go" /></svg
+  ></span>
 </div>
 ```

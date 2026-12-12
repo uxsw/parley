@@ -114,6 +114,11 @@
           "value": "#b63611",
           "type": "color"
         },
+        "750": {
+          "value": "#a22c0a",
+          "type": "color",
+          "description": "A half step, for hovering something already on 700, where 800 is too big a jump."
+        },
         "800": {
           "value": "#821d00",
           "type": "color"
@@ -267,23 +272,23 @@
       },
       "amber": {
         "50": {
-          "value": "#fbf6ec",
+          "value": "#fdf6e8",
           "type": "color"
         },
         "100": {
-          "value": "#f6ecd7",
+          "value": "#fbebcc",
           "type": "color"
         },
         "200": {
-          "value": "#f0d9b2",
+          "value": "#f6d89a",
           "type": "color"
         },
         "300": {
-          "value": "#e4be7e",
+          "value": "#f4b93c",
           "type": "color"
         },
         "400": {
-          "value": "#d1993a",
+          "value": "#d69718",
           "type": "color"
         },
         "500": {
@@ -313,58 +318,58 @@
       },
       "green": {
         "50": {
-          "value": "#f4f8f0",
+          "value": "#f2f9ef",
           "type": "color"
         },
         "100": {
-          "value": "#e7f0e0",
+          "value": "#e3f2df",
           "type": "color"
         },
         "200": {
-          "value": "#d2e3c5",
+          "value": "#cae6c3",
           "type": "color"
         },
         "300": {
-          "value": "#b2cf9f",
+          "value": "#a4d39c",
           "type": "color"
         },
         "400": {
-          "value": "#8bb273",
+          "value": "#76b870",
           "type": "color"
         },
         "500": {
-          "value": "#6c9a52",
+          "value": "#50a04e",
           "type": "color"
         },
         "600": {
-          "value": "#528139",
+          "value": "#328735",
           "type": "color"
         },
         "700": {
-          "value": "#3f6b2b",
+          "value": "#1e7028",
           "type": "color"
         },
         "800": {
-          "value": "#2d531e",
+          "value": "#0c571c",
           "type": "color"
         },
         "900": {
-          "value": "#1c3913",
+          "value": "#033c12",
           "type": "color"
         },
         "950": {
-          "value": "#0c1f08",
+          "value": "#002108",
           "type": "color"
         }
       },
       "link": {
         "on-light": {
-          "value": "{color.neutral.950}",
+          "value": "{color.petrol.700}",
           "type": "color",
-          "description": "Links on light surfaces. Stone, so the brand colour stays rare; links are underlined."
+          "description": "Links on light surfaces. Petrol, the interactive colour; links are underlined too."
         },
         "on-dark": {
-          "value": "{color.neutral.50}",
+          "value": "{color.petrol.300}",
           "type": "color",
           "description": "Links on the inverse surface."
         }
@@ -372,56 +377,76 @@
       "emphasis": {
         "on-light": {
           "strong": {
-            "value": "{color.neutral.950}",
+            "value": "{color.brand.600}",
             "type": "color",
-            "description": "Primary action fill and checked controls on light surfaces."
+            "description": "Primary action fill on light surfaces."
           },
           "strong-hover": {
-            "value": "{color.neutral.800}",
+            "value": "{color.brand.700}",
             "type": "color",
             "description": "Primary action fill on hover."
+          },
+          "selected": {
+            "value": "{color.petrol.600}",
+            "type": "color",
+            "description": "Checked controls, the selected tab and other marks of what is chosen."
           },
           "text": {
             "value": "{color.neutral.950}",
             "type": "color",
-            "description": "Labels of secondary and tertiary actions."
+            "description": "Labels of secondary actions."
+          },
+          "text-quiet": {
+            "value": "{color.petrol.700}",
+            "type": "color",
+            "description": "Labels of tertiary actions: the colour of links, because they carry the same weight."
           },
           "tint": {
-            "value": "{color.neutral.100}",
+            "value": "{color.petrol.100}",
             "type": "color",
             "description": "Hover fill of secondary and tertiary actions on the default surface."
           },
           "tint-on-subtle": {
-            "value": "{color.neutral.200}",
+            "value": "{color.petrol.100}",
             "type": "color",
             "description": "Hover fill of secondary and tertiary actions on the subtle surface."
           },
           "border": {
-            "value": "{color.neutral.600}",
+            "value": "{color.neutral.500}",
             "type": "color",
             "description": "Boundary of secondary actions."
           },
           "focus": {
-            "value": "{color.neutral.950}",
+            "value": "{color.petrol.600}",
             "type": "color",
             "description": "Focus indicator on light surfaces."
           }
         },
         "on-dark": {
           "strong": {
-            "value": "{color.neutral.50}",
+            "value": "{color.brand.500}",
             "type": "color",
-            "description": "Primary action fill and checked controls on the inverse surface."
+            "description": "Primary action fill on the inverse surface."
           },
           "strong-hover": {
-            "value": "{color.neutral.200}",
+            "value": "{color.brand.400}",
             "type": "color",
             "description": "Primary action fill on hover."
+          },
+          "selected": {
+            "value": "{color.petrol.400}",
+            "type": "color",
+            "description": "Checked controls, the selected tab and other marks of what is chosen."
           },
           "text": {
             "value": "{color.neutral.50}",
             "type": "color",
-            "description": "Labels of secondary and tertiary actions."
+            "description": "Labels of secondary actions."
+          },
+          "text-quiet": {
+            "value": "{color.petrol.300}",
+            "type": "color",
+            "description": "Labels of tertiary actions."
           },
           "border": {
             "value": "{color.neutral.400}",
@@ -429,7 +454,7 @@
             "description": "Boundary of secondary actions."
           },
           "focus": {
-            "value": "{color.neutral.50}",
+            "value": "{color.petrol.300}",
             "type": "color",
             "description": "Focus indicator on the inverse surface."
           }
@@ -439,7 +464,7 @@
         "default": {
           "value": "{color.neutral.25}",
           "type": "color",
-          "description": "Stone 25: a near-white paper. Cards sit a step darker on it; fields stay white."
+          "description": "Stone 25: a near-white paper. Cards and fields are white sheets on it."
         },
         "subtle": {
           "value": "{color.neutral.100}",
@@ -499,37 +524,47 @@
       }
     },
     "touch-size": {
-      "sm": {
+      "xs": {
         "value": "24px",
         "type": "dimension",
-        "description": "24px. The minimum: dense UI, and checkbox, radio and switch size."
+        "description": "24px. The minimum: the target around checkboxes and radios, and the height of a switch."
+      },
+      "sm": {
+        "value": "28px",
+        "type": "dimension",
+        "description": "28px. Dense UI: table rows, toolbars."
       },
       "md": {
-        "value": "32px",
+        "value": "36px",
         "type": "dimension",
-        "description": "32px. Standard controls."
+        "description": "36px. Standard controls."
       },
       "lg": {
-        "value": "40px",
+        "value": "44px",
         "type": "dimension",
-        "description": "40px. Prominent controls."
+        "description": "44px. Prominent controls."
       },
       "xl": {
-        "value": "48px",
+        "value": "52px",
         "type": "dimension",
-        "description": "48px. Not used by components yet; themes with roomier controls use it."
+        "description": "52px. Not used by components yet; themes with roomier controls use it."
       }
     },
     "selection-control": {
       "size": {
-        "value": "16px",
+        "value": "18px",
         "type": "dimension",
-        "description": "16px box."
+        "description": "18px box."
       },
       "dot": {
+        "value": "8px",
+        "type": "dimension",
+        "description": "8px radio dot."
+      },
+      "pupil": {
         "value": "6px",
         "type": "dimension",
-        "description": "6px radio dot."
+        "description": "6px pupil in the switch thumb."
       }
     },
     "icon-size": {
@@ -578,6 +613,33 @@
       "full": {
         "value": "9999px",
         "type": "dimension"
+      }
+    },
+    "beak": {
+      "xs": {
+        "value": "8px",
+        "type": "dimension",
+        "description": "8px. A ticked checkbox, a tag."
+      },
+      "sm": {
+        "value": "12px",
+        "type": "dimension",
+        "description": "12px. Small controls."
+      },
+      "md": {
+        "value": "16px",
+        "type": "dimension",
+        "description": "16px. Standard controls."
+      },
+      "lg": {
+        "value": "20px",
+        "type": "dimension",
+        "description": "20px. Large controls, alerts."
+      },
+      "xl": {
+        "value": "32px",
+        "type": "dimension",
+        "description": "32px. Cards and dialogs."
       }
     },
     "border-width": {
@@ -645,6 +707,11 @@
       }
     },
     "duration": {
+      "beat": {
+        "value": "60ms",
+        "type": "other",
+        "description": "A pause, not a movement: how long a mark waits for the colour behind it, so the two can be seen one after the other."
+      },
       "fast": {
         "value": "120ms",
         "type": "other",
@@ -659,6 +726,16 @@
         "value": "240ms",
         "type": "other",
         "description": "Larger movements, such as a panel sliding in."
+      },
+      "unfold": {
+        "value": "320ms",
+        "type": "other",
+        "description": "A shape changing while you watch it: a field's beak opening. Long enough to see, and nothing waits for it."
+      },
+      "speak": {
+        "value": "420ms",
+        "type": "other",
+        "description": "The one longer moment: an alert or dialog arriving to say something. Never for hover or selection."
       }
     },
     "easing": {
@@ -681,6 +758,16 @@
         ],
         "type": "other",
         "description": "Things arriving: a fast start and a long, soft landing."
+      },
+      "unfold": {
+        "value": [
+          0.45,
+          0,
+          0.15,
+          1
+        ],
+        "type": "other",
+        "description": "Shapes changing: eases in as well as out, so the change is seen from its start."
       }
     },
     "font-family": {
@@ -937,7 +1024,7 @@
       "feedback": {
         "info": {
           "background": {
-            "value": "{color.petrol.50}",
+            "value": "{color.petrol.100}",
             "type": "color"
           },
           "border": {
@@ -951,11 +1038,21 @@
           "icon": {
             "value": "{color.petrol.700}",
             "type": "color"
+          },
+          "solid": {
+            "value": "{color.petrol.600}",
+            "type": "color",
+            "description": "Solid block behind the status icon."
+          },
+          "on-solid": {
+            "value": "{color.white}",
+            "type": "color",
+            "description": "Icon on the solid block. Meets 3:1."
           }
         },
         "success": {
           "background": {
-            "value": "{color.green.50}",
+            "value": "{color.green.100}",
             "type": "color"
           },
           "border": {
@@ -969,11 +1066,21 @@
           "icon": {
             "value": "{color.green.700}",
             "type": "color"
+          },
+          "solid": {
+            "value": "{color.green.600}",
+            "type": "color",
+            "description": "Solid block behind the status icon."
+          },
+          "on-solid": {
+            "value": "{color.white}",
+            "type": "color",
+            "description": "Icon on the solid block. Meets 3:1."
           }
         },
         "warning": {
           "background": {
-            "value": "{color.amber.50}",
+            "value": "{color.amber.100}",
             "type": "color"
           },
           "border": {
@@ -987,11 +1094,21 @@
           "icon": {
             "value": "{color.amber.700}",
             "type": "color"
+          },
+          "solid": {
+            "value": "{color.amber.300}",
+            "type": "color",
+            "description": "Solid block behind the status icon."
+          },
+          "on-solid": {
+            "value": "{color.amber.950}",
+            "type": "color",
+            "description": "Icon on the solid block. Meets 3:1."
           }
         },
         "danger": {
           "background": {
-            "value": "{color.red.50}",
+            "value": "{color.red.100}",
             "type": "color"
           },
           "border": {
@@ -1005,6 +1122,16 @@
           "icon": {
             "value": "{color.red.700}",
             "type": "color"
+          },
+          "solid": {
+            "value": "{color.red.600}",
+            "type": "color",
+            "description": "Solid block behind the status icon."
+          },
+          "on-solid": {
+            "value": "{color.white}",
+            "type": "color",
+            "description": "Icon on the solid block. Meets 3:1."
           }
         }
       },
@@ -1020,9 +1147,9 @@
           "description": "A slightly different area inside the surface, e.g. table stripes or code."
         },
         "raised": {
-          "value": "{color.neutral.50}",
+          "value": "{color.white}",
           "type": "color",
-          "description": "Fill of cards and panels that sit on this surface: a dirty white a step darker than the paper, so they read as separate sheets. Fields inside stay white."
+          "description": "Fill of cards and panels that sit on this surface: a white sheet on the paper."
         }
       },
       "text": {
@@ -1047,12 +1174,12 @@
       },
       "border": {
         "default": {
-          "value": "{color.neutral.200}",
+          "value": "{color.neutral.300}",
           "type": "color",
           "description": "Decorative dividers. No contrast requirement."
         },
         "strong": {
-          "value": "{color.neutral.600}",
+          "value": "{color.neutral.500}",
           "type": "color",
           "description": "Boundaries users must see, e.g. form fields. Meets 3:1."
         },
@@ -1084,7 +1211,7 @@
           "description": "Placeholder text. Meets 4.5:1, but never use it instead of a label."
         },
         "highlight": {
-          "value": "{color.brand.50}",
+          "value": "{color.petrol.100}",
           "type": "color",
           "description": "Option under the pointer or keyboard focus in a list, such as a select menu."
         }
@@ -1115,6 +1242,11 @@
             "type": "color",
             "description": "Hover fill for secondary actions."
           },
+          "background-active": {
+            "value": "{color.petrol.200}",
+            "type": "color",
+            "description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+          },
           "text": {
             "value": "{color.emphasis.on-light.text}",
             "type": "color",
@@ -1136,7 +1268,7 @@
             "type": "color"
           },
           "text": {
-            "value": "{color.emphasis.on-light.text}",
+            "value": "{color.emphasis.on-light.text-quiet}",
             "type": "color",
             "description": "Label of tertiary (text-only) actions."
           }
@@ -1160,7 +1292,7 @@
         },
         "disabled": {
           "background": {
-            "value": "{color.neutral.200}",
+            "value": "{color.neutral.100}",
             "type": "color",
             "description": "Disabled controls. Exempt from contrast rules, so deliberately muted."
           },
@@ -1182,7 +1314,7 @@
       "signature": {
         "value": "{color.brand.600}",
         "type": "color",
-        "description": "The ember signature: one brand mark per screen, such as the selected tab's underline or the current item in a list of contents. Never for actions or status."
+        "description": "The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status."
       },
       "data": {
         "rest": {
@@ -1191,7 +1323,7 @@
           "description": "Bars, lines and dots that recede. Meets 3:1 on the surface and in cards."
         },
         "emphasis": {
-          "value": "{color.neutral.950}",
+          "value": "{color.petrol.600}",
           "type": "color",
           "description": "The one value that matters, such as the current period."
         }
@@ -1203,12 +1335,12 @@
           "description": "Fill of an unchecked checkbox or radio."
         },
         "border": {
-          "value": "{color.neutral.600}",
+          "value": "{color.neutral.500}",
           "type": "color",
           "description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
         },
         "checked": {
-          "value": "{color.emphasis.on-light.strong}",
+          "value": "{color.emphasis.on-light.selected}",
           "type": "color",
           "description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
         },
@@ -1229,6 +1361,18 @@
           "type": "color",
           "description": "Wash behind modal dialogs."
         }
+      },
+      "text-selection": {
+        "background": {
+          "value": "{color.petrol.200}",
+          "type": "color",
+          "description": "Highlight behind text people select."
+        },
+        "text": {
+          "value": "{color.neutral.950}",
+          "type": "color",
+          "description": "Selected text. Meets 4.5:1 on its highlight."
+        }
       }
     }
   },
@@ -1243,13 +1387,28 @@
         "type": "dimension"
       },
       "radius": {
-        "value": "{radius.md}",
+        "value": "{radius.sm}",
         "type": "dimension"
+      },
+      "beak": {
+        "value": "{beak.lg}",
+        "type": "dimension",
+        "description": "Top end corner: an alert is Parley speaking."
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension",
-        "description": "A transparent border: invisible normally, drawn by forced-colours modes so the alert keeps an edge."
+        "description": "A thin edge in the status colour, continuing the icon block around the message."
+      },
+      "icon-size": {
+        "value": "{icon-size.md}",
+        "type": "dimension",
+        "description": "20px: the icon is the first thing seen."
+      },
+      "icon-padding": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Space either side of the icon in its solid block."
       },
       "title-font-weight": {
         "value": "{font-weight.heading}",
@@ -1264,8 +1423,13 @@
           "value": "{color.feedback.info.text}",
           "type": "color"
         },
+        "solid": {
+          "value": "{color.feedback.info.solid}",
+          "type": "color",
+          "description": "The block behind the icon, and the alert’s edge."
+        },
         "icon": {
-          "value": "{color.feedback.info.icon}",
+          "value": "{color.feedback.info.on-solid}",
           "type": "color"
         }
       },
@@ -1278,8 +1442,13 @@
           "value": "{color.feedback.success.text}",
           "type": "color"
         },
+        "solid": {
+          "value": "{color.feedback.success.solid}",
+          "type": "color",
+          "description": "The block behind the icon, and the alert’s edge."
+        },
         "icon": {
-          "value": "{color.feedback.success.icon}",
+          "value": "{color.feedback.success.on-solid}",
           "type": "color"
         }
       },
@@ -1292,8 +1461,13 @@
           "value": "{color.feedback.warning.text}",
           "type": "color"
         },
+        "solid": {
+          "value": "{color.feedback.warning.solid}",
+          "type": "color",
+          "description": "The block behind the icon, and the alert’s edge."
+        },
         "icon": {
-          "value": "{color.feedback.warning.icon}",
+          "value": "{color.feedback.warning.on-solid}",
           "type": "color"
         }
       },
@@ -1306,10 +1480,33 @@
           "value": "{color.feedback.danger.text}",
           "type": "color"
         },
+        "solid": {
+          "value": "{color.feedback.danger.solid}",
+          "type": "color",
+          "description": "The block behind the icon, and the alert’s edge."
+        },
         "icon": {
-          "value": "{color.feedback.danger.icon}",
+          "value": "{color.feedback.danger.on-solid}",
           "type": "color"
         }
+      },
+      "arrive-duration": {
+        "value": "{duration.speak}",
+        "type": "other",
+        "description": "A live alert opening out from its icon block. Skipped with reduced motion."
+      },
+      "arrive-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "blink-duration": {
+        "value": "{duration.slow}",
+        "type": "other",
+        "description": "The icon of a live alert blinking once, after the alert has opened. Skipped with reduced motion."
+      },
+      "blink-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       }
     },
     "button": {
@@ -1317,12 +1514,26 @@
         "default": {
           "value": "{radius.sm}",
           "type": "dimension",
-          "description": "Small corners."
+          "description": "Three of the corners, and the fourth while the button is pressed or disabled."
         },
         "round": {
           "value": "{radius.full}",
           "type": "dimension",
           "description": "shape=round: a pill, or a circle when icon-only."
+        }
+      },
+      "beak": {
+        "sm": {
+          "value": "{beak.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{beak.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{beak.lg}",
+          "type": "dimension"
         }
       },
       "height": {
@@ -1455,6 +1666,10 @@
           "value": "{color.action.primary.background}",
           "type": "color"
         },
+        "primary-hover": {
+          "value": "{color.action.primary.background-hover}",
+          "type": "color"
+        },
         "secondary": {
           "value": "{color.action.secondary.border}",
           "type": "color"
@@ -1463,8 +1678,16 @@
           "value": "{color.action.tertiary.background}",
           "type": "color"
         },
+        "tertiary-hover": {
+          "value": "{color.action.tertiary.background-hover}",
+          "type": "color"
+        },
         "danger": {
           "value": "{color.action.danger.background}",
+          "type": "color"
+        },
+        "danger-hover": {
+          "value": "{color.action.danger.background-hover}",
           "type": "color"
         },
         "disabled": {
@@ -1480,6 +1703,20 @@
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
+      },
+      "sweep-duration": {
+        "value": "{duration.slow}",
+        "type": "other",
+        "description": "The hover fill sweeping across from the start edge. A plain fade with reduced motion."
+      },
+      "beak-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The beak opening again after a press."
+      },
+      "beak-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
       }
     },
     "card": {
@@ -1488,12 +1725,46 @@
         "type": "dimension"
       },
       "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Between the title and the body: close, so they read as one thing."
+      },
+      "body-gap": {
         "value": "{space.md}",
+        "type": "dimension",
+        "description": "Between paragraphs or items in the body."
+      },
+      "footer-padding-block": {
+        "value": "{space.3}",
         "type": "dimension"
       },
-      "radius": {
-        "value": "{radius.md}",
+      "go-width": {
+        "value": "{space.12}",
+        "type": "dimension",
+        "description": "Width of the arrow panel on a linked card, when open."
+      },
+      "go-closed": {
+        "value": "{space.2}",
+        "type": "dimension",
+        "description": "How much of the panel is hidden until the card is hovered or focused."
+      },
+      "go-icon-size": {
+        "value": "{icon-size.md}",
         "type": "dimension"
+      },
+      "go-shift": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "How far the arrow moves on hover. Skipped with reduced motion."
+      },
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "beak": {
+        "value": "{beak.xl}",
+        "type": "dimension",
+        "description": "Top end corner."
       },
       "border-width": {
         "value": "{border-width.thin}",
@@ -1518,7 +1789,7 @@
       "bg": {
         "value": "{color.background.raised}",
         "type": "color",
-        "description": "Fill of a card sitting on a surface: lifts it slightly off the page."
+        "description": "Fill of a card sitting on a surface: a white sheet on the paper."
       },
       "bg-surface": {
         "value": "{color.background.default}",
@@ -1529,14 +1800,28 @@
         "value": "{color.border.default}",
         "type": "color"
       },
-      "border-hover": {
-        "value": "{color.border.strong}",
-        "type": "color",
-        "description": "Border of a linked card on hover."
-      },
       "title-fg": {
         "value": "{color.text.default}",
         "type": "color"
+      },
+      "footer-bg": {
+        "value": "{color.background.default}",
+        "type": "color",
+        "description": "The footer is a band of the page colour, split from the body by a hairline."
+      },
+      "go-bg": {
+        "value": "{color.action.secondary.background-hover}",
+        "type": "color",
+        "description": "The arrow panel of a linked card."
+      },
+      "go-fg": {
+        "value": "{color.text.link}",
+        "type": "color"
+      },
+      "go-bg-hover": {
+        "value": "{color.action.secondary.background-active}",
+        "type": "color",
+        "description": "The panel on hover: one step stronger, not a change of colour."
       },
       "focus-width": {
         "value": "{focus.width}",
@@ -1554,10 +1839,19 @@
       "transition-duration": {
         "value": "{duration.fast}",
         "type": "other",
-        "description": "The border change when a linked card is hovered."
+        "description": "The arrow panel deepening when a linked card is hovered."
       },
       "transition-easing": {
         "value": "{easing.standard}",
+        "type": "other"
+      },
+      "go-duration": {
+        "value": "{duration.slow}",
+        "type": "other",
+        "description": "The arrow panel opening on hover."
+      },
+      "go-easing": {
+        "value": "{easing.enter}",
         "type": "other"
       }
     },
@@ -1565,10 +1859,10 @@
       "size": {
         "value": "{selection-control.size}",
         "type": "dimension",
-        "description": "Box size: 16px in the default theme."
+        "description": "Box size: 18px in the default theme."
       },
       "target": {
-        "value": "{touch-size.sm}",
+        "value": "{touch-size.xs}",
         "type": "dimension",
         "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
       },
@@ -1592,6 +1886,11 @@
       "radius": {
         "value": "{radius.sm}",
         "type": "dimension"
+      },
+      "beak": {
+        "value": "{beak.xs}",
+        "type": "dimension",
+        "description": "Top end corner once ticked: you have answered."
       },
       "bg": {
         "value": "{color.control.background}",
@@ -1637,11 +1936,16 @@
       "mark-duration": {
         "value": "{duration.base}",
         "type": "other",
-        "description": "The tick growing in. Skipped with reduced motion."
+        "description": "The tick drawing itself, and the beak opening. Skipped with reduced motion."
       },
       "mark-easing": {
         "value": "{easing.enter}",
         "type": "other"
+      },
+      "mark-delay": {
+        "value": "{duration.beat}",
+        "type": "other",
+        "description": "The fill leads, then the tick is drawn on it."
       }
     },
     "dialog": {
@@ -1673,8 +1977,13 @@
         "type": "dimension"
       },
       "radius": {
-        "value": "{radius.md}",
+        "value": "{radius.sm}",
         "type": "dimension"
+      },
+      "beak": {
+        "value": "{beak.xl}",
+        "type": "dimension",
+        "description": "Top end corner, curving around the close button."
       },
       "border-width": {
         "value": "{border-width.thin}",
@@ -1795,8 +2104,9 @@
         "description": "Space between options in a group."
       },
       "legend-font-size": {
-        "value": "{font-size.lg}",
-        "type": "dimension"
+        "value": "{font-size.md}",
+        "type": "dimension",
+        "description": "The same size as a field label: both name what follows."
       },
       "legend-font-weight": {
         "value": "{font-weight.semibold}",
@@ -1874,23 +2184,36 @@
       "icon-gap": {
         "value": "{space.xs}",
         "type": "dimension"
+      },
+      "icon-shift": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "How far the external icon moves up and out on hover."
+      },
+      "icon-duration": {
+        "value": "{duration.base}",
+        "type": "other"
+      },
+      "icon-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
       }
     },
     "radio-group": {
       "size": {
         "value": "{selection-control.size}",
         "type": "dimension",
-        "description": "Box size: 16px in the default theme."
+        "description": "Box size: 18px in the default theme."
       },
       "target": {
-        "value": "{touch-size.sm}",
+        "value": "{touch-size.xs}",
         "type": "dimension",
         "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
       },
       "dot": {
         "value": "{selection-control.dot}",
         "type": "dimension",
-        "description": "The dot when selected."
+        "description": "The pupil when selected."
       },
       "gap": {
         "value": "{space.sm}",
@@ -1949,11 +2272,25 @@
       "transition-duration": {
         "value": "{duration.fast}",
         "type": "other",
-        "description": "The dot closing in. Colour and size change together."
+        "description": "Colour changes."
       },
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
+      },
+      "open-duration": {
+        "value": "{duration.slow}",
+        "type": "other",
+        "description": "The eye opening when selected. Skipped with reduced motion."
+      },
+      "open-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "open-delay": {
+        "value": "{duration.beat}",
+        "type": "other",
+        "description": "The fill leads, then the eye opens."
       }
     },
     "select": {
@@ -2003,8 +2340,26 @@
         "value": "{radius.sm}",
         "type": "dimension"
       },
+      "beak": {
+        "sm": {
+          "value": "{beak.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{beak.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{beak.lg}",
+          "type": "dimension"
+        }
+      },
       "border-width": {
         "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "focus-width": {
+        "value": "{focus.width}",
         "type": "dimension"
       },
       "gap": {
@@ -2021,8 +2376,22 @@
         "type": "dimension"
       },
       "menu-radius": {
-        "value": "{radius.md}",
+        "value": "{radius.sm}",
         "type": "dimension"
+      },
+      "menu-beak": {
+        "value": "{beak.md}",
+        "type": "dimension"
+      },
+      "option-beak": {
+        "value": "{beak.sm}",
+        "type": "dimension",
+        "description": "Top end corner of the first option, so its highlight follows the menu’s curve."
+      },
+      "menu-shadow": {
+        "value": "{shadow.float}",
+        "type": "boxShadow",
+        "description": "The menu floats over the page."
       },
       "option-padding-block": {
         "value": "{space.sm}",
@@ -2056,6 +2425,16 @@
       "border-error": {
         "value": "{color.border.error}",
         "type": "color"
+      },
+      "border-disabled": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "A disabled field keeps a faint edge."
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color",
+        "description": "The focus ring sits on the border, so the whole edge changes colour."
       },
       "bg-disabled": {
         "value": "{color.action.disabled.background}",
@@ -2095,6 +2474,15 @@
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
+      },
+      "beak-duration": {
+        "value": "{duration.unfold}",
+        "type": "other",
+        "description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+      },
+      "beak-easing": {
+        "value": "{easing.unfold}",
+        "type": "other"
       }
     },
     "switch": {
@@ -2104,7 +2492,7 @@
         "description": "40px."
       },
       "track-height": {
-        "value": "{touch-size.sm}",
+        "value": "{touch-size.xs}",
         "type": "dimension",
         "description": "24px."
       },
@@ -2112,6 +2500,16 @@
         "value": "{space.4}",
         "type": "dimension",
         "description": "16px. Centred in the track."
+      },
+      "pupil-size": {
+        "value": "{selection-control.pupil}",
+        "type": "dimension",
+        "description": "The thumb is an eye: its pupil looks the way the switch is set."
+      },
+      "pupil-shift": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "How far the pupil sits from the centre of the thumb."
       },
       "radius": {
         "value": "{radius.full}",
@@ -2167,13 +2565,18 @@
         "type": "other"
       },
       "thumb-duration": {
-        "value": "{duration.base}",
+        "value": "{duration.slow}",
         "type": "other",
         "description": "The thumb sliding across. Skipped with reduced motion."
       },
       "thumb-easing": {
-        "value": "{easing.standard}",
+        "value": "{easing.enter}",
         "type": "other"
+      },
+      "blink-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The pupil closing while the switch is pressed. It opens again as it looks across. Skipped with reduced motion."
       }
     },
     "tabs": {
@@ -2190,14 +2593,18 @@
         "value": "{space.md}",
         "type": "dimension"
       },
+      "radius": {
+        "value": "{radius.sm}",
+        "type": "dimension"
+      },
+      "beak": {
+        "value": "{beak.sm}",
+        "type": "dimension",
+        "description": "Top end corner of the block: the panel that is speaking."
+      },
       "tab-font-weight": {
         "value": "{font-weight.semibold}",
         "type": "fontWeights"
-      },
-      "indicator-width": {
-        "value": "{border-width.thick}",
-        "type": "dimension",
-        "description": "Underline of the selected tab."
       },
       "list-border-width": {
         "value": "{border-width.thin}",
@@ -2217,17 +2624,18 @@
         "type": "color"
       },
       "tab-fg-selected": {
-        "value": "{color.text.default}",
-        "type": "color"
+        "value": "{color.control.mark}",
+        "type": "color",
+        "description": "Label on the block."
       },
       "tab-bg-hover": {
         "value": "{color.action.secondary.background-hover}",
         "type": "color"
       },
       "indicator": {
-        "value": "{color.signature}",
+        "value": "{color.control.checked}",
         "type": "color",
-        "description": "Underline of the selected tab: the ember signature in the default theme."
+        "description": "Block behind the selected tab. Slides between tabs."
       },
       "transition-duration": {
         "value": "{duration.fast}",
@@ -2236,6 +2644,24 @@
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
+      },
+      "slide-duration": {
+        "value": "{duration.slow}",
+        "type": "other",
+        "description": "The block sliding to the tab you choose. Skipped with reduced motion."
+      },
+      "slide-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "label-duration": {
+        "value": "{duration.beat}",
+        "type": "other",
+        "description": "The label changing colour as the block passes under it."
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color"
       }
     },
     "text-input": {
@@ -2243,8 +2669,26 @@
         "value": "{radius.sm}",
         "type": "dimension"
       },
+      "beak": {
+        "sm": {
+          "value": "{beak.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{beak.md}",
+          "type": "dimension"
+        },
+        "lg": {
+          "value": "{beak.lg}",
+          "type": "dimension"
+        }
+      },
       "border-width": {
         "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "focus-width": {
+        "value": "{focus.width}",
         "type": "dimension"
       },
       "line-height": {
@@ -2318,6 +2762,16 @@
         "value": "{color.border.error}",
         "type": "color"
       },
+      "border-disabled": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "A disabled field keeps a faint edge."
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color",
+        "description": "The focus ring sits on the border, so the whole edge changes colour."
+      },
       "bg-disabled": {
         "value": "{color.action.disabled.background}",
         "type": "color"
@@ -2334,6 +2788,15 @@
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
+      },
+      "beak-duration": {
+        "value": "{duration.unfold}",
+        "type": "other",
+        "description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+      },
+      "beak-easing": {
+        "value": "{easing.unfold}",
+        "type": "other"
       }
     },
     "textarea": {
@@ -2341,8 +2804,17 @@
         "value": "{radius.sm}",
         "type": "dimension"
       },
+      "beak": {
+        "value": "{beak.md}",
+        "type": "dimension",
+        "description": "Top end corner while the field has focus: your turn to speak."
+      },
       "border-width": {
         "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "focus-width": {
+        "value": "{focus.width}",
         "type": "dimension"
       },
       "line-height": {
@@ -2386,6 +2858,16 @@
         "value": "{color.border.error}",
         "type": "color"
       },
+      "border-disabled": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "A disabled field keeps a faint edge."
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color",
+        "description": "The focus ring sits on the border, so the whole edge changes colour."
+      },
       "bg-disabled": {
         "value": "{color.action.disabled.background}",
         "type": "color"
@@ -2401,6 +2883,15 @@
       },
       "transition-easing": {
         "value": "{easing.standard}",
+        "type": "other"
+      },
+      "beak-duration": {
+        "value": "{duration.unfold}",
+        "type": "other",
+        "description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+      },
+      "beak-easing": {
+        "value": "{easing.unfold}",
         "type": "other"
       }
     }

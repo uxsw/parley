@@ -12,7 +12,8 @@
     },
     "legend-font-size": {
       "$type": "dimension",
-      "$value": "{font-size.lg}"
+      "$value": "{font-size.md}",
+      "$description": "The same size as a field label: both name what follows."
     },
     "legend-font-weight": {
       "$type": "fontWeight",

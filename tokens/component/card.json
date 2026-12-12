@@ -7,11 +7,45 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "{space.md}"
+      "$value": "{space.sm}",
+      "$description": "Between the title and the body: close, so they read as one thing."
+    },
+    "body-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between paragraphs or items in the body."
+    },
+    "footer-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "go-width": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Width of the arrow panel on a linked card, when open."
+    },
+    "go-closed": {
+      "$type": "dimension",
+      "$value": "{space.2}",
+      "$description": "How much of the panel is hidden until the card is hovered or focused."
+    },
+    "go-icon-size": {
+      "$type": "dimension",
+      "$value": "{icon-size.md}"
+    },
+    "go-shift": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "How far the arrow moves on hover. Skipped with reduced motion."
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{radius.sm}"
+    },
+    "beak": {
+      "$type": "dimension",
+      "$value": "{beak.xl}",
+      "$description": "Top end corner."
     },
     "border-width": {
       "$type": "dimension",
@@ -36,7 +70,7 @@
     "bg": {
       "$type": "color",
       "$value": "{color.background.raised}",
-      "$description": "Fill of a card sitting on a surface: lifts it slightly off the page."
+      "$description": "Fill of a card sitting on a surface: a white sheet on the paper."
     },
     "bg-surface": {
       "$type": "color",
@@ -47,14 +81,28 @@
       "$type": "color",
       "$value": "{color.border.default}"
     },
-    "border-hover": {
-      "$type": "color",
-      "$value": "{color.border.strong}",
-      "$description": "Border of a linked card on hover."
-    },
     "title-fg": {
       "$type": "color",
       "$value": "{color.text.default}"
+    },
+    "footer-bg": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "The footer is a band of the page colour, split from the body by a hairline."
+    },
+    "go-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}",
+      "$description": "The arrow panel of a linked card."
+    },
+    "go-fg": {
+      "$type": "color",
+      "$value": "{color.text.link}"
+    },
+    "go-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-active}",
+      "$description": "The panel on hover: one step stronger, not a change of colour."
     },
     "focus-width": {
       "$type": "dimension",
@@ -72,11 +120,20 @@
     "transition-duration": {
       "$type": "duration",
       "$value": "{duration.fast}",
-      "$description": "The border change when a linked card is hovered."
+      "$description": "The arrow panel deepening when a linked card is hovered."
     },
     "transition-easing": {
       "$type": "cubicBezier",
       "$value": "{easing.standard}"
+    },
+    "go-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The arrow panel opening on hover."
+    },
+    "go-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
     }
   }
 }
