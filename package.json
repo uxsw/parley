@@ -2,6 +2,7 @@
   "name": "parley",
   "version": "0.0.0",
   "private": true,
+  "license": "MIT",
   "description": "An AI-enabled design system with design, code and docs in parity.",
   "type": "module",
   "engines": {

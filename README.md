@@ -1,0 +1,84 @@
+# Parley
+
+Parley is a design system for data-led software. Its Figma library, code and documentation are kept
+in step, and AI tools can read all of them.
+
+[See it in Storybook](https://parley.johncowen.co.uk)
+
+You don't install Parley as a package. Each project takes its own copy, rebrands it and changes what
+it needs. It's still early: there are 16 components, all at alpha, in light mode only.
+
+## Start a project with it
+
+[Make Parley your own](docs/rebranding.md) explains how to take a copy and rebrand it. Most of the
+look is set in four files.
+
+## Run it
+
+You need [Node](https://nodejs.org) 24.
+
+```bash
+npm install
+npm run storybook
+```
+
+Storybook opens at `localhost:6006`. It has every component with its guidance, and some example
+pages. The Surface menu in the toolbar changes the background they sit on.
+
+To try components together in a real page, edit `playground/src/App.tsx` and run
+`npm run playground`.
+
+## Build screens with AI
+
+Give your AI tool [`parley.md`](parley.md), which has the rules and tokens, and every component with
+its props and examples. Then ask for what you want:
+
+> Using Parley (read parley.md), build a settings page with a switch for email notifications and a
+> select for language.
+
+Claude Code also reads [`CLAUDE.md`](CLAUDE.md), which is about changing Parley itself.
+
+## Where things are
+
+| Folder            | What's in it                                                                     |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `tokens/`         | Every colour, size and typeface, as JSON. The source for both Figma and the code |
+| `src/components/` | The components: code, styles, examples and guidance together                     |
+| `figma/`          | How the Figma file is set up and kept in step                                    |
+| `icons/`          | Which icons the components use, and the sets to draw them from                   |
+| `playground/`     | An app for prototypes                                                            |
+| `proposals/`      | Design ideas being tried out, not part of the system                             |
+| `tests/prompts/`  | Prompts that check AI tools use Parley correctly                                 |
+| `docs/`           | Design principles, how tokens work, and decisions                                |
+
+Some files, such as `parley.md`, are generated from others. If you edit one by hand, your commit is
+refused with a message saying what to change instead.
+
+## Change something
+
+To change a colour, size or typeface, edit `tokens/`, or change the variable in Figma and run
+`/figma-sync` in Claude Code. [tokens/README.md](tokens/README.md) explains both.
+
+To change a component, follow the component pattern in [CLAUDE.md](CLAUDE.md). If it's a new design
+idea, make a [proposal](docs/proposals.md) first so you can judge it in code.
+
+Before opening a pull request, run:
+
+```bash
+npm run lint && npm run typecheck && npm run parity && npm test
+```
+
+The tests run in a browser, which you install once with `npx playwright install chromium`.
+
+## Find out more
+
+- [Design foundations](docs/design-foundations.md): the principles, and why Parley looks the way it does
+- [Token architecture](docs/token-architecture.md): how tokens, surfaces and modes fit together
+- [Decisions](docs/decisions.md): what changed and why
+
+## Licence
+
+[MIT](LICENSE): you can use, change and share Parley, as long as you keep the licence notice.
+
+The icons and typefaces have their own open licences: IBM Carbon icons (Apache 2.0), Lucide icons
+(ISC) and IBM Plex (SIL Open Font License).
