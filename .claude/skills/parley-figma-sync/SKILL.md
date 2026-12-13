@@ -1,5 +1,5 @@
 ---
-name: figma-sync
+name: parley-figma-sync
 description: Sync design tokens between Parley's Figma file and the code, either way. Use when someone changed variables in Figma and wants them in code, when Figma is behind the code, or to check whether the two match.
 ---
 

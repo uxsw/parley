@@ -5,7 +5,7 @@ shape). Figma and the code both come from it:
 
 ```
    Figma variables  ◀────────────────────────────▶  tokens/*.json
-   /figma-sync, either way                                │
+   /parley-figma-sync, either way                         │
                                   npm run tokens (automatic on commit)
                                                         ▼
                               src/styles/abstracts/*.scss, src/components/*/_*-tokens.scss
@@ -32,7 +32,7 @@ How the layers relate, and the rules between them: [docs/token-architecture.md](
 `npm run ai-docs` and adds the results to the same commit. Run `npm run tokens` first to see the
 result, or `npm run tokens:report` for every contrast ratio.
 
-**From Figma:** change the variable there, then run `/figma-sync` in Claude Code. It writes the new
+**From Figma:** change the variable there, then run `/parley-figma-sync` in Claude Code. It writes the new
 value here, on a branch, and CI runs the contrast checks and the accessibility tests against it.
 See [Keeping Figma and code in step](../figma/README.md#keeping-figma-and-code-in-step).
 

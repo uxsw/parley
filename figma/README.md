@@ -29,7 +29,7 @@ uses it follows.
 
 ### Ask Claude (recommended)
 
-In Claude Code, run `/figma-sync` and give it the Figma file's URL. It creates the four collections, each with one mode called Value,
+In Claude Code, run `/parley-figma-sync` and give it the Figma file's URL. It creates the four collections, each with one mode called Value,
 with the same names and links, and it updates variables that already exist rather than adding
 copies. This is how the Parley file was set up (December 2026).
 
@@ -152,19 +152,19 @@ Figma's free plan allows one mode per collection, so a Figma file has:
 The code is the source of truth, but changes can start on either side. In Claude Code, run:
 
 ```
-/figma-sync
+/parley-figma-sync
 ```
 
 It compares the two, shows you what changed and where, asks what to copy, and then copies it. It
 needs Claude's Figma connection, with edit access to the file.
 
 **You changed variables in Figma.** Change them in the Variables panel as normal, then run
-`/figma-sync`. The new values go into the right files in `/tokens`, the contrast and layer checks
+`/parley-figma-sync`. The new values go into the right files in `/tokens`, the contrast and layer checks
 run, and you review the result as a pull request. Anyone with edit access to the file can make the
 change; only the person running the sync needs Claude Code.
 
 **The code changed.** A commit or pull request that changes tokens ends with a reminder, "Figma is
-behind", and the list. Run `/figma-sync` once the change is agreed. The reminder never blocks
+behind", and the list. Run `/parley-figma-sync` once the change is agreed. The reminder never blocks
 anything.
 
 **Both changed the same variable.** It asks you which to keep.

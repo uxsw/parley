@@ -19,22 +19,6 @@ const preview: Preview = {
     layout: 'fullscreen',
     // Accessibility checks run on every story. 'error' fails Storybook tests on violations.
     a11y: { test: 'error' },
-    // Principles opens first, so newcomers land on the design thinking before the components.
-    // Proposals come last: they are explorations, not part of the system.
-    options: {
-      storySort: {
-        order: [
-          'Foundations',
-          ['Principles', '*'],
-          'Components',
-          'Specimens',
-          ['About specimens', '*'],
-          'Proposals',
-          ['About proposals', '*'],
-          '*',
-        ],
-      },
-    },
   },
   globalTypes: {
     // The Theme switcher only appears if a project adds a second theme in tokens/themes.

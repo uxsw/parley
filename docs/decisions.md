@@ -32,7 +32,8 @@ Newest first. One entry per proposal:
 
 - **Question:** How should token changes move between Figma and the code, so that people can change
   either and nothing drifts?
-- **Outcome:** A saved command, `/figma-sync`, instead of Tokens Studio.
+- **Outcome:** A saved command, `/figma-sync`, instead of Tokens Studio. (Renamed
+  `/parley-figma-sync` on 2026-12-13, so typing `/parley` lists every Parley skill.)
 - **Why:** The code stays the source of truth because that is where contrast and the layer rules are
   checked. Tokens Studio is another tool to learn and remember, and its two-way sync is a paid plan.
   Figma's own way for a script to read variables needs its Enterprise plan. Claude's Figma

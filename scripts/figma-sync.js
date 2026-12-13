@@ -1,5 +1,5 @@
 // Compares the variables in a theme's Figma file with the tokens in /tokens, and copies changes
-// either way. The /figma-sync command in Claude Code runs it and does the Figma side, because
+// either way. The /parley-figma-sync command in Claude Code runs it and does the Figma side, because
 // only a Figma connection can read or write the file. See "Keeping Figma and code in step" in
 // figma/README.md.
 //
@@ -427,10 +427,11 @@ return { created: ops.filter((o) => o.create).length, updated: ops.filter((o) =>
 const commands = {
   status() {
     const items = compare(base).code;
-    if (!synced) return console.log(`Figma: no ${SYNCED} yet. Run /figma-sync in Claude Code.`);
+    if (!synced)
+      return console.log(`Figma: no ${SYNCED} yet. Run /parley-figma-sync in Claude Code.`);
     if (!items.length)
       return console.log(`Figma: no token changes in code since the last sync (${synced.date}).`);
-    const message = `Figma is behind: ${items.length} token change${items.length > 1 ? 's' : ''} in code since the last sync (${synced.date}). Run /figma-sync in Claude Code.`;
+    const message = `Figma is behind: ${items.length} token change${items.length > 1 ? 's' : ''} in code since the last sync (${synced.date}). Run /parley-figma-sync in Claude Code.`;
     if (args.includes('--ci')) console.log(`::warning title=Figma is behind::${message}`);
     else console.log(message);
     for (const i of items.slice(0, 20)) console.log(`  ${i.name}: ${change(i.was, i.code)}`);
