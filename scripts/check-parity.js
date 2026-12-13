@@ -104,7 +104,7 @@ for (const theme of themeFolders) {
 }
 
 // People find skills through docs/skills.md, so it has to list each one, and none that are gone.
-// A skill's entry has its command on a line of its own under a heading: `/figma-sync`.
+// A skill's entry has its command on a line of its own under a heading: `/parley-figma-sync`.
 const skills = (await readdir('.claude/skills', { withFileTypes: true }))
   .filter((d) => d.isDirectory())
   .map((d) => d.name);

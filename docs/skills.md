@@ -5,14 +5,14 @@ your copy of Parley in Claude Code, then type the command, or ask in your own wo
 
 | When you want to…                                              | Type this                        |
 | -------------------------------------------------------------- | -------------------------------- |
-| Copy token changes between Figma and code, or check they match | `/figma-sync`                    |
+| Copy token changes between Figma and code, or check they match | `/parley-figma-sync`                    |
 | Find out whether a component is ready to use                   | `/parley-component-eval <Name>`  |
 
-Can't remember the name? Type `/` in Claude Code to see everything it can run.
+Can't remember the name? Type `/parley` in Claude Code to see them all.
 
 ## Sync Figma and code
 
-`/figma-sync`
+`/parley-figma-sync`
 
 Compares the variables in Parley's Figma file with the tokens in the code, and lists what changed on
 each side. It copies only the changes you choose, in either direction.

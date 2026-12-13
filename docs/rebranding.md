@@ -105,7 +105,7 @@ depend on them.
 
 ## 4. Connect your own Figma file
 
-Skip this if you aren't using Figma yet, but **don't run `/figma-sync` until it's done**: your copy
+Skip this if you aren't using Figma yet, but **don't run `/parley-figma-sync` until it's done**: your copy
 still points at Parley's file.
 
 1. Open [Parley's Figma file](https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley) and
@@ -114,7 +114,7 @@ still points at Parley's file.
 3. In your project, replace every `HK3beo1178bsWkKuC4T1Hy` with your key. It's in each component's
    guidance file, `docs/decisions.md`, this guide and `figma/synced.default.json`.
 4. Run `npm run ai-docs`, then check that a Figma link in Storybook opens the right component.
-5. Run `/figma-sync` in Claude Code. It lists what you changed in step 2 and offers to copy it to your
+5. Run `/parley-figma-sync` in Claude Code. It lists what you changed in step 2 and offers to copy it to your
    file.
 
 If you changed the font, you also need it available in Figma. [figma/README.md](../figma/README.md)

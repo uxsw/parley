@@ -64,7 +64,7 @@ refused with a message saying what to change instead.
 ## Change something
 
 To change a colour, size or typeface, edit `tokens/`, or change the variable in Figma and run
-`/figma-sync` in Claude Code. [tokens/README.md](tokens/README.md) explains both.
+`/parley-figma-sync` in Claude Code. [tokens/README.md](tokens/README.md) explains both.
 
 To change a component, follow the component pattern in [CLAUDE.md](CLAUDE.md). If it's a new design
 idea, make a [proposal](docs/proposals.md) first so you can judge it in code.
