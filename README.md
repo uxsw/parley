@@ -69,6 +69,10 @@ To change a colour, size or typeface, edit `tokens/`, or change the variable in 
 To change a component, follow the component pattern in [CLAUDE.md](CLAUDE.md). If it's a new design
 idea, make a [proposal](docs/proposals.md) first so you can judge it in code.
 
+Start the branch name with the type of work: `feature/`, `fix/`, `docs/` or `chore/`, such as
+`fix/dialog-focus`. [CLAUDE.md](CLAUDE.md#branches-and-pull-requests) says when to use each.
+You'll get a reminder when you commit if the name clearly doesn't fit the work.
+
 Before opening a pull request, run:
 
 ```bash

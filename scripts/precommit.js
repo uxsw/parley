@@ -2,6 +2,7 @@
 // 1. Refuses commits that edit generated files by hand: change the source instead.
 // 2. Rebuilds tokens, parley.md and the default Figma token file, and adds them to the commit.
 // 3. Formats the staged files with Prettier, so CI's format check doesn't fail on push.
+// 4. Reminds you if the branch name doesn't match the work (scripts/check-branch.js). Never refuses.
 
 import { execSync } from 'node:child_process';
 
@@ -79,3 +80,6 @@ if (toCheck.length) {
     process.exit(1);
   }
 }
+
+// Last, so it isn't lost above other output.
+execSync('node scripts/check-branch.js', { stdio: 'inherit' });

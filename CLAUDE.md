@@ -143,6 +143,22 @@ them (Storybook shows it as Guides/Skills): add or update its entry whenever a s
 After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `parley.md`
 (the guidelines for AI tools building UI with Parley). Never edit `parley.md` by hand.
 
+## Branches and pull requests
+
+- Name branches `<type>/<short-description>`, such as `fix/dialog-focus`. Pick the type by the main
+  purpose of the work:
+  - `feature/`: something new people can use, such as a component, variant, token or skill
+  - `fix/`: something that was wrong now works or looks right
+  - `docs/`: only words changed, such as guidance, guides or the README
+  - `chore/`: upkeep that doesn't change what Parley does, such as tooling, dependencies or tidying
+- `scripts/check-branch.js` flags clear mismatches on commit and on pull requests, but never blocks.
+  It can't judge wording, so before committing or opening a pull request, compare the branch name,
+  commit message and description with the actual changes. If one is misleading, say so and suggest
+  a better one. Don't rename a branch without asking.
+- Fill in `.github/pull_request_template.md` for every pull request. Leave a "Checked by a person"
+  box unticked unless a person has said they did that check.
+- A breaking change isn't a branch type: describe it in the template's Breaking changes section.
+
 ## Commands
 
 - `npm run tokens` — build tokens, check layer rules and contrast (`tokens:report` prints every ratio)

@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2 # the branch name check compares a pull request with main
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -31,6 +33,9 @@ jobs:
       # A reminder on the pull request, not a failure: Figma is updated once the change is agreed.
       - name: Figma is up to date (reminder only)
         run: npm run --silent figma:sync -- status --ci --theme=default
+      - name: Branch name matches the work (reminder only)
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-branch.js --ci
       - name: Parity (every component has code, CSS, stories, docs and guidance)
         run: npm run parity
       - name: Prompt test set
