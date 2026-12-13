@@ -1,0 +1,122 @@
+{
+  "threshold": 80,
+  "criteria": [
+    {
+      "id": "TESTS",
+      "claim": "Every story of the component passes on all four surfaces, with no axe violations.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": true,
+      "weight": 15
+    },
+    {
+      "id": "CONTRAST",
+      "claim": "Every text, icon and control colour pairing the component can show is in the contrast report, and passes.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": true,
+      "weight": 10
+    },
+    {
+      "id": "KEYBOARD",
+      "claim": "Every key the guidance promises has a passing test in tests/keyboard.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": true,
+      "mayNotApply": true,
+      "weight": 10
+    },
+    {
+      "id": "FOCUS",
+      "claim": "Everything that can take focus shows a focus ring when reached by keyboard, at 3:1 or more against what is behind it, on all four surfaces.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": true,
+      "mayNotApply": true,
+      "weight": 10
+    },
+    {
+      "id": "NOT-COLOUR-ALONE",
+      "claim": "Every variant and state can be told apart without colour: by an icon, text, shape or fill.",
+      "side": "both",
+      "type": "judged",
+      "mustPass": true,
+      "mayNotApply": true,
+      "weight": 10
+    },
+    {
+      "id": "TARGET-SIZE",
+      "claim": "Everything that can be pressed is at least 24 by 24px at its smallest size, or meets a WCAG 2.5.8 exception.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
+      "id": "MOTION",
+      "claim": "With reduced motion set, nothing moves and nothing is lost.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
+      "id": "PARTS",
+      "claim": "The component has every part that npm run parity checks for.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "weight": 5
+    },
+    {
+      "id": "FIGMA-VARIANTS",
+      "claim": "Variants, sizes, states and property names that can be drawn match between Figma and the React props.",
+      "side": "figma",
+      "type": "measured",
+      "mustPass": false,
+      "weight": 10
+    },
+    {
+      "id": "FIGMA-VARIABLES",
+      "claim": "Every colour, size, radius and type value in Figma is bound to a variable, with no typed-in values that figma/README.md doesn't allow.",
+      "side": "figma",
+      "type": "measured",
+      "mustPass": false,
+      "weight": 10
+    },
+    {
+      "id": "FIGMA-DESCRIPTION",
+      "claim": "The Figma description says the same as the guidance, with nothing missing or added on either side.",
+      "side": "figma",
+      "type": "judged",
+      "mustPass": false,
+      "weight": 5
+    },
+    {
+      "id": "GUIDANCE",
+      "claim": "Everything the guidance says is true of the code, and every prop, variant and behaviour is covered.",
+      "side": "code",
+      "type": "judged",
+      "mustPass": false,
+      "weight": 10
+    },
+    {
+      "id": "API-FIT",
+      "claim": "Prop names, values and patterns follow CLAUDE.md and the components most like this one.",
+      "side": "code",
+      "type": "judged",
+      "mustPass": false,
+      "weight": 5
+    },
+    {
+      "id": "PARLEY-FIT",
+      "claim": "Colour roles, the beak, shape, type and motion follow docs/design-foundations.md and the component's entries in docs/decisions.md.",
+      "side": "both",
+      "type": "judged",
+      "mustPass": false,
+      "weight": 10
+    }
+  ]
+}
