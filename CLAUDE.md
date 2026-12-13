@@ -136,6 +136,9 @@ example. In short:
 - Nothing is promoted automatically. A decided proposal is promoted through the component pattern
   or deleted, in one pull request, with an entry in `docs/decisions.md`.
 
+Skills live in `.claude/skills/<name>/`. `docs/skills.md` is the quick reference people use to find
+them (Storybook shows it as Guides/Skills): add or update its entry whenever a skill changes.
+
 After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `parley.md`
 (the guidelines for AI tools building UI with Parley). Never edit `parley.md` by hand.
 
@@ -155,7 +158,7 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
   `play` function, and has no axe accessibility violations (`test:watch` to keep it running).
   Also runs the keyboard tests (on their own: `npx vitest run --project keyboard`)
 - `npm run test:proposals` — proposal stories, the same way, as a report (never blocks CI)
-- `npm run parity` — check every component has all its parts
+- `npm run parity` — check every component has all its parts, and every skill is in `docs/skills.md`
 - `npm run prompts` — check AI-generated outputs in `tests/prompts/outputs/`
 - `npm run lint` / `npm run typecheck` / `npm run format`
 

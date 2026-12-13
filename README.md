@@ -39,6 +39,11 @@ its props and examples. Then ask for what you want:
 
 Claude Code also reads [`CLAUDE.md`](CLAUDE.md), which is about changing Parley itself.
 
+## Skills
+
+Claude Code can run some of Parley's regular jobs for you, such as syncing with Figma or checking
+whether a component is ready. [Skills](docs/skills.md) lists them and what to type.
+
 ## Where things are
 
 | Folder            | What's in it                                                                     |

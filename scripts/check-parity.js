@@ -5,6 +5,7 @@
 // If tokens/component/<name>.json exists, _<name>.scss must take every value from its generated
 // _<name>-tokens.scss (no fd./sem. imports), so everything it uses is also a Figma variable.
 // The guidance figma field becomes a URL once the Figma component exists.
+// It checks that docs/skills.md lists every skill in .claude/skills/, and no others.
 // It also checks design proposals in proposals/<slug>/ (see the Proposals section below).
 
 import { existsSync } from 'node:fs';
@@ -100,6 +101,23 @@ for (const theme of themeFolders) {
     rows.push(`✖ theme "${theme}" has no mode in the Primitives group of tokens/$themes.json`);
     errors++;
   }
+}
+
+// People find skills through docs/skills.md, so it has to list each one, and none that are gone.
+// A skill's entry has its command on a line of its own under a heading: `/figma-sync`.
+const skills = (await readdir('.claude/skills', { withFileTypes: true }))
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name);
+const listed = [
+  ...(await readFile('docs/skills.md', 'utf8')).matchAll(/^`\/([a-z0-9-]+)[^`]*`$/gm),
+].map((m) => m[1]);
+for (const skill of skills.filter((s) => !listed.includes(s))) {
+  rows.push(`✖ skill "${skill}" has no entry in docs/skills.md`);
+  errors++;
+}
+for (const skill of listed.filter((s) => !skills.includes(s))) {
+  rows.push(`✖ docs/skills.md lists "/${skill}", which isn't in .claude/skills/`);
+  errors++;
 }
 
 // --- Design proposals (see docs/proposals.md) ------------------------------------------------
