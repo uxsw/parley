@@ -33,6 +33,7 @@
     "lint:format": "prettier --check .",
     "format": "prettier --write .",
     "ai-docs": "node scripts/build-ai-docs.js",
+    "mcp": "node scripts/serve-mcp.js",
     "figma:tokens": "node scripts/build-figma-tokens.js",
     "figma:sync": "node scripts/figma-sync.js",
     "prompts": "node scripts/check-prompts.js",
@@ -48,6 +49,7 @@
     "@carbon/icons": "^11.93.0",
     "@carbon/icons-react": "^11.93.0",
     "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.5.0",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/addon-vitest": "^11.0.2",
@@ -79,9 +81,12 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.1",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "mcp-handler": "^2.5.0",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "simple-git-hooks": {
     "pre-commit": "node scripts/precommit.js"

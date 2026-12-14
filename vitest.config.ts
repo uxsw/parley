@@ -43,6 +43,9 @@ const keyboard = {
 // The 404 page's parrot. Plain functions, so no browser is needed.
 const site = { test: { name: 'site', include: ['tests/site/**/*.test.ts'] } };
 
+// The MCP server and its search, tested through a real MCP client. No browser needed either.
+const mcp = { test: { name: 'mcp', include: ['tests/mcp/**/*.test.js'] } };
+
 const project = (kind: 'storybook' | 'proposals', theme: string, surface: string) => ({
   extends: true as const,
   plugins: [
@@ -66,6 +69,7 @@ export default defineConfig({
     projects: [
       keyboard,
       site,
+      mcp,
       ...RUNS.flatMap(({ theme, surface }) => [
         project('storybook', theme, surface),
         ...(PROPOSALS ? [project('proposals', theme, surface)] : []),

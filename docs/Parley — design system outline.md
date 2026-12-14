@@ -1,10 +1,10 @@
-# Pilotlight — design system outline
+# Parley — design system outline
 
 Dec 3, 2026 · @John
 
 ## Purpose and scope
 
-Pilotlight is a personal project to build a best-practice, AI-enabled design system where design, code and documentation stay in step and keep each other honest. It starts on pilotlight.johncowen.co.uk and could become a Sparck starting point if it earns buy-in.
+Parley is a personal project to build a best-practice, AI-enabled design system where design, code and documentation stay in step and keep each other honest. It starts on parley.johncowen.co.uk and could become a Sparck starting point if it earns buy-in.
 
 - **Who it's for:** Sparck teams doing 0→1 work (alpha, prototypes, concepts) on projects that don't use the GDS or NHS design systems.
 - **How it's used:** each team takes its own copy, rebrands it and adapts it. It's a starting point, not a centrally maintained product.
@@ -18,7 +18,7 @@ Ten decisions are agreed. Each can be refined as we work through its workstream.
 | --- | --- | --- |
 | 1 | CSS architecture | Sass compiled to one CSS file. BEM classes prefixed `pl-`, organised in cascade layers. React components are thin wrappers that apply these classes, with Radix for behaviour. No CSS Modules, no Tailwind. |
 | 2 | Tokens | Code first: W3C-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. `/parley-figma-sync` in Claude Code keeps Figma's variables in step, either way (revised Dec 2026: replaces Tokens Studio). |
-| 3 | Figma | Start in John's personal Figma account (free plan). One theme per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
+| 3 | Figma | Start in John's personal Figma account (free plan; paid since Dec 2026). One theme per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
 | 4 | Theming | One reference brand with nested surfaces (`data-surface`). Light mode only to start; dark mode later as a separate setting. |
 | 5 | Distribution | Teams take a clean copy from a GitHub template repo, with a light "edit these files to rebrand" guide. |
 | 6 | First components | Foundations first, then 12 components: Button, Link, Text input, Textarea, Card, Alert (plain HTML) and Checkbox, Radio group, Switch, Select, Tabs, Dialog (Radix). |
@@ -45,8 +45,8 @@ Eight workstreams cover the project. Each gets its own deeper dive when we reach
      as proposals in Storybook, and a person decides what happens to them (`docs/proposals.md`).
 5. **Documentation.** One structured guidance file per component (purpose, when to use, when not to, accessibility).
    - It feeds Storybook MDX now, plus Figma descriptions and AI guidelines. A user-guide site comes later.
-6. **AI layer.** A root guidelines file (`pilotlight.md`) plus component metadata that Claude Code, Cursor and Figma Make can read.
-   - Possibly an MCP server for the system later.
+6. **AI layer.** A root guidelines file (`parley.md`) plus component metadata that Claude Code, Cursor and Figma Make can read.
+   - An MCP server, so AI tools can look things up by address (`mcp/`, added Dec 2026).
 7. **Audits and feedback loop.** Automated checks that the three pillars agree.
    - A prompt test set run against code and Figma: correct components and tokens used, no hard-coded values, accessibility passes, docs follow the template.
    - Parity checks: every component has stories, docs and a matching Figma component.
@@ -73,4 +73,4 @@ Work in five phases, getting one component through the whole loop before scaling
 - **Subtle link variant:** kept. It matches a normal link in the default theme, where links already
   use the text colour, but differs in projects that give links a colour. Revisit now that the
   civic theme, which had coloured links, is gone.
-- **Domain:** pilotlight.johncowen.co.uk for now. Move to a dedicated domain (e.g. pilotlight.dev) with a redirect if Sparck adopts it.
+- **Domain:** parley.johncowen.co.uk for now. Move to a dedicated domain with a redirect if Sparck adopts it.

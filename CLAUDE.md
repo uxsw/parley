@@ -143,6 +143,10 @@ them (Storybook shows it as Guides/Skills): add or update its entry whenever a s
 After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `parley.md`
 (the guidelines for AI tools building UI with Parley). Never edit `parley.md` by hand.
 
+The same command writes `src/generated/docs.json`, which the MCP server in `mcp/` serves at `/mcp`
+(see `docs/mcp.md`). Each `##` section of guidance can be returned on its own, so write it to make
+sense without the sections around it. Keep `mcp/search.js` free of anything specific to MCP.
+
 ## Branches and pull requests
 
 - Name branches `<type>/<short-description>`, such as `fix/dialog-focus`. Pick the type by the main
@@ -168,12 +172,14 @@ After changing guidance, props or tokens, run `npm run ai-docs` to regenerate `p
 - `npm run site` — the live site's 404 page (`site/`), built along with Storybook. A showpiece, not
   part of Parley: never copy its CSS or drawing into components
 - `npm run build` — CSS, Storybook and playground
-- `npm run ai-docs` — regenerate `parley.md`
+- `npm run ai-docs` — regenerate `parley.md` and `src/generated/docs.json`
+- `npm run mcp` — the MCP server on :3333, to try it before it's published
 - `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file
 - `npm run figma:sync -- status` — token changes Figma doesn't have yet (`/parley-figma-sync` copies them)
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
   `play` function, and has no axe accessibility violations (`test:watch` to keep it running).
-  Also runs the keyboard tests (on their own: `npx vitest run --project keyboard`)
+  Also runs the keyboard tests (on their own: `npx vitest run --project keyboard`) and the MCP
+  server's (`--project mcp`)
 - `npm run test:proposals` — proposal stories, the same way, as a report (never blocks CI)
 - `npm run parity` — check every component has all its parts, and every skill is in `docs/skills.md`
 - `npm run prompts` — check AI-generated outputs in `tests/prompts/outputs/`

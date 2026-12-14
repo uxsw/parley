@@ -16,6 +16,18 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## An MCP server of our own (2026-12-14)
+
+- **Question:** How should AI tools look things up in Parley: company-docs-mcp, Mintlify or our own server?
+- **Outcome:** Our own, published on Vercel with Storybook. Decided by John directly rather than
+  through a proposal folder.
+- **Why:** The content is already structured in this repo, so exact lookups beat searching for similar
+  text. company-docs-mcp needs Cloudflare, Supabase and a separate publishing step, and Mintlify would
+  be a second docs site. Each copy of Parley also gets its own server without extra accounts. Revisit
+  searching by meaning if keyword search starts missing things.
+- **Changed:** `mcp/`, `api/mcp.js`, `vercel.json` and `docs/mcp.md`.
+- **Figma:** nothing
+
 ## A typeface for headings (2026-12-12)
 
 - **Question:** Should headings have their own typeface, to give Parley more character?

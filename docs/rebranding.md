@@ -151,6 +151,10 @@ Run `npm run ai-docs` afterwards.
 `npm run build:storybook` makes a website in `storybook-static/` that any web host can serve. Parley's
 is on Vercel.
 
+On Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set
+`siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,
+and change the address in `docs/mcp.md` and `README.md`. [docs/mcp.md](mcp.md) explains how it works.
+
 On GitHub, protect the `main` branch (**Settings → Branches**) and require the **check** job to pass,
 so a change that breaks contrast or a component can't be merged.
 

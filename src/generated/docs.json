@@ -1,0 +1,762 @@
+{
+  "components": [
+    {
+      "name": "Alert",
+      "storyId": "components-alert",
+      "status": "alpha",
+      "summary": "Tells people something important about the page or what just happened: information, success, a warning or an error.",
+      "css": "pl-alert",
+      "react": "Alert",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178",
+      "native": true,
+      "props": "interface AlertOwnProps {\n  variant?: Variant;\n  /** Short summary in bold. Optional. */\n  title?: ReactNode;\n  /** Renders the title as a heading at this level, e.g. for an error summary at the top of a page. */\n  headingLevel?: 2 | 3 | 4;\n  /**\n   * For alerts that appear after the page loads. polite: announced when the user is idle\n   * (role=status). assertive: interrupts (role=alert), for errors only. Leave off for alerts\n   * present on page load.\n   */\n  live?: 'polite' | 'assertive';\n  children?: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To confirm something worked (`success`), warn about consequences (`warning`), report a problem\n  (`danger`), or point out something people need to know (`info`).\n- As an error summary at the top of a form, linking to each field with a problem."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For content that's always relevant. Make it part of the page instead.\n- Several at once. If everything is highlighted, nothing is.\n- For small, inline field errors. Field handles those."
+        },
+        {
+          "heading": "Variants",
+          "body": "| Variant   | Use for                                    |\n| --------- | ------------------------------------------ |\n| `info`    | Something people should know.              |\n| `success` | Something worked.                          |\n| `warning` | Something could go wrong if they carry on. |\n| `danger`  | Something has gone wrong and needs fixing. |\n\nEach alert is a solid block of the status colour holding the icon, beside the message on a tint of\nthe same colour. That makes it easy to spot, so use few of them."
+        },
+        {
+          "heading": "Content",
+          "body": "- Lead with what happened or what to do, in a short `title`. Add detail in the body only if needed.\n- Error summaries: title \"There is a problem\", then a list of links to each field, using the same\n  words as the field's error message."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Each variant has its own icon (the `status-` roles, see Icon) and a visually hidden prefix (\"Warning:\"), so meaning is not\n  carried by colour alone.\n- Alerts present when the page loads need no role. For alerts that appear later, set\n  `live=\"polite\"` (announced when convenient) or `live=\"assertive\"` (interrupts: errors only).\n- Move focus to an error summary when a form submission fails, so it is read first.\n- Use `headingLevel` when the title should be a heading, such as an error summary.\n- A live alert opens out from its icon block when it appears, and its icon blinks once. With reduced motion it simply appears.\n  Either way its text is there from the start, so it is announced straight away."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Alert variant=\"success\" title=\"Application sent\" live=\"polite\">We’ve emailed you a confirmation.</Alert>\n\n<Alert variant=\"danger\" title=\"There is a problem\" headingLevel={2} tabIndex={-1}>\n  <ul><li><a href=\"#email\">Enter an email address</a></li></ul>\n</Alert>\n```\n\n```html\n<div class=\"pl-alert pl-alert--warning\">\n  <span class=\"pl-icon pl-alert__icon\" aria-hidden=\"true\"\n    ><svg><use href=\"/icons.svg#pl-icon-status-warning\" /></svg\n  ></span>\n  <div class=\"pl-alert__content\">\n    <p class=\"pl-alert__title\">\n      <span class=\"pl-visually-hidden\">Warning: </span>Your session will end soon\n    </p>\n    <div>Save your answers to keep them.</div>\n  </div>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "storyId": "components-button",
+      "status": "alpha",
+      "summary": "Lets people take an action, such as saving, submitting or starting a task. Can also navigate when given an href.",
+      "css": "pl-button",
+      "react": "Button",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452",
+      "native": true,
+      "props": "interface ButtonOwnProps {\n  /**\n   * Visual emphasis. Use one primary per view.\n   * danger: the button that confirms a destructive action, in place of the primary.\n   */\n  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';\n  size?: 'sm' | 'md' | 'lg';\n  /** default: small radius. round: a pill, or a circle when icon-only. */\n  shape?: 'default' | 'round';\n  /** Icon before the label. Decorative: hidden from assistive tech. */\n  iconStart?: ReactNode;\n  /** Icon after the label. Decorative: hidden from assistive tech. */\n  iconEnd?: ReactNode;\n  /** Stretch to fill the container. */\n  fullWidth?: boolean;\n  children?: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To let someone do something: save, submit, continue, add, delete, open a dialog.\n- For the main call to action on a page, such as \"Start now\", even though it navigates."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For navigation inside a sentence or a list of links. Use a link.\n- For choosing between options. Use radios, checkboxes, a switch or tabs.\n- To show status. Buttons look clickable; use a tag or alert instead."
+        },
+        {
+          "heading": "Variants",
+          "body": "| Variant     | Use for                                                       |\n| ----------- | ------------------------------------------------------------- |\n| `primary`   | The single most important action in a view. Usually only one. |\n| `secondary` | Alternative actions next to a primary, such as Cancel.        |\n| `tertiary`  | Low-emphasis actions, such as Skip or Show more.              |\n| `danger`    | The button that confirms a destructive action. See below.     |"
+        },
+        {
+          "heading": "Destructive actions",
+          "body": "- Use `variant=\"danger\"` for the button that confirms something that can't easily be undone:\n  delete, revoke, cancel a running job. It takes the place of the primary, so the view still\n  has only one strong button.\n- It usually sits in a dialog that has already said what will happen. The button that opens\n  that dialog stays `tertiary` or `secondary`, so a table of rows doesn't fill up with red.\n- Say what will be destroyed in the label (\"Delete key\", not \"Confirm\"), and give the safe\n  choice a clear label too (\"Keep key\"). Put `autoFocus` on the safe choice, so the dialog opens\n  with focus there and not on the button that destroys something.\n- There is no red tertiary or red text link. Red is for danger and errors only, never for\n  emphasis; the primary button is ember, which is a different hue.\n- Avoid destructive actions on the brand surface. The variant works there, but a pale red on\n  ember is hard to read as danger."
+        },
+        {
+          "heading": "Size and shape",
+          "body": "- `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero\n  call to action.\n- `shape=\"default\"` is the standard button: three sharp corners and the beak, a deep curve at the\n  top-end corner that says it is speaking. A disabled button is square.\n- `shape=\"round\"` makes a pill, or a circle when the button only has an icon. Use it for\n  floating actions and icon buttons, and keep shapes consistent within a group."
+        },
+        {
+          "heading": "Content",
+          "body": "- Start with a verb and say what happens: \"Save and continue\", not \"OK\" or \"Submit\".\n- Use sentence case. Keep it to a few words, with no full stop.\n- Icons support the label; they do not replace it. Only use an icon on its own when its meaning\n  is widely understood (close, add, menu, search).\n- Use `<Icon>` for the icons Parley names (see Icon), and the icon set's own package for any\n  other: with Carbon, `@carbon/icons-react`."
+        },
+        {
+          "heading": "Layout",
+          "body": "- Put related buttons in a row with `Stack direction=\"row\" gap={3}`.\n- Order: primary first, then secondary, then tertiary.\n- Use `fullWidth` on narrow screens or in narrow containers only."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Use a real `<button>` for actions and the `href` prop (an `<a>`) for navigation. Never put a\n  click handler on a `div`.\n- Icon-only buttons must have an `aria-label` that describes the action, such as \"Close dialog\".\n  Icons inside buttons are hidden from assistive technology.\n- Avoid disabling buttons. A disabled button gives no reason and is skipped by keyboard users.\n  Prefer letting people press it and explaining what is missing. If you must disable it, say\n  why nearby.\n- Every size meets the 24 × 24px minimum target size (WCAG 2.5.8). Colours meet contrast on every\n  surface; the token build checks this."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Stack direction=\"row\" gap={3}>\n  <Button>Save and continue</Button>\n  <Button variant=\"secondary\">Cancel</Button>\n</Stack>\n\n// In the footer of the dialog that explains what will happen\n<Stack direction=\"row\" gap={3}>\n  <Button variant=\"danger\">Delete key</Button>\n  <Button variant=\"secondary\">Keep key</Button>\n</Stack>\n\n// Icons Parley names (see Icon), or any icon from the project's icon set package\n<Button variant=\"tertiary\" iconStart={<Icon name=\"close\" />} aria-label=\"Close panel\" />\n<Button href=\"/apply\" size=\"lg\" iconEnd={<ArrowRight />}>Start now</Button>\n<Button shape=\"round\" iconStart={<Add />} aria-label=\"Add item\" />\n```\n\n```html\n<div class=\"pl-stack pl-stack--row pl-stack--gap-3\">\n  <button type=\"button\" class=\"pl-button\">Save and continue</button>\n  <button type=\"button\" class=\"pl-button pl-button--secondary\">Cancel</button>\n</div>\n\n<button type=\"button\" class=\"pl-button pl-button--round pl-button--icon-only\" aria-label=\"Add item\">\n  <span class=\"pl-button__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 32 32\">…</svg></span>\n</button>\n```\n\n| Class                    | Effect                              |\n| ------------------------ | ----------------------------------- |\n| `pl-button`              | Base, primary by default            |\n| `pl-button--secondary`   | Secondary variant                   |\n| `pl-button--tertiary`    | Tertiary variant                    |\n| `pl-button--danger`      | Confirms a destructive action       |\n| `pl-button--sm` / `--lg` | Size (md has no modifier)           |\n| `pl-button--round`       | Pill, or circle with `--icon-only`  |\n| `pl-button--icon-only`   | Square (or circle) icon-only button |\n| `pl-button--full-width`  | Fills its container                 |\n| `pl-button__icon`        | Wrapper for an icon, `aria-hidden`  |"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "storyId": "components-card",
+      "status": "alpha",
+      "summary": "Groups related content and actions in a bordered container. Can make the whole card one link.",
+      "css": "pl-card",
+      "react": "Card",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224",
+      "native": true,
+      "props": "interface CardOwnProps {\n  /** Card heading. */\n  title?: ReactNode;\n  /** Heading level for the title, to fit the page outline. Defaults to 3. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6;\n  /** Makes the whole card a link to this URL, through its title. Needs a title. */\n  href?: string;\n  /** Gives the card its own surface and that surface's fill, e.g. \"inverse\" to make it stand out. */\n  surface?: 'default' | 'subtle' | 'inverse' | 'brand';\n  /** Actions or metadata at the bottom of the card. Not allowed with href. */\n  footer?: ReactNode;\n  /** Element to render. Use article for self-contained items such as posts. */\n  as?: 'div' | 'article' | 'section' | 'li';\n  children?: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For a collection of similar items people scan and choose from: services, articles, products.\n- To group a short piece of content with its actions."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- To put a border around a page section. Use a surface (`data-surface`) instead.\n- For a single block of content with nothing to compare it to.\n- Inside another card."
+        },
+        {
+          "heading": "Linked cards",
+          "body": "- With `href`, the title becomes a link whose hit area covers the whole card.\n- An arrow panel at the end of the card (the `go` icon role) shows that it leads somewhere, and\n  deepens a step when the card is hovered. React adds it; in plain HTML, add `pl-card--linked` and the icon.\n- A linked card can't also have buttons or links inside it (two things to click in one place is\n  confusing, and invalid when nested). Use a footer with actions, or a linked card, not both."
+        },
+        {
+          "heading": "Surfaces",
+          "body": "- A card lifts slightly off the surface it sits on (a white sheet on light surfaces), so it needs no\n  surface of its own. Set `surface=\"inverse\"` or `surface=\"brand\"` to make a card stand out; it\n  then takes that surface's fill, and everything inside adapts."
+        },
+        {
+          "heading": "Layout",
+          "body": "- Put cards in a grid or a Stack. Use `as=\"li\"` inside a `<ul>` for a list of cards, and\n  `as=\"article\"` for self-contained items such as posts.\n- Set `headingLevel` so card titles fit the page outline (default h3)."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Titles are real headings, so screen reader users can jump between cards.\n- A linked card is a single link named by its title, not a click handler on a `div`.\n- The focus ring goes around the whole linked card.\n- On hover or focus the arrow panel opens a little and deepens one step. With reduced motion only\n  the colour changes."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<ul className=\"my-card-grid\">\n  <Card as=\"li\" title=\"Renew a licence\" href=\"/renew\">\n    <p>Renew online in about 10 minutes.</p>\n  </Card>\n</ul>\n\n<Card title=\"Your application\" footer={<Button size=\"sm\">Continue</Button>}>\n  <p>Last saved 3 December.</p>\n</Card>\n```\n\n```html\n<div class=\"pl-card pl-card--linked\">\n  <h3 class=\"pl-card__title\"><a class=\"pl-card__link\" href=\"/renew\">Renew a licence</a></h3>\n  <div class=\"pl-card__body\"><p>Renew online in about 10 minutes.</p></div>\n  <span class=\"pl-icon pl-card__go\" aria-hidden=\"true\"\n    ><svg><use href=\"/icons.svg#pl-icon-go\" /></svg\n  ></span>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "storyId": "components-checkbox",
+      "status": "alpha",
+      "summary": "Lets people select any number of options, or confirm a single statement such as agreeing to terms.",
+      "css": "pl-checkbox",
+      "react": "Checkbox",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=33-262",
+      "native": true,
+      "props": "interface CheckboxOwnProps {\n  /** Visible label. Clicking it toggles the checkbox. */\n  label: ReactNode;\n  /** Help text under the label. */\n  hint?: ReactNode;\n  /** Shows a dash: some, but not all, of a set of items are selected. */\n  indeterminate?: boolean;\n  /** Marks the checkbox as having an error. Put the message on the CheckboxGroup or Fieldset. */\n  invalid?: boolean;\n}\n\ninterface CheckboxOption {\n  value: string;\n  label: ReactNode;\n  hint?: ReactNode;\n  disabled?: boolean;\n}\n\ninterface CheckboxGroupProps {\n  /** The question. */\n  legend: ReactNode;\n  hint?: ReactNode;\n  error?: ReactNode;\n  /** Name shared by every checkbox, for form submission. */\n  name: string;\n  options: CheckboxOption[];\n  /** Selected values (controlled). */\n  value?: string[];\n  /** Selected values to start with (uncontrolled). */\n  defaultValue?: string[];\n  /** Called with every selected value. */\n  onValueChange?: (value: string[]) => void;\n  /** Lay the options out in a row. Only for two or three short options. */\n  inline?: boolean;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- `CheckboxGroup`: when people can choose more than one answer to a question.\n- A single `Checkbox`: to confirm or opt in, such as \"I agree to the terms\"."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- When only one answer is allowed. Use a RadioGroup.\n- For a setting that takes effect straight away. Use a Switch."
+        },
+        {
+          "heading": "Content",
+          "body": "- Write labels as answers to the legend's question, and keep them short.\n- Say \"Select all that apply\" in the hint when people can choose several.\n- Don't pre-select options unless most people will want them."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- A native `<input type=\"checkbox\">`, so it works without JavaScript, submits with the form and\n  is fully keyboard accessible. The 18px box sits in a 24px target (WCAG 2.5.8), and its label is clickable too.\n- Groups use a fieldset and legend (CheckboxGroup does this).\n- Errors go on the group; every checkbox in it is marked `aria-invalid`.\n- `indeterminate` shows a dash, for a \"select all\" box when only some items are selected.\n- A ticked box also takes the beak corner, so its shape changes as well as its colour."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<CheckboxGroup\n  legend=\"How can we contact you?\"\n  hint=\"Select all that apply\"\n  name=\"contact\"\n  options={[{ value: 'email', label: 'Email' }, { value: 'phone', label: 'Phone' }]}\n/>\n\n<Checkbox name=\"terms\" label=\"I agree to the terms and conditions\" />\n```\n\n```html\n<div class=\"pl-checkbox\">\n  <input class=\"pl-checkbox__input\" type=\"checkbox\" id=\"terms\" name=\"terms\" />\n  <label class=\"pl-checkbox__label\" for=\"terms\">I agree to the terms and conditions</label>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "storyId": "components-dialog",
+      "status": "alpha",
+      "summary": "A modal window for a short, focused task or decision that needs an answer before carrying on.",
+      "css": "pl-dialog",
+      "react": "Dialog",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-334",
+      "native": false,
+      "props": "interface DialogProps {\n  /** Whether the dialog is open. */\n  open: boolean;\n  /** Called when the dialog closes: close button, Escape key or a click on the backdrop. */\n  onClose: () => void;\n  /** Dialog heading. Also its accessible name. */\n  title: ReactNode;\n  children?: ReactNode;\n  /** Actions at the bottom, usually a primary and a secondary Button. */\n  footer?: ReactNode;\n  /** Width. md (32rem) by default. */\n  size?: 'sm' | 'md' | 'lg';\n  /** Label for the close button, for screen readers. */\n  closeLabel?: string;\n  /** Close when the backdrop is clicked. Turn off for dialogs where input could be lost. */\n  closeOnBackdrop?: boolean;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To confirm something with consequences, such as deleting.\n- For a short task that belongs to the current page, such as renaming a file.\n- To warn that something is about to happen, such as a session timing out."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For long or complex tasks. Use a page.\n- For information people may want to keep reading alongside the page.\n- To show something people didn't ask for, such as a newsletter prompt."
+        },
+        {
+          "heading": "Content",
+          "body": "- The title asks the question or names the task: \"Delete this draft?\", \"Rename file\".\n- Explain consequences briefly in the body.\n- Button labels say what they do (\"Delete draft\"), not \"Yes\" or \"OK\". Put the main action first.\n- If the dialog confirms something destructive, use `variant=\"danger\"` for that button and name the\n  safe choice too (\"Keep draft\"). The button that opens the dialog stays `secondary` or `tertiary`.\n  See Destructive actions in Button.\n- Put `autoFocus` on that safe choice (`autofocus` in HTML), so pressing Enter straight away doesn't\n  destroy anything. The main action still comes first in the row."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- A native `<dialog>` opened with `showModal()`: focus moves into it, the page behind is inert,\n  Escape closes it, and focus returns to the button that opened it.\n- Focus starts on the element with `autoFocus`: the safe choice when confirming something\n  destructive, or the first field in a form. Without one it starts on the first control, which is\n  the close button in React.\n- The title is the dialog's accessible name.\n- The close button is labelled for screen readers (`closeLabel`, default \"Close\").\n- Set `closeOnBackdrop={false}` when a stray click could lose what someone typed.\n- The page behind doesn't scroll while the dialog is open."
+        },
+        {
+          "heading": "Plain HTML",
+          "body": "Use the same markup and open it with `dialog.showModal()`, or without JavaScript with\n`<button commandfor=\"my-dialog\" command=\"show-modal\">` in browsers that support invoker commands.\nA form with `method=\"dialog\"` inside closes it on submit."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\nconst [open, setOpen] = useState(false);\n\n<Button variant=\"secondary\" onClick={() => setOpen(true)}>Delete draft</Button>\n<Dialog\n  open={open}\n  onClose={() => setOpen(false)}\n  title=\"Delete this draft?\"\n  footer={\n    <Stack direction=\"row\" gap={3}>\n      <Button variant=\"danger\" onClick={deleteDraft}>Delete draft</Button>\n      <Button variant=\"secondary\" autoFocus onClick={() => setOpen(false)}>Keep draft</Button>\n    </Stack>\n  }\n>\n  <p>You can’t undo this.</p>\n</Dialog>\n```\n\n```html\n<dialog\n  class=\"pl-dialog\"\n  id=\"delete-draft\"\n  aria-labelledby=\"delete-draft-title\"\n  data-surface=\"default\"\n>\n  <div class=\"pl-dialog__inner\">\n    <div class=\"pl-dialog__header\">\n      <h2 class=\"pl-dialog__title\" id=\"delete-draft-title\">Delete this draft?</h2>\n    </div>\n    <div class=\"pl-dialog__body\"><p>You can’t undo this.</p></div>\n    <form method=\"dialog\" class=\"pl-dialog__footer pl-stack pl-stack--row pl-stack--gap-3\">\n      <button class=\"pl-button pl-button--danger\" value=\"delete\">Delete draft</button>\n      <button class=\"pl-button pl-button--secondary\" value=\"cancel\" autofocus>Keep draft</button>\n    </form>\n  </div>\n</dialog>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Field",
+      "storyId": "components-field",
+      "status": "alpha",
+      "summary": "The label, hint and error message around a form control, connected so they are announced together.",
+      "css": "pl-field",
+      "react": "Field",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527",
+      "native": false,
+      "props": "interface FieldControlProps {\n  id: string;\n  'aria-describedby'?: string;\n  'aria-invalid'?: true;\n}\n\ninterface FieldProps {\n  /** Visible label. Always required: placeholders are not labels. */\n  label: ReactNode;\n  /** Help text shown under the label. */\n  hint?: ReactNode;\n  /** Error message, shown under the control. Also marks the control as invalid. */\n  error?: ReactNode;\n  /** id for the control. Generated if not given. */\n  id?: string;\n  className?: string;\n  /** Render the control, spreading the props given: {(props) => <input {...props} />} */\n  children: (control: FieldControlProps) => ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- You don't usually use Field directly: TextInput and Textarea include it.\n- Use it to wrap a control Parley doesn't have yet, such as a date or file input, so it gets\n  the same label, hint and error treatment."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For groups of radios or checkboxes. Those use a fieldset and legend (coming with Radio group\n  and Checkbox)."
+        },
+        {
+          "heading": "Content",
+          "body": "- **Label:** short and specific: \"Email address\", not \"Email\" or \"Please enter your email\".\n- **Hint:** only when it helps, such as the format expected: \"For example, 27 3 1985\".\n- **Error message:** say what went wrong and how to fix it: \"Enter an email address in the\n  correct format, like name@example.com\". Not \"Invalid input\"."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.\n- The hint and error are linked to the control with `aria-describedby`, so they are read with it.\n- An error sets `aria-invalid=\"true\"`, turns the border red and shows the message with an icon,\n  plus \"Error:\" for screen reader users, so it is not shown by colour alone.\n- The error message sits under the control, next to what it describes. The border stays 1px, so\n  nothing on the page moves when an error appears."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Field label=\"Date of birth\" hint=\"For example, 27 3 1985\" error={error}>\n  {(control) => <input type=\"date\" className=\"pl-text-input\" {...control} />}\n</Field>\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"dob\">Date of birth</label>\n  <p class=\"pl-field__hint\" id=\"dob-hint\">For example, 27 3 1985</p>\n  <input\n    class=\"pl-text-input\"\n    type=\"date\"\n    id=\"dob\"\n    aria-describedby=\"dob-hint dob-error\"\n    aria-invalid=\"true\"\n  />\n  <p class=\"pl-field__error\" id=\"dob-error\">\n    <span class=\"pl-icon pl-field__error-icon\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n    ></span>\n    <span><span class=\"pl-visually-hidden\">Error: </span>Enter your date of birth</span>\n  </p>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Fieldset",
+      "storyId": "components-fieldset",
+      "status": "alpha",
+      "summary": "Groups related controls under a legend, such as a set of radios or the parts of an address.",
+      "css": "pl-fieldset",
+      "react": "Fieldset",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=35-246",
+      "native": true,
+      "props": "interface FieldsetOwnProps {\n  /** The question or group name. Required: it is announced before each control in the group. */\n  legend: ReactNode;\n  /** Help text under the legend. */\n  hint?: ReactNode;\n  /** Error message for the group as a whole, shown under the options. */\n  error?: ReactNode;\n  /** Lay the options out in a wrapping row. Only for two or three short options. */\n  inline?: boolean;\n  children: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- Around any set of controls that answer one question: radios, checkboxes, or several inputs\n  such as an address or a date. RadioGroup and CheckboxGroup include it."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- Around a single control. Use Field (TextInput and Textarea include it).\n- For visual grouping only. Use Stack or a surface."
+        },
+        {
+          "heading": "Content",
+          "body": "- The legend is the question: \"What is your address?\", \"How would you like to be contacted?\".\n- Put the group's error on the Fieldset, not on each control: \"Select how you would like to be\n  contacted\"."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.\n- Hint and error are linked to the group with `aria-describedby`.\n- An error shows its message under the options with an icon, plus \"Error:\" for screen reader\n  users, so it is not shown by colour alone."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Fieldset legend=\"What is your address?\" error={error}>\n  <TextInput label=\"Address line 1\" autoComplete=\"address-line1\" />\n  <TextInput label=\"Postcode\" autoComplete=\"postal-code\" />\n</Fieldset>\n```\n\n```html\n<fieldset class=\"pl-fieldset\" aria-describedby=\"address-error\">\n  <legend class=\"pl-fieldset__legend\">What is your address?</legend>\n  <div class=\"pl-fieldset__content\">…</div>\n  <p class=\"pl-fieldset__error\" id=\"address-error\">\n    <span class=\"pl-icon pl-fieldset__error-icon\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n    ></span>\n    <span><span class=\"pl-visually-hidden\">Error: </span>Enter your address</span>\n  </p>\n</fieldset>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Icon",
+      "storyId": "components-icon",
+      "status": "alpha",
+      "summary": "Shows an icon by what it means, such as close or status-warning, drawn from the project's icon set. Parley uses IBM's Carbon icons by default.",
+      "css": "pl-icon",
+      "react": "Icon",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=7-2",
+      "native": false,
+      "props": "interface Drawing {\n  viewBox: string;\n  nodes: (string | Record<string, string>)[][];\n}\n\ninterface IconProps {\n  /** The role to show, from the icon contract. */\n  name: IconName;\n  /** inherit (default) follows the text around it, as in a Button. sm 16px, md 20px, lg 24px. */\n  size?: 'inherit' | 'sm' | 'md' | 'lg';\n  /**\n   * Names an icon that carries meaning on its own, such as a warning sign with no text.\n   * Leave it out for decorative icons, which are hidden from assistive technology.\n   */\n  label?: string;\n  className?: string;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- Inside components that take an icon, such as Button's `iconStart` and `iconEnd`, when one of\n  the roles below fits.\n- Beside text, to help people scan: a warning sign before a short message.\n- On its own only when its meaning is widely understood, and then with a `label`."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For an icon Parley doesn't name. Use the icon set's own package instead: with Carbon,\n  `import { Add } from '@carbon/icons-react'`. Button and other components size it the same way.\n- In place of words. An icon helps a label; it rarely replaces one.\n- For checkbox and radio marks: those are drawn by the components themselves."
+        },
+        {
+          "heading": "Roles",
+          "body": "Parley names its icons by what they mean, not what they look like. These are the roles its\nown components use (`icons/contract.json`):\n\n| Role             | Meaning                             | Used by |\n| ---------------- | ----------------------------------- | ------- |\n| `close`          | Closes or dismisses something.      | Dialog  |\n| `chevron-down`   | Opens a list below.                 | Select  |\n| `check`          | The chosen option.                  | Select  |\n| `go`             | Leads to another page.              | Card    |\n| `external-link`  | Opens in a new tab or another site. | Link    |\n| `status-info`    | Information.                        | Alert   |\n| `status-success` | Something worked.                   | Alert   |\n| `status-warning` | Needs attention.                    | Alert   |\n| `status-danger`  | Something went wrong.               | Alert   |"
+        },
+        {
+          "heading": "Sizes",
+          "body": "| Size      | Use for                                                       |\n| --------- | ------------------------------------------------------------- |\n| `inherit` | The default. Follows the text around it, as in buttons.       |\n| `sm`      | 16px. Dense UI: tables and toolbars. Uses the set's 16px art. |\n| `md`      | 20px.                                                         |\n| `lg`      | 24px.                                                         |"
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Icons are decorative by default and hidden from assistive technology. The text beside them,\n  or the button's `aria-label`, carries the meaning.\n- Give an icon a `label` only when it means something on its own, with no text nearby that says\n  the same. It is then announced as an image with that name.\n- Icons draw in the text colour, so they meet the same contrast as the text on every surface and\n  follow forced-colour modes."
+        },
+        {
+          "heading": "Icon sets",
+          "body": "The icon set is chosen per project in `parley.config.json` (`\"iconSet\": \"carbon\"`). Each set\nin `icons/sets/` maps every role to a drawing from one library. Carbon is the default; Lucide is\nthere too, to show another set can replace it. `npm run tokens` builds the chosen set and fails if\nany set misses a role.\n\n- **Add a role** when a component needs a new icon: add it to `icons/contract.json`, map it in\n  every set in `icons/sets/`, and add it to the Figma Icons page.\n- **Add a set** with a new `icons/sets/<name>.json`. A library other than Carbon or Lucide also\n  needs a loader in `scripts/build-icons.js`."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Button variant=\"tertiary\" iconStart={<Icon name=\"close\" />} aria-label=\"Close panel\" />\n\n<Stack direction=\"row\" gap={2}>\n  <Icon name=\"status-warning\" size=\"md\" label=\"Warning\" />\n  <span>Your session ends in 5 minutes</span>\n</Stack>\n```\n\nIn plain HTML, serve `dist/icons.svg` (built with the CSS) and point to a role in it. Add `-sm`\nto the role for the small drawing.\n\n```html\n<span class=\"pl-icon pl-icon--md\" aria-hidden=\"true\">\n  <svg><use href=\"/icons.svg#pl-icon-status-warning\" /></svg>\n</span>\n\n<span class=\"pl-icon pl-icon--md\" role=\"img\" aria-label=\"Warning\">\n  <svg aria-hidden=\"true\"><use href=\"/icons.svg#pl-icon-status-warning\" /></svg>\n</span>\n```\n\n| Class                           | Effect                      |\n| ------------------------------- | --------------------------- |\n| `pl-icon`                       | Base: follows the text size |\n| `pl-icon--sm` / `--md` / `--lg` | 16, 20 or 24px              |"
+        }
+      ]
+    },
+    {
+      "name": "Link",
+      "storyId": "components-link",
+      "status": "alpha",
+      "summary": "Takes people to another page, or another place on the same page.",
+      "css": "pl-link",
+      "react": "Link",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-132",
+      "native": true,
+      "props": "interface LinkOwnProps {\n  href: string;\n  /** default: link colour. subtle: text colour, for low-emphasis links such as footers. */\n  variant?: 'default' | 'subtle';\n  /** Opens in a new tab, shows an icon and tells screen reader users. Use sparingly. */\n  external?: boolean;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To navigate: to another page, a section of this page, a file or another site.\n- Inside sentences, lists of links, footers and navigation."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- To do something (save, submit, open a dialog). Use a Button.\n- For a prominent call to action that navigates, such as \"Start now\". Use a Button with `href`."
+        },
+        {
+          "heading": "Variants",
+          "body": "| Variant   | Use for                                                        |\n| --------- | -------------------------------------------------------------- |\n| `default` | Almost everything.                                             |\n| `subtle`  | Low-emphasis links that use the text colour, such as a footer. |\n\n`external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it\nwhen leaving the page would lose the user's work, such as a link from a form to guidance.\n\nUse `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in\nthe current theme. The default theme already gives links the text colour, so the two match there.\nIn a project that gives links a colour, `subtle` keeps the text colour."
+        },
+        {
+          "heading": "Content",
+          "body": "- Link text says where it goes: \"Read the eligibility guidance\", not \"click here\" or \"more\".\n- Link text makes sense on its own, because screen reader users often list links out of context.\n- Don't link the same text to different places on one page."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Links are always underlined, so they are not identified by colour alone (WCAG 1.4.1).\n- `subtle` links still meet 4.5:1 contrast and keep their underline.\n- New-tab links say \"(opens in new tab)\" to screen reader users.\n- Plain `<a>` elements get the default link style without the class."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<p>You can <Link href=\"/change\">change your answers</Link> before you submit.</p>\n<Link href=\"https://www.w3.org/WAI/\" external>Web accessibility guidance</Link>\n<Link href=\"/privacy\" variant=\"subtle\">Privacy policy</Link>\n```\n\n```html\n<a href=\"/change\">change your answers</a>\n<a href=\"/privacy\" class=\"pl-link pl-link--subtle\">Privacy policy</a>\n<a href=\"https://www.w3.org/WAI/\" class=\"pl-link\" target=\"_blank\" rel=\"noopener noreferrer\">\n  Web accessibility guidance<span class=\"pl-icon pl-link__icon\" aria-hidden=\"true\"\n    ><svg><use href=\"/icons.svg#pl-icon-external-link\" /></svg\n  ></span>\n  <span class=\"pl-visually-hidden\"> (opens in new tab)</span>\n</a>\n```"
+        }
+      ]
+    },
+    {
+      "name": "RadioGroup",
+      "storyId": "components-radiogroup",
+      "status": "alpha",
+      "summary": "Lets people choose exactly one answer from a short list of options.",
+      "css": "pl-radio",
+      "react": "RadioGroup",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-381",
+      "native": false,
+      "props": "interface RadioOption {\n  value: string;\n  label: ReactNode;\n  hint?: ReactNode;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  /** The question. */\n  legend: ReactNode;\n  hint?: ReactNode;\n  error?: ReactNode;\n  /** Name shared by every radio, for form submission and arrow-key movement. */\n  name: string;\n  options: RadioOption[];\n  /** Selected value (controlled). */\n  value?: string;\n  /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */\n  defaultValue?: string;\n  /** Called with the chosen value. */\n  onValueChange?: (value: string) => void;\n  /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */\n  inline?: boolean;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For a question with one answer from a short list, roughly six options or fewer.\n- For yes or no questions, with `inline`."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- When people can choose more than one. Use a CheckboxGroup.\n- For long lists. Use a Select.\n- For an on/off setting that takes effect straight away. Use a Switch."
+        },
+        {
+          "heading": "Content",
+          "body": "- The legend is the question. Labels are the answers, short and parallel.\n- Order options logically (alphabetically, by frequency, or in a natural sequence).\n- Usually leave nothing selected, so people make a choice rather than accept a default.\n- Add an option such as \"None of these\" or \"I don't know\" if not every answer is covered."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Native `<input type=\"radio\">` elements sharing a `name`: arrow keys move between options,\n  and they work without JavaScript.\n- Grouped in a fieldset with the question as its legend.\n- Errors go on the group; every radio in it is marked `aria-invalid`.\n- The selected radio is a filled disc with an open pupil, so it is not shown by colour\n  alone. The pupil shuts while pressed and opens again, except with reduced motion."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<RadioGroup\n  legend=\"How would you like to be contacted?\"\n  name=\"contact\"\n  options={[\n    { value: 'email', label: 'Email' },\n    { value: 'phone', label: 'Phone' },\n  ]}\n/>\n```\n\n```html\n<fieldset class=\"pl-fieldset\">\n  <legend class=\"pl-fieldset__legend\">How would you like to be contacted?</legend>\n  <div class=\"pl-fieldset__content\">\n    <div class=\"pl-radio\">\n      <input class=\"pl-radio__input\" type=\"radio\" id=\"contact-email\" name=\"contact\" value=\"email\" />\n      <label class=\"pl-radio__label\" for=\"contact-email\">Email</label>\n    </div>\n  </div>\n</fieldset>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "storyId": "components-select",
+      "status": "alpha",
+      "summary": "Lets people choose one option from a list that's too long for radios.",
+      "css": "pl-select",
+      "react": "Select",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=32-442",
+      "native": false,
+      "props": "interface SelectOption {\n  value: string;\n  label: ReactNode;\n  disabled?: boolean;\n}\n\ninterface SelectProps {\n  /** Visible label. Required. */\n  label: ReactNode;\n  hint?: ReactNode;\n  error?: ReactNode;\n  options: SelectOption[];\n  /** Shown until something is chosen, e.g. \"Choose a country\". */\n  placeholder?: ReactNode;\n  /** Selected value (controlled). */\n  value?: string;\n  /** Selected value to start with (uncontrolled). */\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  /** Name for form submission. */\n  name?: string;\n  required?: boolean;\n  disabled?: boolean;\n  /** Height and text size. Match nearby inputs and buttons. */\n  size?: 'sm' | 'md' | 'lg';\n  id?: string;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To choose one option from a list of more than about six, such as a country or a month."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For six options or fewer. Use a RadioGroup: every option is visible without opening anything.\n- When people can choose more than one. Use a CheckboxGroup.\n- For very long lists people would rather type, such as every country in the world. A searchable\n  combobox (not built yet) works better."
+        },
+        {
+          "heading": "Content",
+          "body": "- See Field for labels, hints and errors.\n- Use a placeholder that says what to do (\"Choose a country\"), not an option that looks like an\n  answer.\n- Order options logically: alphabetically, or most common first."
+        },
+        {
+          "heading": "Plain HTML",
+          "body": "React uses Radix Select for a fully styled option list. In plain HTML, use a native `<select>`\nwith the same class, wrapped in `pl-select__wrap` with the `chevron-down` icon after it (see Icon). It looks the same closed;\nthe open list is the browser's own."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- React: Radix Select gives full keyboard support (arrows, typing to jump, Escape) and is\n  announced as a combobox with its label, hint and error.\n- The option list opens on the trigger's surface, so it matches inverse or brand sections.\n- Plain HTML: a native `<select>` is accessible by default.\n- While it has focus or is open the field takes the beak corner, and the arrow turns over when\n  the list is open."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Select\n  label=\"Where do you live?\"\n  placeholder=\"Choose a country\"\n  name=\"country\"\n  options={[\n    { value: 'england', label: 'England' },\n    { value: 'wales', label: 'Wales' },\n  ]}\n/>\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"country\">Where do you live?</label>\n  <div class=\"pl-select__wrap\">\n    <select class=\"pl-select\" id=\"country\" name=\"country\">\n      <option value=\"england\">England</option>\n      <option value=\"wales\">Wales</option>\n    </select>\n    <span class=\"pl-icon\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-chevron-down\" /></svg\n    ></span>\n  </div>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Stack",
+      "storyId": "layout-stack",
+      "status": "alpha",
+      "summary": "Spaces a group of elements evenly in a column or a wrapping row, using the space scale.",
+      "css": "pl-stack",
+      "react": "Stack",
+      "figma": "Stack",
+      "native": true,
+      "props": "interface StackProps extends HTMLAttributes<HTMLElement> {\n  /** Gap between children, from the space scale. Defaults to 4 (1rem). */\n  gap?: Space;\n  /** Column (default) or a wrapping row. */\n  direction?: 'column' | 'row';\n  /** Element to render. Defaults to div. */\n  as?: ElementType;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- Any time you need space between elements. Parley sets no margins on text or components,\n  so Stack is how vertical rhythm and groups of buttons get their spacing."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For page-level grids or multi-column layouts. A grid layout primitive will come later.\n- For space inside a component. Components set their own padding."
+        },
+        {
+          "heading": "Usage",
+          "body": "- `gap` takes a step from the space scale: 0, 1, 2, 3, 4 (default), 5, 6, 8, 10, 12, 16, 20.\n  Multiply by 4 for pixels.\n- `direction=\"row\"` lays children out in a wrapping row with items centred vertically.\n- Use `as` to render a semantic element, such as `as=\"ul\"`, `as=\"section\"` or `as=\"form\"`.\n- Nest stacks for different spacing at different levels."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Stack only affects layout. Choose the element with `as` so the structure is meaningful.\n- Visual order matches source order, so reading and tab order stay logical."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Stack as=\"form\" gap={6}>\n  <h2>Your details</h2>\n  <Stack gap={4}>{/* fields */}</Stack>\n  <Stack direction=\"row\" gap={3}>\n    {/* buttons */}\n  </Stack>\n</Stack>\n```\n\n```html\n<div class=\"pl-stack pl-stack--gap-6\">…</div>\n<div class=\"pl-stack pl-stack--row pl-stack--gap-3\">…</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Switch",
+      "storyId": "components-switch",
+      "status": "alpha",
+      "summary": "Turns a single setting on or off, taking effect straight away.",
+      "css": "pl-switch",
+      "react": "Switch",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-507",
+      "native": true,
+      "props": "interface SwitchOwnProps {\n  /** What the switch turns on or off, e.g. \"Email notifications\". Not \"On\" or \"Off\". */\n  label: ReactNode;\n  /** Help text under the label. */\n  hint?: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For settings that apply immediately, with no Save button: notifications, dark mode,\n  showing or hiding something."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- In a form that's submitted later. Use a Checkbox: people expect switches to act at once.\n- For choices that aren't on or off. Use radios."
+        },
+        {
+          "heading": "Content",
+          "body": "- Label the thing being switched, such as \"Email notifications\", not \"On\" or \"Turn on\".\n- Don't change the label when the state changes: the switch itself shows on or off."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- A native checkbox with `role=\"switch\"`, announced as \"switch, on\" or \"off\". Works without\n  JavaScript and toggles with the Space key.\n- The thumb moves and the track changes colour, so state is not shown by colour alone.\n- The thumb is an eye: its pupil looks towards the side the switch is set to, so on and off differ by\n  more than colour. It blinks when pressed. The movement is skipped for people who prefer reduced\n  motion.\n- If switching something has a visible effect elsewhere on the page, consider announcing it."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Switch label=\"Email notifications\" checked={on} onChange={(e) => setOn(e.target.checked)} />\n```\n\n```html\n<div class=\"pl-switch\">\n  <input class=\"pl-switch__input\" type=\"checkbox\" role=\"switch\" id=\"notifications\" />\n  <label class=\"pl-switch__label\" for=\"notifications\">Email notifications</label>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "storyId": "components-tabs",
+      "status": "alpha",
+      "summary": "Lets people switch between related panels of content without leaving the page.",
+      "css": "pl-tabs",
+      "react": "Tabs",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-256",
+      "native": false,
+      "props": "interface TabItem {\n  /** Unique id for the tab. */\n  value: string;\n  /** Short tab label. */\n  label: ReactNode;\n  /** The panel shown when the tab is selected. */\n  content: ReactNode;\n}\n\ninterface TabsProps {\n  items: TabItem[];\n  /** Describes the set of tabs for screen readers, e.g. \"Account settings\". */\n  label: string;\n  /** Selected tab (controlled). */\n  value?: string;\n  /** Tab selected at first (uncontrolled). Defaults to the first. */\n  defaultValue?: string;\n  onValueChange?: (value: string) => void;\n  className?: string;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To split related content into sections people only need one of at a time, such as the parts\n  of a record or settings grouped by topic."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- When people need to compare content across tabs, or read it all. Put it on one page with\n  headings.\n- For steps in a process. Use a sequence of pages.\n- For navigation between pages. Use links."
+        },
+        {
+          "heading": "Content",
+          "body": "- Keep labels short (one or two words) and distinct.\n- Don't use more tabs than fit comfortably; the list scrolls sideways if it overflows, which\n  hides tabs.\n- The first tab should be the one most people need."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Built on Radix Tabs: the tab list is one Tab stop; arrow keys move between tabs and\n  Home and End jump to the first and last. Tab then moves into the panel.\n- Give the set a `label` that describes it, such as \"Account settings\".\n- The selected tab is a solid block with the beak corner, which the others don't have, so it is not\n  shown by colour alone. The block slides to the tab you choose, except for people who prefer\n  reduced motion."
+        },
+        {
+          "heading": "Plain HTML",
+          "body": "The CSS works on any markup that follows the ARIA tabs pattern (`role=\"tablist\"`, `role=\"tab\"`\nwith `aria-selected`, `role=\"tabpanel\"`), but switching tabs needs JavaScript. Until Parley\nships a small script for this, prefer headings and sections in plain HTML."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Tabs\n  label=\"Application sections\"\n  items={[\n    { value: 'details', label: 'Details', content: <DetailsPanel /> },\n    { value: 'address', label: 'Address', content: <AddressPanel /> },\n  ]}\n/>\n```\n\n```html\n<div class=\"pl-tabs\">\n  <div class=\"pl-tabs__list\" role=\"tablist\" aria-label=\"Application sections\">\n    <button class=\"pl-tabs__tab\" role=\"tab\" aria-selected=\"true\" aria-controls=\"p1\" id=\"t1\">\n      Details\n    </button>\n    <button\n      class=\"pl-tabs__tab\"\n      role=\"tab\"\n      aria-selected=\"false\"\n      aria-controls=\"p2\"\n      id=\"t2\"\n      tabindex=\"-1\"\n    >\n      Address\n    </button>\n  </div>\n  <div class=\"pl-tabs__panel\" role=\"tabpanel\" id=\"p1\" aria-labelledby=\"t1\" tabindex=\"0\">…</div>\n</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "TextInput",
+      "storyId": "components-textinput",
+      "status": "alpha",
+      "summary": "Lets people enter a single line of text, such as a name, email address or reference number.",
+      "css": "pl-text-input",
+      "react": "TextInput",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370",
+      "native": true,
+      "props": "interface TextInputOwnProps {\n  /** Visible label. Required. */\n  label: ReactNode;\n  /** Help text under the label, e.g. the format expected. */\n  hint?: ReactNode;\n  /** Error message. Shows the error style and is announced with the field. */\n  error?: ReactNode;\n  /** Height and text size. Match the size of nearby buttons. */\n  size?: 'sm' | 'md' | 'lg';\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For short answers that fit on one line: names, emails, phone numbers, postcodes, references."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For longer answers. Use a Textarea.\n- When there is a small set of answers to choose from. Use radios, checkboxes or a select."
+        },
+        {
+          "heading": "Size",
+          "body": "- `md` is the default. Use `sm` or `lg` to match the size of buttons next to the input.\n- The input fills its container. Control its width with the layout, sized to the answer\n  expected: a postcode field should be narrower than an email field."
+        },
+        {
+          "heading": "Content",
+          "body": "- See Field for labels, hints and error messages.\n- Set `type` and `autoComplete` where they apply (`email`, `tel`, `postal-code`, `name`), so\n  phones show the right keyboard and browsers can fill the answer in.\n- Use `inputMode=\"numeric\"` rather than `type=\"number\"` for numbers that aren't quantities, such\n  as card or account numbers."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Always has a visible label (the `label` prop is required).\n- Placeholder text meets contrast but is never a substitute for a label or hint.\n- Errors are announced with the field, and shown with a red border and a message with an icon\n  under it, not by colour alone.\n- Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.\n- While it has focus the field takes the beak corner as well as the focus ring."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<TextInput label=\"Email address\" type=\"email\" autoComplete=\"email\" hint=\"We’ll send your receipt here\" />\n<TextInput label=\"Postcode\" autoComplete=\"postal-code\" error=\"Enter a real postcode\" />\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"email\">Email address</label>\n  <input class=\"pl-text-input\" id=\"email\" type=\"email\" autocomplete=\"email\" />\n</div>\n```\n\n| Class                        | Effect                          |\n| ---------------------------- | ------------------------------- |\n| `pl-text-input`              | Base input (md)                 |\n| `pl-text-input--sm` / `--lg` | Size                            |\n| `pl-text-input--error`       | Error style (or `aria-invalid`) |"
+        }
+      ]
+    },
+    {
+      "name": "Textarea",
+      "storyId": "components-textarea",
+      "status": "alpha",
+      "summary": "Lets people enter longer answers that can run over several lines.",
+      "css": "pl-textarea",
+      "react": "Textarea",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=31-194",
+      "native": true,
+      "props": "interface TextareaOwnProps {\n  /** Visible label. Required. */\n  label: ReactNode;\n  /** Help text under the label, e.g. how much detail to give. */\n  hint?: ReactNode;\n  /** Error message. Shows the error style and is announced with the field. */\n  error?: ReactNode;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For answers that may be a sentence or more: descriptions, comments, explanations."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For short answers. Use a TextInput."
+        },
+        {
+          "heading": "Size",
+          "body": "- Set `rows` to fit the answer you expect (default 5). People can drag it taller."
+        },
+        {
+          "heading": "Content",
+          "body": "- See Field for labels, hints and error messages.\n- If there's a limit on length, say so in the hint."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Always has a visible label (the `label` prop is required).\n- Errors are announced with the field, and shown with a red border and a message with an icon\n  under it, not by colour alone.\n- While it has focus the field takes the beak corner as well as the focus ring."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Textarea label=\"What happened?\" hint=\"Include dates and places if you know them\" rows={6} />\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"what\">What happened?</label>\n  <textarea class=\"pl-textarea\" id=\"what\" rows=\"6\"></textarea>\n</div>\n```"
+        }
+      ]
+    }
+  ],
+  "guides": [
+    {
+      "title": "Parley: guidelines for building UI",
+      "audience": "using",
+      "source": "parley.md",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Parley is a design system. When you build UI with it, use its components, classes and\ntokens exactly as described here. Do not invent new classes, colours or spacing values."
+        },
+        {
+          "heading": "Rules",
+          "body": "1. **Use Parley components first.** In React, import from Parley:\n   `import { Alert, Button, Card, Checkbox, Dialog, Field, Fieldset, Icon, Link, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the\n   `pl-` classes listed for each component.\n2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,\n   or new CSS for buttons, spacing or colours.\n3. **Never hard-code colours, spacing, radius or font sizes.** If you must write styles for\n   page-specific layout, use the tokens below: in Sass, `@use` Parley's\n   `styles/abstracts/foundation` as `fd` and `semantic` as `sem` (`fd.$space-lg`,\n   `sem.$color-text-subtle`); in plain CSS, `var(--pl-space-lg)`.\n   Never use derived colours such as `color-mix()` or `oklch(from …)`.\n4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens\n   (`--pl-color-brand-600`).\n5. **Space things with Stack.** Parley elements have no margins.\n6. **Use surfaces for coloured sections.** Put `data-surface=\"subtle | inverse | brand\"` on a\n   container and everything inside adapts. Do not set background or text colours yourself.\n7. **Dense by default.** Text is 14px and controls 36px tall. For long-form reading pages\n   (articles, guides, policies), put `data-type-scale=\"content\"` on the page or section: text\n   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.\n8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an\n   `aria-label`, and keep visible focus styles.\n9. If Parley has no component for something, build it from semantic HTML, Stack and tokens,\n   and say that a component is missing."
+        },
+        {
+          "heading": "Setup",
+          "body": "- Parley isn't a package you can install. Each project has its own copy of the code, from\n  https://github.com/uxsw/parley, and `'parley'` in the examples stands for that copy's\n  `src/index.ts`: import from the real path. If the project has no copy, say so and ask. Don't run\n  `npm install parley` or rebuild the components yourself.\n- CSS: include `parley.css` once. React components only add classes; they need the CSS.\n- The page is the `default` surface. Headings and body text are styled by default.\n- Never restyle components yourself to change the look: the look comes from the tokens."
+        },
+        {
+          "heading": "Surfaces",
+          "body": "| Surface   | Use for                                    |\n| --------- | ------------------------------------------ |\n| `default` | The page (paper). No attribute needed.     |\n| `subtle`  | A quieter panel or section (light grey).   |\n| `inverse` | A dark section, such as a footer or hero.  |\n| `brand`   | A brand-coloured section or banner.        |\n\nSurfaces nest: `<section data-surface=\"inverse\">…<div data-surface=\"default\">…</div></section>`."
+        },
+        {
+          "heading": "Tokens",
+          "body": "### Semantic colours (adapt to the surface)\n\n| Token | Use |\n| ----- | --- |\n| `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |\n| `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |\n| `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a white sheet on the paper. |\n| `--pl-color-text-default` |  |\n| `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |\n| `--pl-color-text-link` |  |\n| `--pl-color-text-error` | Error messages. Meets 4.5:1 on the surface. |\n| `--pl-color-border-default` | Decorative dividers. No contrast requirement. |\n| `--pl-color-border-strong` | Boundaries users must see, e.g. form fields. Meets 3:1. |\n| `--pl-color-border-hover` | Field and control boundary on hover: a step darker than border.strong. |\n| `--pl-color-border-error` | Border of a field with an error. Meets 3:1. |\n| `--pl-color-field-background` | Fill of text inputs, textareas and selects. |\n| `--pl-color-field-text` | Text typed into a field. |\n| `--pl-color-field-placeholder` | Placeholder text. Meets 4.5:1, but never use it instead of a label. |\n| `--pl-color-field-highlight` | Option under the pointer or keyboard focus in a list, such as a select menu. |\n| `--pl-color-action-primary-background` |  |\n| `--pl-color-action-primary-background-hover` |  |\n| `--pl-color-action-primary-text` |  |\n| `--pl-color-action-secondary-background` | Fill of secondary actions: the surface shows through. |\n| `--pl-color-action-secondary-background-hover` | Hover fill for secondary actions. |\n| `--pl-color-action-secondary-background-active` | One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel. |\n| `--pl-color-action-secondary-text` | Label of secondary actions. |\n| `--pl-color-action-secondary-border` | Outline of secondary actions. Meets 3:1. |\n| `--pl-color-action-tertiary-background` |  |\n| `--pl-color-action-tertiary-background-hover` |  |\n| `--pl-color-action-tertiary-text` | Label of tertiary (text-only) actions. |\n| `--pl-color-action-danger-background` | Fill of the button that confirms a destructive action. Red, never ember. |\n| `--pl-color-action-danger-background-hover` | Hover fill of a destructive action: a step lighter, like the primary. |\n| `--pl-color-action-danger-text` | Label of a destructive action. Meets 4.5:1 on its fill and its hover fill. |\n| `--pl-color-action-disabled-background` | Disabled controls. Exempt from contrast rules, so deliberately muted. |\n| `--pl-color-action-disabled-text` |  |\n| `--pl-color-action-disabled-border` |  |\n| `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |\n| `--pl-color-signature` | The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status. |\n| `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |\n| `--pl-color-data-emphasis` | The one value that matters, such as the current period. |\n| `--pl-color-control-background` | Fill of an unchecked checkbox or radio. |\n| `--pl-color-control-border` | Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1. |\n| `--pl-color-control-checked` | Fill of a checked checkbox or radio, and the track of a switch that is on. |\n| `--pl-color-control-mark` | The tick, radio dot, or thumb of a switch that is on. |\n| `--pl-color-control-thumb` | Thumb of a switch that is off. |\n| `--pl-color-overlay-backdrop` | Wash behind modal dialogs. |\n| `--pl-color-text-selection-background` | Highlight behind text people select. |\n| `--pl-color-text-selection-text` | Selected text. Meets 4.5:1 on its highlight. |\n\nStatus colours (the same on every surface): `--pl-color-feedback-info-background`, `--pl-color-feedback-info-border`, `--pl-color-feedback-info-text`, `--pl-color-feedback-info-icon`, `--pl-color-feedback-info-solid`, `--pl-color-feedback-info-on-solid`, `--pl-color-feedback-success-background`, `--pl-color-feedback-success-border`, `--pl-color-feedback-success-text`, `--pl-color-feedback-success-icon`, `--pl-color-feedback-success-solid`, `--pl-color-feedback-success-on-solid`, `--pl-color-feedback-warning-background`, `--pl-color-feedback-warning-border`, `--pl-color-feedback-warning-text`, `--pl-color-feedback-warning-icon`, `--pl-color-feedback-warning-solid`, `--pl-color-feedback-warning-on-solid`, `--pl-color-feedback-danger-background`, `--pl-color-feedback-danger-border`, `--pl-color-feedback-danger-text`, `--pl-color-feedback-danger-icon`, `--pl-color-feedback-danger-solid`, `--pl-color-feedback-danger-on-solid`.\n\n### Scales\n\n- Space (4px grid, number × 4 = px): `--pl-space-0`, `--pl-space-1`, `--pl-space-2`, `--pl-space-3`, `--pl-space-4`, `--pl-space-5`, `--pl-space-6`, `--pl-space-8`, `--pl-space-10`, `--pl-space-12`, `--pl-space-16`, `--pl-space-20`, `--pl-space-xs`, `--pl-space-sm`, `--pl-space-md`, `--pl-space-lg`, `--pl-space-xl`\n- Control heights (touch sizes): `--pl-touch-size-xs`, `--pl-touch-size-sm`, `--pl-touch-size-md`, `--pl-touch-size-lg`, `--pl-touch-size-xl`\n- Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`\n- Beak: `--pl-beak-xs`, `--pl-beak-sm`, `--pl-beak-md`, `--pl-beak-lg`, `--pl-beak-xl` (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)\n- Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)\n- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; never use it for body text, labels, controls or data)\n- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`\n- Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`\n- Border width: `--pl-border-width-thin`, `--pl-border-width-thick`"
+        }
+      ]
+    },
+    {
+      "title": "Design foundations: first pass",
+      "audience": "changing",
+      "source": "docs/design-foundations.md",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "**Status: first pass, built to change.** Last reviewed 12 December 2026.\n\nEverything here is a first-pass position, written before Parley has a Figma library or page\ntemplates. These are working decisions, not rules.\n\n- **Expect change.** Most of these choices will be revised once we see how the system behaves in\n  real layouts.\n- **Revisit on purpose.** We go back over this doc at each milestone: Figma library set up, first\n  page templates, first real project use.\n- **Better evidence wins.** If a decision here gets in the way of a better one, change the\n  decision and note what changed and why. Nothing in this doc is a reason to keep a worse choice.\n- **Open is fine.** Items marked open are deliberately undecided. We decide them when real work\n  forces the question, not before."
+        },
+        {
+          "heading": "Purpose and audience",
+          "body": "Parley has two goals, in this order:\n\n1. **Learning (primary, now).** A hands-on way to learn how to build a design system well: what\n   works, what doesn't, and which tools and techniques help.\n2. **A tool (secondary, later).** A starting point for designers on 0→1 work, to get a credible\n   prototype out quickly with a familiar design language. Projects may later grow it towards\n   their own end users.\n\nWhile learning is the main goal, we lean towards opinionated choices. If Parley becomes a\nshared tool, we revisit how much of that opinion stays in the system and how much moves into the\ndefault theme.\n\n**System vs. default theme.** Parley the system is the tokens, components and behaviour. The\ndefault theme (name to be decided) carries Parley's own voice through colour and rhythm. Other\nthemes and client re-skins may change that voice, and that's fine, as long as the toolkit\nunderneath is strong."
+        },
+        {
+          "heading": "Working principles",
+          "body": "Four principles steer decisions. Each has test questions, so that people and AI tools can check\nwork against them. They are a first draft too.\n\n### 1. Dense by default, calm by design\n\nParley is for data-led software that people work in all day. We fit a lot of information on\nscreen, then use rhythm, hierarchy and spacing to keep it readable.\n\n- Does this show the information a working user needs without extra clicks or scrolling?\n- Can you still find the most important thing on the screen within a few seconds?\n- Is the spacing following the system's rhythm, or has it been made up for this screen?\n\n### 2. Colour with purpose, used generously\n\nParley uses more colour than most enterprise systems. Colour adds richness and structure, but\nevery hue has a defined job.\n\n- Could you say what job each colour on this screen is doing?\n- Could a categorical colour be mistaken for a status (error, warning, success)?\n- Does the meaning still come across without colour?\n\n### 3. Foundations travel, flourishes don't\n\nTokens, type scales and core patterns carry across every theme, project and showpiece page.\nPersonality lives in the named default theme and in creative pages built outside the system.\n\n- Is this decision a foundation that every theme needs, or a choice for the default theme?\n- If a project swaps the colours and typeface, does this still work?\n- Is a one-off showpiece pattern being pulled into the core system without good reason?\n\n### 4. Accessible by construction\n\nWCAG 2.2 AA is built into tokens, components and the pipeline, not reviewed at the end.\n\n- Do the colour pairs this uses pass contrast checks in the token pipeline?\n- Does it work by keyboard alone, with a visible focus state?\n- Does it respect reduced motion, zoom and reflow?"
+        },
+        {
+          "heading": "Accessibility commitment",
+          "body": "WCAG 2.2 AA is both the floor and the target. It is well defined and can be tested objectively,\nwhich suits a system that audits itself.\n\n- Text contrast at least 4.5:1, and large text and UI graphics at least 3:1, checked in the token\n  pipeline. Subtle colour variants (tinted backgrounds with coloured text or borders) are the most\n  likely place to fail.\n- Components ship with keyboard support, visible focus and correct semantics. Teams still check\n  their own content and flows.\n- Motion respects reduced-motion settings.\n- Going beyond AA (for example 7:1 body text) is parked, not rejected."
+        },
+        {
+          "heading": "Character of the default theme",
+          "body": "Agreed on 7 December 2026 in a short interview. This is the default theme's character, not a rule\nfor every theme (principle 3). Use it as the yardstick for specimen pages and critiques: the\nquestion is \"does this feel like Parley?\", not \"is this tasteful?\".\n\n**In a sentence:** a well-made instrument. Crafted and warm, crisp and precise. The first thing\npeople notice is how orderly it is; the warmth is in the details.\n\n- **Closest to:** Linear and Vercel for density, type and restraint; Stripe and Mercury for\n  polish and one confident accent.\n- **Not:** generic Bootstrap or Material; enterprise grey (heavy chrome, boxes in boxes, washed-out\n  greys); trendy startup (gradients, glass, big pills, purple); over-styled (decoration competing\n  with the data).\n\n### Visual direction\n\n- **Colour: ember acts, petrol is chosen.** Two colours carry the identity, taken from the parrot,\n  and each has one job. *Ember* (the beak) is the primary action, the signature mark and the brand\n  surface. *Petrol* (the plumage) is everything interactive or chosen that isn't the main action:\n  checked controls, the selected tab, the current page, links, focus, tertiary buttons, and the\n  value that matters in a chart. Selected is never ember: beside red errors, an ember \"on\" state\n  reads as a problem. The chrome around them stays warm-neutral, and status, tags and data are\n  generous with colour. This is how principle 2 applies to the default theme. *Replaced \"ink\n  actions, ember once per screen\" on 12 Dec 2026: it was orderly but too plain to have an identity.*\n- **The seam.** The mark is a head split by a vertical line into two parts. Components with two\n  parts split the same way, and the smaller part takes the colour: an alert is a solid icon block\n  beside its message, a linked card is its content beside an arrow panel. The block is full height\n  and holds something; a thin coloured stripe down one side is not a seam.\n- **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the\n  top-end corner marks who has the floor. See \"Whose turn is it?\" below. *Added 12 Dec 2026.*\n- **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.\n- **Shape:** sharp, 2px corners, plus the beak where something speaks. Fully round only for avatars, status dots, badges, chips, and the controls that act as eyes (radio, switch).\n- **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints\n  for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).\n- **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a\n  hairline, with a small mono label or a heading under it. Boxes are only for things that are\n  objects in their own right: cards, dialogs, alerts, fields. So boxes never sit inside boxes.\n  From the Guardian: rules between things, and small labels above them.\n- **Controls: light and crisp.** Hairline borders; solid fills only for the primary and danger\n  buttons and checked controls.\n- **Type:** Bricolage Grotesque for headings and for card and dialog titles, and IBM Plex Sans for\n  everything else. Bricolage brings character but takes more room, so it stays out of body text,\n  labels, controls, alerts and data. Semibold headings with slightly tighter letter-spacing at large sizes. One big title\n  set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and\n  IBM Plex Mono for data, IDs, codes and small labels above titles.\n- **Errors:** small, regular weight, under the field, with an icon. No bold red text above the\n  control, no thick borders or bars: those read as a government service.\n- **Detail:** craft shows in small things: focus rings, hover states, 1px insets, tuned\n  transitions. A few signature touches from the ember spark (a selected-state mark, a success\n  moment), used sparingly.\n- **Motion: functional and tuned, with a little delight.** Short, consistent transitions on hover,\n  focus, open and close, plus a few signature moments. Always respects reduced motion.\n\n### Whose turn is it?\n\nThe mark has three parts: a straight seam, one deep curve (the beak) and a round eye. Every Parley\ncomponent is drawn from those three, and each part says something about the conversation between\nthe product and the person using it. Agreed as a first pass on 12 December 2026.\n\n| Part     | Means                  | Where                                                                                     |\n| -------- | ---------------------- | ----------------------------------------------------------------------------------------- |\n| **Beak** | This one is speaking   | Always on buttons, alerts, cards, dialogs, menus and the selected tab. On fields, only while they have focus: it's your turn. On a checkbox, once it's ticked: you've answered. |\n| **Square** | Listening, or silent | Fields and checkboxes at rest; anything disabled.                                          |\n| **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. See the blink, below. |\n| **Seam** | Two parts, one thing   | An alert's icon block, a linked card's arrow panel.                                        |\n\nRules that keep it a language rather than a decoration:\n\n- **One beak per object, always at the top-end corner** (top right in English; it flips in\n  right-to-left languages). Never two curved corners, and never a different corner.\n- **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a\n  card or dialog. The other three corners stay at 2px.\n- **Never the only signal.** State always shows in another way too: a fill, a tick, a ring, a\n  label. Someone who never notices the beak loses nothing.\n- **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its\n  seam. Nothing loops, bounces, or moves before it is asked to.\n- **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two\n  reasons: you pressed it (switch, radio), or it has just arrived to tell you something (a live\n  alert, once, after it opens). Never on hover, never on keyboard focus, never repeating. The one\n  exception is the mark itself, where it is shown large.\n- **One long moment.** `duration.speak` (420ms) is only for something arriving to tell you\n  something, which today means a live alert. A field's\n  corner opens over `duration.unfold` (320ms), because it is a shape changing, not a response you\n  wait for: the focus ring is there at once. Everything else stays within 240ms.\n- **With reduced motion** the shapes and colours still change, and nothing travels.\n- **A theme can turn it down.** Every beak comes from the `beak.*` tokens, so a project that\n  wants plain corners sets them to 2px (principle 3).\n\n#### Where this goes next\n\nDirections for components that don't exist yet, not designs. Test each against the table.\n\n- **Toast:** an alert that arrives, so it opens from its icon block in the same way.\n- **Tooltip and popover:** they speak, so they have the beak, but quickly and without the long moment.\n- **Loading:** the eye, half closed, rather than another spinner. It needs a still version.\n- **Empty states:** nothing has been said yet. Square, quiet, with one button to start.\n- **Avatars and presence:** round, because they are people: an open eye for present, shut for away.\n- **Comments and chat:** the beak points towards whoever is speaking. This is the one place it\n  may need a second corner.\n- **Charts:** the bar that matters is petrol; bars have one curved corner.\n- **Success after a long task:** the mark itself may blink. Once, and only there.\n\n### Voice\n\nPlain, with warmth. Short sentences, active voice, and say exactly what happens. Human where it\nhelps (\"We'll save your answers as you go\"), never jokey.\n\n### Test questions\n\n- Is order and precision the first thing you notice?\n- Can you tell what is speaking and what is waiting for you, with the colour removed?\n- Is each colour on the screen doing a job, or is it decorating the chrome?\n- Could this be mistaken for Bootstrap, Material or a generic SaaS template?\n- Does the warmth come from details (neutrals, type, small touches) rather than decoration?\n- Is any box sitting inside another box? If so, should the outer one be a hairline and a label?\n- Could this be mistaken for a government service (GOV.UK Design System)?\n\n### First moves to try\n\nStarting points to test on the specimen pages, not decisions. Each one is judged against the\ntest questions above, in every theme.\n\n1. Warm the neutrals and check the background and surface steps. *Revised 8 Dec 2026: the first\n   pass read beige. The light stone steps now lean yellow with less chroma; the page is a\n   near-white (stone 25) and cards a step darker \"dirty white\" (stone 50), with white fields.\n   12 Dec: cards are white too; the grey made them look dull.\n   Ember 600 is the lightest that keeps white text at 4.5:1 (`#cf4824`).*\n2. Tighten the default radius to 2–4px. *Done 12 Dec 2026: 2px on every component.*\n3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:\n   `font-weight.heading` and `letter-spacing.*` tokens.*\n4. Lighten controls: hairline borders on secondary buttons and fields. *Done 8 Dec 2026: 1px\n   checkbox and radio borders, and fields, checkboxes and radios darken their border on hover\n   (`color.border.hover`). Inline code sits on a subtle tint.*\n5. Apply the border and tint roles across the specimens. *Started 7 Dec 2026: alerts are a tint with no\n   border or stripe (*12 Dec: too faint; now a solid icon block and a stronger tint, see The seam*); dialogs float with the `shadow.float` token and a lighter\n   backdrop.*\n6. Add motion tokens (durations and easing). *Done 8 Dec 2026: colour fades on controls, a\n   tick, thumb and dot that move, and a dialog that fades and rises. 12 Dec: signature moments added, see\n   \"Whose turn is it?\".*\n7. Try one ember signature detail. *Done 7 Dec 2026: ink actions and controls, ember only on the\n   selected tab (the `color.signature` role). 8 Dec: the brand surface moved to the lighter 600,\n   with all its text white (no tint passes there), and every specimen page has exactly one\n   ember mark. 12 Dec: replaced by \"ember acts, petrol is chosen\".*"
+        },
+        {
+          "heading": "Visual language: working decisions",
+          "body": "\"Leaning\" means a direction we're testing; \"Open\" means not yet decided.\n\n| Area                | Working decision                                                                                                                                                                                                                                                   | Status                |\n| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |\n| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |\n| Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, links, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |\n| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see \"Whose turn is it?\". Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |\n| Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |\n| Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |\n| Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale=\"content\"` for long-form and article pages. | Decided (Dec 2026)    |\n| Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data, and Bricolage Grotesque for headings (added 12 Dec 2026, for character). Plex was chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |\n| Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |\n| Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |\n| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |\n| Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |"
+        },
+        {
+          "heading": "Open decisions",
+          "body": "These are deliberately undecided. Each one gets settled when real work forces the question.\n\n| Decision                 | The question                                                                                                                                                                             | Revisit when                                                                 |\n| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |\n| Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much only in the default theme? Current lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Parley |\n| Density vs. calm         | Where is the line between packing information in and keeping screens calm?                                                                                                              | Building the first data-heavy page templates                                 |\n| Default theme name       | What is the default theme called?                                                                                                                                                        | Any time                                                                     |\n| Colour usage             | What job does each secondary hue do?                                                                                                                                                     | Building labels, chips and the first charts                                  |\n| Beyond AA                | Any accessibility commitments past WCAG 2.2 AA?                                                                                                                                          | After the core components are built                                          |"
+        },
+        {
+          "heading": "References",
+          "body": "- [Ant Design: design values](https://ant.design/docs/spec/values/). Four values; \"Certain\"\n  (predictable, consistent) is the closest fit.\n- [Atlassian Design System: accessibility](https://atlassian.design/foundations/accessibility).\n  Concrete accessibility principles with contrast figures.\n- [IBM Design Language: principles](https://www.ibm.com/design/language/philosophy/principles).\n  Principles written as test questions, the format used above.\n- Vercel's Geist design system. Colour scales with default and subtle variants, a model for the\n  secondary palette."
+        }
+      ]
+    },
+    {
+      "title": "Parley token architecture",
+      "audience": "changing",
+      "source": "docs/token-architecture.md",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "How design decisions flow from token files to Figma and to components, and the rules between\nthe layers. This is the reference for people and for AI tools working on Parley itself.\n(For building UI *with* Parley, see `parley.md`.)"
+        },
+        {
+          "heading": "Principles",
+          "body": "- **Components consume intent, not values.** A button uses \"primary button background\", never\n  `#2963d6` or \"brand 600\".\n- **One source of truth.** Every value lives in the JSON in `/tokens`. Figma variables and the\n  Sass are generated from it, so they cannot drift.\n- **Explicit over derived.** Every colour is an explicit token. No `oklch(from …)` or\n  `color-mix()` hover states: the build can't contrast-check them and Figma can't hold them.\n- **Components are surface-agnostic.** Colours resolve against the nearest `data-surface`, so\n  component CSS never mentions surfaces."
+        },
+        {
+          "heading": "Layers",
+          "body": "```text\nPrimitives        tokens/primitive/*.json      palettes and scales (brand.600, space.4)\n↓\nFoundation        tokens/foundation/*.json     reusable aliases (space.md, font-size.md)\n↓\nSemantic          tokens/semantic/*.json       colour roles per surface (color.action.primary.background)\n↓\nComponent         tokens/component/<name>.json every value one component uses (button.bg.primary)\n↓\nComponent CSS     src/components/<Name>/_<name>.scss\n```\n\nThe build (`npm run tokens`, `scripts/build-tokens.js`) turns them into:\n\n| Output | What it is | Used by |\n| --- | --- | --- |\n| `src/styles/abstracts/_vars.scss` | CSS custom properties (`--pl-…`), one block per surface | The compiled CSS (runtime layer) |\n| `src/styles/abstracts/_foundation.scss` | Sass aliases for every non-colour token: `fd.$space-md` | Base styles, layout, plain HTML authors |\n| `src/styles/abstracts/_semantic.scss` | Sass aliases for semantic colours: `sem.$color-text-default` | Base styles, layout |\n| `src/styles/abstracts/_scales.scss` | Sass maps of the scales | Loops that generate modifiers |\n| `src/components/<Name>/_<name>-tokens.scss` | Sass aliases for one component: `tokens.$button-bg-primary` | That component only |\n| `src/generated/tokens.json` | Flat list of every token | Storybook docs, `parley.md` |\n\nEvery alias is a reference such as `var(--pl-color-action-primary-background)`, resolved in the\nbrowser. That is what lets one compiled stylesheet work on every surface."
+        },
+        {
+          "heading": "Dependency rules",
+          "body": "The build, Stylelint and `npm run parity` enforce these.\n\n| Layer | May reference | Enforced by |\n| --- | --- | --- |\n| Primitive | Raw values only | (by definition) |\n| Foundation | Primitives | build |\n| Semantic | Primitives | build |\n| Component tokens | Foundation, non-colour scales, semantic colours. Never palette colours, raw values or other components. | build |\n| Component CSS | Its own `_<name>-tokens.scss` only | parity |\n| Layout and base CSS | `fd.`, `sem.`, `scales.` | Stylelint |\n| Any Parley CSS | Never `var(--pl-…)` directly, never raw colours or sizes | Stylelint |"
+        },
+        {
+          "heading": "Components",
+          "body": "```scss\n// src/components/Button/_button.scss\n@use 'button-tokens' as tokens;\n\n.pl-button {\n  --_button-bg: #{tokens.$button-bg-primary};   // private property, set from a token\n  background-color: var(--_button-bg);          // the base rule reads private properties\n\n  &:hover { … }                                 // states nest inside the block\n}\n\n.pl-button--secondary {                         // modifiers are full class names, never &--\n  --_button-bg: #{tokens.$button-bg-secondary}; // variants only change private properties\n}\n```\n\n- Every block, element and modifier is a full class name so it can be searched for; only states,\n  pseudo-elements and media queries are nested (see `CLAUDE.md`).\n- Private properties start with `--_<component>-` and are never used outside the component.\n- Public custom properties start with `--pl-` and only come from the token build.\n- To give a component a new value, add it to `tokens/component/<name>.json` (referencing a\n  foundation or semantic token), run `npm run tokens`, then use it from `tokens.`.\n- If a component needs a colour role that doesn't exist, add it to every\n  `tokens/semantic/surface-*.json` and add a contrast pair in `scripts/build-tokens.js`."
+        },
+        {
+          "heading": "Type scales",
+          "body": "Parley is dense by default. There are two type scales, both primitives:\n\n| Scale | Primitive group | Base | Headings | For |\n| --- | --- | --- | --- | --- |\n| UI (standard) | `font-size-ui` | 14px | Fixed: 12, 13, 14, 16, 18, 21, 24, 28, 32px | Components and app screens |\n| Content | `font-size-content` (+ `font-size-content-min`) | 16px | Fluid, up to 67px | Long-form and article pages |\n\n- Components and base styles only use the foundation aliases `font-size.xs`–`5xl` (`fd.$font-size-md`).\n  They point at the UI scale.\n- `data-type-scale=\"content\"` on a page or section points them at the content scale instead,\n  for everything inside, controls included. `data-type-scale=\"ui\"` switches a section back.\n  This is a mode (see Modes below).\n- The UI steps are hand-tuned (14 → 16 → 18 → 21…), not a ratio.\n- Never use `font-size-ui` or `font-size-content` directly.\n- Headings step down sharply: h1 uses `4xl` with `line-height.display` (1.1), then h2 `xl`,\n  h3 `lg`, h4–h6 `md`. One big title, then section headings near body size that lean on weight,\n  and on a hairline above them where they start a section, not on size.\n\n### Fluid steps\n\nThe content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`lg` are fixed.\n\n- `font-size-content.<step>` holds the size on large screens; `font-size-content-min.<step>`\n  holds the size on small screens. Both are in rem and both sync to Figma as variables.\n- The build writes the step as `clamp(min, rem + vw, max)`, growing between the viewport widths\n  in `parley.config.json` (`fluidType`, 360px to 1280px by default). The rem part of the\n  middle term keeps text resizable with browser zoom (WCAG 1.4.4).\n- Any `<group>.<step>` with a matching `<group>-min.<step>` is fluid. Give a step the same min\n  and max to fix it.\n- The content scale steps from a 1.2 ratio on small screens to 1.333 (a perfect fourth) on\n  large, off a 16px base, rounded to whole pixels. Themes override either end like any other\n  primitive."
+        },
+        {
+          "heading": "Motion",
+          "body": "Motion tokens are primitives in `tokens/primitive/motion.json`:\n\n- `duration.beat` (60ms): a pause before a mark follows its fill\n- `duration.fast` (120ms): colour changes\n- `duration.base` (180ms): small movements\n- `duration.slow` (240ms): a signature detail, such as a tab block sliding\n- `duration.unfold` (320ms): a shape changing while you watch, such as a field's beak opening\n- `duration.speak` (420ms): only for something arriving to speak, like a live alert\n- `easing.standard` for state changes, `easing.enter` for things arriving, `easing.unfold` for\n  shapes changing\n\nEach component that moves gets its own duration and easing tokens.\n\nReduced motion is handled in component CSS, not by a mode: colour fades stay, because nothing\nmoves, and anything that changes position or size (a tick growing, a switch thumb sliding, a\ndialog rising) is only transitioned inside `@media (prefers-reduced-motion: no-preference)`.\nFigma gets these tokens as plain values: Tokens Studio has no motion types."
+        },
+        {
+          "heading": "The beak",
+          "body": "`beak.xs` to `beak.xl` (8 to 32px) in `tokens/primitive/dimension.json` are the sizes of the one deep\ncorner that marks what is speaking. `design-foundations.md` says what it means and where it goes. In\ncomponents it is always a token called `beak` next to the component's `radius`, applied with\n`border-start-end-radius` so it flips in right-to-left languages. A theme that wants plain corners\nsets the scale to its normal radius."
+        },
+        {
+          "heading": "Modes",
+          "body": "A mode remaps foundation tokens for everything inside an attribute, without touching\ncomponents or themes.\n\n```text\ntokens/modes/<attribute>/<value>/foundation/*.json   e.g. modes/type-scale/content/foundation/font-size.json\n```\n\n- It applies with `data-<attribute>=\"<value>\"` on any element, and works inside any theme.\n- Modes override foundation tokens only, and only tokens that already exist. The build checks.\n- Any element with the attribute starts from the base values, so modes nest.\n- Figma files are generated without modes (Figma's free plan allows one per collection), so they\n  use the base values: the UI type scale. `$themes.json` keeps the Foundation modes for a paid\n  Tokens Studio setup.\n\nThe content type scale is the first mode. A compact density mode would be the second."
+        },
+        {
+          "heading": "Themes",
+          "body": "**Parley has one theme, the default.** A project that wants a different look changes the base\nprimitives in its own copy, usually through the variables in its Figma file. The wireframe and\ncivic themes were removed in December 2026: keeping a characterful default good in three looks\ncost more than it gave.\n\nThe build still supports extra themes, for a project that needs two looks in one codebase. A\ntheme restyles everything by overriding **primitive and foundation tokens only**: palettes,\ntypefaces, radius, sizes. Semantic and component tokens are shared, so every component works in\nevery theme with no extra CSS.\n\n```text\ntokens/themes/<name>/primitive/*.json    e.g. a client's palette and typeface\ntokens/themes/<name>/foundation/*.json   optional\n```\n\n- Theme files only override tokens that exist in the base. The build refuses new tokens, and any\n  folder other than `primitive/` and `foundation/`.\n- Every theme is checked for contrast on every surface, and every story is tested in every theme.\n- `parley.config.json` sets the default theme (compiled onto `:root`) and, optionally, which\n  themes are compiled in. `npm run theme -- <name> [--only]` changes it.\n- Other themes apply with `data-theme=\"<name>\"` on any element. An element with `data-theme`\n  starts as a default surface; set `data-surface` on it or inside it as usual.\n- In Figma, a file holds one theme: `npm run figma:tokens -- <theme>` writes a Tokens Studio file\n  with the theme already applied (see `figma/README.md`).\n\n### Palette and switches\n\nThe default palette is built in OKLCH, so the same step in any colour has about the same\nlightness and contrast. Ramp names in the tokens are roles; the default theme fills them with:\n\n| Token ramp | Default palette | Used for |\n| --- | --- | --- |\n| `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper; cards and fields on it are white. |\n| `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The primary action, the signature mark (`color.signature`) and the brand surface, on 600 with white text. |\n| `petrol` | Deep blue-teal | Checked controls, the selected tab, links, focus, tertiary buttons, info messages, the emphasised value in a chart |\n| `amber` | Gold (light steps) to ochre (dark) | Warnings, warm highlights |\n| `green` | Leaf | Success |\n| `red` | Red, cooler than ember | Danger and errors only |\n| `damson` | Plum | Editorial or feature moments (no semantic role yet) |\n\nA few small primitive groups are switches, so a theme can change a choice that semantic tokens make\non every surface without editing them (theme files may only override primitives):\n\n- `color.link.on-light` / `on-dark`: link colour. Petrol in the default theme, like everything else\n  that is interactive but not the main action.\n- `color.emphasis.on-light` / `on-dark`: the colours of emphasis. `strong` is the primary action\n  (ember in the default theme), `selected` is checked controls and the selected tab (petrol),\n  `focus` the focus ring (petrol), `text` the label of secondary actions (ink) and `text-quiet`\n  the label of tertiary actions (petrol). To make actions ink again, or another colour, change\n  these references and nothing else.\n- `font-family.heading`: the typeface of headings, and of card and dialog titles. Bricolage\n  Grotesque in the default theme; a project that wants one typeface gives it the same value as\n  `font-family.sans`. Alert titles stay in `sans`: they are messages at text size.\n- `font-weight.heading`: the weight of headings and component titles. Semibold in the default\n  theme; a project with a plainer face might use bold.\n- `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and\n  titles (−0.01em). A project using a face that shouldn't be tightened, such as Arial or a\n  monospace, sets both to 0. Figma gets them as percentages.\n- `color.page.default` / `subtle`: the default surface's background. Stone 25 paper in the default\n  theme; a project can make it white. Cards (`color.background.raised`) and fields are white\n  sheets on it."
+        },
+        {
+          "heading": "Surfaces, colour schemes and density",
+          "body": "| Attribute | Purpose | Status |\n| --- | --- | --- |\n| `data-theme=\"<theme>\"` | Restyles everything inside it. See Themes. | Built |\n| `data-surface=\"default \\| subtle \\| inverse \\| brand\"` | Contextual sections. Redefines semantic colours; nests. | Built |\n| `data-color-scheme=\"light \\| dark\"` | Light and dark mode. Will swap the semantic mappings, not the surfaces. | Reserved |\n| `data-type-scale=\"ui \\| content\"` | The type scale. UI (14px) is the default; content (16px, fluid headings) is for long-form pages. See Type scales. | Built |\n| `data-density=\"compact\"` | A global compact mode, only if a project needs one. See Density below. | Reserved |\n\nKeep these separate: dark mode is a colour scheme, not a surface or a theme name.\n\n### Data colours\n\n`color.data.rest` and `color.data.emphasis` colour the marks of a single-series chart: bars,\nlines and dots. Ordinary values recede in stone; the one that matters (the current period) is\npetrol. Both meet 3:1 on every surface and in cards. Labels and values stay in text colours. A\ncategorical set for charts with several series comes with the secondary palette."
+        },
+        {
+          "heading": "Density",
+          "body": "**Parley is dense by default:** 14px text (see Type scales) and 36px controls. Control\nheights come from the `touch-size` primitive scale:\n\n| Token | Size | Used for |\n| --- | --- | --- |\n| `touch-size.xs` | 24px | The switch, and the target around checkbox and radio boxes. The WCAG 2.5.8 minimum. |\n| `touch-size.sm` | 28px | `size=\"sm\"` |\n| `touch-size.md` | 36px | `size=\"md\"`, the default |\n| `touch-size.lg` | 44px | `size=\"lg\"` |\n| `touch-size.xl` | 52px | Not used by components; themes with roomier controls use it |\n\nIt is a primitive scale, not foundation aliases of `space`, so a project can change it, for\nexample to 32, 40, 48 and 56px to suit larger body text.\n\nCheckbox and radio boxes are drawn smaller than their target, from the `selection-control`\nprimitives: an 18px box with an 8px radio dot, centred in a 24px target. A project with larger text might set 24px and 10px.\nKeep both even, so the dot centres on whole pixels.\n\n**Beyond that, density is handled by component size, not a global multiplier.** Components that\nneed it get a `size` prop (`sm | md | lg`, matching a Figma variant property), and a denser or\nroomier screen uses other sizes throughout. This is the approach Carbon, Material and Maersk take.\n\nThere is deliberately no base spacing unit that everything multiplies. Explicit steps are what\nFigma holds natively, and a single multiplier breaks things that must not shrink.\n\n**If a project needs a global compact mode** (a user setting, as in Cloudscape or SAP Fiori),\nadd it at the foundation tier:\n\n- a mode (see Modes) in `tokens/modes/density/compact/` that remaps a few foundation aliases\n  (`space.sm`, `space.md`) to smaller steps, switched by `data-density=\"compact\"`. Control\n  heights would first need foundation aliases of their own, since `touch-size` is a primitive.\n- touch sizes never below 24px (WCAG 2.5.8)\n- text, border widths, focus rings and radius unchanged\n- components follow automatically, because they read sizes through their tokens"
+        },
+        {
+          "heading": "Proposed tokens",
+          "body": "A design proposal (`docs/proposals.md`) keeps the values it would add in\n`proposals/<slug>/tokens.json`, named as they would be if promoted. `npm run tokens` turns them\ninto `proposals/<slug>/_tokens.scss`. Unlike component tokens they may hold raw values, which the\nbuild lists as new values needing a token before promotion. They live outside `/tokens`, so\nTokens Studio and Figma don't see them."
+        },
+        {
+          "heading": "Checks",
+          "body": "`npm run tokens` fails when:\n\n- a semantic or foundation token holds a raw value\n- a component token holds a raw value, or references a palette colour or another component\n- the surfaces don't define identical token sets\n- any checked colour pairing misses WCAG 2.2 contrast on any surface (`npm run tokens:report`\n  lists every ratio). Component pairs are checked on the component tokens, so a change made in\n  Figma is checked too."
+        }
+      ]
+    },
+    {
+      "title": "Make Parley your own",
+      "audience": "changing",
+      "source": "docs/rebranding.md",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "Steps 1 to 3 give you a copy of Parley with your project's look and name. Leave the rest until you\nneed them.\n\nRun the commands in a terminal, in the project's folder. If you use Claude Code, you can ask it to\ndo a step for you: \"Follow step 2 of docs/rebranding.md with this brand colour.\""
+        },
+        {
+          "heading": "1. Take a copy",
+          "body": "1. On Parley's GitHub page, choose **Use this template → Create a new repository**. If that button\n   isn't there, the template isn't switched on yet: ask Parley's owner.\n2. Download your new repository to your computer.\n3. Install it and open Storybook:\n\n   ```bash\n   npm install\n   npm run storybook\n   ```\n\nKeep Storybook open while you work. After changing a token, run `npm run tokens` and the components\nupdate. Restart Storybook to see changes to its own sidebar, such as the logo."
+        },
+        {
+          "heading": "2. Change the look",
+          "body": "Components take their look from these files, so you don't edit any components to rebrand. **Change\nthe values but keep the names.** The code and Figma both use the names, so `petrol` is still called\n`petrol` even if you make it green.\n\n### Colours: `tokens/primitive/color.json`\n\n| Palette | What it colours | In Parley |\n| --- | --- | --- |\n| `brand` | The main button, the brand surface | Ember, an orange red |\n| `petrol` | Anything chosen or interactive: links, focus, selected tabs, ticked boxes | Blue-green |\n| `neutral` | Text, borders, backgrounds | Warm greys |\n| `red`, `amber`, `green` | Errors, warnings, success | Usually leave these alone |\n\nEach palette runs from 50 (lightest) to 950 (darkest). Replace every step, because hover states and\ndark backgrounds use the others. If each new step is about as light or dark as the old one, contrast\nshould still pass.\n\nThen check it:\n\n```bash\nnpm run tokens\n```\n\nThis checks 340 colour pairings for contrast. If any fail, it stops and lists them. A pale brand\ncolour such as yellow will fail at step 600, because white text sits on that step. Put the pale shade\nat a lighter step and use a darker one for 600.\n\nIf your brand only has one colour, fill `petrol` with greys or a quieter version of it. Avoid red in\neither palette, because people will read it as an error.\n\n### Type: `tokens/primitive/typography.json`\n\n1. Install the font. Most open fonts are on [Fontsource](https://fontsource.org), for example\n   `npm install @fontsource-variable/inter`.\n2. Put its name first in `font-family.sans`, such as `'Inter Variable'`.\n3. Replace the `@fontsource` lines in `.storybook/preview.tsx`, `.storybook/manager.ts` and\n   `playground/src/main.tsx`.\n\n`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. To use\none font throughout, give `heading` the same value as `sans`.\n\n If your font looks cramped in headings, set `letter-spacing.tight` and\n`letter-spacing.snug` to `0em`.\n\n### Shape: `tokens/primitive/dimension.json`\n\n`radius.sm` sets the corners on most components.\n\n`beak` is the one deep top corner on buttons, alerts and other things that speak. It comes from\nParley's parrot logo, so you'll probably want to switch it off. To do that, set all five `beak` sizes\nto the same value as `radius.sm`.\n\n### Icons: `parley.config.json`\n\nSet `iconSet` to `carbon` or `lucide`, then run `npm run tokens`. This changes the icons inside\ncomponents. Some example pages use extra Carbon icons, and those won't change. To add another set,\nsee [Icon's guidance](../src/components/Icon/Icon.guidance.md).\n\n### Check everything still works\n\n```bash\nnpm test\n```"
+        },
+        {
+          "heading": "3. Change the name and logo",
+          "body": "Replace the parrot and the Parley name in the places people will see them:\n\n| File | What to change |\n| --- | --- |\n| `brand/` | Your logo and `favicon.svg` (keep that file name) |\n| `.storybook/manager.ts` | The logo and name at the top of Storybook |\n| `src/specimens/Specimens.stories.tsx` | The logo on the example pages |\n| `playground/index.html`, `playground/src/App.tsx` | The page title, heading and Storybook link |\n| `README.md` | Describe your project |\n\n**Leave `parley` and `pl-` alone in the code**, including `parley.md`, `parley.config.json` and class\nnames such as `pl-button`. People using your product won't see them, and the checks and AI guidelines\ndepend on them."
+        },
+        {
+          "heading": "4. Connect your own Figma file",
+          "body": "Skip this if you aren't using Figma yet, but **don't run `/parley-figma-sync` until it's done**: your copy\nstill points at Parley's file.\n\n1. Open [Parley's Figma file](https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley) and\n   duplicate it to your drafts or team. You need access to it, so ask Parley's owner if it won't open.\n2. Copy the new file's key, the long code after `/design/` in its address.\n3. In your project, replace every `HK3beo1178bsWkKuC4T1Hy` with your key. It's in each component's\n   guidance file, `docs/decisions.md`, this guide and `figma/synced.default.json`.\n4. Run `npm run ai-docs`, then check that a Figma link in Storybook opens the right component.\n5. Run `/parley-figma-sync` in Claude Code. It lists what you changed in step 2 and offers to copy it to your\n   file.\n\nIf you changed the font, you also need it available in Figma. [figma/README.md](../figma/README.md)\nhas more about how the file works."
+        },
+        {
+          "heading": "5. Clear out Parley's history",
+          "body": "You can delete these. They record how Parley was made, and your copy works without them.\n\n- `.impeccable/`: saved design reviews.\n- `docs/Parley — design system outline.md`: Parley's plan. Also remove the \"Full plan\" line near the\n  top of `CLAUDE.md`.\n- `site/`: the 404 page, which is a talking parrot. Redraw it or delete it. If you delete it, also\n  remove `sitePages` from `.storybook/main.ts`, `site` from `package.json`, `tsconfig.json`,\n  `vitest.config.ts` and `.claude/launch.json`, and the `tests/site/` folder.\n- The entries in `docs/decisions.md`. Keep the file and its template for your own.\n- `proposals/button-loading/` and `proposals/kicker/`: design ideas Parley hasn't decided on.\n  Look at them first in case you want one. If you delete them, also remove the mentions of\n  `button-loading` in `CLAUDE.md` and `docs/proposals.md`.\n\n**Keep the `LICENSE` file.** Parley's MIT licence asks for its notice to stay with the code.\n\nSome documents describe how Parley looks, and AI tools follow what they say. Update these to match\nyour look:\n\n- `CLAUDE.md`: the \"Colour roles\" and \"beak\" rules, under Themes.\n- `docs/design-foundations.md`: \"Character of the default theme\" and \"Whose turn is it?\".\n- `src/components/Button/Button.guidance.md`: it calls the main button ember.\n\nRun `npm run ai-docs` afterwards."
+        },
+        {
+          "heading": "6. Put it online",
+          "body": "`npm run build:storybook` makes a website in `storybook-static/` that any web host can serve. Parley's\nis on Vercel.\n\nOn Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set\n`siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,\nand change the address in `docs/mcp.md` and `README.md`. [docs/mcp.md](mcp.md) explains how it works.\n\nOn GitHub, protect the `main` branch (**Settings → Branches**) and require the **check** job to pass,\nso a change that breaks contrast or a component can't be merged."
+        },
+        {
+          "heading": "Updates",
+          "body": "Your copy won't receive later changes to Parley, so you can change anything without worrying about\nbreaking an update. If Parley adds a component you want, copy its folder and its token file across,\nthen run `npm run parity`, which lists anything you still need to connect."
+        }
+      ]
+    }
+  ]
+}

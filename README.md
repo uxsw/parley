@@ -37,6 +37,9 @@ its props and examples. Then ask for what you want:
 > Using Parley (read parley.md), build a settings page with a switch for email notifications and a
 > select for language.
 
+Or connect your AI tool to Parley's MCP server, so it can look up what it needs:
+`https://parley.johncowen.co.uk/mcp`. [Use Parley from your AI tool](docs/mcp.md) explains how.
+
 Claude Code also reads [`CLAUDE.md`](CLAUDE.md), which is about changing Parley itself.
 
 ## Skills
@@ -54,6 +57,7 @@ whether a component is ready. [Skills](docs/skills.md) lists them and what to ty
 | `icons/`          | Which icons the components use, and the sets to draw them from                   |
 | `playground/`     | An app for prototypes                                                            |
 | `site/`           | The live site's 404 page. Bring a cracker for the parrot                         |
+| `mcp/`            | The server that lets AI tools look things up in Parley                           |
 | `proposals/`      | Design ideas being tried out, not part of the system                             |
 | `tests/prompts/`  | Prompts that check AI tools use Parley correctly                                 |
 | `docs/`           | Design principles, how tokens work, and decisions                                |
