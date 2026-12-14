@@ -4,8 +4,15 @@
 //   - component props (the *OwnProps / *Props interface in each component file)
 //   - generated tokens (src/generated/tokens.json)
 // Do not edit parley.md by hand; edit the sources and run `npm run ai-docs`.
+//
+// Also writes src/generated/docs.json: the same content split into sections, plus the longer guides
+// in GUIDES below. The MCP server (mcp/) and any search page read that file.
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+
+// Guides about changing or rebranding Parley itself, as opposed to building with it. Decisions,
+// proposals and the outline stay out: they describe what was considered, not what is true now.
+const GUIDES = ['docs/design-foundations.md', 'docs/token-architecture.md', 'docs/rebranding.md'];
 
 const tokensData = JSON.parse(await readFile('src/generated/tokens.json', 'utf8'));
 const tokens = tokensData.tokens;
@@ -30,6 +37,28 @@ const acceptsNativeAttributes = (source) => /(Omit<\s*|extends\s+)\w*HTMLAttribu
 
 const demote = (md) => md.replace(/^(#{2,5}) /gm, '#$1 ');
 
+// Splits Markdown at its ## headings, ignoring any inside code blocks. Text before the first
+// heading becomes "Overview".
+function sectionsOf(body) {
+  const sections = [{ heading: 'Overview', lines: [] }];
+  let inCode = false;
+  for (const line of body.split('\n')) {
+    if (line.trimStart().startsWith('```')) inCode = !inCode;
+    if (!inCode && line.startsWith('## ')) sections.push({ heading: line.slice(3), lines: [] });
+    else sections.at(-1).lines.push(line);
+  }
+  return sections
+    .map((s) => ({ heading: s.heading, body: s.lines.join('\n').trim() }))
+    .filter((s) => s.body);
+}
+
+// The address of a component's docs page in Storybook, from its story title.
+const storyIdOf = (stories) =>
+  stories
+    .match(/^ {2}title: '(.+)'/m)[1]
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-');
+
 const dirs = (await readdir('src/components', { withFileTypes: true }))
   .filter((d) => d.isDirectory())
   .map((d) => d.name)
@@ -41,8 +70,10 @@ for (const name of dirs) {
     await readFile(`src/components/${name}/${name}.guidance.md`, 'utf8'),
   );
   const source = await readFile(`src/components/${name}/${name}.tsx`, 'utf8');
+  const stories = await readFile(`src/components/${name}/${name}.stories.tsx`, 'utf8');
   components.push({
     name,
+    storyId: storyIdOf(stories),
     ...guidance,
     props: propsOf(source),
     native: acceptsNativeAttributes(source),
@@ -161,3 +192,32 @@ ${demote(demote(c.body))}`,
 
 await writeFile('parley.md', md);
 console.log(`parley.md: ${components.length} components, ${tokens.length} tokens.`);
+
+const guide = (source, audience, raw) => {
+  const [, title, body] = raw.match(/^# (.+)\n([\s\S]*)$/m);
+  return { title, audience, source, sections: sectionsOf(body) };
+};
+const guides = [
+  guide('parley.md', 'using', md.slice(0, md.indexOf('\n## Components\n'))),
+  ...(await Promise.all(
+    GUIDES.map(async (path) => guide(path, 'changing', await readFile(path, 'utf8'))),
+  )),
+];
+
+const docs = {
+  components: components.map(({ name, storyId, meta, native, props, body }) => ({
+    name,
+    storyId,
+    status: meta.status,
+    summary: meta.summary,
+    css: meta.css,
+    react: meta.react,
+    figma: meta.figma,
+    native,
+    props,
+    sections: sectionsOf(body),
+  })),
+  guides,
+};
+await writeFile('src/generated/docs.json', JSON.stringify(docs, null, 2) + '\n');
+console.log(`src/generated/docs.json: ${components.length} components, ${guides.length} guides.`);

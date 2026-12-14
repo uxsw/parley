@@ -1,6 +1,7 @@
 {
   "defaultTheme": "default",
   "iconSet": "carbon",
+  "siteUrl": "https://parley.johncowen.co.uk",
   "fluidType": {
     "minViewport": 360,
     "maxViewport": 1280
