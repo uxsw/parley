@@ -33,16 +33,17 @@ If your tool doesn't support MCP, give it `parley.md` instead: it has the same b
    guides listed in `scripts/build-ai-docs.js`.
 2. `mcp/search.js` looks things up in that file and in the tokens. It matches keywords, with a short
    list of synonyms such as "modal" for dialog. It knows nothing about MCP, so other things can use it.
-3. `mcp/server.js` offers those lookups as MCP tools.
+3. `mcp/server.js` offers those lookups as MCP tools. The search page uses the same search
+   ([docs/search.md](search.md)).
 4. `api/mcp.js` runs the server on Vercel, and `vercel.json` gives it the address `/mcp`.
 
-It's published with Storybook, so the two always match. Decisions, proposals and the outline are left
-out, because they describe what was considered rather than what is true now.
+It's published with Storybook, so the two always match. The decisions log, the proposals themselves and the
+outline are left out, because they describe what was considered rather than what is true now.
 
 ## Change it
 
 - **What it says:** edit the guidance, props or tokens, then run `npm run ai-docs`. Each `##` section
   can be returned on its own, so write it to make sense without the ones around it.
 - **A search that misses:** add a synonym in `mcp/search.js` and an example in `tests/mcp/`.
-- **Try it on your computer:** `npm run mcp`, then connect to `http://localhost:3333/mcp`.
+- **Try it on your computer:** `npm run api`, then connect to `http://localhost:3333/mcp`.
 - **Test it:** `npx vitest run --project mcp`.

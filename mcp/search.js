@@ -29,6 +29,14 @@ export function findComponent(name) {
 export const componentTokens = (component) =>
   tokens.filter((t) => t.tier === 'component' && t.path.startsWith(`${kebab(component.name)}.`));
 
+/** Where a person can read a search result in full. */
+export function sourceUrl({ kind, name }) {
+  if (kind === 'component') return storybookUrl(findComponent(name));
+  const guide = findGuide(name);
+  if (guide.source === 'parley.md') return config.siteUrl && `${config.siteUrl}/parley.md`;
+  return config.repoUrl && `${config.repoUrl}/blob/main/${encodeURI(guide.source)}`;
+}
+
 export function findGuide(title) {
   const wanted = squash(title);
   return guides.find((g) => squash(g.title) === wanted || squash(g.source) === wanted);
@@ -40,10 +48,12 @@ const SYNONYMS = {
   banner: ['alert'],
   checkmark: ['checkbox'],
   corner: ['radius', 'beak'],
+  create: ['proposal'],
   cta: ['button', 'action'],
   delete: ['destructive', 'danger'],
   dropdown: ['select'],
   font: ['type', 'typography'],
+  missing: ['proposal'],
   modal: ['dialog'],
   notification: ['alert'],
   popup: ['dialog'],

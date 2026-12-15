@@ -25,7 +25,7 @@
     "build:playground": "vite build --config playground/vite.config.ts",
     "build": "npm run build:css && npm run build:storybook && npm run build:playground",
     "presite": "npm run tokens",
-    "site": "vite --config site/vite.config.ts --open /404.html",
+    "site": "vite --config site/vite.config.ts --open /search.html",
     "typecheck": "tsc --noEmit",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:format",
     "lint:js": "eslint .",
@@ -33,7 +33,7 @@
     "lint:format": "prettier --check .",
     "format": "prettier --write .",
     "ai-docs": "node scripts/build-ai-docs.js",
-    "mcp": "node scripts/serve-mcp.js",
+    "api": "node --env-file-if-exists=.env.local scripts/serve-api.js",
     "figma:tokens": "node scripts/build-figma-tokens.js",
     "figma:sync": "node scripts/figma-sync.js",
     "prompts": "node scripts/check-prompts.js",
@@ -78,6 +78,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.1",

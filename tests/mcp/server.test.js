@@ -91,6 +91,7 @@ describe('search', () => {
     ['modal', 'Dialog'],
     ['spacing between things', 'Stack'],
     ['how do I rebrand', 'Make Parley your own'],
+    ['Does Parley have a carousel? How do I create one?', 'Design proposals'],
     ['dark background section', 'Parley: guidelines for building UI', 'Surfaces'],
   ])('"%s" finds %s', (query, name, heading) => {
     const [first] = searchDocs(query);
