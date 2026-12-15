@@ -169,11 +169,12 @@ sense without the sections around it. Keep `mcp/search.js` free of anything spec
 - `npm run watch:tokens` — rebuild tokens on save
 - `npm run storybook` — Storybook on :6006 (use the Surface toolbar to test every surface)
 - `npm run playground` — prototype playground app
-- `npm run site` — the live site's 404 page (`site/`), built along with Storybook. A showpiece, not
-  part of Parley: never copy its CSS or drawing into components
+- `npm run site` — the live site's own pages (`site/`): the search page (`docs/search.md`) and the
+  404 page, built along with Storybook. Showpieces, not part of Parley: never copy their CSS or
+  drawing into components
 - `npm run build` — CSS, Storybook and playground
 - `npm run ai-docs` — regenerate `parley.md` and `src/generated/docs.json`
-- `npm run mcp` — the MCP server on :3333, to try it before it's published
+- `npm run api` — the MCP server and the search page's answers on :3333, to try them before they're published
 - `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file
 - `npm run figma:sync -- status` — token changes Figma doesn't have yet (`/parley-figma-sync` copies them)
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its

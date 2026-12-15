@@ -757,6 +757,41 @@
           "body": "Your copy won't receive later changes to Parley, so you can change anything without worrying about\nbreaking an update. If Parley adds a component you want, copy its folder and its token file across,\nthen run `npm run parity`, which lists anything you still need to connect."
         }
       ]
+    },
+    {
+      "title": "Design proposals",
+      "audience": "changing",
+      "source": "docs/proposals.md",
+      "sections": [
+        {
+          "heading": "Overview",
+          "body": "How a design idea, usually explored in Figma, gets built in code and judged before it can change\nParley. A token value tried in Figma comes back as a change to `/tokens`. Everything else\n(a new variant, state, part or component) comes back as a proposal, and a person decides.\n\n**Nothing is promoted automatically.** A proposal shows an idea working for real. The decision,\nand the work to bring it into the system, are deliberate steps."
+        },
+        {
+          "heading": "What a proposal is",
+          "body": "A folder in `proposals/<slug>/`, shown in Storybook under **Proposals**, that asks one question:\n\n> Should Button show that its action is in progress, and if so, how?\n\nIt sits apart from the system:\n\n- not exported from `src/index.ts`, not compiled into `dist/parley.css`, not in\n  `parley.md`, so no team or AI tool builds with an undecided idea\n- its CSS is wrapped in `@scope ([data-proposal='<slug>'])` and its stories render inside that\n  attribute, so it can never restyle the real component elsewhere in Storybook\n- nothing in `src/` or `playground/` may import from `proposals/` (`npm run parity` checks)"
+        },
+        {
+          "heading": "The four outcomes",
+          "body": "| Outcome           | What happens                                                                   |\n| ----------------- | ------------------------------------------------------------------------------ |\n| **Replace**       | The proposal becomes the component.                                            |\n| **Variant**       | It is added to the component as a new variant, size or state.                  |\n| **New component** | It becomes a component of its own, built through the full component pattern.   |\n| **Reject**        | It is deleted.                                                                 |"
+        },
+        {
+          "heading": "The files",
+          "body": "| File                         | What it holds                                                                 |\n| ---------------------------- | ----------------------------------------------------------------------------- |\n| `proposal.md`                | Frontmatter and the write-up (see below).                                     |\n| `<Name>.tsx`                 | The component. To change an existing one, start from a copy and mark changes `Proposed`. |\n| `_<slug>.scss`               | The CSS, in `@layer pl.proposals` and `@scope ([data-proposal='<slug>'])`.    |\n| `tokens.json`                | Any values the system doesn't have yet (optional).                            |\n| `_tokens.scss`               | Generated from `tokens.json` by `npm run tokens`. Never edit.                 |\n| `<Name>.stories.tsx`         | Tagged `'proposal'`, with `proposalDecorator('<slug>')`, and a Comparison story. |\n| `<Name>.mdx`                 | The docs page: `<ProposalHeader>`, the comparison, then `proposal.md`.        |\n\n`proposal.md` frontmatter: `title`, `component` (the one it changes, or `new`), `status`\n(`exploring` or `in-review`), `question`, `figma` (a link, or why there isn't one), `author`,\n`opened`. Sections: **Why**, **What changes**, **Proposed tokens** (if any), **Open questions**\nand **To promote** (the steps to bring it into the system if accepted).\n\n`proposals/button-loading/` is a worked example."
+        },
+        {
+          "heading": "How strict proposals are",
+          "body": "Strict enough that promoting one is mostly moving files, loose enough to make one quickly.\n\n- **Same conventions as components.** Prefixed BEM class names, private `--_<component>-`\n  properties, no inline styles. Stylelint checks proposals like components.\n- **Existing tokens wherever they fit.** The CSS may `@use` the component's own token module\n  (`../../src/components/Button/button-tokens`) as well as its proposed tokens.\n- **New values go in `tokens.json`, and only there.** Name them as they would be named if\n  promoted (`button.spinner.size`). They may reference foundation, semantic or component tokens,\n  or hold a raw value. `npm run tokens` lists each raw value as a new value that needs a token\n  before promotion, so the proposal shows what it would add to the system. It refuses palette\n  colours and unknown references.\n\n`tokens.json` sits outside `/tokens`, so proposed tokens never reach the Figma token files."
+        },
+        {
+          "heading": "Tests",
+          "body": "Proposal stories are tagged `'proposal'`, which keeps them out of `npm test`.\n`npm run test:proposals` runs them on every theme and surface, with the same accessibility checks.\nCI runs them too, but as a report only: a failing proposal never blocks a merge. \"This design\nfails contrast on the brand surface\" is something to know when deciding, not a build error."
+        },
+        {
+          "heading": "The process",
+          "body": "1. **Explore** in Figma, on a branch of the library file or on a Proposals page. Either works,\n   as long as the Figma frame and the proposal link to each other.\n2. **Build the proposal** with `status: exploring`. Claude can read the Figma frame through the\n   Figma MCP server and draft it; review it like any other change.\n3. **Mark it `in-review`** when it is ready for a decision. The Storybook page has the\n   question, the comparison and the open questions in one place.\n4. **Decide.** One of the four outcomes.\n5. **Close it in one pull request:**\n   - accepted: follow its To promote steps, through the full component pattern in `CLAUDE.md`\n     (tokens, CSS, React, stories, guidance, Figma, prompt test), then delete the folder\n   - rejected: delete the folder\n   - either way, add an entry to `docs/decisions.md`\n\nProposals don't have accepted or rejected statuses: a decided proposal leaves the folder. Parity\nfails on any other status, so decided ideas don't pile up."
+        }
+      ]
     }
   ]
 }

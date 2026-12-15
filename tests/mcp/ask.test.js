@@ -1,0 +1,181 @@
+import { describe, expect, it } from 'vitest';
+import { createAskHandler, createLimiter, excerpt, MODEL } from '../../mcp/ask.js';
+
+// The search page's answers, with a stand-in for Claude so the tests cost nothing.
+
+const fakeClient = (texts, { stopReason = 'end_turn', fail = false } = {}) => {
+  const calls = [];
+  return {
+    calls,
+    beta: {
+      messages: {
+        stream(params) {
+          calls.push(params);
+          if (fail) throw new Error('Claude is unavailable');
+          return {
+            async *[Symbol.asyncIterator]() {
+              for (const text of texts)
+                yield { type: 'content_block_delta', delta: { type: 'text_delta', text } };
+            },
+            finalMessage: async () => ({ stop_reason: stopReason }),
+          };
+        },
+      },
+    },
+  };
+};
+
+const ask = async (handler, question, headers = {}) => {
+  const response = await handler(
+    new Request('http://localhost/api/ask', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', ...headers },
+      body: JSON.stringify({ question }),
+    }),
+  );
+  if (!response.headers.get('content-type').includes('ndjson'))
+    return { status: response.status, ...(await response.json()) };
+  const events = (await response.text()).trim().split('\n').map(JSON.parse);
+  return { status: response.status, events };
+};
+
+describe('asking a question', () => {
+  it('sends the sources first, then the answer as Claude writes it', async () => {
+    const client = fakeClient(['Use a ', 'danger button [1].']);
+    const { events } = await ask(createAskHandler({ client }), 'How do I confirm a delete?');
+    expect(events[0].type).toBe('sources');
+    expect(events[0].sources[0]).toMatchObject({
+      n: 1,
+      name: 'Button',
+      heading: 'Destructive actions',
+    });
+    expect(events[0].sources[0].url).toContain('components-button--docs');
+    expect(events.slice(1)).toEqual([
+      { type: 'text', text: 'Use a ' },
+      { type: 'text', text: 'danger button [1].' },
+      { type: 'done' },
+    ]);
+  });
+
+  it('gives Claude the numbered sections and asks for citations', async () => {
+    const client = fakeClient(['…']);
+    await ask(createAskHandler({ client }), 'How do I confirm a delete?');
+    const [params] = client.calls;
+    expect(params.model).toBe(MODEL);
+    expect(params.fallbacks).toBe('default');
+    expect(params.system).toContain('[2]');
+    expect(params.messages[0].content).toContain(
+      '<section number="1" title="Button: Destructive actions">',
+    );
+    expect(params.messages[0].content).toMatch(/Question: How do I confirm a delete\?$/);
+  });
+
+  it('shows sources only when written answers are off', async () => {
+    const { events } = await ask(createAskHandler({ client: null }), 'modal');
+    expect(events.map((e) => e.type)).toEqual(['sources', 'unavailable']);
+    expect(events[1].reason).toBe('not-set-up');
+  });
+
+  it('still asks Claude when no section matches, since the component list may answer', async () => {
+    const client = fakeClient(['Parley has no xylophone.']);
+    const { events } = await ask(createAskHandler({ client }), 'xylophone');
+    expect(events[0]).toEqual({ type: 'sources', sources: [] });
+    expect(events.at(-1)).toEqual({ type: 'done' });
+    expect(client.calls[0].messages[0].content).toContain('No sections of the documentation match');
+  });
+
+  // Asked through MCP, this got a full answer; the first search page said it couldn't tell.
+  it('can say Parley has no carousel, suggest alternatives and how to add one', async () => {
+    const client = fakeClient(['…']);
+    await ask(
+      createAskHandler({ client }),
+      "Does Parley have a carousel component? If it doesn't, what should I do to create one?",
+    );
+    const [{ system, messages }] = client.calls;
+    // Every component, so Claude can say for sure that there's no carousel and suggest others.
+    for (const name of ['Card', 'Stack', 'Tabs']) expect(system).toContain(`- ${name}: `);
+    expect(system).toContain('Nothing else exists');
+    expect(system).toContain('In general,');
+    // How new things get into Parley.
+    expect(messages[0].content).toContain('title="Design proposals: ');
+  });
+
+  it('falls back to sources when Claude declines or fails', async () => {
+    const declined = await ask(
+      createAskHandler({ client: fakeClient([], { stopReason: 'refusal' }) }),
+      'modal',
+    );
+    expect(declined.events.at(-1)).toEqual({ type: 'unavailable', reason: 'declined' });
+    const failed = await ask(
+      createAskHandler({ client: fakeClient([], { fail: true }), log: () => {} }),
+      'modal',
+    );
+    expect(failed.events.at(-1)).toEqual({ type: 'unavailable', reason: 'error' });
+  });
+
+  it('turns away empty, long and malformed questions', async () => {
+    const handler = createAskHandler({ client: fakeClient(['…']) });
+    expect((await ask(handler, '  ')).status).toBe(400);
+    expect((await ask(handler, 'a'.repeat(201))).status).toBe(400);
+    expect((await ask(handler, 42)).status).toBe(400);
+    expect((await handler(new Request('http://localhost/api/ask'))).status).toBe(405);
+  });
+});
+
+describe('the limit on questions', () => {
+  it('stops a visitor after 20 in an hour, then lets them back', async () => {
+    let time = 0;
+    const limiter = createLimiter({ now: () => time });
+    for (let i = 0; i < 20; i++) expect(limiter('a')).toBe(true);
+    expect(limiter('a')).toBe(false);
+    expect(limiter('b')).toBe(true);
+    time += 60 * 60 * 1000 + 1;
+    expect(limiter('a')).toBe(true);
+  });
+
+  it('gives sources without an answer once reached', async () => {
+    const client = fakeClient(['…']);
+    const handler = createAskHandler({ client, limiter: () => false });
+    const { events } = await ask(handler, 'modal', { 'x-real-ip': '1.2.3.4' });
+    expect(events[1].reason).toBe('too-many-questions');
+    expect(client.calls).toHaveLength(0);
+  });
+});
+
+describe('a source excerpt', () => {
+  it('lists the props of a Props section', () => {
+    expect(
+      excerpt({
+        heading: 'Props',
+        body: 'interface P {\n  /** Size. */\n  size?: string;\n  label: string;\n}',
+      }),
+    ).toBe('Props: size, label.');
+  });
+
+  it('keeps the words of a table', () => {
+    expect(
+      excerpt({
+        heading: 'Variants',
+        body: '| Variant | Use for |\n| --- | --- |\n| `primary` | The main action |',
+      }),
+    ).toBe('Variant · Use for · primary · The main action');
+  });
+
+  it('says when a section is only code', () => {
+    expect(excerpt({ heading: 'Examples', body: '```tsx\n<Button />\n```' })).toBe(
+      'Code examples.',
+    );
+  });
+
+  it('is plain text, cut at a word', () => {
+    const text = excerpt({
+      heading: 'Usage',
+      body:
+        '- Use `variant="danger"` for **destructive** actions.\n\n```tsx\n<Button />\n```\n' +
+        'word '.repeat(100),
+    });
+    expect(text).not.toMatch(/[`*<]/);
+    expect(text.length).toBeLessThanOrEqual(221);
+    expect(text.endsWith('word…')).toBe(true);
+  });
+});

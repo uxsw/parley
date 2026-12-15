@@ -2,6 +2,7 @@
   "defaultTheme": "default",
   "iconSet": "carbon",
   "siteUrl": "https://parley.johncowen.co.uk",
+  "repoUrl": "https://github.com/uxsw/parley",
   "fluidType": {
     "minViewport": 360,
     "maxViewport": 1280

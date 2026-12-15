@@ -10,9 +10,15 @@
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 
-// Guides about changing or rebranding Parley itself, as opposed to building with it. Decisions,
-// proposals and the outline stay out: they describe what was considered, not what is true now.
-const GUIDES = ['docs/design-foundations.md', 'docs/token-architecture.md', 'docs/rebranding.md'];
+// Guides about changing or rebranding Parley itself, as opposed to building with it. The decisions
+// log, the proposals themselves and the outline stay out: they describe what was considered, not
+// what is true now. docs/proposals.md is in: it's how anything new gets into Parley.
+const GUIDES = [
+  'docs/design-foundations.md',
+  'docs/token-architecture.md',
+  'docs/rebranding.md',
+  'docs/proposals.md',
+];
 
 const tokensData = JSON.parse(await readFile('src/generated/tokens.json', 'utf8'));
 const tokens = tokensData.tokens;
