@@ -1,0 +1,627 @@
+// PROPOSAL: a louder Parley. See proposal.md.
+// Scoped to [data-proposal='visual-direction'] so it never styles anything outside the trial.
+@use 'sass:meta';
+@use 'sass:string';
+@use 'tokens' as proposed;
+@use '../../src/styles/abstracts/foundation' as fd;
+@use '../../src/styles/abstracts/semantic' as sem;
+
+// The proposed surfaces redefine the same semantic colours as Parley's own four, so components
+// work on them unchanged.
+@mixin surface($name) {
+  $prefix: 'trial-surface-#{$name}-';
+
+  @each $token, $value in meta.module-variables('proposed') {
+    @if string.index($token, $prefix) == 1 {
+      --pl-color-#{string.slice($token, string.length($prefix) + 1)}: #{$value};
+    }
+  }
+
+  background-color: sem.$color-background-default;
+  color: sem.$color-text-default;
+}
+
+@layer pl.proposals {
+  @scope ([data-proposal='visual-direction']) {
+    [data-surface='sky'] {
+      @include surface('sky');
+    }
+
+    [data-surface='gold'] {
+      @include surface('gold');
+    }
+
+    [data-surface='leaf'] {
+      @include surface('leaf');
+    }
+
+    // --- Typefaces ---
+    .pl-trial-type {
+      font-family: fd.$font-family-sans;
+      font-synthesis: none;
+    }
+
+    // Young Serif has one weight, so its headings are regular. It is already as heavy as a bold.
+    .pl-trial-type--young-serif {
+      --pl-font-family-heading: #{proposed.$trial-font-young-serif-heading};
+      --pl-font-weight-heading: #{fd.$font-weight-regular};
+    }
+
+    // Alert titles and the dashboard's figures are set in the sans but take the heading weight, so
+    // they need the old one back. Promoting a one-weight heading face means separating the two.
+    /* stylelint-disable-next-line selector-class-pattern -- the specimen's own class */
+    .pl-trial-type--young-serif :is(.pl-alert, .specimen-stat) {
+      --pl-font-weight-heading: #{fd.$font-weight-semibold};
+    }
+
+    .pl-trial-type--besley {
+      --pl-font-family-heading: #{proposed.$trial-font-besley-heading};
+      --pl-font-family-sans: #{proposed.$trial-font-besley-sans};
+    }
+
+    .pl-trial-type--eczar {
+      --pl-font-family-heading: #{proposed.$trial-font-eczar-heading};
+      --pl-font-family-sans: #{proposed.$trial-font-eczar-sans};
+    }
+
+    .pl-trial-switcher {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: fd.$space-1 fd.$space-5;
+      align-items: center;
+      margin: 0;
+      padding: fd.$space-3 proposed.$trial-gutter;
+      border: 0;
+      font-size: fd.$font-size-sm;
+    }
+
+    .pl-trial-switcher__legend {
+      float: inline-start;
+      padding: 0;
+      font-weight: fd.$font-weight-semibold;
+    }
+
+    .pl-trial-switcher__option {
+      display: inline-flex;
+      gap: fd.$space-2;
+      align-items: center;
+      min-height: fd.$touch-size-xs;
+      cursor: pointer;
+    }
+
+    .pl-trial-switcher__input {
+      accent-color: sem.$color-control-checked;
+    }
+
+    .pl-trial-switcher__text {
+      color: sem.$color-text-subtle;
+
+      @media (width < 60rem) {
+        display: none;
+      }
+    }
+
+    // --- Shared pieces ---
+    // Something said. The beak is its one deep corner, as on a card or an alert.
+    .pl-trial-bubble {
+      width: fit-content;
+      padding: fd.$space-3 fd.$space-5;
+      border: fd.$border-width-thin solid sem.$color-border-strong;
+      border-radius: fd.$radius-sm;
+      border-start-end-radius: fd.$beak-lg;
+      background-color: sem.$color-background-raised;
+      font-family: fd.$font-family-heading;
+      font-size: proposed.$trial-size-brief;
+      font-weight: fd.$font-weight-heading;
+      line-height: fd.$line-height-snug;
+    }
+
+    .pl-trial-bubble--large {
+      max-width: 24ch;
+      padding: fd.$space-8;
+      border-start-end-radius: fd.$beak-xl;
+      font-size: proposed.$trial-size-headline;
+      line-height: fd.$line-height-tight;
+    }
+
+    // --- Hero: the seam of the mark is the seam of the page ---
+    .pl-trial-hero {
+      --_trial-hero-seam: 58%;
+
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--_trial-hero-seam) 1fr;
+      min-height: min(48rem, 92svh);
+      overflow: clip;
+    }
+
+    .pl-trial-hero__main {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-12;
+      padding: fd.$space-8 proposed.$trial-gutter fd.$space-16;
+    }
+
+    .pl-trial-hero__name {
+      font-family: fd.$font-family-heading;
+      font-size: fd.$font-size-2xl;
+      font-weight: fd.$font-weight-heading;
+      line-height: fd.$line-height-tight;
+    }
+
+    .pl-trial-hero__words {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-6;
+      align-items: flex-start;
+    }
+
+    .pl-trial-hero__title {
+      max-width: 9ch;
+      font-size: proposed.$trial-size-display;
+      line-height: fd.$line-height-display;
+      text-wrap: wrap;
+    }
+
+    .pl-trial-hero__intro {
+      max-width: 34ch;
+      font-size: fd.$font-size-xl;
+    }
+
+    .pl-trial-hero__side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: fd.$space-12 proposed.$trial-gutter;
+    }
+
+    .pl-trial-hero__bubble {
+      max-width: 14ch;
+      font-size: proposed.$trial-size-story;
+      line-height: fd.$line-height-tight;
+
+      @media (width >= 68rem) {
+        margin-block-start: 12%;
+      }
+    }
+
+    // 56.22% across is where the seam falls in the drawing, so it lands on the seam of the page.
+    // The button is only as wide as the bird, and the flat base of the hood sits on the floor.
+    .pl-trial-hero__parrot {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: var(--_trial-hero-seam);
+      width: clamp(22rem, 42vw, 40rem);
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      translate: -56.22% 0;
+
+      &:focus-visible {
+        outline-color: sem.$color-text-default;
+        outline-offset: calc(fd.$focus-width * -2);
+      }
+    }
+
+    .pl-trial-parrot {
+      display: block;
+      width: 100%;
+    }
+
+    .pl-trial-parrot__face {
+      fill: proposed.$trial-bird-face;
+    }
+
+    .pl-trial-parrot__hood {
+      fill: proposed.$trial-bird-hood;
+    }
+
+    .pl-trial-parrot__eye {
+      fill: proposed.$trial-bird-eye;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .pl-trial-parrot__beak,
+    .pl-trial-parrot__jaw {
+      fill: proposed.$trial-bird-beak;
+    }
+
+    .pl-trial-parrot__jaw {
+      transform-box: fill-box;
+      transform-origin: top left;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .pl-trial-parrot--talking .pl-trial-parrot__eye {
+        animation: pl-trial-blink fd.$duration-slow fd.$easing-standard;
+      }
+
+      .pl-trial-parrot--talking .pl-trial-parrot__jaw {
+        animation: pl-trial-talk fd.$duration-slow fd.$easing-standard 2;
+      }
+
+      .pl-trial-ask__main .pl-trial-bubble {
+        animation: pl-trial-say fd.$duration-unfold fd.$easing-unfold;
+      }
+    }
+
+    // --- Sections: the name in a narrow column, stories on a 12-column grid beside it ---
+    .pl-trial-section {
+      display: grid;
+      grid-template-columns: 3fr 13fr;
+      gap: fd.$space-8;
+      margin-inline: proposed.$trial-gutter;
+      padding-block: fd.$space-5 fd.$space-20;
+      border-block-start: fd.$border-width-thin solid sem.$color-border-strong;
+    }
+
+    .pl-trial__main {
+      padding-block-start: fd.$space-20;
+    }
+
+    .pl-trial-section__title {
+      font-size: proposed.$trial-size-story;
+    }
+
+    .pl-trial-section__content {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: fd.$space-10;
+    }
+
+    // A story's headline shrinks with the room it has: one across, two across, four across.
+    .pl-trial-story {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-3;
+      font-size: fd.$font-size-lg;
+
+      &:not(:first-child) {
+        padding-block-start: fd.$space-5;
+      }
+    }
+
+    .pl-trial-story--lead {
+      display: grid;
+      grid-column: span 12;
+      grid-template-columns: 1fr 1fr;
+      gap: fd.$space-10;
+
+      .pl-trial-story__title {
+        font-size: proposed.$trial-size-headline;
+      }
+    }
+
+    .pl-trial-story--half {
+      grid-column: span 6;
+
+      .pl-trial-story__title {
+        font-size: proposed.$trial-size-story;
+      }
+
+      .pl-trial-demo,
+      .pl-trial-swatches {
+        margin-block-start: auto;
+      }
+    }
+
+    .pl-trial-story--brief {
+      grid-column: span 3;
+      font-size: fd.$font-size-md;
+
+      .pl-trial-story__title {
+        font-size: proposed.$trial-size-brief;
+      }
+    }
+
+    // A rule above each row and between neighbours, never a box around one.
+    .pl-trial-story--half,
+    .pl-trial-story--brief {
+      border-block-start: fd.$border-width-thin solid sem.$color-border-default;
+    }
+
+    .pl-trial-story--half + .pl-trial-story--half,
+    .pl-trial-story--brief + .pl-trial-story--brief,
+    .pl-trial-volume + .pl-trial-volume {
+      position: relative;
+
+      &::before {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(fd.$space-5 * -1);
+        border-inline-start: fd.$border-width-thin solid sem.$color-border-default;
+        content: '';
+      }
+    }
+
+    .pl-trial-story__words {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-4;
+    }
+
+    .pl-trial-demo {
+      padding-block-start: fd.$space-3;
+    }
+
+    .pl-trial-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pl-trial-swatches__item {
+      display: grid;
+      place-items: center;
+      padding-block: fd.$space-5;
+    }
+
+    // --- Ask: the same seam, with the narrow side on the other side ---
+    .pl-trial-ask {
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      margin-block-end: fd.$space-20;
+    }
+
+    .pl-trial-ask__side {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-8;
+      padding: fd.$space-16 proposed.$trial-gutter;
+    }
+
+    .pl-trial-ask__title {
+      font-size: proposed.$trial-size-headline;
+    }
+
+    .pl-trial-ask__question {
+      padding: fd.$space-3 0;
+      border: 0;
+      border-block-start: fd.$border-width-thin solid sem.$color-border-strong;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: fd.$font-size-lg;
+      text-align: start;
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      &[aria-pressed='true'] {
+        font-weight: fd.$font-weight-semibold;
+      }
+    }
+
+    .pl-trial-ask__main {
+      display: grid;
+      place-items: center;
+      padding: fd.$space-16 proposed.$trial-gutter;
+      border-inline-start: fd.$border-width-thin solid sem.$color-border-strong;
+    }
+
+    // It starts inset like a picture on the page and opens to the full width as it arrives. Only
+    // the mask moves, so the words never shift.
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        .pl-trial-ask {
+          animation: pl-trial-open linear both;
+          animation-timeline: view();
+          animation-range: entry 20% cover 45%;
+        }
+      }
+    }
+
+    // --- Volumes ---
+    .pl-trial-volume {
+      display: flex;
+      flex-direction: column;
+      grid-column: span 4;
+      gap: fd.$space-5;
+    }
+
+    .pl-trial-volume--loud {
+      padding: fd.$space-5;
+    }
+
+    // Its own edge is enough: no rule beside it.
+    .pl-trial-volume + .pl-trial-volume--loud::before {
+      display: none;
+    }
+
+    .pl-trial-volume__name {
+      font-family: fd.$font-family-sans;
+      font-size: fd.$font-size-md;
+      font-weight: fd.$font-weight-semibold;
+    }
+
+    .pl-trial-volume__headline {
+      font-family: fd.$font-family-heading;
+      font-size: proposed.$trial-size-story;
+      font-weight: fd.$font-weight-heading;
+      line-height: fd.$line-height-tight;
+      text-wrap: balance;
+    }
+
+    .pl-trial-volume__shout {
+      font-family: fd.$font-family-heading;
+      font-size: proposed.$trial-size-display;
+      font-weight: fd.$font-weight-heading;
+      line-height: fd.$line-height-display;
+      letter-spacing: fd.$letter-spacing-tight;
+    }
+
+    .pl-trial-footer {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      align-items: end;
+      padding-block: fd.$space-16;
+    }
+
+    .pl-trial-footer__name {
+      padding-inline: proposed.$trial-gutter;
+      font-family: fd.$font-family-heading;
+      font-size: proposed.$trial-size-display;
+      font-weight: fd.$font-weight-heading;
+      line-height: fd.$line-height-display;
+    }
+
+    .pl-trial-footer__note {
+      max-width: 38ch;
+      padding-inline: proposed.$trial-gutter;
+      color: sem.$color-text-subtle;
+      font-size: fd.$font-size-lg;
+    }
+
+    // --- Typefaces side by side ---
+    .pl-trial-faces {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pl-trial-faces__item {
+      display: flex;
+      flex-direction: column;
+      gap: fd.$space-5;
+      height: 100%;
+      padding: fd.$space-10 proposed.$trial-gutter;
+    }
+
+    .pl-trial-faces__title {
+      max-width: 12ch;
+      font-size: proposed.$trial-size-headline;
+      line-height: fd.$line-height-display;
+    }
+
+    // --- The quiet end: the Dashboard specimen, with the beak kept for things that speak ---
+    /* stylelint-disable selector-class-pattern -- the specimen's own classes, not Parley's */
+    .specimen-tag,
+    .specimen-chart__bar {
+      --pl-beak-xs: #{fd.$radius-sm};
+    }
+    /* stylelint-enable selector-class-pattern */
+
+    // --- Small screens: the seam turns on its side, and the parrot sits along it ---
+    @media (width < 68rem) {
+      .pl-trial-hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+      }
+
+      .pl-trial-hero__main {
+        gap: fd.$space-8;
+        padding-block: fd.$space-5 fd.$space-10;
+      }
+
+      .pl-trial-hero__side {
+        min-height: 21rem;
+        padding-block: fd.$space-5;
+      }
+
+      .pl-trial-hero__parrot {
+        width: clamp(15rem, 34vw, 20rem);
+        inset-inline-start: 40%;
+      }
+    }
+
+    @media (width < 52rem) {
+      .pl-trial-section__content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pl-trial-section,
+      .pl-trial-ask,
+      .pl-trial-footer,
+      .pl-trial-faces {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pl-trial-section {
+        gap: fd.$space-5;
+        padding-block-end: fd.$space-12;
+      }
+
+      .pl-trial__main {
+        padding-block-start: fd.$space-12;
+      }
+
+      .pl-trial-story--lead {
+        grid-template-columns: minmax(0, 1fr);
+        gap: fd.$space-4;
+      }
+
+      .pl-trial-story--lead,
+      .pl-trial-story--half,
+      .pl-trial-volume {
+        grid-column: span 2;
+      }
+
+      .pl-trial-story--brief {
+        grid-column: span 1;
+      }
+
+      .pl-trial-story--half + .pl-trial-story--half::before,
+      .pl-trial-story--brief:nth-of-type(even)::before,
+      .pl-trial-volume + .pl-trial-volume::before {
+        display: none;
+      }
+
+      .pl-trial-ask__side,
+      .pl-trial-ask__main {
+        padding-block: fd.$space-10;
+      }
+
+      .pl-trial-ask__main {
+        border-block-start: fd.$border-width-thin solid sem.$color-border-strong;
+        border-inline-start: 0;
+      }
+
+      .pl-trial-bubble--large {
+        padding: fd.$space-5;
+      }
+
+      .pl-trial-footer {
+        gap: fd.$space-5;
+        padding-block: fd.$space-10;
+      }
+    }
+  }
+
+  @keyframes pl-trial-blink {
+    50% {
+      transform: scaleY(0.08);
+    }
+  }
+
+  @keyframes pl-trial-talk {
+    50% {
+      transform: rotate(9deg);
+    }
+  }
+
+  @keyframes pl-trial-say {
+    from {
+      opacity: 0;
+      translate: 0 fd.$space-3;
+    }
+  }
+
+  @keyframes pl-trial-open {
+    from {
+      clip-path: inset(0 calc(proposed.$trial-gutter / 2));
+    }
+
+    to {
+      clip-path: inset(0 0);
+    }
+  }
+}
