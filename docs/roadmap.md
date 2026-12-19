@@ -1,0 +1,155 @@
+# Roadmap
+
+What we want to build into Parley next, and why. Started 19 December 2026, from John's notes on Brad
+Frost's AI & Design Systems course.
+
+The course covers more than a design system. It describes the process around one: agreeing what a
+product is before building it, keeping AI tools to the system's rules, and learning from real use.
+Parley has most of the design system half. The product half is mostly missing.
+
+This isn't a like-for-like copy of Brad's setup. Parley is a learning project with one person working
+on it, so each idea has to be useful here or worth learning from. Each job below is its own piece of
+work, and the order can change.
+
+## The jobs
+
+### 1. Write a spec for Parley
+
+**Status:** not started
+
+Say what Parley is before building more of it. Turn the [outline](Parley%20—%20design%20system%20outline.md)
+into a spec that people and AI tools both read.
+
+- Give it a status. It starts as a draft, and nothing is built from it until a person approves it.
+- Add what's missing: non-goals (what Parley is not) and success criteria that can be checked.
+- Read Jeremy Keith's [Resilient Web Design](https://resilientwebdesign.com) and decide what Parley should
+  take from it. Working without JavaScript is not a goal (John, 19 December 2026).
+- Decide whether to add an `AGENTS.md`, so AI tools other than Claude Code find the rules too.
+
+**Done when:** the spec is approved, and it's clear how to write one for a product built with Parley.
+
+### 2. Check the pages people build
+
+**Status:** not started
+
+`npm run prompts` can check one file against Parley's rules, but nothing runs it on new pages, and
+custom classes only get a warning. Stylelint doesn't cover the playground's CSS either.
+
+- Give the check a clear name of its own, and have it suggest the fix as well as the fault.
+- Run it automatically on the playground, both while AI is working and on pull requests.
+- Look at the page in a browser too. The second inspection found layout faults that passed every rule.
+
+**Done when:** a page with a made-up colour or class is caught without anyone remembering to check.
+
+### 3. Add recipes
+
+**Status:** not started
+
+A recipe is an approved way of combining components, such as a page header, footer or settings section.
+Parley has none, so AI tools work out the layout each time. The example pages in Storybook already
+contain several, held together by their own CSS.
+
+- Choose a few from the example pages. Don't invent new ones.
+- Decide what a recipe is made of, and how it differs from a component.
+- Offer them through the MCP server, and tell AI tools to look for a recipe before building from components.
+
+**Done when:** "add a footer that recreates what's in the primary navigation" gives a footer made
+from Parley, with nothing invented. Try the prompt before jobs 2 and 3 as well, to see the difference.
+
+### 4. Build one small real product
+
+**Status:** not started
+
+Nothing uses Parley yet, so we can't tell what it's missing.
+
+- First decide how projects share Parley: how they install it, get updates, and set their own theme.
+  Parley can't be installed yet (see [decisions](decisions.md)).
+- Start the product in its own folder, write its spec, and build it with AI.
+- Run the product inspection skill on the result.
+- File each problem where it belongs: against the product, against Parley, or both.
+
+**Done when:** the product exists and what it taught us is logged as issues.
+
+### 5. Record how things are connected
+
+**Status:** not started
+
+A knowledge graph is a set of facts stored with the links between them. Parley already records which
+token points to which. It doesn't record which components are built from others: Text input, Textarea
+and Select all use Field, for example.
+
+- Work the links out from the code, so they can't go out of date.
+- Add an MCP tool that answers questions such as "what's affected if I change Field?"
+
+**Done when:** an AI tool can answer that question without reading the code.
+
+### 6. Introduce Polly
+
+**Status:** name chosen, not used anywhere yet. It can happen at any time, and doesn't depend on the
+other jobs.
+
+Polly is the name for Parley's knowledge: the guidance, tokens and context built up over time. MCP is
+only how AI tools reach it today, and that technology will change, so the name isn't tied to it. See
+the [decisions log](decisions.md) for why.
+
+- Decide where the name appears, such as the MCP server, the search page ("Ask Polly") and the docs.
+- Say what Polly is in one sentence, so people and AI tools describe it the same way.
+
+**Done when:** the name is used in each place we chose.
+
+### 7. Learn from how Parley is used
+
+**Status:** not started. Needs job 4 first, so there's a product to learn from.
+
+Polly knows what Parley offers, but not what gets used or where it falls short. This job adds both, so
+what Polly knows grows with each project.
+
+- **What the code shows.** Scan each project and count the components and tokens it uses, and the
+  custom styles it needed instead. The idea comes from Brad's
+  [Eddie Reporter](https://www.npmjs.com/package/@brad-frost-web/eddie-reporter). It reads code only and
+  collects nothing about the people using the product.
+- **What people say.** A scan can't tell you why something didn't work. Give each project one simple
+  way to log a gap or problem against Parley, such as a GitHub issue with its own label.
+- Let Polly answer from both, for example "which components has nobody used?"
+- Start with a script that writes a file. Sending reports automatically can wait until there are
+  enough projects to need it.
+
+**Done when:** a change to Parley is made because of something a project showed us, and the
+[decisions log](decisions.md) says so.
+
+## Paused: a way of working
+
+**Status:** paused on purpose (19 December 2026). Understand it properly before adopting any of it.
+
+Brad's `bfw-process` is a set of phases, checks and templates that every project of his follows. A copy is
+published in the [course resources repo](https://github.com/Brad-Frost-Web/ai-design-systems-resources/tree/main/.bfw-process).
+It has no licence, so learn from it and write our own rather than copying its files.
+
+Questions to answer when we come back to it:
+
+- What does each part do, and what problem does it solve?
+- Which parts help one person, and which only help a team releasing packages?
+- Which of Parley's rules are enforced by a check, and which are only advice?
+- Should it have its own repo? Brad's serves many projects, with and without his design system. Parley's
+  rules stay here until a second project needs the same way of working.
+
+**Come back to it when** the course is finished or job 4 starts, whichever is first. Decide about a separate
+repo when a second project starts using Parley.
+
+**Until then:** keep rules about how we work apart from rules about Parley itself, as `CLAUDE.md` does now,
+so they're easy to move. Jobs 1 and 2 can go ahead without it.
+
+## What Parley does differently
+
+| Brad's setup | Parley | Why |
+| --- | --- | --- |
+| Eddie is installed as published packages | One Parley shared by John's projects, not built yet | Today the only way to use Parley is to copy it. Job 4 changes that |
+| The process is a separate repo, installed into each project | The rules live in this repo | Only one project uses them so far. Split them out when a second needs the same process |
+| WCAG 2.1 AA | WCAG 2.2 AA | Set in the first outline |
+| Mostly HTML, CSS and JavaScript, with Eleventy | React over plain HTML and CSS classes | The CSS works without React. Parley is used with JavaScript, so working without it isn't a goal |
+
+## Not now
+
+- **A store of personal context, like Brad's BF Brain:** the design foundations and decisions log do
+  enough of this for now.
+- **Nuxt:** Brad's choice for larger apps. It isn't relevant to Parley.
