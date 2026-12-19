@@ -16,6 +16,31 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## One Parley, shared by John's projects (2026-12-19)
+
+- **Question:** Should each project take its own copy of Parley, or should projects share one?
+- **Outcome:** Share one. Decided by John directly rather than through a proposal folder. It replaces
+  decision 5 in the outline.
+- **Why:** John is Parley's main user and expects to have several projects. Sharing one Parley means a fix
+  or a new component reaches all of them. Anyone else can fork the repo and do their own thing with
+  it, but that isn't supported.
+- **Changed:** nothing yet. The README, rebranding guide, outline and `parley.md` still describe copies,
+  because copying is the only way that works today. Update them when projects can install Parley (job 4
+  on the [roadmap](roadmap.md)).
+- **Figma:** nothing
+
+## Parley's knowledge is called Polly (2026-12-19)
+
+- **Question:** What should we call the knowledge AI tools look up in Parley?
+- **Outcome:** Polly. Decided by John directly rather than through a proposal folder.
+- **Why:** The knowledge built up over time will outlast MCP, the technology that serves it today, so it
+  needs an identity of its own. Brad Frost's Eddie Brain gave us the idea. Polly fits the parrot and is
+  someone you can ask. Amazon has a speech service with the same name, but Polly is only used within
+  Parley projects, so they're unlikely to be confused. Parley Brain, Perch, Echo and Squawk were also
+  considered.
+- **Changed:** nothing yet. Using the name is job 6 on the [roadmap](roadmap.md).
+- **Figma:** nothing
+
 ## An MCP server of our own (2026-12-14)
 
 - **Question:** How should AI tools look things up in Parley: company-docs-mcp, Mintlify or our own server?
