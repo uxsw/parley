@@ -93,6 +93,7 @@ The tests run in a browser, which you install once with `npx playwright install 
 - [Token architecture](docs/token-architecture.md): how tokens, surfaces and modes fit together
 - [VoiceOver checklist](docs/voiceover-checklist.md): what to check by ear, which tests can't
 - [Decisions](docs/decisions.md): what changed and why
+- [Roadmap](docs/roadmap.md): what we want to build next, and why
 - [How changes happen](https://www.figma.com/board/ylUnRRKSdq8b30k84W5Qkh/Parley---Design-System-Governance-Process):
   a FigJam diagram of how Parley is used, changed and published, and where the gaps are
 
