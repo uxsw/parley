@@ -126,10 +126,12 @@ John is going through the components one at a time, not as one overhaul. Decisio
 the component being worked on are noted here, and picked up when each one's turn comes.
 
 - **Form fields become 44px tall by default**, from 36px (John, 20 December 2026). Select,
-  Combobox and TextInput are done. Textarea has no height to match, but needs the same 8px corners, read-only style
-  and hover.
-- **16px text on touchscreens**, so Safari on iPhone doesn't zoom in. TextInput has it. Combobox and
-  Textarea still need it.
+  Combobox and TextInput are done. Textarea has no height to match, and now has the same corners,
+  read-only style and hover. That's every field.
+- **16px text on touchscreens**, so Safari on iPhone doesn't zoom in. TextInput and Textarea have it.
+  Combobox still needs it.
+- **A character count on TextInput.** Textarea has `characterLimit`. Move it into Field if a short answer
+  needs one too.
 - **A waiting state on a field**, for checks that go to a server, such as whether a username is taken.
   Decide it with the [Button loading proposal](../proposals/button-loading/).
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
@@ -137,7 +139,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **A loading card** needs a skeleton, which Parley doesn't have.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** TextInput, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

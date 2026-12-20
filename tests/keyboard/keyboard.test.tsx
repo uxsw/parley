@@ -201,6 +201,39 @@ describe('TextInput', () => {
   });
 });
 
+describe('Textarea', () => {
+  test('Enter starts a new line without submitting, and Tab moves on', async () => {
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <Textarea label="Message" />
+        <Button type="submit">Send</Button>
+      </form>,
+    );
+    await userEvent.keyboard('{Tab}Hello{Enter}there{Tab}');
+    await expect.element(page.getByRole('textbox')).toHaveValue('Hello\nthere');
+    await expect.element(page.getByRole('button', { name: 'Send' })).toHaveFocus();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test('keeps everything typed past the limit, and says how much is too many', async () => {
+    render(<Textarea label="Message" characterLimit={10} />);
+    const field = page.getByRole('textbox');
+    await expect.element(field).toHaveAccessibleDescription('Up to 10 characters');
+    await userEvent.keyboard('{Tab}Hello ther');
+    await expect.element(field).toHaveAccessibleDescription('0 characters left');
+    await expect.element(field).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.keyboard('e');
+    await expect.element(field).toHaveValue('Hello there');
+    await expect.element(field).toHaveAccessibleDescription('1 character too many');
+    await expect.element(field).toHaveAttribute('aria-invalid', 'true');
+    // Said once typing pauses, not with each letter.
+    const live = container.querySelector('.pl-visually-hidden[aria-live]')!;
+    expect(live.textContent).toBe('');
+    await vi.waitFor(() => expect(live.textContent).toBe('1 character too many'), 3000);
+  });
+});
+
 describe('Select', () => {
   const onValueChange = vi.fn();
   const trigger = page.getByRole('combobox', { name: 'Where do you live?' });
