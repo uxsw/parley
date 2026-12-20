@@ -9,6 +9,8 @@
     "chevron-down": "ChevronDown",
     "check": "Check",
     "search": "Search",
+    "reveal": "Eye",
+    "conceal": "EyeOff",
     "go": "ArrowRight",
     "external-link": "ExternalLink",
     "status-info": "Info",

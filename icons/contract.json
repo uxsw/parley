@@ -1,10 +1,18 @@
 {
   "$description": "The icon contract: every icon Parley's own components use, named by what it means, not what it looks like. Every icon set must draw all of them. Add a role when a component needs a new icon.",
   "roles": {
-    "close": { "description": "Closes or dismisses something.", "usedBy": ["Dialog", "Alert"] },
+    "close": {
+      "description": "Closes or dismisses something.",
+      "usedBy": ["Dialog", "Alert", "TextInput"]
+    },
     "chevron-down": { "description": "Opens a list below.", "usedBy": ["Select", "Combobox"] },
     "check": { "description": "The chosen option.", "usedBy": ["Select", "Combobox"] },
-    "search": { "description": "Something you can search.", "usedBy": ["Combobox"] },
+    "search": { "description": "Something you can search.", "usedBy": ["Combobox", "TextInput"] },
+    "reveal": {
+      "description": "Shows something hidden, such as a password.",
+      "usedBy": ["TextInput"]
+    },
+    "conceal": { "description": "Hides it again.", "usedBy": ["TextInput"] },
     "go": {
       "description": "Leads to another page. Points the way the text runs.",
       "usedBy": ["Card"]

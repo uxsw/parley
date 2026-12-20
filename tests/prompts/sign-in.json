@@ -1,0 +1,25 @@
+{
+  "id": "sign-in",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React SignIn component: email address, password with a way to see what was typed, and a Sign in button. Above the form, show the workspace ID as a value people can copy but not change.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    {
+      "pattern": "<TextInputATTRSautoComplete=\"(email|username)\"",
+      "description": "email can be autofilled"
+    },
+    {
+      "pattern": "<TextInputATTRStype=\"password\"",
+      "description": "uses the built-in show password button"
+    },
+    {
+      "pattern": "<TextInputATTRSautoComplete=\"current-password\"",
+      "description": "password managers can fill the password"
+    },
+    {
+      "pattern": "<TextInputATTRSreadOnly",
+      "description": "the workspace ID is read-only, not disabled"
+    },
+    { "pattern": "<ButtonATTRStype=\"submit\"", "description": "a submit button" }
+  ]
+}

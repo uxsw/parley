@@ -16,6 +16,35 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## TextInput refresh, with search, password and read-only (2026-12-20)
+
+- **Question:** How should a text input look beside the new Select, and what should it do by itself?
+- **Outcome:** Replace. Worked out by Claude at John's request from
+  [02UI's text field guide](https://02ui.com/components/text-field/), Google's Modern Web Guidance and
+  our own Select and Combobox. Awaiting John's design review, so all of it is open to change.
+- **Why:** A TextInput beside a Select was shorter, with sharper corners. It now has the same height,
+  corners and text size, but keeps its white fill and outline, so you can still tell typing from
+  choosing. The beak stays, only while focused: it is to typing what the eye is to choosing.
+- **Changed:**
+  - [TextInput](../src/components/TextInput/TextInput.guidance.md): new `icon` and `ref` props, a
+    read-only style, a clear button for `type="search"` and a show button for `type="password"`. Text is
+    16px on touchscreens. A disabled field loses its outline, as Select does. An empty required field is
+    no longer announced as invalid from the start in Firefox and Safari.
+  - Breaking: the default size is `lg`, not `md`, so `pl-text-input--lg` is gone and `pl-text-input--md`
+    is new. In React, the input now sits in a `pl-text-input__wrap`.
+  - Field: errors that appear later are announced politely, for every form component.
+  - Icon roles `reveal` and `conceal` are new.
+- **Where it differs from the guides:**
+  - The hint stays above the field, not below it. There it isn't covered by a phone's keyboard or the
+    browser's autofill list, and the space below is left for the error.
+  - Text is 14px with a mouse, as in the rest of Parley. The guides ask for 16px, for touchscreens.
+  - Read-only keeps a hairline, so it isn't mistaken for a disabled field or plain text.
+  - The browser's own autofill tint stays, because people know what it means.
+- **Figma:** updated (2026-12-20): Text input,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370, with `icon` and `action`
+  properties and a `readOnly` state. `Text input action`, `Icon/reveal` and `Icon/conceal` are new.
+  Fieldset's fields are large too.
+
 ## Card without a beak, with a picture and its own actions (2026-12-20)
 
 - **Question:** What should a card look like in a grid, and what should a linked card be able to hold?

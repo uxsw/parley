@@ -4,7 +4,7 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$text-input-radius: fd.$radius-sm;
+$text-input-radius: fd.$radius-lg; // All four corners at rest, as on Select.
 $text-input-beak-sm: fd.$beak-sm;
 $text-input-beak-md: fd.$beak-md;
 $text-input-beak-lg: fd.$beak-lg;
@@ -17,19 +17,34 @@ $text-input-height-lg: fd.$touch-size-lg;
 $text-input-padding-inline-sm: fd.$space-sm;
 $text-input-padding-inline-md: fd.$space-3;
 $text-input-padding-inline-lg: fd.$space-md;
+$text-input-gap: fd.$space-sm; // Between the icon and the text.
+$text-input-icon-size: fd.$icon-size-text; // Follows the text size.
 $text-input-font-size-sm: fd.$font-size-sm;
 $text-input-font-size-md: fd.$font-size-md;
-$text-input-font-size-lg: fd.$font-size-lg;
+$text-input-font-size-lg: fd.$font-size-md;
+$text-input-font-size-touch: fd.$font-size-lg; // Every size on a touchscreen. Safari on iPhone zooms the page in when a field’s text is under 16px.
 $text-input-bg: sem.$color-field-background;
 $text-input-fg: sem.$color-field-text;
 $text-input-placeholder: sem.$color-field-placeholder;
 $text-input-border: sem.$color-border-strong;
 $text-input-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $text-input-border-error: sem.$color-border-error;
-$text-input-border-disabled: sem.$color-border-default; // A disabled field keeps a faint edge.
+$text-input-border-disabled: sem.$color-action-disabled-border; // A disabled field loses its edge, as Select does.
 $text-input-focus: sem.$color-focus; // The focus ring sits on the border, so the whole edge changes colour.
 $text-input-bg-disabled: sem.$color-action-disabled-background;
 $text-input-fg-disabled: sem.$color-action-disabled-text;
+$text-input-bg-readonly: sem.$color-background-default; // Flat: the surface shows through, because there is nothing to type.
+$text-input-fg-readonly: sem.$color-text-default;
+$text-input-border-readonly: sem.$color-border-default; // A hairline holds the value together. The value itself identifies the field.
+$text-input-icon-readonly: sem.$color-text-subtle;
+$text-input-icon-fg: sem.$color-field-text-subtle; // The icon before the text. Decorative, so quieter than what is typed.
+$text-input-action-size-sm: fd.$touch-size-xs;
+$text-input-action-size-md: fd.$touch-size-sm;
+$text-input-action-size-lg: fd.$touch-size-md;
+$text-input-action-radius: fd.$radius-full;
+$text-input-action-fg: sem.$color-field-text-subtle;
+$text-input-action-fg-pressed: sem.$color-field-check; // While a password is showing. Petrol marks what is chosen.
+$text-input-action-bg-hover: sem.$color-field-highlight; // Under the pointer, or while a password is showing.
 $text-input-transition-duration: fd.$duration-fast; // The border darkening on hover.
 $text-input-transition-easing: fd.$easing-standard;
 $text-input-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.

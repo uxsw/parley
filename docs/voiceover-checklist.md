@@ -60,6 +60,9 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 |                                        | Press Down Arrow, then Enter                             | Each option as you reach it, then the one you chose                                   |
 | Select: With a hint and an error       | Tab to it and wait                                       | The label, then the hint and the error                                                |
 | TextInput: With an error           | Tab to it and wait                                       | The label, that it's invalid, then the hint and the error                             |
+| TextInput: Checking an answer          | Type "jo@", then press Tab                               | "Continue, button", then the error, once                                              |
+| TextInput: Search                      | Type something, then press Escape                        | The label and that it's a search field. Nothing for the icon                          |
+| TextInput: Password                    | Tab to the button and press Space                        | "Show password", and that it's pressed. Never the password itself                     |
 | RadioGroup: Default                    | Tab in, then press Down Arrow                            | The question, then each option, whether it's chosen, and its place in the set         |
 | Checkbox: Group                        | Tab through it                                           | The question, the hint, then each option and whether it's ticked                      |
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |

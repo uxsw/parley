@@ -46,15 +46,18 @@ export function Field({ label, hint, error, id, className, children }: FieldProp
         'aria-describedby': describedBy,
         ...(error ? { 'aria-invalid': true as const } : {}),
       })}
-      {error && (
-        <p className="pl-field__error" id={errorId}>
-          <Icon name="status-danger" className="pl-field__error-icon" />
-          <span>
-            <span className="pl-visually-hidden">Error: </span>
-            {error}
-          </span>
-        </p>
-      )}
+      {/* Always here, so an error that appears later is announced, without interrupting. */}
+      <div className="pl-field__live" aria-live="polite">
+        {error && (
+          <p className="pl-field__error" id={errorId}>
+            <Icon name="status-danger" className="pl-field__error-icon" />
+            <span>
+              <span className="pl-visually-hidden">Error: </span>
+              {error}
+            </span>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

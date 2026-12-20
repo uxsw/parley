@@ -18,6 +18,12 @@
     font-size: tokens.$field-hint-font-size;
   }
 
+  // Screen readers announce what appears in here, so it can't be hidden while it's empty. Taking it
+  // out of the layout stops it adding a gap.
+  .pl-field__live:empty {
+    position: absolute;
+  }
+
   // Below the control, small and regular weight: the icon carries the alarm, so the message
   // can stay quiet. The icon means the error is never shown by colour alone.
   .pl-field__error {

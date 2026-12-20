@@ -1,26 +1,36 @@
 // Text input. See TextInput.guidance.md. Use inside a Field for its label, hint and error.
+// The input draws the whole field, so a browser's autofill tint fills it edge to edge. The wrap is
+// only needed for an icon or a button, which sit on top of the input.
 @use 'text-input-tokens' as tokens;
 
 @layer pl.components {
+  // On both, so the icon and button know the size of the input beside them.
+  .pl-text-input,
+  .pl-text-input__wrap {
+    --_text-input-height: #{tokens.$text-input-height-lg};
+    --_text-input-padding: #{tokens.$text-input-padding-inline-lg};
+    --_text-input-font-size: #{tokens.$text-input-font-size-lg};
+    --_text-input-beak: #{tokens.$text-input-beak-lg};
+    --_text-input-action-size: #{tokens.$text-input-action-size-lg};
+  }
+
   .pl-text-input {
-    --_text-input-height: #{tokens.$text-input-height-md};
-    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-md};
-    --_text-input-font-size: #{tokens.$text-input-font-size-md};
     --_text-input-border: #{tokens.$text-input-border};
-    --_text-input-beak: #{tokens.$text-input-beak-md};
-    --_text-input-border-width: #{tokens.$text-input-border-width};
+    --_text-input-padding-start: var(--_text-input-padding);
+    --_text-input-padding-end: var(--_text-input-padding);
 
     width: 100%;
-    min-height: var(--_text-input-height);
+    height: var(--_text-input-height);
     padding-block: 0;
-    padding-inline: var(--_text-input-padding-inline);
-    border: var(--_text-input-border-width) solid var(--_text-input-border);
+    padding-inline: var(--_text-input-padding-start) var(--_text-input-padding-end);
+    border: tokens.$text-input-border-width solid var(--_text-input-border);
     border-radius: tokens.$text-input-radius;
     background-color: tokens.$text-input-bg;
     color: tokens.$text-input-fg;
     caret-color: tokens.$text-input-focus;
     font-size: var(--_text-input-font-size);
     line-height: tokens.$text-input-line-height;
+    text-overflow: ellipsis;
     transition: border-color tokens.$text-input-transition-duration
       tokens.$text-input-transition-easing;
 
@@ -30,8 +40,8 @@
         border-radius tokens.$text-input-beak-duration tokens.$text-input-beak-easing;
     }
 
-    // A step darker on hover. Errors and disabled fields keep their own border.
-    &:hover:not(:disabled, [aria-invalid='true'], .pl-text-input--error) {
+    // A step darker on hover. Errors, disabled and read-only fields keep their own border.
+    &:hover:not(:disabled, [readonly], [aria-invalid='true'], .pl-text-input--error) {
       border-color: tokens.$text-input-border-hover;
     }
 
@@ -40,10 +50,8 @@
       opacity: 1;
     }
 
-    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
-    // and steps 1px outside it, so the field's whole edge changes.
+    // The ring covers the border and steps 1px outside it, so the field's whole edge changes.
     &:focus-visible {
-      border-start-end-radius: var(--_text-input-beak);
       outline: tokens.$text-input-focus-width solid tokens.$text-input-focus;
       outline-offset: calc(-1 * #{tokens.$text-input-border-width});
 
@@ -51,30 +59,155 @@
       animation: none;
     }
 
+    // Your turn to speak: the field takes the beak while it has focus. Not when it's read-only,
+    // because there is nothing to say.
+    &:focus-visible:not([readonly]) {
+      border-start-end-radius: var(--_text-input-beak);
+    }
+
+    &[readonly] {
+      --_text-input-border: #{tokens.$text-input-border-readonly};
+
+      background-color: tokens.$text-input-bg-readonly;
+      color: tokens.$text-input-fg-readonly;
+    }
+
     &:disabled {
-      border-color: tokens.$text-input-border-disabled;
+      --_text-input-border: #{tokens.$text-input-border-disabled};
+
       background-color: tokens.$text-input-bg-disabled;
       color: tokens.$text-input-fg-disabled;
       cursor: not-allowed;
     }
+
+    // Parley draws its own clear button, which the keyboard can reach.
+    &[type='search'] {
+      appearance: none;
+
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
   }
 
-  .pl-text-input--sm {
+  // Sizes
+  .pl-text-input--sm,
+  .pl-text-input__wrap:has(> .pl-text-input--sm) {
     --_text-input-height: #{tokens.$text-input-height-sm};
-    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-sm};
+    --_text-input-padding: #{tokens.$text-input-padding-inline-sm};
     --_text-input-font-size: #{tokens.$text-input-font-size-sm};
     --_text-input-beak: #{tokens.$text-input-beak-sm};
+    --_text-input-action-size: #{tokens.$text-input-action-size-sm};
   }
 
-  .pl-text-input--lg {
-    --_text-input-height: #{tokens.$text-input-height-lg};
-    --_text-input-padding-inline: #{tokens.$text-input-padding-inline-lg};
-    --_text-input-font-size: #{tokens.$text-input-font-size-lg};
-    --_text-input-beak: #{tokens.$text-input-beak-lg};
+  .pl-text-input--md,
+  .pl-text-input__wrap:has(> .pl-text-input--md) {
+    --_text-input-height: #{tokens.$text-input-height-md};
+    --_text-input-padding: #{tokens.$text-input-padding-inline-md};
+    --_text-input-font-size: #{tokens.$text-input-font-size-md};
+    --_text-input-beak: #{tokens.$text-input-beak-md};
+    --_text-input-action-size: #{tokens.$text-input-action-size-md};
+  }
+
+  // Safari on iPhone zooms the page in when a field's text is under 16px, and doesn't zoom back.
+  @media (pointer: coarse) {
+    .pl-text-input,
+    .pl-text-input__wrap,
+    .pl-text-input__wrap:has(> .pl-text-input) {
+      --_text-input-font-size: #{tokens.$text-input-font-size-touch};
+    }
   }
 
   .pl-text-input--error,
   .pl-text-input[aria-invalid='true'] {
     --_text-input-border: #{tokens.$text-input-border-error};
+  }
+
+  // Holds the input with its icon or button, and makes room for them.
+  .pl-text-input__wrap {
+    position: relative;
+
+    &:has(> .pl-text-input__icon) > .pl-text-input {
+      --_text-input-padding-start: calc(
+        var(--_text-input-padding) + #{tokens.$text-input-icon-size} + #{tokens.$text-input-gap}
+      );
+    }
+
+    &:has(> .pl-text-input__action) > .pl-text-input {
+      --_text-input-padding-end: var(--_text-input-height);
+    }
+  }
+
+  // Clicks go through it to the input.
+  .pl-text-input__icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--_text-input-padding) + #{tokens.$text-input-border-width});
+    display: inline-flex;
+    align-items: center;
+    width: tokens.$text-input-icon-size;
+    color: tokens.$text-input-icon-fg;
+    font-size: var(--_text-input-font-size);
+    pointer-events: none;
+
+    // An icon from the icon set's own package comes at its own size.
+    > svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .pl-text-input[readonly] ~ & {
+      color: tokens.$text-input-icon-readonly;
+    }
+
+    .pl-text-input:disabled ~ & {
+      color: tokens.$text-input-fg-disabled;
+    }
+  }
+
+  // Round, and the same distance from the top, bottom and end of the field.
+  .pl-text-input__action {
+    --_text-input-action-inset: calc(
+      (var(--_text-input-height) - var(--_text-input-action-size)) / 2
+    );
+
+    position: absolute;
+    inset-block-start: var(--_text-input-action-inset);
+    inset-inline-end: var(--_text-input-action-inset);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_text-input-action-size);
+    height: var(--_text-input-action-size);
+    padding: 0;
+    border: 0;
+    border-radius: tokens.$text-input-action-radius;
+    background-color: transparent;
+    color: tokens.$text-input-action-fg;
+    font-size: var(--_text-input-font-size);
+    cursor: pointer;
+    transition: background-color tokens.$text-input-transition-duration
+      tokens.$text-input-transition-easing;
+
+    &:hover {
+      background-color: tokens.$text-input-action-bg-hover;
+    }
+
+    &[aria-pressed='true'] {
+      background-color: tokens.$text-input-action-bg-hover;
+      color: tokens.$text-input-action-fg-pressed;
+    }
+
+    // Inside the button, so the ring stays on the field's own fill on every surface.
+    &:focus-visible {
+      outline-color: tokens.$text-input-action-fg-pressed;
+      outline-offset: calc(-1 * #{tokens.$text-input-focus-width});
+      animation: none;
+    }
+  }
+
+  // Nothing to clear until something is typed. Needs a placeholder, even a blank one.
+  .pl-text-input:placeholder-shown ~ .pl-text-input__action--clear {
+    display: none;
   }
 }

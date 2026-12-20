@@ -37,7 +37,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=32-442
 ## Size
 
 - `lg` (44px) is the default. Use `md` or `sm` in dense places, such as a toolbar.
-- TextInput and Textarea are still 36px by default. Set `size="lg"` on a TextInput beside a Select.
+- TextInput and Combobox are 44px by default too. Textarea hasn't changed yet.
 
 ## Plain HTML
 

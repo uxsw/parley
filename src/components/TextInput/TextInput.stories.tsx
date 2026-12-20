@@ -1,5 +1,7 @@
+import { useRef, useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect } from 'storybook/test';
+import { Email } from '@carbon/icons-react';
+import { expect, userEvent } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { TextInput } from './TextInput';
@@ -7,8 +9,11 @@ import { TextInput } from './TextInput';
 const meta = {
   title: 'Components/TextInput',
   component: TextInput,
-  args: { label: 'Full name', size: 'md', disabled: false },
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  args: { label: 'Full name', size: 'lg', disabled: false, readOnly: false },
+  argTypes: {
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    icon: { control: false },
+  },
 } satisfies Meta<typeof TextInput>;
 
 export default meta;
@@ -42,12 +47,68 @@ export const WithError: Story = {
   },
 };
 
+export const WithIcon: Story = {
+  name: 'With an icon',
+  args: { label: 'Email address', type: 'email', autoComplete: 'email', icon: <Email /> },
+};
+
+export const Search: Story = {
+  args: { label: 'Search orders', type: 'search', name: 'q' },
+  // The clear button is only there when there is something to clear.
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('searchbox', { name: 'Search orders' });
+    await expect(canvas.queryByRole('button', { name: 'Clear search' })).toBeNull();
+    await userEvent.type(input, 'invoice');
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }));
+    await expect(input).toHaveValue('');
+    await expect(input).toHaveFocus();
+    await expect(canvas.queryByRole('button', { name: 'Clear search' })).toBeNull();
+  },
+};
+
+export const Password: Story = {
+  args: {
+    label: 'Password',
+    type: 'password',
+    autoComplete: 'current-password',
+    defaultValue: 'correct horse',
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByLabelText('Password');
+    const show = canvas.getByRole('button', { name: 'Show password' });
+    await userEvent.click(show);
+    await expect(input).toHaveAttribute('type', 'text');
+    await expect(show).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(show);
+    await expect(input).toHaveAttribute('type', 'password');
+  },
+};
+
+export const Numeric: Story = {
+  name: 'Numbers',
+  args: {
+    label: 'Account number',
+    hint: 'Must be between 6 and 8 digits long',
+    inputMode: 'numeric',
+    autoComplete: 'off',
+  },
+};
+
+export const ReadOnly: Story = {
+  name: 'Read only',
+  args: { label: 'Reference number', defaultValue: 'HDJ2123F', readOnly: true },
+};
+
+export const Disabled: Story = {
+  args: { label: 'Account number', defaultValue: '12345678', disabled: true },
+};
+
 export const Sizes: Story = {
   render: () => (
     <Stack gap={4}>
-      <TextInput label="Small" size="sm" />
-      <TextInput label="Medium" />
-      <TextInput label="Large" size="lg" />
+      <TextInput label="Small" type="search" size="sm" defaultValue="Invoice" />
+      <TextInput label="Medium" type="search" size="md" defaultValue="Invoice" />
+      <TextInput label="Large" type="search" defaultValue="Invoice" />
     </Stack>
   ),
 };
@@ -59,13 +120,66 @@ export const WithButton: Story = {
       <div style={{ flex: 1 }}>
         <TextInput label="Postcode" autoComplete="postal-code" />
       </div>
-      <Button>Find address</Button>
+      <Button size="lg">Find address</Button>
     </Stack>
   ),
 };
 
-export const Disabled: Story = {
-  args: { label: 'Account number', defaultValue: '12345678', disabled: true },
+function EmailForm() {
+  const input = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState<string>();
+  const check = (value: string) =>
+    /^\S+@\S+\.\S+$/.test(value.trim())
+      ? undefined
+      : 'Enter an email address in the correct format, like name@example.com';
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const problem = check(input.current?.value ?? '');
+    setError(problem);
+    if (problem) input.current?.focus();
+  };
+
+  return (
+    <form noValidate onSubmit={submit}>
+      <Stack gap={4}>
+        <TextInput
+          ref={input}
+          label="Email address"
+          name="email"
+          type="email"
+          autoComplete="email"
+          error={error}
+          // On leaving the field, if anything was typed. Then, only to clear the error once it's fixed.
+          onBlur={(event) => event.target.value && setError(check(event.target.value))}
+          onChange={(event) => error && !check(event.target.value) && setError(undefined)}
+        />
+        <Stack direction="row">
+          <Button type="submit" size="lg">
+            Continue
+          </Button>
+        </Stack>
+      </Stack>
+    </form>
+  );
+}
+
+export const CheckingAnAnswer: Story = {
+  name: 'Checking an answer',
+  render: () => <EmailForm />,
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole('textbox', { name: 'Email address' });
+    await userEvent.type(input, 'jo@');
+    await expect(input).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.tab();
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await userEvent.type(input, 'example.com');
+    await expect(input).toHaveAttribute('aria-invalid', 'false');
+    await userEvent.clear(input);
+    await userEvent.click(canvas.getByRole('button', { name: 'Continue' }));
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await expect(input).toHaveFocus();
+  },
 };
 
 export const OnEverySurface: Story = {
@@ -75,12 +189,11 @@ export const OnEverySurface: Story = {
     <Stack gap={4}>
       {(['default', 'subtle', 'inverse', 'brand'] as const).map((s) => (
         <div key={s} data-surface={s} className="sb-surface">
-          <TextInput
-            label="Full name"
-            hint="As it appears on your passport"
-            placeholder="Jo Bloggs"
-          />
+          <TextInput label="Full name" hint="As it appears on your passport" />
           <TextInput label="Email address" defaultValue="jo@" error="Enter a valid email address" />
+          <TextInput label="Search orders" type="search" defaultValue="Invoice" />
+          <TextInput label="Reference number" defaultValue="HDJ2123F" readOnly />
+          <TextInput label="Account number" defaultValue="12345678" disabled />
         </div>
       ))}
     </Stack>
