@@ -69,6 +69,7 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
+| Tabs: With counts                      | Tab in, then press Right Arrow                           | Each tab's name, then its count                                                       |
 | Link: External      | Tab to it                                                | The link text, then "opens in new tab"                                                |
 
 For every story, ask:

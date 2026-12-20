@@ -393,6 +393,71 @@ describe('Tabs', () => {
     await userEvent.keyboard('{Tab}');
     await expect.element(page.getByRole('tabpanel', { name: 'One' })).toHaveFocus();
   });
+
+  test('arrows skip a disabled tab and go round from the last to the first', async () => {
+    render(
+      <Tabs
+        label="Sections"
+        items={['One', 'Two', 'Three'].map((label) => ({
+          value: label,
+          label,
+          disabled: label === 'Two',
+          content: <p>Panel {label}</p>,
+        }))}
+      />,
+    );
+    await userEvent.keyboard('{Tab}{ArrowRight}');
+    await expect.element(tab('Three')).toHaveFocus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.element(tab('One')).toHaveFocus();
+  });
+
+  test('activationMode="manual": arrows only move focus, Enter or Space shows the panel', async () => {
+    render(
+      <Tabs
+        label="Sections"
+        activationMode="manual"
+        items={['One', 'Two', 'Three'].map((label) => ({
+          value: label,
+          label,
+          content: <p>Panel {label}</p>,
+        }))}
+      />,
+    );
+    await userEvent.keyboard('{Tab}{ArrowRight}');
+    await expect.element(tab('Two')).toHaveFocus();
+    await expect.element(tab('One')).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{Enter}');
+    await expect.element(tab('Two')).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.element(tab('Three')).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await expect.element(tab('Three')).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('a tab reached by keyboard scrolls into view', async () => {
+    render(
+      <div style={{ width: '12rem' }}>
+        <Tabs
+          label="Sections"
+          items={['Overview', 'Activity', 'Members', 'Billing'].map((label) => ({
+            value: label,
+            label,
+            content: <p>Panel {label}</p>,
+          }))}
+        />
+      </div>,
+    );
+    await userEvent.keyboard('{Tab}{End}');
+    const list = page.getByRole('tablist').element();
+    await expect
+      .poll(
+        () =>
+          tab('Billing').element().getBoundingClientRect().right -
+          list.getBoundingClientRect().right,
+      )
+      .toBeLessThanOrEqual(1);
+  });
 });
 
 describe('Alert', () => {

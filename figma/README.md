@@ -95,7 +95,7 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - `filled` on Text input, Textarea, Select and Combobox: whether it has a value, which switches between
   the placeholder and value text.
 - Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
-  (`iconStart icon`).
+  (`iconStart icon`). `Tab` has `count` to show the number and `count value` for the number itself.
 - A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
   an icon and no label.
 

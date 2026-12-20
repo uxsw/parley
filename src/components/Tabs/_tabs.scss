@@ -1,6 +1,31 @@
 // Tabs. See Tabs.guidance.md. Behaviour comes from Radix Tabs (React).
 @use 'tabs-tokens' as tokens;
 
+// How far each edge of the list fades. Registered so they can be animated. See __list.
+@property --_tabs-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --_tabs-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes pl-tabs-fade-start {
+  to {
+    --_tabs-fade-start: #{tokens.$tabs-fade-size};
+  }
+}
+
+@keyframes pl-tabs-fade-end {
+  from {
+    --_tabs-fade-end: #{tokens.$tabs-fade-size};
+  }
+}
+
 @layer pl.components {
   .pl-tabs {
     display: flex;
@@ -17,18 +42,60 @@
     display: flex;
     overflow: auto hidden;
     box-shadow: inset 0 calc(-1 * #{tokens.$tabs-list-border-width}) 0 tokens.$tabs-list-border;
+
+    // A tab scrolled into view stops clear of the fade, so part of the next one shows.
+    scroll-padding-inline: tokens.$tabs-fade-size;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+
+    // An edge with more tabs past it fades out, and the scrollbar goes. The fades follow the list's
+    // own scrolling, so there are none when every tab fits. Browsers without this keep the scrollbar.
+    @supports (animation-timeline: scroll()) {
+      --_tabs-fade-to: right;
+      --_tabs-fade-start-at: 0;
+      --_tabs-fade-end-at: 100%;
+
+      scrollbar-width: none;
+      mask:
+        linear-gradient(currentcolor, currentcolor) no-clip subtract,
+        linear-gradient(to var(--_tabs-fade-to), currentcolor, transparent)
+          var(--_tabs-fade-start-at) 0 / var(--_tabs-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--_tabs-fade-to), transparent, currentcolor) var(--_tabs-fade-end-at)
+          0 / var(--_tabs-fade-end) 100% no-repeat no-clip;
+      animation:
+        pl-tabs-fade-start linear both,
+        pl-tabs-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 tokens.$tabs-fade-size,
+        calc(100% - #{tokens.$tabs-fade-size}) 100%;
+
+      &:dir(rtl) {
+        --_tabs-fade-to: left;
+        --_tabs-fade-start-at: 100%;
+        --_tabs-fade-end-at: 0;
+      }
+    }
   }
 
   .pl-tabs__tab {
+    display: inline-flex;
     flex-shrink: 0;
-    padding-block: tokens.$tabs-tab-padding-block;
+    align-items: center;
+    gap: tokens.$tabs-tab-gap;
+    min-height: tokens.$tabs-tab-height;
+    padding-block: 0;
     padding-inline: tokens.$tabs-tab-padding-inline;
     border: 0;
     border-radius: tokens.$tabs-radius tokens.$tabs-radius 0 0;
     border-start-end-radius: tokens.$tabs-beak;
     background: none;
     color: tokens.$tabs-tab-fg;
+    font-size: tokens.$tabs-tab-font-size;
     font-weight: tokens.$tabs-tab-font-weight;
+    white-space: nowrap;
     cursor: pointer;
     outline-color: tokens.$tabs-focus;
     transition-property: background-color, color;
@@ -56,13 +123,35 @@
       }
     }
 
+    &:disabled {
+      background: none;
+      color: tokens.$tabs-tab-fg-disabled;
+      cursor: not-allowed;
+    }
+
     @media (forced-colors: active) {
+      &:disabled {
+        color: GrayText;
+      }
+
       &[aria-selected='true'] {
         forced-color-adjust: none;
         background-color: Highlight;
         color: HighlightText;
       }
     }
+  }
+
+  // Takes the label's colour, so it changes with it.
+  .pl-tabs__count {
+    font-family: tokens.$tabs-count-font-family;
+    font-size: tokens.$tabs-count-font-size;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // keepMounted: the other panels are still in the page, so hide them.
+  .pl-tabs__panel[data-state='inactive'] {
+    display: none;
   }
 
   // Where the browser has anchor positioning, one block belongs to the list and slides to whichever

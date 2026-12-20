@@ -16,6 +16,36 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Tabs refresh, with counts and a row that scrolls (2026-12-20)
+
+- **Question:** How should tabs look beside the new Button and fields, and what should happen when they
+  don't fit, hold a form or take time to load?
+- **Outcome:** Replace. Worked out by Claude at John's request from
+  [02UI's tabs guide](https://02ui.com/components/tabs/), Google's Modern Web Guidance and Radix Tabs.
+  Awaiting John's design review, so all of it is open to change.
+- **Why:** The petrol block and beak stay: the selected tab is the panel that is speaking. It now has
+  Button's shape (4px, a 20px beak and square below it) and is 44px tall, like the fields.
+- **Changed:**
+  - [Tabs](../src/components/Tabs/Tabs.guidance.md): a `count` and `disabled` on each tab, and new
+    `activationMode` and `keepMounted` props. Tabs that don't fit fade at the edge instead of showing a
+    scrollbar, and the chosen one scrolls into view.
+  - Tokens: `tabs.tab-padding-block` is gone, replaced by `tabs.tab-height`.
+- **Where it differs from the guide, mostly to match Radix:**
+  - Arrow keys show each panel as you reach it, and go round from the last tab to the first. The guide
+    leaves this open. `activationMode="manual"` gives the other behaviour, under Radix's own name.
+  - Tab moves to the panel itself, then to what's in it. The guide goes straight to the first control, which
+    leaves a panel of plain text out of reach.
+  - No segmented or underline styles. The block is Parley's one look for tabs. A segmented control chooses a
+    view or a value, which Radix also treats as a separate component.
+  - Labels are never cut short. The guide says both to do it and not to.
+  - Tabs don't update the address by themselves, because that belongs to a project's router. The guidance
+    shows how.
+- **Browsers:** the fade needs scroll-driven animations (Chrome, Edge, Safari 26, Firefox 159). Others keep
+  the scrollbar.
+- **Figma:** updated (2026-12-20): Tabs,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-256. `Tab` has `count` and
+  `count value` properties and a `disabled` state.
+
 ## Textarea refresh, growing with the answer (2026-12-20)
 
 - **Question:** How should a longer answer look beside the new TextInput, how tall should it be, and what

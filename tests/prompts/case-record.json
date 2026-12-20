@@ -1,0 +1,23 @@
+{
+  "id": "case-record",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React CaseRecord component with three sections people switch between without leaving the page: Details, Documents (there are 12) and Comments (there are 3). The Details section is a short form with a display name and a phone number, and what people type must still be there if they look at another section and come back.",
+  "expect": [
+    {
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
+    },
+    {
+      "pattern": "<TabsATTRSlabel=",
+      "description": "uses Tabs with a label"
+    },
+    {
+      "pattern": "<TabsATTRSkeepMounted",
+      "description": "keeps what was typed when the tab changes"
+    },
+    {
+      "pattern": "count: ?12",
+      "description": "the number is a count, not part of the label"
+    }
+  ]
+}

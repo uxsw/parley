@@ -2760,26 +2760,45 @@
         "type": "dimension",
         "description": "Space between the tab list and the panel."
       },
-      "tab-padding-block": {
-        "value": "{space.3}",
-        "type": "dimension"
+      "tab-height": {
+        "value": "{touch-size.lg}",
+        "type": "dimension",
+        "description": "44px, as tall as a TextInput or Select."
       },
       "tab-padding-inline": {
         "value": "{space.md}",
         "type": "dimension"
       },
+      "tab-gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Space between a label and its count."
+      },
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
+        "value": "{radius.md}",
+        "type": "dimension",
+        "description": "Top start corner, as on Button. The bottom corners are square, because the tab sits on the line."
       },
       "beak": {
-        "value": "{beak.sm}",
+        "value": "{beak.lg}",
         "type": "dimension",
         "description": "Top end corner of the block: the panel that is speaking."
+      },
+      "tab-font-size": {
+        "value": "{font-size.md}",
+        "type": "dimension"
       },
       "tab-font-weight": {
         "value": "{font-weight.regular}",
         "type": "fontWeights"
+      },
+      "count-font-family": {
+        "value": "{font-family.mono}",
+        "type": "fontFamilies"
+      },
+      "count-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
       },
       "list-border-width": {
         "value": "{border-width.thin}",
@@ -2789,6 +2808,11 @@
         "value": "{focus.width}",
         "type": "dimension",
         "description": "The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it."
+      },
+      "fade-size": {
+        "value": "{space.10}",
+        "type": "dimension",
+        "description": "How far tabs fade out at an edge that has more tabs past it."
       },
       "list-border": {
         "value": "{color.border.default}",
@@ -2802,6 +2826,10 @@
         "value": "{color.control.mark}",
         "type": "color",
         "description": "Label on the block."
+      },
+      "tab-fg-disabled": {
+        "value": "{color.action.disabled.text}",
+        "type": "color"
       },
       "tab-bg-hover": {
         "value": "{color.action.secondary.background-hover}",
