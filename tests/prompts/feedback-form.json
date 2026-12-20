@@ -1,0 +1,18 @@
+{
+  "id": "feedback-form",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React FeedbackForm component: a short comment box for what went well, about two lines tall, and a longer box for what could be better, which our database limits to 1,000 characters. People should see the limit and never lose what they paste. End with a Send feedback button.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<TextareaATTRSlabel=", "description": "uses Textarea with a label" },
+    {
+      "pattern": "<TextareaATTRSrows=\\{[23]\\}",
+      "description": "sizes the short box to its answer"
+    },
+    {
+      "pattern": "<TextareaATTRScharacterLimit=\\{1_?000\\}",
+      "description": "uses characterLimit for the limit, not maxLength"
+    },
+    { "pattern": "<ButtonATTRStype=\"submit\"", "description": "submit button" }
+  ]
+}

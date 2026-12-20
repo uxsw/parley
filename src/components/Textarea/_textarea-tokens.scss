@@ -4,24 +4,33 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$textarea-radius: fd.$radius-sm;
-$textarea-beak: fd.$beak-md; // Top end corner while the field has focus: your turn to speak.
+$textarea-radius: fd.$radius-lg; // All four corners at rest, as on TextInput.
+$textarea-beak: fd.$beak-lg; // Top end corner while the field has focus: your turn to speak.
 $textarea-border-width: fd.$border-width-thin;
 $textarea-focus-width: fd.$focus-width;
 $textarea-line-height: fd.$line-height-normal;
-$textarea-padding-block: fd.$space-sm;
-$textarea-padding-inline: fd.$space-3;
+$textarea-padding-block: fd.$space-3;
+$textarea-padding-inline: fd.$space-md;
+$textarea-max-height: fd.$size-sm; // As tall as it grows by itself, about 17 lines. Longer answers scroll inside it, so the button below stays in reach.
 $textarea-font-size: fd.$font-size-md;
+$textarea-font-size-touch: fd.$font-size-lg; // On a touchscreen. Safari on iPhone zooms the page in when a field’s text is under 16px.
 $textarea-bg: sem.$color-field-background;
 $textarea-fg: sem.$color-field-text;
 $textarea-placeholder: sem.$color-field-placeholder;
 $textarea-border: sem.$color-border-strong;
 $textarea-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
 $textarea-border-error: sem.$color-border-error;
-$textarea-border-disabled: sem.$color-border-default; // A disabled field keeps a faint edge.
+$textarea-border-disabled: sem.$color-action-disabled-border; // A disabled field loses its edge, as on TextInput.
 $textarea-focus: sem.$color-focus; // The focus ring sits on the border, so the whole edge changes colour.
 $textarea-bg-disabled: sem.$color-action-disabled-background;
 $textarea-fg-disabled: sem.$color-action-disabled-text;
+$textarea-bg-readonly: sem.$color-background-default; // Flat: the surface shows through, because there is nothing to type.
+$textarea-fg-readonly: sem.$color-text-default;
+$textarea-border-readonly: sem.$color-border-default; // A hairline holds the value together.
+$textarea-count-fg: sem.$color-text-subtle;
+$textarea-count-fg-over: sem.$color-text-error; // Over the limit. The words and an icon say so too.
+$textarea-count-font-size: fd.$font-size-sm;
+$textarea-count-gap: fd.$space-1; // Between the icon and the words, as in an error message.
 $textarea-transition-duration: fd.$duration-fast; // The border darkening on hover.
 $textarea-transition-easing: fd.$easing-standard;
 $textarea-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.

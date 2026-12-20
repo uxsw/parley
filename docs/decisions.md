@@ -16,6 +16,34 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Textarea refresh, growing with the answer (2026-12-20)
+
+- **Question:** How should a longer answer look beside the new TextInput, how tall should it be, and what
+  happens at a length limit?
+- **Outcome:** Replace. Worked out by Claude at John's request from
+  [02UI's textarea guide](https://02ui.com/components/textarea/), Google's Modern Web Guidance and our own
+  TextInput. Awaiting John's design review, so all of it is open to change.
+- **Why:** It is the same kind of field as a TextInput, so it has the same corners, outline, beak and
+  read-only style. Growing shows people everything they've written without dragging a corner, which the
+  keyboard can't do.
+- **Changed:**
+  - [Textarea](../src/components/Textarea/Textarea.guidance.md): grows from `rows` up to about 17 lines,
+    then scrolls. New `fixed`, `characterLimit` and `ref` props, and a read-only style. Text is 16px on
+    touchscreens. A disabled field loses its outline. An empty required field is no longer announced as
+    invalid from the start in Firefox and Safari.
+  - Breaking: `maxLength` is gone from the React props, because browsers silently cut off what is pasted
+    past it. Use `characterLimit`.
+- **How it grows:** with CSS alone (`field-sizing: content`), which Chrome, Edge, Safari 26.2 and Firefox
+  152 have. Older browsers keep the height from `rows` and the drag handle.
+- **Where it differs from the guide:**
+  - The limit is always shown ("Up to 500 characters"), and becomes a count in the last fifth. The guide
+    shows nothing until then. This way nobody is surprised by a limit, and nothing below the field moves.
+  - The hint stays above the field, text is 14px with a mouse, and read-only keeps a hairline, as on
+    TextInput.
+- **Figma:** updated (2026-12-20): Textarea,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=31-194, with a `characterLimit`
+  property and a `readOnly` state. It grows with its text there too.
+
 ## TextInput refresh, with search, password and read-only (2026-12-20)
 
 - **Question:** How should a text input look beside the new Select, and what should it do by itself?

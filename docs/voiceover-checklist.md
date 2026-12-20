@@ -63,6 +63,7 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | TextInput: Checking an answer          | Type "jo@", then press Tab                               | "Continue, button", then the error, once                                              |
 | TextInput: Search                      | Type something, then press Escape                        | The label and that it's a search field. Nothing for the icon                          |
 | TextInput: Password                    | Tab to the button and press Space                        | "Show password", and that it's pressed. Never the password itself                     |
+| Textarea: With a character limit       | Tab to it, type until few are left, then stop            | The limit when you arrive. After a pause, how many are left, once                     |
 | RadioGroup: Default                    | Tab in, then press Down Arrow                            | The question, then each option, whether it's chosen, and its place in the set         |
 | Checkbox: Group                        | Tab through it                                           | The question, the hint, then each option and whether it's ticked                      |
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |

@@ -127,6 +127,7 @@ export const Overview: Story = {
           <TextInput label="Search" type="search" defaultValue="Invoice" />
           <TextInput label="Read only" readOnly defaultValue="HDJ2123F" />
           <TextInput label="Disabled" disabled defaultValue="Can’t change this" />
+          <Textarea label="Longer answer" rows={3} characterLimit={500} />
         </Tile>
 
         <Tile label="Choices">

@@ -1,13 +1,14 @@
 {
   "textarea": {
-    "$description": "Multi-line text input.",
+    "$description": "Multi-line text input. TextInput's outlined field, as tall as the answer.",
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
+      "$value": "{radius.lg}",
+      "$description": "All four corners at rest, as on TextInput."
     },
     "beak": {
       "$type": "dimension",
-      "$value": "{beak.md}",
+      "$value": "{beak.lg}",
       "$description": "Top end corner while the field has focus: your turn to speak."
     },
     "border-width": {
@@ -24,15 +25,25 @@
     },
     "padding-block": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.3}"
     },
     "padding-inline": {
       "$type": "dimension",
-      "$value": "{space.3}"
+      "$value": "{space.md}"
+    },
+    "max-height": {
+      "$type": "dimension",
+      "$value": "{size.sm}",
+      "$description": "As tall as it grows by itself, about 17 lines. Longer answers scroll inside it, so the button below stays in reach."
     },
     "font-size": {
       "$type": "dimension",
       "$value": "{font-size.md}"
+    },
+    "font-size-touch": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}",
+      "$description": "On a touchscreen. Safari on iPhone zooms the page in when a field’s text is under 16px."
     },
     "bg": {
       "$type": "color",
@@ -61,8 +72,8 @@
     },
     "border-disabled": {
       "$type": "color",
-      "$value": "{color.border.default}",
-      "$description": "A disabled field keeps a faint edge."
+      "$value": "{color.action.disabled.border}",
+      "$description": "A disabled field loses its edge, as on TextInput."
     },
     "focus": {
       "$type": "color",
@@ -76,6 +87,41 @@
     "fg-disabled": {
       "$type": "color",
       "$value": "{color.action.disabled.text}"
+    },
+    "bg-readonly": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "Flat: the surface shows through, because there is nothing to type."
+    },
+    "fg-readonly": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "border-readonly": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "A hairline holds the value together."
+    },
+    "count": {
+      "$description": "The line under the field that says how long the answer can be.",
+      "fg": {
+        "$type": "color",
+        "$value": "{color.text.subtle}"
+      },
+      "fg-over": {
+        "$type": "color",
+        "$value": "{color.text.error}",
+        "$description": "Over the limit. The words and an icon say so too."
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.1}",
+        "$description": "Between the icon and the words, as in an error message."
+      }
     },
     "transition-duration": {
       "$type": "duration",

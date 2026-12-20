@@ -162,7 +162,7 @@ Rules that keep it a language rather than a decoration:
 - **One beak per object, always at the top-end corner** (top right in English; it flips in
   right-to-left languages). Never two deep curves, and never a different corner.
 - **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a
-  dialog. The other three corners stay at 2px, except on buttons (below) and text inputs, where they are 8px.
+  dialog. The other three corners stay at 2px, except on buttons (below), text inputs and textareas, where they are 8px.
 - **The tip: buttons only, for now.** The corner below a button's beak is square, so the curve
   comes down to a point, like the beak in the mark. The other two corners are 4px. When the button
   is pressed the beak and the tip both settle to 4px, and a disabled button stays that way. *Added
@@ -172,7 +172,7 @@ Rules that keep it a language rather than a decoration:
 - **A field you choose from has an eye, not a beak.** Select and Combobox are filled, with no outline and
   four 8px corners that never change, so they don't look like a text input or a button. *Added 20 Dec 2026.*
 - **A field you type in has an outline, and a beak while you type.** A TextInput matches Select in height,
-  corners and text size, so a form lines up. The outline and white fill say "type here"; Select's tint
+  corners and text size, so a form lines up. A Textarea is the same field with room for more lines. The outline and white fill say "type here"; Select's tint
   and eye say "choose". A read-only field is flat with a hairline. *Added 20 Dec 2026.*
 - **An alert has no beak.** It has four 8px corners, like Select, so the only beak in it is its action's button: that is
   the thing to press. *Added 20 Dec 2026.*
@@ -257,9 +257,9 @@ test questions above, in every theme.
 
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Form fields are moving to 44px by default, one at a time: Select, Combobox and TextInput so far (20 Dec 2026). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
+| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Select, Combobox and TextInput are 44px by default, and a Textarea is as tall as its answer (20 Dec 2026). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
 | Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Links are near-black and underlined. Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
-| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); Select, Combobox, Alert and Card have 8px corners and no beak; TextInput has 8px corners and the beak while focused; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); Select, Combobox, Alert and Card have 8px corners and no beak; TextInput and Textarea have 8px corners and the beak while focused; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |

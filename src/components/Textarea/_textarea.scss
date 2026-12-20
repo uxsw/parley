@@ -1,21 +1,28 @@
 // Textarea. See Textarea.guidance.md. Use inside a Field for its label, hint and error.
 @use 'textarea-tokens' as tokens;
 
+// Every height from one row up to the tallest a textarea grows by itself. With more rows than this
+// it is already past that, so it keeps the height it was given.
+$growing-rows: 16;
+
 @layer pl.components {
   .pl-textarea {
     --_textarea-border: #{tokens.$textarea-border};
-    --_textarea-border-width: #{tokens.$textarea-border-width};
+    --_textarea-font-size: #{tokens.$textarea-font-size};
+    --_textarea-edges: calc(
+      2 * (#{tokens.$textarea-padding-block} + #{tokens.$textarea-border-width})
+    );
 
     display: block;
     width: 100%;
     padding-block: tokens.$textarea-padding-block;
     padding-inline: tokens.$textarea-padding-inline;
-    border: var(--_textarea-border-width) solid var(--_textarea-border);
+    border: tokens.$textarea-border-width solid var(--_textarea-border);
     border-radius: tokens.$textarea-radius;
     background-color: tokens.$textarea-bg;
     color: tokens.$textarea-fg;
     caret-color: tokens.$textarea-focus;
-    font-size: tokens.$textarea-font-size;
+    font-size: var(--_textarea-font-size);
     line-height: tokens.$textarea-line-height;
     resize: vertical;
     transition: border-color tokens.$textarea-transition-duration tokens.$textarea-transition-easing;
@@ -26,8 +33,13 @@
         border-radius tokens.$textarea-beak-duration tokens.$textarea-beak-easing;
     }
 
-    // A step darker on hover. Errors and disabled fields keep their own border.
-    &:hover:not(:disabled, [aria-invalid='true']) {
+    // Safari on iPhone zooms the page in when a field's text is under 16px, and doesn't zoom back.
+    @media (pointer: coarse) {
+      --_textarea-font-size: #{tokens.$textarea-font-size-touch};
+    }
+
+    // A step darker on hover. Errors, disabled and read-only fields keep their own border.
+    &:hover:not(:disabled, [readonly], [aria-invalid='true'], .pl-textarea--error) {
       border-color: tokens.$textarea-border-hover;
     }
 
@@ -36,10 +48,8 @@
       opacity: 1;
     }
 
-    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
-    // and steps 1px outside it, so the field's whole edge changes.
+    // The ring covers the border and steps 1px outside it, so the field's whole edge changes.
     &:focus-visible {
-      border-start-end-radius: tokens.$textarea-beak;
       outline: tokens.$textarea-focus-width solid tokens.$textarea-focus;
       outline-offset: calc(-1 * #{tokens.$textarea-border-width});
 
@@ -47,16 +57,72 @@
       animation: none;
     }
 
+    // Your turn to speak: the field takes the beak while it has focus. Not when it's read-only,
+    // because there is nothing to say.
+    &:focus-visible:not([readonly]) {
+      border-start-end-radius: tokens.$textarea-beak;
+    }
+
+    &[readonly] {
+      --_textarea-border: #{tokens.$textarea-border-readonly};
+
+      background-color: tokens.$textarea-bg-readonly;
+      color: tokens.$textarea-fg-readonly;
+    }
+
     &:disabled {
-      border-color: tokens.$textarea-border-disabled;
+      --_textarea-border: #{tokens.$textarea-border-disabled};
+
       background-color: tokens.$textarea-bg-disabled;
       color: tokens.$textarea-fg-disabled;
       cursor: not-allowed;
     }
   }
 
+  // Grows with the answer, so there is no need to drag it. Browsers that can't do this keep the
+  // height from `rows`, and the handle. A growing field ignores `rows`, so each is set here.
+  @supports (field-sizing: content) {
+    @for $rows from 1 through $growing-rows {
+      .pl-textarea:where([rows='#{$rows}']) {
+        --_textarea-rows: #{$rows};
+
+        field-sizing: content;
+        min-height: calc(var(--_textarea-rows) * 1lh + var(--_textarea-edges));
+        max-height: tokens.$textarea-max-height;
+        resize: none;
+      }
+    }
+  }
+
+  // Keeps the height from `rows`. People can drag it taller.
+  .pl-textarea--fixed {
+    field-sizing: fixed;
+    min-height: 0;
+    max-height: none;
+    resize: vertical;
+  }
+
   .pl-textarea--error,
   .pl-textarea[aria-invalid='true'] {
     --_textarea-border: #{tokens.$textarea-border-error};
+  }
+
+  // Always there when there is a limit, so nothing below moves when the words change.
+  .pl-textarea__count {
+    display: flex;
+    gap: tokens.$textarea-count-gap;
+    color: tokens.$textarea-count-fg;
+    font-size: tokens.$textarea-count-font-size;
+  }
+
+  .pl-textarea__count--over {
+    color: tokens.$textarea-count-fg-over;
+  }
+
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  .pl-textarea__count-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
   }
 }
