@@ -192,7 +192,7 @@ function SearchPage() {
                 error={error || undefined}
                 onChange={(event) => setQuestion(event.target.value)}
               />
-              <Button type="submit" disabled={status === 'searching'}>
+              <Button type="submit" size="lg" disabled={status === 'searching'}>
                 Ask
               </Button>
             </form>

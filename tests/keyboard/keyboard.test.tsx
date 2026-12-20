@@ -142,6 +142,65 @@ describe('Dialog', () => {
   });
 });
 
+describe('TextInput', () => {
+  test('Escape clears a search, and the next Escape closes the dialog around it', async () => {
+    const onChange = vi.fn();
+    const onClose = vi.fn();
+    render(
+      <Dialog open onClose={onClose} title="Find an order">
+        <TextInput
+          label="Search orders"
+          type="search"
+          autoFocus
+          onChange={(event) => onChange(event.target.value)}
+        />
+      </Dialog>,
+    );
+    const input = page.getByRole('searchbox', { name: 'Search orders' });
+    await expect.element(input).toHaveFocus();
+    await userEvent.keyboard('ab');
+    await userEvent.keyboard('{Escape}');
+    await expect.element(input).toHaveValue('');
+    expect(onChange).toHaveBeenLastCalledWith('');
+    expect(onClose).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
+  test('Tab reaches the clear button only when there is something to clear', async () => {
+    render(
+      <>
+        <TextInput label="Search orders" type="search" />
+        <Button>Next</Button>
+      </>,
+    );
+    const input = page.getByRole('searchbox', { name: 'Search orders' });
+    await userEvent.keyboard('{Tab}{Tab}');
+    await expect.element(page.getByRole('button', { name: 'Next' })).toHaveFocus();
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}a{Tab}');
+    await expect.element(page.getByRole('button', { name: 'Clear search' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(input).toHaveValue('');
+    await expect.element(input).toHaveFocus();
+  });
+
+  test('Space shows a password, and submitting hides it again', async () => {
+    render(
+      <form onSubmit={(event) => event.preventDefault()}>
+        <TextInput label="Password" type="password" />
+      </form>,
+    );
+    const input = container.querySelector('input')!;
+    await userEvent.keyboard('{Tab}secret{Tab}');
+    await expect.element(page.getByRole('button', { name: 'Show password' })).toHaveFocus();
+    await userEvent.keyboard(' ');
+    expect(input.type).toBe('text');
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}');
+    await vi.waitFor(() => expect(input.type).toBe('password'));
+    expect(input.value).toBe('secret');
+  });
+});
+
 describe('Select', () => {
   const onValueChange = vi.fn();
   const trigger = page.getByRole('combobox', { name: 'Where do you live?' });

@@ -29,6 +29,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527
 
 - Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.
 - The hint and error are linked to the control with `aria-describedby`, so they are read with it.
+- An error that appears later is announced politely, without moving focus. In plain HTML, keep the
+  `pl-field__live` element on the page and put the error inside it when there is one.
 - An error sets `aria-invalid="true"`, turns the border red and shows the message with an icon,
   plus "Error:" for screen reader users, so it is not shown by colour alone.
 - The error message sits under the control, next to what it describes. The border stays 1px, so
@@ -53,11 +55,13 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527
     aria-describedby="dob-hint dob-error"
     aria-invalid="true"
   />
-  <p class="pl-field__error" id="dob-error">
-    <span class="pl-icon pl-field__error-icon" aria-hidden="true"
-      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
-    ></span>
-    <span><span class="pl-visually-hidden">Error: </span>Enter your date of birth</span>
-  </p>
+  <div class="pl-field__live" aria-live="polite">
+    <p class="pl-field__error" id="dob-error">
+      <span class="pl-icon pl-field__error-icon" aria-hidden="true"
+        ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+      ></span>
+      <span><span class="pl-visually-hidden">Error: </span>Enter your date of birth</span>
+    </p>
+  </div>
 </div>
 ```

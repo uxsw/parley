@@ -124,6 +124,8 @@ export const Overview: Story = {
         <Tile label="Text fields">
           <TextInput label="Label" hint="Hint text" />
           <TextInput label="With an error" defaultValue="jo@" error="Enter a full email address" />
+          <TextInput label="Search" type="search" defaultValue="Invoice" />
+          <TextInput label="Read only" readOnly defaultValue="HDJ2123F" />
           <TextInput label="Disabled" disabled defaultValue="Can’t change this" />
         </Tile>
 

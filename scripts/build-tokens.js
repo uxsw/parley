@@ -136,6 +136,14 @@ const CONTRAST_PAIRS = [
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
   ['text-input.border', 'color.background.default', 3, 'text input boundary (1.4.11)'],
+  ['text-input.placeholder', 'text-input.bg', 4.5, 'text input placeholder'],
+  ['text-input.icon-fg', 'text-input.bg', 3, 'icon in a text input'],
+  ['text-input.fg-readonly', 'text-input.bg-readonly', 4.5, 'read-only value'],
+  ['text-input.icon-readonly', 'text-input.bg-readonly', 3, 'icon in a read-only field'],
+  ...['text-input.bg', 'text-input.action.bg-hover'].flatMap((bg) => [
+    ['text-input.action.fg', bg, 3, 'button in a text input'],
+    ['text-input.action.fg-pressed', bg, 3, 'button in a text input, pressed'],
+  ]),
   ['text-input.focus', 'color.background.default', 3, 'focused field ring'],
   ['text-input.border-error', 'color.background.default', 3, 'text input error boundary'],
   ['field.error-fg', 'color.background.default', 4.5, 'field error message'],

@@ -8,6 +8,8 @@
     "chevron-down": "chevron--down",
     "check": "checkmark",
     "search": "search",
+    "reveal": "view",
+    "conceal": "view--off",
     "go": "arrow--right",
     "external-link": "launch",
     "status-info": "information",

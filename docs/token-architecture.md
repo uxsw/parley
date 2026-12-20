@@ -256,15 +256,15 @@ categorical set for charts with several series comes with the secondary palette.
 
 ## Density
 
-**Parley is dense by default:** 14px text (see Type scales) and 36px controls. Control
-heights come from the `touch-size` primitive scale:
+**Parley is dense by default:** 14px text (see Type scales) and 36px controls. The fields
+TextInput, Select and Combobox are 44px, with the same 14px text. Control heights come from the `touch-size` primitive scale:
 
 | Token | Size | Used for |
 | --- | --- | --- |
 | `touch-size.xs` | 24px | The switch, and the target around checkbox and radio boxes. The WCAG 2.5.8 minimum. |
 | `touch-size.sm` | 28px | `size="sm"` |
-| `touch-size.md` | 36px | `size="md"`, the default |
-| `touch-size.lg` | 44px | `size="lg"` |
+| `touch-size.md` | 36px | `size="md"`, the default except on those fields |
+| `touch-size.lg` | 44px | `size="lg"`, the default on those fields |
 | `touch-size.xl` | 52px | Not used by components; themes with roomier controls use it |
 
 It is a primitive scale, not foundation aliases of `space`, so a project can change it, for

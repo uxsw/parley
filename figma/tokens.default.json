@@ -2841,8 +2841,9 @@
     },
     "text-input": {
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
+        "value": "{radius.lg}",
+        "type": "dimension",
+        "description": "All four corners at rest, as on Select."
       },
       "beak": {
         "sm": {
@@ -2898,6 +2899,16 @@
           "type": "dimension"
         }
       },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Between the icon and the text."
+      },
+      "icon-size": {
+        "value": "{icon-size.text}",
+        "type": "dimension",
+        "description": "Follows the text size."
+      },
       "font-size": {
         "sm": {
           "value": "{font-size.sm}",
@@ -2908,8 +2919,13 @@
           "type": "dimension"
         },
         "lg": {
-          "value": "{font-size.lg}",
+          "value": "{font-size.md}",
           "type": "dimension"
+        },
+        "touch": {
+          "value": "{font-size.lg}",
+          "type": "dimension",
+          "description": "Every size on a touchscreen. Safari on iPhone zooms the page in when a field’s text is under 16px."
         }
       },
       "bg": {
@@ -2938,9 +2954,9 @@
         "type": "color"
       },
       "border-disabled": {
-        "value": "{color.border.default}",
+        "value": "{color.action.disabled.border}",
         "type": "color",
-        "description": "A disabled field keeps a faint edge."
+        "description": "A disabled field loses its edge, as Select does."
       },
       "focus": {
         "value": "{color.focus}",
@@ -2954,6 +2970,63 @@
       "fg-disabled": {
         "value": "{color.action.disabled.text}",
         "type": "color"
+      },
+      "bg-readonly": {
+        "value": "{color.background.default}",
+        "type": "color",
+        "description": "Flat: the surface shows through, because there is nothing to type."
+      },
+      "fg-readonly": {
+        "value": "{color.text.default}",
+        "type": "color"
+      },
+      "border-readonly": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "A hairline holds the value together. The value itself identifies the field."
+      },
+      "icon-readonly": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "icon-fg": {
+        "value": "{color.field.text-subtle}",
+        "type": "color",
+        "description": "The icon before the text. Decorative, so quieter than what is typed."
+      },
+      "action": {
+        "size": {
+          "sm": {
+            "value": "{touch-size.xs}",
+            "type": "dimension"
+          },
+          "md": {
+            "value": "{touch-size.sm}",
+            "type": "dimension"
+          },
+          "lg": {
+            "value": "{touch-size.md}",
+            "type": "dimension"
+          }
+        },
+        "radius": {
+          "value": "{radius.full}",
+          "type": "dimension"
+        },
+        "fg": {
+          "value": "{color.field.text-subtle}",
+          "type": "color"
+        },
+        "fg-pressed": {
+          "value": "{color.field.check}",
+          "type": "color",
+          "description": "While a password is showing. Petrol marks what is chosen."
+        },
+        "bg-hover": {
+          "value": "{color.field.highlight}",
+          "type": "color",
+          "description": "Under the pointer, or while a password is showing."
+        }
       },
       "transition-duration": {
         "value": "{duration.fast}",
