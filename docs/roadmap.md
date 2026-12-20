@@ -117,6 +117,19 @@ what Polly knows grows with each project.
 **Done when:** a change to Parley is made because of something a project showed us, and the
 [decisions log](decisions.md) says so.
 
+## Refining the components
+
+**Status:** started 20 December 2026, with Select (a [proposal](../proposals/select-refresh/proposal.md)).
+
+John is going through the components one at a time, not as one overhaul. Decisions that reach beyond
+the component being worked on are noted here, and picked up when each one's turn comes.
+
+- **Form fields become 44px tall by default**, from 36px (John, 20 December 2026). Select goes first. To
+  do: TextInput, and the searchable Combobox if it's accepted. When the last one is done, update the
+  density rules in `CLAUDE.md`, [design foundations](design-foundations.md) and
+  [token architecture](token-architecture.md), which still say 36px. Until then, set `size="lg"` on a
+  TextInput that sits beside the new Select.
+
 ## Paused: a way of working
 
 **Status:** paused on purpose (19 December 2026). Understand it properly before adopting any of it.
