@@ -17,7 +17,7 @@
     },
     "legend-font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.semibold}"
+      "$value": "{font-weight.regular}"
     },
     "hint-fg": {
       "$type": "color",

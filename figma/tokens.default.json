@@ -772,19 +772,19 @@
     },
     "font-family": {
       "sans": {
-        "value": "IBM Plex Sans",
+        "value": "Geist",
         "type": "fontFamilies",
-        "description": "Default theme: IBM Plex Sans (variable, 100–700, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'IBM Plex Sans' covers other loading methods, such as Google Fonts."
+        "description": "Default theme: Geist (variable, 100–900, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'Geist' covers other loading methods, such as Google Fonts."
       },
       "heading": {
-        "value": "Bricolage Grotesque",
+        "value": "{font-family.sans}",
         "type": "fontFamilies",
-        "description": "Headings, and card and dialog titles. Bricolage Grotesque in the default theme: more character than Plex Sans, but wider, so never for body text, labels, controls or data. A project that wants one typeface points this at the same font as sans."
+        "description": "Headings, and card and dialog titles. The same typeface as everything else in the default theme, set apart by weight. A switch at primitive level, so a project can give its headings their own typeface."
       },
       "mono": {
         "value": "IBM Plex Mono",
         "type": "fontFamilies",
-        "description": "IBM Plex Mono, the monospace companion to Plex Sans, then the system monospace stack."
+        "description": "IBM Plex Mono, for code and data, then the system monospace stack."
       }
     },
     "font-size-ui": {
@@ -895,19 +895,23 @@
     "font-weight": {
       "regular": {
         "value": 400,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Everything except headings and titles: body text, buttons, labels, tabs and data."
       },
       "medium": {
         "value": 500,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Not in use: the default theme keeps to regular and semibold."
       },
       "semibold": {
         "value": 600,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Headings and titles, through font-weight.heading, and strong text."
       },
       "bold": {
         "value": 700,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Not in use: the default theme keeps to regular and semibold."
       },
       "heading": {
         "value": "{font-weight.semibold}",
@@ -1589,7 +1593,7 @@
         }
       },
       "font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "line-height": {
@@ -2080,7 +2084,7 @@
         "type": "dimension"
       },
       "label-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "hint-font-size": {
@@ -2127,7 +2131,7 @@
         "description": "The same size as a field label: both name what follows."
       },
       "legend-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "hint-fg": {
@@ -2621,7 +2625,7 @@
         "description": "Top end corner of the block: the panel that is speaking."
       },
       "tab-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "list-border-width": {

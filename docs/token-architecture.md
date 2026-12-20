@@ -217,11 +217,12 @@ on every surface without editing them (theme files may only override primitives)
   `focus` the focus ring (petrol), `text` the label of secondary actions (ink) and `text-quiet`
   the label of tertiary actions (petrol). To make actions ink again, or another colour, change
   these references and nothing else.
-- `font-family.heading`: the typeface of headings, and of card and dialog titles. Bricolage
-  Grotesque in the default theme; a project that wants one typeface gives it the same value as
-  `font-family.sans`. Alert titles stay in `sans`: they are messages at text size.
+- `font-family.heading`: the typeface of headings, and of card and dialog titles. It points
+  at `font-family.sans` (Geist) in the default theme; a project can give its headings their own
+  typeface here. Alert titles stay in `sans`: they are messages at text size.
 - `font-weight.heading`: the weight of headings and component titles. Semibold in the default
-  theme; a project with a plainer face might use bold.
+  theme; a project with a plainer face might use bold. Everything else is `font-weight.regular`.
+  `medium` and `bold` exist but the default theme doesn't use them.
 - `letter-spacing.tight` / `snug`: tracking for large headings (−0.02em) and smaller headings and
   titles (−0.01em). A project using a face that shouldn't be tightened, such as Arial or a
   monospace, sets both to 0. Figma gets them as percentages.

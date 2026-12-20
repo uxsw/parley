@@ -118,7 +118,7 @@
 
 .specimen-app__brand {
   color: inherit;
-  font-weight: var(--pl-font-weight-bold);
+  font-weight: var(--pl-font-weight-semibold);
   text-decoration: none;
 }
 
@@ -183,7 +183,6 @@
 }
 
 .specimen-nav__link[aria-current='page'] {
-  font-weight: var(--pl-font-weight-semibold);
   background-color: var(--pl-color-action-tertiary-background-hover);
 }
 
@@ -218,7 +217,7 @@
   color: var(--pl-color-text-subtle);
   font-family: var(--pl-font-family-sans);
   font-size: var(--pl-font-size-sm);
-  font-weight: var(--pl-font-weight-medium);
+  font-weight: var(--pl-font-weight-regular);
   letter-spacing: var(--pl-letter-spacing-normal);
 }
 
@@ -348,7 +347,7 @@
 
 .specimen-chart__value {
   font-size: var(--pl-font-size-xs);
-  font-weight: var(--pl-font-weight-semibold);
+  font-weight: var(--pl-font-weight-regular);
   font-variant-numeric: tabular-nums;
 }
 
@@ -413,7 +412,7 @@
   background-color: var(--pl-color-feedback-info-background);
   color: var(--pl-color-feedback-info-text);
   font-size: var(--pl-font-size-sm);
-  font-weight: var(--pl-font-weight-medium);
+  font-weight: var(--pl-font-weight-regular);
 }
 
 .specimen-tag--success {
@@ -603,7 +602,6 @@
 
 .specimen-ruled [aria-current] {
   color: var(--pl-color-text-default);
-  font-weight: var(--pl-font-weight-semibold);
 }
 
 /* A small mono label above a title: what kind of page this is. */

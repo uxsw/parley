@@ -16,11 +16,19 @@ to replace the Ignition mark (a ring and a spark) after the rename.
 | `parley-mark-on-dark.svg` | Paper head and eye, brighter ember beak, on dark backgrounds.                                                           |
 | `parley-mark-small.svg`   | The small cut for 16–24px: a heavier hood and a solid eye.                                                              |
 | `parley-mark-inline.svg`  | For pasting into HTML: each part takes `currentColor` or its own CSS variable.                                          |
+| `parley-wordmark.svg`     | The name, in ink, on light backgrounds. Small sizes only. See Wordmark below.                                           |
 | `favicon.svg`             | The small cut in colour, switching to the dark colours in a dark browser theme. Served by Storybook and the playground. |
 | `parley-mark.txt`         | The mark in ASCII, large and small, rendered from the SVGs, for READMEs, terminals and code comments.                   |
 
-Every file is plain outlines with three layers, `head`, `eye` and `beak`, so each opens in Figma
+Every file of the mark is plain outlines with three layers, `head`, `eye` and `beak`, so each opens in Figma
 ready to edit. The face and the mouth are holes, so the background shows through them.
+
+## Wordmark
+
+"Parley" set in Pacifico and turned into outlines, from John's drawing in Figma (December 2026). It is
+the only place a script face appears, so the font itself is never loaded. Keep it small, about the
+size of a line of navigation, and use Geist wherever the name is part of a sentence or heading. On
+other backgrounds, paste the path inline and give it `currentColor`, as `site/404.html` does.
 
 ## Construction
 
@@ -76,6 +84,6 @@ made of. `parley-mark-inline.svg` exposes the parts for this: set `color` for on
 - **Whole parrot** as a brand file. There is a first one on the live site's 404 page
   (`site/404.html`), in blue-and-gold macaw colours: the mark is its head, unchanged, and the seam
   runs on down the body. It is drawn for that page, so it isn't a file here yet.
-- **Lockup with the name.** "Parley" in Bricolage Grotesque SemiBold, mark about 1.4 × the type
-  size. It needs the type outlined in Figma before it can be a file here.
+- **Lockup with the name.** The mark and the wordmark sit side by side in Storybook and on the live
+  site's pages, but there isn't a single file of the two together.
 - **Figma component** for the mark, and a PNG app icon if one is ever needed.

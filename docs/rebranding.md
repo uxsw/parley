@@ -61,8 +61,8 @@ either palette, because people will read it as an error.
 3. Replace the `@fontsource` lines in `.storybook/preview.tsx`, `.storybook/manager.ts` and
    `playground/src/main.tsx`.
 
-`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. To use
-one font throughout, give `heading` the same value as `sans`.
+`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. `heading`
+points at `sans`, so headings match the rest unless you change it.
 
  If your font looks cramped in headings, set `letter-spacing.tight` and
 `letter-spacing.snug` to `0em`.
@@ -94,7 +94,7 @@ Replace the parrot and the Parley name in the places people will see them:
 | File | What to change |
 | --- | --- |
 | `brand/` | Your logo and `favicon.svg` (keep that file name) |
-| `.storybook/manager.ts` | The logo and name at the top of Storybook |
+| `.storybook/manager.ts` | The logo and wordmark at the top of Storybook |
 | `src/specimens/Specimens.stories.tsx` | The logo on the example pages |
 | `playground/index.html`, `playground/src/App.tsx` | The page title, heading and Storybook link |
 | `README.md` | Describe your project |

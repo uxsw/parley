@@ -16,6 +16,21 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## One typeface, Geist, in two weights (2026-12-20)
+
+- **Question:** Which typefaces and weights should Parley use?
+- **Outcome:** Geist for everything, semibold for headings and titles and regular everywhere else.
+  Decided by John directly, after trying it in Figma. It replaces "A typeface for headings" below.
+- **Why:** John prefers a single sans-serif, and two weights keep it simple. More may be added in
+  time. IBM Plex Mono stays for code and data. The name Parley is set in Pacifico as a small drawn
+  wordmark, so the font isn't loaded for one word.
+- **Changed:** the `font-family.sans` and `font-family.heading` primitives (heading now points at sans);
+  the weights of buttons, tabs, field labels and fieldset legends, from semibold to regular; strong
+  text and table headings, from the browser's bold to semibold; and `brand/parley-wordmark.svg`.
+  Sizes, line heights and letter-spacing are unchanged.
+- **Figma:** updated (2026-12-20): the two font variables and the four weights, which every component
+  page follows. The wordmark was exported from John's "Visual direction" page.
+
 ## One Parley, shared by John's projects (2026-12-19)
 
 - **Question:** Should each project take its own copy of Parley, or should projects share one?

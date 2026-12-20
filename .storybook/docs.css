@@ -121,7 +121,6 @@
   border-radius: 0.25rem;
   background: var(--pl-color-action-primary-background);
   color: var(--pl-color-action-primary-text);
-  font-weight: 600;
   cursor: pointer;
 }
 

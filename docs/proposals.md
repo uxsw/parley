@@ -13,6 +13,8 @@ A folder in `proposals/<slug>/`, shown in Storybook under **Proposals**, that as
 
 > Should Button show that its action is in progress, and if so, how?
 
+A proposal is also how you create something Parley doesn't have yet, such as a carousel.
+
 It sits apart from the system:
 
 - not exported from `src/index.ts`, not compiled into `dist/parley.css`, not in

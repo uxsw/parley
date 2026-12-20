@@ -111,8 +111,8 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
 - Beak: `--pl-beak-xs`, `--pl-beak-sm`, `--pl-beak-md`, `--pl-beak-lg`, `--pl-beak-xl` (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
-- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; never use it for body text, labels, controls or data)
-- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`
+- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; `mono` is for code and data)
+- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading` (two in use: semibold for headings and titles, which have it already, and regular for everything else; don't use medium or bold)
 - Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
 

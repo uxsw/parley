@@ -102,4 +102,4 @@ The tests run in a browser, which you install once with `npx playwright install 
 [MIT](LICENSE): you can use, change and share Parley, as long as you keep the licence notice.
 
 The icons and typefaces have their own open licences: IBM Carbon icons (Apache 2.0), Lucide icons
-(ISC), and IBM Plex and Bricolage Grotesque (SIL Open Font License).
+(ISC), and Geist, IBM Plex Mono and Pacifico, which the wordmark is drawn from (SIL Open Font License).
