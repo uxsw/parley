@@ -137,9 +137,12 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
 - **A loading card** needs a skeleton, which Parley doesn't have.
+- **A segmented control**, for choosing between views or a few values, isn't built. It looks like tabs but
+  acts like radios, so it would be a component of its own.
+- **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

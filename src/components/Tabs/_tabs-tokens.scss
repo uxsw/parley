@@ -5,16 +5,22 @@
 @use '../../styles/abstracts/semantic' as sem;
 
 $tabs-gap: fd.$space-md; // Space between the tab list and the panel.
-$tabs-tab-padding-block: fd.$space-3;
+$tabs-tab-height: fd.$touch-size-lg; // 44px, as tall as a TextInput or Select.
 $tabs-tab-padding-inline: fd.$space-md;
-$tabs-radius: fd.$radius-sm;
-$tabs-beak: fd.$beak-sm; // Top end corner of the block: the panel that is speaking.
+$tabs-tab-gap: fd.$space-sm; // Space between a label and its count.
+$tabs-radius: fd.$radius-md; // Top start corner, as on Button. The bottom corners are square, because the tab sits on the line.
+$tabs-beak: fd.$beak-lg; // Top end corner of the block: the panel that is speaking.
+$tabs-tab-font-size: fd.$font-size-md;
 $tabs-tab-font-weight: fd.$font-weight-regular;
+$tabs-count-font-family: fd.$font-family-mono;
+$tabs-count-font-size: fd.$font-size-sm;
 $tabs-list-border-width: fd.$border-width-thin;
 $tabs-focus-inset: fd.$focus-width; // The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it.
+$tabs-fade-size: fd.$space-10; // How far tabs fade out at an edge that has more tabs past it.
 $tabs-list-border: sem.$color-border-default;
 $tabs-tab-fg: sem.$color-text-subtle;
 $tabs-tab-fg-selected: sem.$color-control-mark; // Label on the block.
+$tabs-tab-fg-disabled: sem.$color-action-disabled-text;
 $tabs-tab-bg-hover: sem.$color-action-secondary-background-hover;
 $tabs-indicator: sem.$color-control-checked; // Block behind the selected tab. Slides between tabs.
 $tabs-transition-duration: fd.$duration-fast;

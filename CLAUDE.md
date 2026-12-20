@@ -69,7 +69,7 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
   Fields take it only while focused, a checkbox only when ticked, disabled things never. Select and
   Combobox never do: they have 8px corners and a round eye that blinks. Nor do Alert and Card, which have 8px corners too. TextInput and Textarea have 8px corners, and the beak only
-  while focused and editable. All other corners are 2px, except on Button, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
+  while focused and editable. All other corners are 2px, except on Button and the selected tab, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
   `docs/design-foundations.md` before designing a component or its motion.
 
 ## Surfaces

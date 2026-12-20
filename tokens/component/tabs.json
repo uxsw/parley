@@ -6,26 +6,45 @@
       "$value": "{space.md}",
       "$description": "Space between the tab list and the panel."
     },
-    "tab-padding-block": {
+    "tab-height": {
       "$type": "dimension",
-      "$value": "{space.3}"
+      "$value": "{touch-size.lg}",
+      "$description": "44px, as tall as a TextInput or Select."
     },
     "tab-padding-inline": {
       "$type": "dimension",
       "$value": "{space.md}"
     },
+    "tab-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Space between a label and its count."
+    },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
+      "$value": "{radius.md}",
+      "$description": "Top start corner, as on Button. The bottom corners are square, because the tab sits on the line."
     },
     "beak": {
       "$type": "dimension",
-      "$value": "{beak.sm}",
+      "$value": "{beak.lg}",
       "$description": "Top end corner of the block: the panel that is speaking."
+    },
+    "tab-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
     },
     "tab-font-weight": {
       "$type": "fontWeight",
       "$value": "{font-weight.regular}"
+    },
+    "count-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.mono}"
+    },
+    "count-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
     },
     "list-border-width": {
       "$type": "dimension",
@@ -35,6 +54,11 @@
       "$type": "dimension",
       "$value": "{focus.width}",
       "$description": "The focus ring is drawn inside each tab, so the scrolling tab list cannot clip it."
+    },
+    "fade-size": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "How far tabs fade out at an edge that has more tabs past it."
     },
     "list-border": {
       "$type": "color",
@@ -48,6 +72,10 @@
       "$type": "color",
       "$value": "{color.control.mark}",
       "$description": "Label on the block."
+    },
+    "tab-fg-disabled": {
+      "$type": "color",
+      "$value": "{color.action.disabled.text}"
     },
     "tab-bg-hover": {
       "$type": "color",
