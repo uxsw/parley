@@ -4,6 +4,12 @@
   padding: 2rem;
 }
 
+/* Docs page headings use Parley's heading weight, not Storybook's bold. Headings inside the examples
+   are left alone, so components always show their own styles. */
+#storybook-docs :is(h1, h2, h3, h4, h5, h6):not(.docs-story *) {
+  font-weight: var(--pl-font-weight-heading);
+}
+
 /* Full-page specimens run edge to edge. */
 .sb-canvas--bleed {
   padding: 0;
