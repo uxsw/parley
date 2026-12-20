@@ -46,8 +46,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 
 - `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
   call to action.
-- `shape="default"` is the standard button: three sharp corners and the beak, a deep curve at the
-  top-end corner that says it is speaking. A disabled button is square.
+- `shape="default"` is the standard button. The beak, a deep curve at the top-end corner, says it
+  is speaking, and the square corner below it (the tip) brings the beak to a point. The other two
+  corners are 4px. A disabled button has no beak or tip: all four corners are 4px.
 - `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
   floating actions and icon buttons, and keep shapes consistent within a group.
 

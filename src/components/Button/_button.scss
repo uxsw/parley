@@ -16,7 +16,8 @@
     --_button-border-hover: #{tokens.$button-border-primary-hover};
     --_button-radius: #{tokens.$button-radius-default};
     --_button-beak: #{tokens.$button-beak-md};
-    --_button-beak-closed: #{tokens.$button-radius-default};
+    --_button-tip: #{tokens.$button-radius-tip};
+    --_button-closed: #{tokens.$button-radius-default};
 
     display: inline-flex;
     align-items: center;
@@ -28,6 +29,7 @@
     border: tokens.$button-border-width solid var(--_button-border);
     border-radius: var(--_button-radius);
     border-start-end-radius: var(--_button-beak);
+    border-end-end-radius: var(--_button-tip);
     background: linear-gradient(var(--_button-bg-hover), var(--_button-bg-hover)) no-repeat
       border-box 0 0 / 0 100% var(--_button-bg);
     color: var(--_button-fg);
@@ -50,7 +52,8 @@
 
     // The beak closes on press and opens again on release: the button has said its piece.
     &:active {
-      border-start-end-radius: var(--_button-beak-closed);
+      border-start-end-radius: var(--_button-closed);
+      border-end-end-radius: var(--_button-closed);
       transition-duration: tokens.$button-transition-duration;
     }
 
@@ -68,7 +71,7 @@
     }
 
     // Disabled. Use sparingly: see guidance. No beak: a disabled button has nothing to say, and the
-    // square shape means it isn't shown by colour alone.
+    // even corners mean it isn't shown by colour alone.
     &:disabled,
     &[aria-disabled='true'] {
       --_button-bg: #{tokens.$button-bg-disabled};
@@ -76,7 +79,8 @@
       --_button-fg: #{tokens.$button-fg-disabled};
       --_button-border: #{tokens.$button-border-disabled};
       --_button-border-hover: #{tokens.$button-border-disabled};
-      --_button-beak: var(--_button-beak-closed);
+      --_button-beak: var(--_button-closed);
+      --_button-tip: var(--_button-closed);
 
       cursor: not-allowed;
     }
@@ -146,7 +150,8 @@
   .pl-button--round {
     --_button-radius: #{tokens.$button-radius-round};
     --_button-beak: #{tokens.$button-radius-round};
-    --_button-beak-closed: #{tokens.$button-radius-round};
+    --_button-tip: #{tokens.$button-radius-round};
+    --_button-closed: #{tokens.$button-radius-round};
   }
 
   .pl-button--icon-only {

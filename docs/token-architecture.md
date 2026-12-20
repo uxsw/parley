@@ -147,6 +147,9 @@ components it is always a token called `beak` next to the component's `radius`, 
 `border-start-end-radius` so it flips in right-to-left languages. A theme that wants plain corners
 sets the scale to its normal radius.
 
+Button also has `radius.tip`, the square corner below its beak. It is a `radius`, not a `beak`,
+because it doesn't change with size. The name says where it is: the point the beak comes down to.
+
 ## Modes
 
 A mode remaps foundation tokens for everything inside an attribute, without touching
@@ -201,7 +204,7 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 | --- | --- | --- |
 | `neutral` | Stone, warm greys | Text, borders, backgrounds. 25 is the page paper; cards and fields on it are white. |
 | `brand` | Ember (600 `#cf4824`, 700 `#b63611`) | The primary action, the signature mark (`color.signature`) and the brand surface, on 600 with white text. |
-| `petrol` | Deep blue-teal | Checked controls, the selected tab, links, focus, tertiary buttons, info messages, the emphasised value in a chart |
+| `petrol` | Deep blue-teal | Checked controls, the selected tab, focus, tertiary buttons, info messages, the emphasised value in a chart |
 | `amber` | Gold (light steps) to ochre (dark) | Warnings, warm highlights |
 | `green` | Leaf | Success |
 | `red` | Red, cooler than ember | Danger and errors only |
@@ -210,8 +213,9 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 A few small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):
 
-- `color.link.on-light` / `on-dark`: link colour. Petrol in the default theme, like everything else
-  that is interactive but not the main action.
+- `color.link.on-light` / `on-dark`: link colour. Near-black in the default theme (light stone on the
+  inverse surface), so the underline marks a link. A project that wants coloured links changes these
+  two.
 - `color.emphasis.on-light` / `on-dark`: the colours of emphasis. `strong` is the primary action
   (ember in the default theme), `selected` is checked controls and the selected tab (petrol),
   `focus` the focus ring (petrol), `text` the label of secondary actions (ink) and `text-quiet`

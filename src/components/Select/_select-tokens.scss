@@ -42,7 +42,7 @@ $select-menu-bg: sem.$color-field-background;
 $select-menu-border: sem.$color-border-default;
 $select-option-fg: sem.$color-field-text;
 $select-option-bg-highlight: sem.$color-field-highlight; // Option under the pointer or keyboard focus.
-$select-option-check: sem.$color-text-link; // Tick beside the selected option.
+$select-option-check: sem.$color-control-checked; // Tick beside the selected option: the colour of what is chosen.
 $select-transition-duration: fd.$duration-fast; // The border darkening on hover.
 $select-transition-easing: fd.$easing-standard;
 $select-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.

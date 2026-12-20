@@ -163,8 +163,8 @@
     },
     "option-check": {
       "$type": "color",
-      "$value": "{color.text.link}",
-      "$description": "Tick beside the selected option."
+      "$value": "{color.control.checked}",
+      "$description": "Tick beside the selected option: the colour of what is chosen."
     },
     "transition-duration": {
       "$type": "duration",

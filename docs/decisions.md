@@ -16,6 +16,24 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Near-black links, and softer buttons with a tip (2026-12-20)
+
+- **Question:** Should links be petrol, and how should a button's corners look?
+- **Outcome:** Links are near-black. Buttons have 4px corners, with a square corner (the tip) below the
+  beak. Decided by John directly, by changing the variables in Figma.
+- **Why:** Petrol links felt too much like the GOV.UK Design System. They are always underlined, so they
+  don't need a colour to be recognised. On buttons, the square tip brings the beak to a point.
+  Buttons only for now: other components are considered as we get to them.
+- **Changed:**
+  - `color.link.on-light` is `neutral.900` and `color.link.on-dark` is `neutral.100`. This amends "Ember
+    acts, petrol is chosen" below. The arrow on a linked card follows. The tick in Select stays petrol,
+    because it marks what is chosen: it now uses `color.control.checked`.
+  - `button.radius.default` is `radius.md`, and `button.radius.tip` is new. Pressed and disabled buttons
+    have four 4px corners.
+  - The tip was called `button/beak/sharp` in Figma. It moved to `radius` because `beak` holds sizes,
+    and it is named for where it is, like the beak.
+- **Figma:** updated (2026-12-20): the variables above, and the corners of every button variant.
+
 ## One typeface, Geist, in two weights (2026-12-20)
 
 - **Question:** Which typefaces and weights should Parley use?

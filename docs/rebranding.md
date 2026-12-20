@@ -32,7 +32,7 @@ the values but keep the names.** The code and Figma both use the names, so `petr
 | Palette | What it colours | In Parley |
 | --- | --- | --- |
 | `brand` | The main button, the brand surface | Ember, an orange red |
-| `petrol` | Anything chosen or interactive: links, focus, selected tabs, ticked boxes | Blue-green |
+| `petrol` | Anything chosen, such as selected tabs and ticked boxes, plus focus and quiet buttons | Blue-green |
 | `neutral` | Text, borders, backgrounds | Warm greys |
 | `red`, `amber`, `green` | Errors, warnings, success | Usually leave these alone |
 
@@ -69,7 +69,7 @@ points at `sans`, so headings match the rest unless you change it.
 
 ### Shape: `tokens/primitive/dimension.json`
 
-`radius.sm` sets the corners on most components.
+`radius.sm` sets the corners on most components, and `radius.md` on buttons.
 
 `beak` is the one deep top corner on buttons, alerts and other things that speak. It comes from
 Parley's parrot logo, so you'll probably want to switch it off. To do that, set all five `beak` sizes
