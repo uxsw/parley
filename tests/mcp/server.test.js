@@ -88,6 +88,7 @@ describe('search', () => {
     ['what properties does a button have', 'Button', 'Props'],
     ['confirm delete', 'Button', 'Destructive actions'],
     ['dropdown', 'Select'],
+    ['typeahead', 'Combobox'],
     ['modal', 'Dialog'],
     ['spacing between things', 'Stack'],
     ['how do I rebrand', 'Make Parley your own'],

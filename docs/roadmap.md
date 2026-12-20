@@ -117,6 +117,23 @@ what Polly knows grows with each project.
 **Done when:** a change to Parley is made because of something a project showed us, and the
 [decisions log](decisions.md) says so.
 
+## Refining the components
+
+**Status:** started 20 December 2026. Select is done in code and Figma, and Combobox was added with it (see the
+[decisions log](decisions.md)).
+
+John is going through the components one at a time, not as one overhaul. Decisions that reach beyond
+the component being worked on are noted here, and picked up when each one's turn comes.
+
+- **Form fields become 44px tall by default**, from 36px (John, 20 December 2026). Select and Combobox
+  are done. To do: TextInput, keeping 14px text as Select does. When it's done, update the density
+  rules in `CLAUDE.md`, [design foundations](design-foundations.md) and
+  [token architecture](token-architecture.md). Until then, set `size="lg"` on a TextInput that sits
+  beside a Select.
+- **The blink** is good enough for now, and could be refined.
+- **Untested by a person:** Select and Combobox in Safari and Firefox, on a phone, and with a screen
+  reader.
+
 ## Paused: a way of working
 
 **Status:** paused on purpose (19 December 2026). Understand it properly before adopting any of it.

@@ -109,6 +109,7 @@
       "component/link": "enabled",
       "component/radio-group": "enabled",
       "component/select": "enabled",
+      "component/combobox": "enabled",
       "component/switch": "enabled",
       "component/tabs": "enabled",
       "component/text-input": "enabled",

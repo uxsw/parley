@@ -121,7 +121,8 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 5. **Space things with Stack.** Parley elements have no margins.
 6. **Use surfaces for coloured sections.** Put \`data-surface="subtle | inverse | brand"\` on a
    container and everything inside adapts. Do not set background or text colours yourself.
-7. **Dense by default.** Text is 14px and controls 36px tall. For long-form reading pages
+7. **Dense by default.** Text is 14px and controls 36px tall (Select and Combobox are 44px:
+   put \`size="lg"\` on a TextInput beside one). For long-form reading pages
    (articles, guides, policies), put \`data-type-scale="content"\` on the page or section: text
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an

@@ -11,6 +11,8 @@ export type {
   CheckboxOption,
   CheckboxProps,
 } from './components/Checkbox/Checkbox';
+export { Combobox } from './components/Combobox/Combobox';
+export type { ComboboxGroup, ComboboxOption, ComboboxProps } from './components/Combobox/Combobox';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Icon } from './components/Icon/Icon';
@@ -24,7 +26,7 @@ export type { LinkProps } from './components/Link/Link';
 export { RadioGroup } from './components/RadioGroup/RadioGroup';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup/RadioGroup';
 export { Select } from './components/Select/Select';
-export type { SelectOption, SelectProps } from './components/Select/Select';
+export type { SelectOption, SelectOptionGroup, SelectProps } from './components/Select/Select';
 export { Stack } from './components/Stack/Stack';
 export type { Space, StackProps } from './components/Stack/Stack';
 export { Switch } from './components/Switch/Switch';

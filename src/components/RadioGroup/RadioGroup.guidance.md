@@ -15,7 +15,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-381
 ## When not to use
 
 - When people can choose more than one. Use a CheckboxGroup.
-- For long lists. Use a Select.
+- For long lists. Use a Select, or a Combobox for lists too long to scan.
 - For an on/off setting that takes effect straight away. Use a Switch.
 
 ## Content

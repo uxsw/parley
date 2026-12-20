@@ -22,6 +22,7 @@
     "component/link",
     "component/radio-group",
     "component/select",
+    "component/combobox",
     "component/switch",
     "component/tabs",
     "component/text-input",

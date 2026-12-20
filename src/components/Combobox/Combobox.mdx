@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ComboboxStories from './Combobox.stories';
+import raw from './Combobox.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={ComboboxStories} />
+
+# Combobox
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={ComboboxStories.Default} />
+<Controls of={ComboboxStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+The values that are Combobox's own. Its field, eye and list use Select's. Edit them in `tokens/component/combobox.json`, or in Figma and then run
+`/parley-figma-sync`. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="combobox" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

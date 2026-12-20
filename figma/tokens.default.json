@@ -680,6 +680,11 @@
       "lg": {
         "value": "768px",
         "type": "dimension"
+      },
+      "list": {
+        "value": "352px",
+        "type": "dimension",
+        "description": "The tallest a floating list of options gets, about eight options. Longer lists scroll."
       }
     },
     "shadow": {
@@ -736,6 +741,11 @@
         "value": "420ms",
         "type": "other",
         "description": "The one longer moment: an alert or dialog arriving to say something. Never for hover or selection."
+      },
+      "blink": {
+        "value": "480ms",
+        "type": "other",
+        "description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
       }
     },
     "easing": {
@@ -1223,6 +1233,26 @@
           "value": "{color.petrol.100}",
           "type": "color",
           "description": "Option under the pointer or keyboard focus in a list, such as a select menu."
+        },
+        "choice": {
+          "value": "{color.emphasis.on-light.tint}",
+          "type": "color",
+          "description": "Fill of a field you choose from, such as a select. It has no outline, so the fill and its arrow mark it out."
+        },
+        "choice-hover": {
+          "value": "{color.petrol.200}",
+          "type": "color",
+          "description": "The same field under the pointer, or with its list open."
+        },
+        "text-subtle": {
+          "value": "{color.neutral.700}",
+          "type": "color",
+          "description": "Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight."
+        },
+        "check": {
+          "value": "{color.emphasis.on-light.selected}",
+          "type": "color",
+          "description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
         }
       },
       "action": {
@@ -1971,6 +2001,39 @@
         "description": "The fill leads, then the tick is drawn on it."
       }
     },
+    "combobox": {
+      "focus-width": {
+        "value": "{focus.width}",
+        "type": "dimension"
+      },
+      "focus-offset": {
+        "value": "{focus.offset}",
+        "type": "dimension"
+      },
+      "focus": {
+        "value": "{color.focus}",
+        "type": "color",
+        "description": "The input has the focus, and the whole field shows it."
+      },
+      "match-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights",
+        "description": "The part of an option that matches what was typed."
+      },
+      "empty-padding-block": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "empty-padding-inline": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "empty-fg": {
+        "value": "{color.field.placeholder}",
+        "type": "color",
+        "description": "Shown in the list when nothing matches."
+      }
+    },
     "dialog": {
       "width": {
         "sm": {
@@ -2359,109 +2422,44 @@
           "type": "dimension"
         },
         "lg": {
-          "value": "{font-size.lg}",
+          "value": "{font-size.md}",
           "type": "dimension"
         }
       },
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
-      },
-      "beak": {
-        "sm": {
-          "value": "{beak.sm}",
-          "type": "dimension"
-        },
-        "md": {
-          "value": "{beak.md}",
-          "type": "dimension"
-        },
-        "lg": {
-          "value": "{beak.lg}",
-          "type": "dimension"
-        }
+        "value": "{radius.lg}",
+        "type": "dimension",
+        "description": "All four corners, always. A select has no beak: its eye does the talking."
       },
       "border-width": {
         "value": "{border-width.thin}",
-        "type": "dimension"
-      },
-      "focus-width": {
-        "value": "{focus.width}",
         "type": "dimension"
       },
       "gap": {
         "value": "{space.sm}",
         "type": "dimension"
       },
-      "icon-space": {
-        "value": "{space.lg}",
-        "type": "dimension",
-        "description": "Room for the chevron at the end of a native select."
-      },
-      "menu-padding": {
-        "value": "{space.xs}",
-        "type": "dimension"
-      },
-      "menu-radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
-      },
-      "menu-beak": {
-        "value": "{beak.md}",
-        "type": "dimension"
-      },
-      "option-beak": {
-        "value": "{beak.sm}",
-        "type": "dimension",
-        "description": "Top end corner of the first option, so its highlight follows the menu’s curve."
-      },
-      "menu-shadow": {
-        "value": "{shadow.float}",
-        "type": "boxShadow",
-        "description": "The menu floats over the page."
-      },
-      "option-padding-block": {
-        "value": "{space.sm}",
-        "type": "dimension"
-      },
-      "option-padding-inline": {
-        "value": "{space.3}",
-        "type": "dimension"
-      },
       "bg": {
-        "value": "{color.field.background}",
+        "value": "{color.field.choice}",
         "type": "color"
       },
+      "bg-hover": {
+        "value": "{color.field.choice-hover}",
+        "type": "color",
+        "description": "Under the pointer, or with the list open."
+      },
       "fg": {
-        "value": "{color.field.text}",
+        "value": "{color.text.default}",
         "type": "color"
       },
       "placeholder": {
-        "value": "{color.field.placeholder}",
+        "value": "{color.text.subtle}",
         "type": "color"
-      },
-      "border": {
-        "value": "{color.border.strong}",
-        "type": "color"
-      },
-      "border-hover": {
-        "value": "{color.border.hover}",
-        "type": "color",
-        "description": "Boundary on hover. Errors keep their colour."
       },
       "border-error": {
         "value": "{color.border.error}",
-        "type": "color"
-      },
-      "border-disabled": {
-        "value": "{color.border.default}",
         "type": "color",
-        "description": "A disabled field keeps a faint edge."
-      },
-      "focus": {
-        "value": "{color.focus}",
-        "type": "color",
-        "description": "The focus ring sits on the border, so the whole edge changes colour."
+        "description": "The only time the field has an outline."
       },
       "bg-disabled": {
         "value": "{color.action.disabled.background}",
@@ -2471,6 +2469,59 @@
         "value": "{color.action.disabled.text}",
         "type": "color"
       },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Colour changes, and the highlight moving between options."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "eye": {
+        "inset": {
+          "value": "{space.sm}",
+          "type": "dimension"
+        },
+        "radius": {
+          "value": "{radius.full}",
+          "type": "dimension"
+        },
+        "bg": {
+          "value": "{color.background.default}",
+          "type": "color"
+        },
+        "bg-open": {
+          "value": "{color.control.checked}",
+          "type": "color"
+        },
+        "fg-open": {
+          "value": "{color.control.mark}",
+          "type": "color"
+        },
+        "blink": {
+          "value": "{duration.blink}",
+          "type": "other",
+          "description": "Shut and open again. The arrow turns over while the eye is shut."
+        }
+      },
+      "menu-padding": {
+        "value": "{space.xs}",
+        "type": "dimension"
+      },
+      "menu-radius": {
+        "value": "{radius.lg}",
+        "type": "dimension"
+      },
+      "menu-max-height": {
+        "value": "{size.list}",
+        "type": "dimension"
+      },
+      "menu-shadow": {
+        "value": "{shadow.float}",
+        "type": "boxShadow",
+        "description": "The menu floats over the page."
+      },
       "menu-bg": {
         "value": "{color.field.background}",
         "type": "color"
@@ -2478,6 +2529,24 @@
       "menu-border": {
         "value": "{color.border.default}",
         "type": "color"
+      },
+      "menu-divider": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "Between groups, and beside the scroll arrows."
+      },
+      "menu-duration": {
+        "value": "{duration.base}",
+        "type": "other"
+      },
+      "menu-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      },
+      "option-padding-block": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "For an option with a second line, and a group’s label."
       },
       "option-fg": {
         "value": "{color.field.text}",
@@ -2488,28 +2557,47 @@
         "type": "color",
         "description": "Option under the pointer or keyboard focus."
       },
+      "option-highlight-width": {
+        "value": "{border-width.thick}",
+        "type": "dimension",
+        "description": "Outline of the highlighted option in forced colours, where fills are lost."
+      },
       "option-check": {
-        "value": "{color.control.checked}",
+        "value": "{color.field.check}",
         "type": "color",
         "description": "Tick beside the selected option: the colour of what is chosen."
       },
-      "transition-duration": {
-        "value": "{duration.fast}",
-        "type": "other",
-        "description": "The border darkening on hover."
+      "option-font-family": {
+        "value": "{font-family.sans}",
+        "type": "fontFamilies",
+        "description": "Plain HTML only: options in a group would take the group label’s typeface."
       },
-      "transition-easing": {
-        "value": "{easing.standard}",
-        "type": "other"
+      "description-fg": {
+        "value": "{color.field.text-subtle}",
+        "type": "color",
+        "description": "The second line of an option."
       },
-      "beak-duration": {
-        "value": "{duration.unfold}",
-        "type": "other",
-        "description": "The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time."
+      "description-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
       },
-      "beak-easing": {
-        "value": "{easing.unfold}",
-        "type": "other"
+      "description-indent": {
+        "value": "{icon-size.sm}",
+        "type": "dimension",
+        "description": "Lines the second line up with the label, past the icon."
+      },
+      "group-fg": {
+        "value": "{color.field.placeholder}",
+        "type": "color",
+        "description": "The label of a group of options."
+      },
+      "group-font-family": {
+        "value": "{font-family.mono}",
+        "type": "fontFamilies"
+      },
+      "group-font-size": {
+        "value": "{font-size.xs}",
+        "type": "dimension"
       }
     },
     "switch": {

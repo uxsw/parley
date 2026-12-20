@@ -65,6 +65,7 @@ const SYNONYMS = {
   spacing: ['space', 'gap', 'stack'],
   theme: ['rebrand'],
   toggle: ['switch'],
+  typeahead: ['combobox'],
 };
 const STOP_WORDS = new Set(
   (

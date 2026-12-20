@@ -57,6 +57,8 @@ function iconOnlyWithoutLabel(src) {
   }
   // HTML: <button> or button-styled <a> whose only content is an icon.
   for (const m of src.matchAll(/<(button|a)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    // Inside a native select: the browser fills it with the chosen option.
+    if (m[3].includes('<selectedcontent>')) continue;
     const text = m[3]
       .replace(/<span[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/span>/g, '')
       .replace(/<svg[\s\S]*?<\/svg>/g, '')

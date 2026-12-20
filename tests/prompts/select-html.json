@@ -1,0 +1,17 @@
+{
+  "id": "select-html",
+  "target": "html",
+  "prompt": "Using Parley (read parley.md), write plain HTML, with no JavaScript, for a field asking which country someone lives in: England, Scotland, Wales or Northern Ireland.",
+  "expect": [
+    {
+      "pattern": "<selectATTRSclass=\"pl-select pl-select--native\"",
+      "description": "native select with both classes"
+    },
+    {
+      "pattern": "class=\"pl-select__wrap\"",
+      "description": "wrapped, so the eye can sit over it"
+    },
+    { "pattern": "class=\"pl-select__eye\"", "description": "has the eye" },
+    { "pattern": "<labelATTRSfor=", "description": "label linked to the select" }
+  ]
+}

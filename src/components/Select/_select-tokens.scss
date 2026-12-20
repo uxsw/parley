@@ -12,38 +12,43 @@ $select-padding-inline-md: fd.$space-3;
 $select-padding-inline-lg: fd.$space-md;
 $select-font-size-sm: fd.$font-size-sm;
 $select-font-size-md: fd.$font-size-md;
-$select-font-size-lg: fd.$font-size-lg;
-$select-radius: fd.$radius-sm;
-$select-beak-sm: fd.$beak-sm;
-$select-beak-md: fd.$beak-md;
-$select-beak-lg: fd.$beak-lg;
+$select-font-size-lg: fd.$font-size-md;
+$select-radius: fd.$radius-lg; // All four corners, always. A select has no beak: its eye does the talking.
 $select-border-width: fd.$border-width-thin;
-$select-focus-width: fd.$focus-width;
 $select-gap: fd.$space-sm;
-$select-icon-space: fd.$space-lg; // Room for the chevron at the end of a native select.
-$select-menu-padding: fd.$space-xs;
-$select-menu-radius: fd.$radius-sm;
-$select-menu-beak: fd.$beak-md;
-$select-option-beak: fd.$beak-sm; // Top end corner of the first option, so its highlight follows the menu’s curve.
-$select-menu-shadow: fd.$shadow-float; // The menu floats over the page.
-$select-option-padding-block: fd.$space-sm;
-$select-option-padding-inline: fd.$space-3;
-$select-bg: sem.$color-field-background;
-$select-fg: sem.$color-field-text;
-$select-placeholder: sem.$color-field-placeholder;
-$select-border: sem.$color-border-strong;
-$select-border-hover: sem.$color-border-hover; // Boundary on hover. Errors keep their colour.
-$select-border-error: sem.$color-border-error;
-$select-border-disabled: sem.$color-border-default; // A disabled field keeps a faint edge.
-$select-focus: sem.$color-focus; // The focus ring sits on the border, so the whole edge changes colour.
+$select-bg: sem.$color-field-choice;
+$select-bg-hover: sem.$color-field-choice-hover; // Under the pointer, or with the list open.
+$select-fg: sem.$color-text-default;
+$select-placeholder: sem.$color-text-subtle;
+$select-border-error: sem.$color-border-error; // The only time the field has an outline.
 $select-bg-disabled: sem.$color-action-disabled-background;
 $select-fg-disabled: sem.$color-action-disabled-text;
+$select-transition-duration: fd.$duration-fast; // Colour changes, and the highlight moving between options.
+$select-transition-easing: fd.$easing-standard;
+$select-eye-inset: fd.$space-sm;
+$select-eye-radius: fd.$radius-full;
+$select-eye-bg: sem.$color-background-default;
+$select-eye-bg-open: sem.$color-control-checked;
+$select-eye-fg-open: sem.$color-control-mark;
+$select-eye-blink: fd.$duration-blink; // Shut and open again. The arrow turns over while the eye is shut.
+$select-menu-padding: fd.$space-xs;
+$select-menu-radius: fd.$radius-lg;
+$select-menu-max-height: fd.$size-list;
+$select-menu-shadow: fd.$shadow-float; // The menu floats over the page.
 $select-menu-bg: sem.$color-field-background;
 $select-menu-border: sem.$color-border-default;
+$select-menu-divider: sem.$color-border-default; // Between groups, and beside the scroll arrows.
+$select-menu-duration: fd.$duration-base;
+$select-menu-easing: fd.$easing-enter;
+$select-option-padding-block: fd.$space-sm; // For an option with a second line, and a group’s label.
 $select-option-fg: sem.$color-field-text;
 $select-option-bg-highlight: sem.$color-field-highlight; // Option under the pointer or keyboard focus.
-$select-option-check: sem.$color-control-checked; // Tick beside the selected option: the colour of what is chosen.
-$select-transition-duration: fd.$duration-fast; // The border darkening on hover.
-$select-transition-easing: fd.$easing-standard;
-$select-beak-duration: fd.$duration-unfold; // The beak opening on focus and closing after. The focus ring is there at once; only the corner takes its time.
-$select-beak-easing: fd.$easing-unfold;
+$select-option-highlight-width: fd.$border-width-thick; // Outline of the highlighted option in forced colours, where fills are lost.
+$select-option-check: sem.$color-field-check; // Tick beside the selected option: the colour of what is chosen.
+$select-option-font-family: fd.$font-family-sans; // Plain HTML only: options in a group would take the group label’s typeface.
+$select-description-fg: sem.$color-field-text-subtle; // The second line of an option.
+$select-description-font-size: fd.$font-size-sm;
+$select-description-indent: fd.$icon-size-sm; // Lines the second line up with the label, past the icon.
+$select-group-fg: sem.$color-field-placeholder; // The label of a group of options.
+$select-group-font-family: fd.$font-family-mono;
+$select-group-font-size: fd.$font-size-xs;

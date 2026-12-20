@@ -119,7 +119,7 @@ people notice is how orderly it is; the warmth is in the details.
 - **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the
   top-end corner marks who has the floor. See "Whose turn is it?" below. *Added 12 Dec 2026.*
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
-- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Fully round only for avatars, status dots, badges, chips, and the controls that act as eyes (radio, switch).
+- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Selects and their lists have 8px corners and no beak. Fully round only for avatars, status dots, badges, chips, and the things that act as eyes (radio, switch, a select's arrow).
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
@@ -151,9 +151,9 @@ the product and the person using it. Agreed as a first pass on 12 December 2026.
 
 | Part     | Means                  | Where                                                                                     |
 | -------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Beak** | This one is speaking   | Always on buttons, alerts, cards, dialogs, menus and the selected tab. On fields, only while they have focus: it's your turn. On a checkbox, once it's ticked: you've answered. |
+| **Beak** | This one is speaking   | Always on buttons, alerts, cards, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not on Select or Combobox, which have an eye instead. On a checkbox, once it's ticked: you've answered. |
 | **Square** | Listening, or silent | Fields and checkboxes at rest; anything disabled.                                          |
-| **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. See the blink, below. |
+| **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. The arrow on a Select or Combobox sits in an eye, which blinks and turns petrol as the list opens. See the blink, below. |
 | **Seam** | Two parts, one thing   | An alert's icon block, a linked card's arrow panel.                                        |
 
 Rules that keep it a language rather than a decoration:
@@ -168,16 +168,21 @@ Rules that keep it a language rather than a decoration:
   20 Dec 2026.*
 - **Never the only signal.** State always shows in another way too: a fill, a tick, a ring, a
   label. Someone who never notices the beak loses nothing.
+- **A field you choose from has an eye, not a beak.** Select and Combobox are filled, with no outline and
+  four 8px corners that never change, so they don't look like a text input or a button. *Added 20 Dec 2026.*
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
   seam. Nothing loops, bounces, or moves before it is asked to.
 - **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
-  reasons: you pressed it (switch, radio), or it has just arrived to tell you something (a live
+  reasons: you changed it (switch, radio, a select's list opening or closing), or it has just arrived to tell you something (a live
   alert, once, after it opens). Never on hover, never on keyboard focus, never repeating. The one
   exception is the mark itself, where it is shown large.
 - **One long moment.** `duration.speak` (420ms) is only for something arriving to tell you
   something, which today means a live alert. A field's
   corner opens over `duration.unfold` (320ms), because it is a shape changing, not a response you
-  wait for: the focus ring is there at once. Everything else stays within 240ms.
+  wait for: the focus ring is there at once. A select's eye blinks over `duration.blink` (480ms), so the
+  blink can be seen, but the list is open at once. Everything else stays within 240ms.
+- **A blink is a lid, not a squeeze.** The lid comes down over an eye that stays still. An eye that
+  narrows evenly looks like a coin turning over.
 - **With reduced motion** the shapes and colours still change, and nothing travels.
 - **A theme can turn it down.** Every beak comes from the `beak.*` tokens, so a project that
   wants plain corners sets them to 2px (principle 3).
@@ -244,16 +249,16 @@ test questions above, in every theme.
 
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
-| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
+| Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Form fields are moving to 44px by default, one at a time: Select and Combobox so far (20 Dec 2026). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
 | Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Links are near-black and underlined. Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
-| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); Select and Combobox have 8px corners and no beak; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
 | Typeface            | Geist for everything, in two weights (semibold headings, regular elsewhere), with IBM Plex Mono for code and data. Chosen by John on 20 Dec 2026 after trying it in Figma. Replaced IBM Plex Sans with Bricolage Grotesque headings. More weights may come later. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
 | Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions

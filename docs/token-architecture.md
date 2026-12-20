@@ -127,6 +127,7 @@ Motion tokens are primitives in `tokens/primitive/motion.json`:
 - `duration.fast` (120ms): colour changes
 - `duration.base` (180ms): small movements
 - `duration.slow` (240ms): a signature detail, such as a tab block sliding
+- `duration.blink` (480ms): a select's eye shutting and opening again. Nothing waits for it
 - `duration.unfold` (320ms): a shape changing while you watch, such as a field's beak opening
 - `duration.speak` (420ms): only for something arriving to speak, like a live alert
 - `easing.standard` for state changes, `easing.enter` for things arriving, `easing.unfold` for

@@ -65,6 +65,22 @@
       "highlight": {
         "$value": "{color.neutral.800}",
         "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
+      },
+      "choice": {
+        "$value": "{color.neutral.900}",
+        "$description": "Fill of a field you choose from, such as a select. It has no outline, so the fill and its arrow mark it out."
+      },
+      "choice-hover": {
+        "$value": "{color.neutral.800}",
+        "$description": "The same field under the pointer, or with its list open."
+      },
+      "text-subtle": {
+        "$value": "{color.neutral.300}",
+        "$description": "Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight."
+      },
+      "check": {
+        "$value": "{color.emphasis.on-dark.selected}",
+        "$description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
       }
     },
     "action": {

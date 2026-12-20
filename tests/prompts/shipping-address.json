@@ -1,0 +1,12 @@
+{
+  "id": "shipping-address",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React DeliveryForm component with a field to choose a country from every country in the world, and a field to choose a delivery time from seven options, grouped into morning and afternoon, each with its price on a second line. Add a 'Continue' button.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<ComboboxATTRSlabel=", "description": "long list is a Combobox with a label" },
+    { "pattern": "<SelectATTRSlabel=", "description": "short list is a Select with a label" },
+    { "pattern": "description:", "description": "price is the option's second line" },
+    { "pattern": "label: ['\"]Morning['\"],\\s*options:", "description": "options are grouped" }
+  ]
+}
