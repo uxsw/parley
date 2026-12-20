@@ -288,16 +288,16 @@
     "link": {
       "$description": "Which palette links use. A switch at primitive level so a theme can change it.",
       "on-light": {
-        "$value": "{color.petrol.700}",
-        "$description": "Links on light surfaces. Petrol, the interactive colour; links are underlined too."
+        "$value": "{color.neutral.900}",
+        "$description": "Links on light surfaces. Near-black: the underline marks a link, not a colour."
       },
       "on-dark": {
-        "$value": "{color.petrol.300}",
-        "$description": "Links on the inverse surface."
+        "$value": "{color.neutral.100}",
+        "$description": "Links on the inverse surface: one step off the text colour, as on light."
       }
     },
     "emphasis": {
-      "$description": "Which colours carry emphasis. A switch at primitive level so a theme can change it. In the default theme ember acts (the primary button) and petrol marks what is chosen or interactive (checked controls, selection, focus, quiet actions).",
+      "$description": "Which colours carry emphasis. A switch at primitive level so a theme can change it. In the default theme ember acts (the primary button) and petrol marks what is chosen (checked controls, selection), focus and quiet actions.",
       "on-light": {
         "strong": {
           "$value": "{color.brand.600}",
@@ -317,7 +317,7 @@
         },
         "text-quiet": {
           "$value": "{color.petrol.700}",
-          "$description": "Labels of tertiary actions: the colour of links, because they carry the same weight."
+          "$description": "Labels of tertiary actions. They have no underline or border, so the colour says they can be pressed."
         },
         "tint": {
           "$value": "{color.petrol.100}",

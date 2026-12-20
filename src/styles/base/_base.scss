@@ -69,6 +69,13 @@
     font-size: fd.$font-size-md;
   }
 
+  // Two weights only: browsers would otherwise set these in bold.
+  b,
+  strong,
+  th {
+    font-weight: fd.$font-weight-semibold;
+  }
+
   p {
     text-wrap: pretty;
   }

@@ -27,9 +27,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-132
 `external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it
 when leaving the page would lose the user's work, such as a link from a form to guidance.
 
-Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
-the current theme. The default theme already gives links the text colour, so the two match there.
-In a project that gives links a colour, `subtle` keeps the text colour.
+Use `subtle` wherever a link should be low-emphasis, even though it looks almost the same
+as `default` in the default theme, where links are near-black. In a project that gives links a
+colour, `subtle` keeps the text colour.
 
 ## Content
 
@@ -39,7 +39,8 @@ In a project that gives links a colour, `subtle` keeps the text colour.
 
 ## Accessibility
 
-- Links are always underlined, so they are not identified by colour alone (WCAG 1.4.1).
+- Links are always underlined. In the default theme they are nearly the colour of the text around
+  them, so the underline is what marks them (WCAG 1.4.1). Never remove it.
 - `subtle` links still meet 4.5:1 contrast and keep their underline.
 - New-tab links say "(opens in new tab)" to screen reader users.
 - Plain `<a>` elements get the default link style without the class.

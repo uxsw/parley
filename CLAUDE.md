@@ -61,13 +61,13 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   Every story is tested in every theme.
 
 - **Colour roles in the default theme:** ember acts (the primary button, the brand surface);
-  petrol marks what is chosen or interactive (checked controls, selected tab, links, focus, quiet
-  buttons); red is danger and errors only. Never swap these. See `docs/design-foundations.md`.
+  petrol marks what is chosen (checked controls, selected tab), focus and quiet buttons; links are
+  near-black and always underlined; red is danger and errors only. Never swap these. See `docs/design-foundations.md`.
 
 - **The beak marks whose turn it is to speak.** Things that speak (buttons, alerts, cards, dialogs,
   menus, the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
   Fields take it only while focused, a checkbox only when ticked, disabled things never. All other
-  corners are 2px. It is never the only signal of a state. Read "Whose turn is it?" in
+  corners are 2px, except on Button, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
   `docs/design-foundations.md` before designing a component or its motion.
 
 ## Surfaces

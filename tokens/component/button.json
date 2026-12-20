@@ -4,8 +4,12 @@
     "radius": {
       "$type": "dimension",
       "default": {
-        "$value": "{radius.sm}",
-        "$description": "Three of the corners, and the fourth while the button is pressed or disabled."
+        "$value": "{radius.md}",
+        "$description": "The two start corners, and every corner while the button is pressed or disabled. Softer than other components, which use radius.sm."
+      },
+      "tip": {
+        "$value": "{radius.none}",
+        "$description": "The bottom end corner, square so the beak above it comes to a point. Rounds to radius.default on press, with the beak."
       },
       "round": {
         "$value": "{radius.full}",
@@ -63,7 +67,7 @@
     },
     "font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.semibold}"
+      "$value": "{font-weight.regular}"
     },
     "line-height": {
       "$type": "number",

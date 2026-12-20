@@ -1,5 +1,4 @@
-import '@fontsource-variable/ibm-plex-sans/wght.css';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/geist/wght.css';
 import '../src/styles/parley.scss';
 import './404.css';
 import {

@@ -16,6 +16,39 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Near-black links, and softer buttons with a tip (2026-12-20)
+
+- **Question:** Should links be petrol, and how should a button's corners look?
+- **Outcome:** Links are near-black. Buttons have 4px corners, with a square corner (the tip) below the
+  beak. Decided by John directly, by changing the variables in Figma.
+- **Why:** Petrol links felt too much like the GOV.UK Design System. They are always underlined, so they
+  don't need a colour to be recognised. On buttons, the square tip brings the beak to a point.
+  Buttons only for now: other components are considered as we get to them.
+- **Changed:**
+  - `color.link.on-light` is `neutral.900` and `color.link.on-dark` is `neutral.100`. This amends "Ember
+    acts, petrol is chosen" below. The arrow on a linked card follows. The tick in Select stays petrol,
+    because it marks what is chosen: it now uses `color.control.checked`.
+  - `button.radius.default` is `radius.md`, and `button.radius.tip` is new. Pressed and disabled buttons
+    have four 4px corners.
+  - The tip was called `button/beak/sharp` in Figma. It moved to `radius` because `beak` holds sizes,
+    and it is named for where it is, like the beak.
+- **Figma:** updated (2026-12-20): the variables above, and the corners of every button variant.
+
+## One typeface, Geist, in two weights (2026-12-20)
+
+- **Question:** Which typefaces and weights should Parley use?
+- **Outcome:** Geist for everything, semibold for headings and titles and regular everywhere else.
+  Decided by John directly, after trying it in Figma. It replaces "A typeface for headings" below.
+- **Why:** John prefers a single sans-serif, and two weights keep it simple. More may be added in
+  time. IBM Plex Mono stays for code and data. The name Parley is set in Pacifico as a small drawn
+  wordmark, so the font isn't loaded for one word.
+- **Changed:** the `font-family.sans` and `font-family.heading` primitives (heading now points at sans);
+  the weights of buttons, tabs, field labels and fieldset legends, from semibold to regular; strong
+  text and table headings, from the browser's bold to semibold; and `brand/parley-wordmark.svg`.
+  Sizes, line heights and letter-spacing are unchanged.
+- **Figma:** updated (2026-12-20): the two font variables and the four weights, which every component
+  page follows. The wordmark was exported from John's "Visual direction" page.
+
 ## One Parley, shared by John's projects (2026-12-19)
 
 - **Question:** Should each project take its own copy of Parley, or should projects share one?

@@ -111,8 +111,8 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
 - Beak: `--pl-beak-xs`, `--pl-beak-sm`, `--pl-beak-md`, `--pl-beak-lg`, `--pl-beak-xl` (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
-- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; never use it for body text, labels, controls or data)
-- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading`
+- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; `mono` is for code and data)
+- Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading` (two in use: semibold for headings and titles, which have it already, and regular for everything else; don't use medium or bold)
 - Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
 
@@ -275,8 +275,9 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
   call to action.
-- `shape="default"` is the standard button: three sharp corners and the beak, a deep curve at the
-  top-end corner that says it is speaking. A disabled button is square.
+- `shape="default"` is the standard button. The beak, a deep curve at the top-end corner, says it
+  is speaking, and the square corner below it (the tip) brings the beak to a point. The other two
+  corners are 4px. A disabled button has no beak or tip: all four corners are 4px.
 - `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
   floating actions and icon buttons, and keep shapes consistent within a group.
 
@@ -942,9 +943,9 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 `external` opens the link in a new tab, adds an icon and tells screen reader users. Only use it
 when leaving the page would lose the user's work, such as a link from a form to guidance.
 
-Use `subtle` wherever a link should be low-emphasis, even if it looks the same as `default` in
-the current theme. The default theme already gives links the text colour, so the two match there.
-In a project that gives links a colour, `subtle` keeps the text colour.
+Use `subtle` wherever a link should be low-emphasis, even though it looks almost the same
+as `default` in the default theme, where links are near-black. In a project that gives links a
+colour, `subtle` keeps the text colour.
 
 #### Content
 
@@ -954,7 +955,8 @@ In a project that gives links a colour, `subtle` keeps the text colour.
 
 #### Accessibility
 
-- Links are always underlined, so they are not identified by colour alone (WCAG 1.4.1).
+- Links are always underlined. In the default theme they are nearly the colour of the text around
+  them, so the underline is what marks them (WCAG 1.4.1). Never remove it.
 - `subtle` links still meet 4.5:1 contrast and keep their underline.
 - New-tab links say "(opens in new tab)" to screen reader users.
 - Plain `<a>` elements get the default link style without the class.

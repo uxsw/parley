@@ -32,7 +32,7 @@ the values but keep the names.** The code and Figma both use the names, so `petr
 | Palette | What it colours | In Parley |
 | --- | --- | --- |
 | `brand` | The main button, the brand surface | Ember, an orange red |
-| `petrol` | Anything chosen or interactive: links, focus, selected tabs, ticked boxes | Blue-green |
+| `petrol` | Anything chosen, such as selected tabs and ticked boxes, plus focus and quiet buttons | Blue-green |
 | `neutral` | Text, borders, backgrounds | Warm greys |
 | `red`, `amber`, `green` | Errors, warnings, success | Usually leave these alone |
 
@@ -61,15 +61,15 @@ either palette, because people will read it as an error.
 3. Replace the `@fontsource` lines in `.storybook/preview.tsx`, `.storybook/manager.ts` and
    `playground/src/main.tsx`.
 
-`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. To use
-one font throughout, give `heading` the same value as `sans`.
+`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. `heading`
+points at `sans`, so headings match the rest unless you change it.
 
  If your font looks cramped in headings, set `letter-spacing.tight` and
 `letter-spacing.snug` to `0em`.
 
 ### Shape: `tokens/primitive/dimension.json`
 
-`radius.sm` sets the corners on most components.
+`radius.sm` sets the corners on most components, and `radius.md` on buttons.
 
 `beak` is the one deep top corner on buttons, alerts and other things that speak. It comes from
 Parley's parrot logo, so you'll probably want to switch it off. To do that, set all five `beak` sizes
@@ -94,7 +94,7 @@ Replace the parrot and the Parley name in the places people will see them:
 | File | What to change |
 | --- | --- |
 | `brand/` | Your logo and `favicon.svg` (keep that file name) |
-| `.storybook/manager.ts` | The logo and name at the top of Storybook |
+| `.storybook/manager.ts` | The logo and wordmark at the top of Storybook |
 | `src/specimens/Specimens.stories.tsx` | The logo on the example pages |
 | `playground/index.html`, `playground/src/App.tsx` | The page title, heading and Storybook link |
 | `README.md` | Describe your project |

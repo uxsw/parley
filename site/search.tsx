@@ -1,5 +1,4 @@
-import '@fontsource-variable/ibm-plex-sans/wght.css';
-import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/geist/wght.css';
 import '../src/styles/parley.scss';
 import './search.css';
 import { StrictMode, useRef, useState, type FormEvent, type ReactNode } from 'react';
@@ -164,7 +163,7 @@ function SearchPage() {
       <header className="ask__header">
         <a className="ask__home" href="/">
           <img className="ask__mark" src="/favicon.svg" alt="" />
-          Parley
+          <img className="ask__wordmark" src="/parley-wordmark.svg" alt="Parley" />
         </a>
         <Link href="/" variant="subtle">
           Storybook

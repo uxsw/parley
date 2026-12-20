@@ -25,7 +25,7 @@
     },
     "tab-font-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.semibold}"
+      "$value": "{font-weight.regular}"
     },
     "list-border-width": {
       "$type": "dimension",

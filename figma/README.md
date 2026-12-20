@@ -131,7 +131,8 @@ Figma lint's hard-coded value warnings on the focus ring corners (6px on most co
 expected, for the same reason as the third part.
 
 Corners: set a speaking component's top-right corner to its `beak` variable and the other three to
-its `radius` variable (use independent corners). Fields only have the beak in their focus variant,
+its `radius` variable (use independent corners). Button's bottom-right corner is `button/radius/tip`,
+except when disabled. Fields only have the beak in their focus variant,
 and Checkbox only when checked.
 
 ## What a Figma file doesn't have

@@ -23,15 +23,15 @@
   align-items: center;
   gap: var(--pl-space-2);
   color: inherit;
-  font-family: var(--pl-font-family-heading);
-  font-size: var(--pl-font-size-xl);
-  font-weight: var(--pl-font-weight-semibold);
-  letter-spacing: var(--pl-letter-spacing-snug);
   text-decoration: none;
 }
 
 .ask__mark {
   inline-size: 1.75rem;
+}
+
+.ask__wordmark {
+  inline-size: 3.625rem;
 }
 
 .ask__main {

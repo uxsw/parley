@@ -105,9 +105,10 @@ people notice is how orderly it is; the warmth is in the details.
 
 - **Colour: ember acts, petrol is chosen.** Two colours carry the identity, taken from the parrot,
   and each has one job. *Ember* (the beak) is the primary action, the signature mark and the brand
-  surface. *Petrol* (the plumage) is everything interactive or chosen that isn't the main action:
-  checked controls, the selected tab, the current page, links, focus, tertiary buttons, and the
-  value that matters in a chart. Selected is never ember: beside red errors, an ember "on" state
+  surface. *Petrol* (the plumage) is what is chosen, and the quiet actions: checked controls, the
+  selected tab, the current page, focus, tertiary buttons, and the value that matters in a chart.
+  Links aren't petrol: they are near-black and underlined, because coloured links made pages look
+  like a government service. *Links changed on 20 Dec 2026.* Selected is never ember: beside red errors, an ember "on" state
   reads as a problem. The chrome around them stays warm-neutral, and status, tags and data are
   generous with colour. This is how principle 2 applies to the default theme. *Replaced "ink
   actions, ember once per screen" on 12 Dec 2026: it was orderly but too plain to have an identity.*
@@ -118,7 +119,7 @@ people notice is how orderly it is; the warmth is in the details.
 - **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the
   top-end corner marks who has the floor. See "Whose turn is it?" below. *Added 12 Dec 2026.*
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
-- **Shape:** sharp, 2px corners, plus the beak where something speaks. Fully round only for avatars, status dots, badges, chips, and the controls that act as eyes (radio, switch).
+- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Fully round only for avatars, status dots, badges, chips, and the controls that act as eyes (radio, switch).
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
@@ -127,11 +128,13 @@ people notice is how orderly it is; the warmth is in the details.
   From the Guardian: rules between things, and small labels above them.
 - **Controls: light and crisp.** Hairline borders; solid fills only for the primary and danger
   buttons and checked controls.
-- **Type:** Bricolage Grotesque for headings and for card and dialog titles, and IBM Plex Sans for
-  everything else. Bricolage brings character but takes more room, so it stays out of body text,
-  labels, controls, alerts and data. Semibold headings with slightly tighter letter-spacing at large sizes. One big title
+- **Type:** a single sans-serif, Geist, in two weights: semibold for headings and titles, regular for
+  everything else, including buttons, labels and tabs. Hierarchy comes from size, space and colour
+  before weight. Slightly tighter letter-spacing on large headings. One big title
   set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
-  IBM Plex Mono for data, IDs, codes and small labels above titles.
+  IBM Plex Mono for data, IDs, codes and small labels above titles. The Parley wordmark is the only
+  thing in a script face: it's a drawing (`brand/parley-wordmark.svg`), kept small, not a font to use.
+  *Replaced Bricolage Grotesque headings over IBM Plex Sans on 20 Dec 2026.*
 - **Errors:** small, regular weight, under the field, with an icon. No bold red text above the
   control, no thick borders or bars: those read as a government service.
 - **Detail:** craft shows in small things: focus rings, hover states, 1px insets, tuned
@@ -156,9 +159,13 @@ the product and the person using it. Agreed as a first pass on 12 December 2026.
 Rules that keep it a language rather than a decoration:
 
 - **One beak per object, always at the top-end corner** (top right in English; it flips in
-  right-to-left languages). Never two curved corners, and never a different corner.
+  right-to-left languages). Never two deep curves, and never a different corner.
 - **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a
-  card or dialog. The other three corners stay at 2px.
+  card or dialog. The other three corners stay at 2px, except on buttons (below).
+- **The tip: buttons only, for now.** The corner below a button's beak is square, so the curve
+  comes down to a point, like the beak in the mark. The other two corners are 4px. When the button
+  is pressed the beak and the tip both settle to 4px, and a disabled button stays that way. *Added
+  20 Dec 2026.*
 - **Never the only signal.** State always shows in another way too: a fill, a tick, a ring, a
   label. Someone who never notices the beak loses nothing.
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
@@ -214,7 +221,7 @@ test questions above, in every theme.
    near-white (stone 25) and cards a step darker "dirty white" (stone 50), with white fields.
    12 Dec: cards are white too; the grey made them look dull.
    Ember 600 is the lightest that keeps white text at 4.5:1 (`#cf4824`).*
-2. Tighten the default radius to 2–4px. *Done 12 Dec 2026: 2px on every component.*
+2. Tighten the default radius to 2–4px. *Done 12 Dec 2026: 2px on every component. 20 Dec: 4px on buttons.*
 3. Semibold headings with tighter letter-spacing (needs letter-spacing tokens). *Done 7 Dec 2026:
    `font-weight.heading` and `letter-spacing.*` tokens.*
 4. Lighten controls: hairline borders on secondary buttons and fields. *Done 8 Dec 2026: 1px
@@ -238,12 +245,12 @@ test questions above, in every theme.
 | Area                | Working decision                                                                                                                                                                                                                                                   | Status                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
-| Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, links, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
-| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Links are near-black and underlined. Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
-| Typeface            | IBM Plex Sans, with IBM Plex Mono for code and data, and Bricolage Grotesque for headings (added 12 Dec 2026, for character). Plex was chosen from experience on previous projects rather than a side-by-side test. Atkinson Hyperlegible was a placeholder. A comparison with Geist is parked, not rejected. | Decided (Dec 2026)    |
+| Typeface            | Geist for everything, in two weights (semibold headings, regular elsewhere), with IBM Plex Mono for code and data. Chosen by John on 20 Dec 2026 after trying it in Figma. Replaced IBM Plex Sans with Bricolage Grotesque headings. More weights may come later. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
 | Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |

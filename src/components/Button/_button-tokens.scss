@@ -4,7 +4,8 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$button-radius-default: fd.$radius-sm; // Three of the corners, and the fourth while the button is pressed or disabled.
+$button-radius-default: fd.$radius-md; // The two start corners, and every corner while the button is pressed or disabled. Softer than other components, which use radius.sm.
+$button-radius-tip: fd.$radius-none; // The bottom end corner, square so the beak above it comes to a point. Rounds to radius.default on press, with the beak.
 $button-radius-round: fd.$radius-full; // shape=round: a pill, or a circle when icon-only.
 $button-beak-sm: fd.$beak-sm;
 $button-beak-md: fd.$beak-md;
@@ -18,7 +19,7 @@ $button-padding-inline-lg: fd.$space-md;
 $button-font-size-sm: fd.$font-size-sm;
 $button-font-size-md: fd.$font-size-md;
 $button-font-size-lg: fd.$font-size-lg;
-$button-font-weight: fd.$font-weight-semibold;
+$button-font-weight: fd.$font-weight-regular;
 $button-line-height: fd.$line-height-tight;
 $button-gap: fd.$space-sm; // Space between icon and label.
 $button-icon-size: fd.$icon-size-text; // Icons follow the label's text size.

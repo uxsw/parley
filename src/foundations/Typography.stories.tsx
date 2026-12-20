@@ -33,7 +33,7 @@ export const Scale: StoryObj = {
       <p className="sb-intro">
         The UI scale is the standard: fixed sizes off a 14px base, for components and app screens.
         Body text is <code>md</code>. Headings use the base styles: h1 is <code>4xl</code> down to
-        h5/h6 at <code>lg</code>. Components and base styles use <code>font-size.*</code>, which
+        h4–h6 at <code>md</code>. Components and base styles use <code>font-size.*</code>, which
         points here unless a section opts into the content scale.
       </p>
       <ScaleTable prefix="font-size-ui." />

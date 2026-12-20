@@ -364,14 +364,14 @@
       },
       "link": {
         "on-light": {
-          "value": "{color.petrol.700}",
+          "value": "{color.neutral.900}",
           "type": "color",
-          "description": "Links on light surfaces. Petrol, the interactive colour; links are underlined too."
+          "description": "Links on light surfaces. Near-black: the underline marks a link, not a colour."
         },
         "on-dark": {
-          "value": "{color.petrol.300}",
+          "value": "{color.neutral.100}",
           "type": "color",
-          "description": "Links on the inverse surface."
+          "description": "Links on the inverse surface: one step off the text colour, as on light."
         }
       },
       "emphasis": {
@@ -399,7 +399,7 @@
           "text-quiet": {
             "value": "{color.petrol.700}",
             "type": "color",
-            "description": "Labels of tertiary actions: the colour of links, because they carry the same weight."
+            "description": "Labels of tertiary actions. They have no underline or border, so the colour says they can be pressed."
           },
           "tint": {
             "value": "{color.petrol.100}",
@@ -772,19 +772,19 @@
     },
     "font-family": {
       "sans": {
-        "value": "IBM Plex Sans",
+        "value": "Geist",
         "type": "fontFamilies",
-        "description": "Default theme: IBM Plex Sans (variable, 100–700, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'IBM Plex Sans' covers other loading methods, such as Google Fonts."
+        "description": "Default theme: Geist (variable, 100–900, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'Geist' covers other loading methods, such as Google Fonts."
       },
       "heading": {
-        "value": "Bricolage Grotesque",
+        "value": "{font-family.sans}",
         "type": "fontFamilies",
-        "description": "Headings, and card and dialog titles. Bricolage Grotesque in the default theme: more character than Plex Sans, but wider, so never for body text, labels, controls or data. A project that wants one typeface points this at the same font as sans."
+        "description": "Headings, and card and dialog titles. The same typeface as everything else in the default theme, set apart by weight. A switch at primitive level, so a project can give its headings their own typeface."
       },
       "mono": {
         "value": "IBM Plex Mono",
         "type": "fontFamilies",
-        "description": "IBM Plex Mono, the monospace companion to Plex Sans, then the system monospace stack."
+        "description": "IBM Plex Mono, for code and data, then the system monospace stack."
       }
     },
     "font-size-ui": {
@@ -895,19 +895,23 @@
     "font-weight": {
       "regular": {
         "value": 400,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Everything except headings and titles: body text, buttons, labels, tabs and data."
       },
       "medium": {
         "value": 500,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Not in use: the default theme keeps to regular and semibold."
       },
       "semibold": {
         "value": 600,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Headings and titles, through font-weight.heading, and strong text."
       },
       "bold": {
         "value": 700,
-        "type": "fontWeights"
+        "type": "fontWeights",
+        "description": "Not in use: the default theme keeps to regular and semibold."
       },
       "heading": {
         "value": "{font-weight.semibold}",
@@ -1522,9 +1526,14 @@
     "button": {
       "radius": {
         "default": {
-          "value": "{radius.sm}",
+          "value": "{radius.md}",
           "type": "dimension",
-          "description": "Three of the corners, and the fourth while the button is pressed or disabled."
+          "description": "The two start corners, and every corner while the button is pressed or disabled. Softer than other components, which use radius.sm."
+        },
+        "tip": {
+          "value": "{radius.none}",
+          "type": "dimension",
+          "description": "The bottom end corner, square so the beak above it comes to a point. Rounds to radius.default on press, with the beak."
         },
         "round": {
           "value": "{radius.full}",
@@ -1589,7 +1598,7 @@
         }
       },
       "font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "line-height": {
@@ -2080,7 +2089,7 @@
         "type": "dimension"
       },
       "label-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "hint-font-size": {
@@ -2127,7 +2136,7 @@
         "description": "The same size as a field label: both name what follows."
       },
       "legend-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "hint-fg": {
@@ -2480,9 +2489,9 @@
         "description": "Option under the pointer or keyboard focus."
       },
       "option-check": {
-        "value": "{color.text.link}",
+        "value": "{color.control.checked}",
         "type": "color",
-        "description": "Tick beside the selected option."
+        "description": "Tick beside the selected option: the colour of what is chosen."
       },
       "transition-duration": {
         "value": "{duration.fast}",
@@ -2621,7 +2630,7 @@
         "description": "Top end corner of the block: the panel that is speaking."
       },
       "tab-font-weight": {
-        "value": "{font-weight.semibold}",
+        "value": "{font-weight.regular}",
         "type": "fontWeights"
       },
       "list-border-width": {
