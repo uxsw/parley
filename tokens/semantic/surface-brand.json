@@ -106,7 +106,7 @@
         },
         "background-active": {
           "$value": "{color.brand.750}",
-          "$description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+          "$description": "One step past background-hover, for something already tinted that is then hovered."
         },
         "text": {
           "$value": "{color.white}",

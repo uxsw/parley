@@ -141,7 +141,15 @@
     },
     "xl": {
       "$value": "2rem",
-      "$description": "32px. Cards and dialogs."
+      "$description": "32px. Dialogs."
+    }
+  },
+  "aspect-ratio": {
+    "$type": "number",
+    "$description": "Shapes for pictures and video: width divided by height.",
+    "wide": {
+      "$value": 1.7778,
+      "$description": "16:9. The picture on a card."
     }
   },
   "border-width": {

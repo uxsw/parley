@@ -297,7 +297,7 @@ function scopes(name) {
     if (/^text\/|(^|\/)(text|text-subtle|placeholder)$/.test(part)) return ['TEXT_FILL'];
     return fill;
   }
-  if (/shift|enter-offset|line-height/.test(part)) return [];
+  if (/shift|enter-offset|line-height|ratio/.test(part)) return [];
   if (/beak|radius/.test(part)) return ['CORNER_RADIUS'];
   if (/underline-hover/.test(part)) return ['WIDTH_HEIGHT', 'STROKE_FLOAT'];
   if (/(border|focus|highlight)-width/.test(part)) return ['STROKE_FLOAT'];

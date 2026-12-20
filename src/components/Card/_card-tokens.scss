@@ -7,31 +7,31 @@
 $card-padding: fd.$space-lg;
 $card-gap: fd.$space-sm; // Between the title and the body: close, so they read as one thing.
 $card-body-gap: fd.$space-md; // Between paragraphs or items in the body.
-$card-footer-padding-block: fd.$space-3;
-$card-go-width: fd.$space-12; // Width of the arrow panel on a linked card, when open.
-$card-go-closed: fd.$space-2; // How much of the panel is hidden until the card is hovered or focused.
-$card-go-icon-size: fd.$icon-size-md;
-$card-go-shift: fd.$space-1; // How far the arrow moves on hover. Skipped with reduced motion.
-$card-radius: fd.$radius-sm;
-$card-beak: fd.$beak-xl; // Top end corner.
+$card-footer-gap: fd.$space-md; // Between the body and the footer, and between things in the footer.
+$card-radius: fd.$radius-lg; // All four corners, like Select and Alert. No beak: one on every card is too busy in a grid.
 $card-border-width: fd.$border-width-thin;
+$card-media-ratio: fd.$aspect-ratio-wide; // Shape of the picture. The same on every card, so titles line up along a row.
 $card-title-font-family: fd.$font-family-heading;
-$card-title-font-size: fd.$font-size-xl;
+$card-title-font-size: fd.$font-size-lg;
 $card-title-font-weight: fd.$font-weight-heading;
 $card-title-letter-spacing: fd.$letter-spacing-snug;
 $card-title-line-height: fd.$line-height-tight;
 $card-bg: sem.$color-background-raised; // Fill of a card sitting on a surface: a white sheet on the paper.
 $card-bg-surface: sem.$color-background-default; // Fill of a card given its own surface with the surface prop.
 $card-border: sem.$color-border-default;
+$card-border-hover: sem.$color-border-strong; // Outline of a linked card under the pointer.
+$card-media-bg: sem.$color-background-subtle; // Shows while a picture loads, or through a transparent one.
 $card-title-fg: sem.$color-text-default;
-$card-footer-bg: sem.$color-background-default; // The footer is a band of the page colour, split from the body by a hairline.
-$card-go-bg: sem.$color-action-secondary-background-hover; // The arrow panel of a linked card.
-$card-go-fg: sem.$color-text-link;
-$card-go-bg-hover: sem.$color-action-secondary-background-active; // The panel on hover: one step stronger, not a change of colour.
+$card-body-fg: sem.$color-text-subtle; // Quieter than the title, so titles stand out when scanning a grid.
+$card-footer-fg: sem.$color-text-subtle; // Metadata in the footer, such as a date. Buttons keep their own colours.
+$card-go-gap: fd.$space-sm; // Between the title and the arrow on a linked card.
+$card-go-size: fd.$icon-size-md;
+$card-go-shift: fd.$space-1; // How far the arrow moves on hover. Skipped with reduced motion.
+$card-go-fg: sem.$color-text-subtle; // The arrow on a linked card. It takes the title's colour on hover.
 $card-focus-width: fd.$focus-width;
 $card-focus-offset: fd.$focus-offset;
 $card-focus: sem.$color-focus; // Focus ring drawn around a linked card.
-$card-transition-duration: fd.$duration-fast; // The arrow panel deepening when a linked card is hovered.
+$card-transition-duration: fd.$duration-fast; // The outline and arrow darkening on hover.
 $card-transition-easing: fd.$easing-standard;
-$card-go-duration: fd.$duration-slow; // The arrow panel opening on hover.
+$card-go-duration: fd.$duration-base; // The arrow moving on hover.
 $card-go-easing: fd.$easing-enter;

@@ -113,13 +113,14 @@ people notice is how orderly it is; the warmth is in the details.
   generous with colour. This is how principle 2 applies to the default theme. *Replaced "ink
   actions, ember once per screen" on 12 Dec 2026: it was orderly but too plain to have an identity.*
 - **The seam.** The mark is a head split by a vertical line into two parts. Components with two
-  parts split the same way, and the smaller part takes the colour: a linked card is its content
-  beside an arrow panel. The panel is full height and holds something; a thin coloured stripe down one side is not a seam.
-  *Alerts had a seam until 20 Dec 2026. Now the icon sits on the tint.*
+  parts split the same way, and the smaller part takes the colour. That part is full height and holds
+  something; a thin coloured stripe down one side is not a seam. *Nothing uses it since 20 Dec 2026,
+  when alerts lost their icon block and linked cards their arrow panel. Open: keep it for a component
+  that needs it, or leave it to the mark.*
 - **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the
   top-end corner marks who has the floor. See "Whose turn is it?" below. *Added 12 Dec 2026.*
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
-- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Selects and their lists have 8px corners and no beak. So do alerts. Fully round only for avatars, status dots, badges, chips, and the things that act as eyes (radio, switch, a select's arrow).
+- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Selects and their lists have 8px corners and no beak. So do alerts and cards. Fully round only for avatars, status dots, badges, chips, and the things that act as eyes (radio, switch, a select's arrow).
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
@@ -151,17 +152,17 @@ the product and the person using it. Agreed as a first pass on 12 December 2026.
 
 | Part     | Means                  | Where                                                                                     |
 | -------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Beak** | This one is speaking   | Always on buttons, cards, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not on Select or Combobox, which have an eye instead, or on alerts, whose colour and icon say enough. On a checkbox, once it's ticked: you've answered. |
+| **Beak** | This one is speaking   | Always on buttons, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not on Select or Combobox, which have an eye instead, on alerts, whose colour and icon say enough, or on cards, which come in sets. On a checkbox, once it's ticked: you've answered. |
 | **Square** | Listening, or silent | Fields and checkboxes at rest; anything disabled.                                          |
 | **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. The arrow on a Select or Combobox sits in an eye, which blinks and turns petrol as the list opens. See the blink, below. |
-| **Seam** | Two parts, one thing   | A linked card's arrow panel.                                                              |
+| **Seam** | Two parts, one thing   | Nothing at the moment. It was an alert's icon block and a linked card's arrow panel.       |
 
 Rules that keep it a language rather than a decoration:
 
 - **One beak per object, always at the top-end corner** (top right in English; it flips in
   right-to-left languages). Never two deep curves, and never a different corner.
 - **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a
-  card or dialog. The other three corners stay at 2px, except on buttons (below).
+  dialog. The other three corners stay at 2px, except on buttons (below).
 - **The tip: buttons only, for now.** The corner below a button's beak is square, so the curve
   comes down to a point, like the beak in the mark. The other two corners are 4px. When the button
   is pressed the beak and the tip both settle to 4px, and a disabled button stays that way. *Added
@@ -172,6 +173,8 @@ Rules that keep it a language rather than a decoration:
   four 8px corners that never change, so they don't look like a text input or a button. *Added 20 Dec 2026.*
 - **An alert has no beak.** It has four 8px corners, like Select, so the only beak in it is its action's button: that is
   the thing to press. *Added 20 Dec 2026.*
+- **A card has no beak.** Cards come in sets, and a deep curve on every one is the first thing you see
+  in a grid. They have four 8px corners, and the beaks are left to the buttons inside. *Added 20 Dec 2026.*
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
   seam. Nothing loops, bounces, or moves before it is asked to.
 - **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
@@ -253,7 +256,7 @@ test questions above, in every theme.
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Form fields are moving to 44px by default, one at a time: Select and Combobox so far (20 Dec 2026). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
 | Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Links are near-black and underlined. Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
-| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); Select, Combobox and Alert have 8px corners and no beak; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons have 4px corners and a square tip below the beak (20 Dec 2026); Select, Combobox, Alert and Card have 8px corners and no beak; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
