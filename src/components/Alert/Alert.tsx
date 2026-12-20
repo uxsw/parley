@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useRef, type HTMLAttributes, type ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { Icon, type IconName } from '../Icon/Icon';
 
@@ -16,6 +16,15 @@ interface AlertOwnProps {
    * present on page load.
    */
   live?: 'polite' | 'assertive';
+  /** The one thing to do about it: a small secondary Button, or a Link. Never two. */
+  action?: ReactNode;
+  /**
+   * Adds a dismiss button. Called once the alert has faded out: remove it, remember that this
+   * condition was dismissed, and move focus to what comes next. Leave off while something is broken.
+   */
+  onDismiss?: () => void;
+  /** Label for the dismiss button, for screen readers. */
+  dismissLabel?: string;
   children?: ReactNode;
 }
 
@@ -41,33 +50,66 @@ export function Alert({
   title,
   headingLevel,
   live,
+  action,
+  onDismiss,
+  dismissLabel = 'Dismiss',
   className,
   children,
   ...rest
 }: AlertProps) {
   const Title = headingLevel ? (`h${headingLevel}` as const) : 'p';
   const role = live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined;
+  const ref = useRef<HTMLDivElement>(null);
+
+  const dismiss = async () => {
+    const alert = ref.current;
+    if (!alert || alert.hasAttribute('data-closing')) return;
+    alert.setAttribute('data-closing', '');
+    await Promise.allSettled(alert.getAnimations().map((a) => a.finished));
+    onDismiss?.();
+    // Comes back if the parent decided to keep it.
+    alert.removeAttribute('data-closing');
+  };
+
   return (
     <div
+      ref={ref}
       className={cx('pl-alert', variant !== 'info' && `pl-alert--${variant}`, className)}
       role={role}
+      // The tint is light on every surface, so what's inside always uses the light surface's colours.
+      data-surface="default"
       {...rest}
     >
       <Icon name={icons[variant]} className="pl-alert__icon" />
-      <div className="pl-alert__content">
-        {title && (
-          <Title className="pl-alert__title">
-            <span className="pl-visually-hidden">{prefix[variant]}: </span>
-            {title}
-          </Title>
-        )}
-        {children && (
-          <div>
-            {!title && <span className="pl-visually-hidden">{prefix[variant]}: </span>}
-            {children}
-          </div>
-        )}
+      <div className="pl-alert__body">
+        <div className="pl-alert__content">
+          {title && (
+            <Title className="pl-alert__title">
+              <span className="pl-visually-hidden">{prefix[variant]}: </span>
+              {title}
+            </Title>
+          )}
+          {children && (
+            <div>
+              {!title && <span className="pl-visually-hidden">{prefix[variant]}: </span>}
+              {children}
+            </div>
+          )}
+        </div>
+        {action && <div className="pl-alert__action">{action}</div>}
       </div>
+      {onDismiss && (
+        <div className="pl-alert__end">
+          <button
+            type="button"
+            className="pl-alert__dismiss"
+            aria-label={dismissLabel}
+            onClick={dismiss}
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+      )}
     </div>
   );
 }

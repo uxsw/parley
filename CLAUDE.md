@@ -65,10 +65,10 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   petrol marks what is chosen (checked controls, selected tab), focus and quiet buttons; links are
   near-black and always underlined; red is danger and errors only. Never swap these. See `docs/design-foundations.md`.
 
-- **The beak marks whose turn it is to speak.** Things that speak (buttons, alerts, cards, dialogs,
+- **The beak marks whose turn it is to speak.** Things that speak (buttons, cards, dialogs,
   the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
   Fields take it only while focused, a checkbox only when ticked, disabled things never. Select and
-  Combobox never do: they have 8px corners and a round eye that blinks. All other corners are 2px,
+  Combobox never do: they have 8px corners and a round eye that blinks. Nor does Alert, which has 8px corners too. All other corners are 2px,
   except on Button, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
   `docs/design-foundations.md` before designing a component or its motion.
 

@@ -71,7 +71,7 @@ points at `sans`, so headings match the rest unless you change it.
 
 `radius.sm` sets the corners on most components, and `radius.md` on buttons.
 
-`beak` is the one deep top corner on buttons, alerts and other things that speak. It comes from
+`beak` is the one deep top corner on buttons, cards and other things that speak. It comes from
 Parley's parrot logo, so you'll probably want to switch it off. To do that, set all five `beak` sizes
 to the same value as `radius.sm`.
 

@@ -211,24 +211,28 @@
   :root,
   [data-theme] {
     --pl-color-feedback-info-background: var(--pl-color-petrol-100);
+    --pl-color-feedback-info-background-hover: var(--pl-color-petrol-200);
     --pl-color-feedback-info-border: var(--pl-color-petrol-600);
     --pl-color-feedback-info-text: var(--pl-color-petrol-900);
     --pl-color-feedback-info-icon: var(--pl-color-petrol-700);
     --pl-color-feedback-info-solid: var(--pl-color-petrol-600);
     --pl-color-feedback-info-on-solid: var(--pl-color-white);
     --pl-color-feedback-success-background: var(--pl-color-green-100);
+    --pl-color-feedback-success-background-hover: var(--pl-color-green-200);
     --pl-color-feedback-success-border: var(--pl-color-green-600);
     --pl-color-feedback-success-text: var(--pl-color-green-900);
     --pl-color-feedback-success-icon: var(--pl-color-green-700);
     --pl-color-feedback-success-solid: var(--pl-color-green-600);
     --pl-color-feedback-success-on-solid: var(--pl-color-white);
     --pl-color-feedback-warning-background: var(--pl-color-amber-100);
+    --pl-color-feedback-warning-background-hover: var(--pl-color-amber-200);
     --pl-color-feedback-warning-border: var(--pl-color-amber-600);
     --pl-color-feedback-warning-text: var(--pl-color-amber-900);
     --pl-color-feedback-warning-icon: var(--pl-color-amber-700);
     --pl-color-feedback-warning-solid: var(--pl-color-amber-300);
     --pl-color-feedback-warning-on-solid: var(--pl-color-amber-950);
     --pl-color-feedback-danger-background: var(--pl-color-red-100);
+    --pl-color-feedback-danger-background-hover: var(--pl-color-red-200);
     --pl-color-feedback-danger-border: var(--pl-color-red-600);
     --pl-color-feedback-danger-text: var(--pl-color-red-900);
     --pl-color-feedback-danger-icon: var(--pl-color-red-700);

@@ -119,8 +119,8 @@ what Polly knows grows with each project.
 
 ## Refining the components
 
-**Status:** started 20 December 2026. Select is done in code and Figma, and Combobox was added with it (see the
-[decisions log](decisions.md)).
+**Status:** started 20 December 2026. Select is done in code and Figma, and Combobox was added with it. Alert is done
+in both too (see the [decisions log](decisions.md)).
 
 John is going through the components one at a time, not as one overhaul. Decisions that reach beyond
 the component being worked on are noted here, and picked up when each one's turn comes.
@@ -131,7 +131,7 @@ the component being worked on are noted here, and picked up when each one's turn
   [token architecture](token-architecture.md). Until then, set `size="lg"` on a TextInput that sits
   beside a Select.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Select and Combobox in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Select, Combobox and Alert in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

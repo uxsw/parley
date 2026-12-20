@@ -7,6 +7,10 @@
         "background": {
           "$value": "{color.petrol.100}"
         },
+        "background-hover": {
+          "$value": "{color.petrol.200}",
+          "$description": "Under the pointer, for a quiet control on the background."
+        },
         "border": {
           "$value": "{color.petrol.600}"
         },
@@ -28,6 +32,10 @@
       "success": {
         "background": {
           "$value": "{color.green.100}"
+        },
+        "background-hover": {
+          "$value": "{color.green.200}",
+          "$description": "Under the pointer, for a quiet control on the background."
         },
         "border": {
           "$value": "{color.green.600}"
@@ -51,6 +59,10 @@
         "background": {
           "$value": "{color.amber.100}"
         },
+        "background-hover": {
+          "$value": "{color.amber.200}",
+          "$description": "Under the pointer, for a quiet control on the background."
+        },
         "border": {
           "$value": "{color.amber.600}"
         },
@@ -72,6 +84,10 @@
       "danger": {
         "background": {
           "$value": "{color.red.100}"
+        },
+        "background-hover": {
+          "$value": "{color.red.200}",
+          "$description": "Under the pointer, for a quiet control on the background."
         },
         "border": {
           "$value": "{color.red.600}"

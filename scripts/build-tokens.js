@@ -120,7 +120,8 @@ const CONTRAST_PAIRS = [
   // Alert
   ...['info', 'success', 'warning', 'danger'].flatMap((v) => [
     [`alert.${v}.fg`, `alert.${v}.bg`, 4.5, `${v} alert text`],
-    [`alert.${v}.icon`, `alert.${v}.solid`, 3, `${v} alert icon on its block (1.4.11)`],
+    [`alert.${v}.fg`, `alert.${v}.bg-hover`, 4.5, `${v} alert dismiss button under the pointer`],
+    [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
     [`color.feedback.${v}.icon`, 'color.white', 3, `${v} icon on its own (1.4.11)`],
   ]),
   // Card

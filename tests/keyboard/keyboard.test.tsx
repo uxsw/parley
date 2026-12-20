@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/styles/parley.scss';
 import {
+  Alert,
   Button,
   Checkbox,
   Combobox,
@@ -298,6 +299,59 @@ describe('Tabs', () => {
     }
     await userEvent.keyboard('{Tab}');
     await expect.element(page.getByRole('tabpanel', { name: 'One' })).toHaveFocus();
+  });
+});
+
+describe('Alert', () => {
+  function News() {
+    const [dismissed, setDismissed] = useState(false);
+    return (
+      <>
+        {!dismissed && (
+          <Alert
+            action={
+              <Button variant="secondary" size="sm">
+                Try it
+              </Button>
+            }
+            onDismiss={() => {
+              setDismissed(true);
+              document.getElementById('next')?.focus();
+            }}
+          >
+            New: exports
+          </Alert>
+        )}
+        <h2 id="next" tabIndex={-1}>
+          Reports
+        </h2>
+      </>
+    );
+  }
+
+  test.each(['Enter', ' '])(
+    'Tab reaches the action, then Dismiss, and "%s" dismisses',
+    async (key) => {
+      render(<News />);
+      const message = page.getByText(/New: exports/);
+      await expect.element(message).toBeVisible();
+      await userEvent.keyboard('{Tab}');
+      await expect.element(button('Try it')).toHaveFocus();
+      await userEvent.keyboard('{Tab}');
+      await expect.element(button('Dismiss')).toHaveFocus();
+      await userEvent.keyboard(key === ' ' ? ' ' : `{${key}}`);
+      await expect.element(message).not.toBeInTheDocument();
+      await expect.element(page.getByRole('heading', { name: 'Reports' })).toHaveFocus();
+    },
+  );
+
+  test('comes back if it is not removed, and dismisses once however often it is pressed', async () => {
+    const onDismiss = vi.fn();
+    render(<Alert onDismiss={onDismiss}>Still true</Alert>);
+    await userEvent.keyboard('{Tab}{Enter}{Enter}');
+    await vi.waitFor(() => expect(onDismiss).toHaveBeenCalledOnce());
+    await expect.element(page.getByText(/Still true/)).toBeVisible();
+    expect(container.querySelector('[data-closing]')).toBeNull();
   });
 });
 
