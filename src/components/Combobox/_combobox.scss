@@ -1,0 +1,69 @@
+// Combobox. See Combobox.guidance.md.
+// The field, eye and list are Select's (pl-select), so this holds only what is different about a
+// field you can type in. It comes after Select in parley.scss.
+@use 'combobox-tokens' as tokens;
+
+@layer pl.components {
+  .pl-combobox {
+    cursor: text;
+
+    // The input has the focus, and the whole field shows it.
+    &:has(> .pl-combobox__input:focus-visible) {
+      outline: tokens.$combobox-focus-width solid tokens.$combobox-focus;
+      outline-offset: tokens.$combobox-focus-offset;
+    }
+  }
+
+  .pl-combobox__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 1;
+    }
+
+    // The ring is on the whole field, above.
+    &:focus-visible {
+      outline: none;
+      animation: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  .pl-combobox__eye {
+    cursor: pointer;
+  }
+
+  .pl-combobox__menu {
+    display: flex;
+    flex-direction: column;
+    width: var(--radix-popover-trigger-width);
+    transform-origin: var(--radix-popover-content-transform-origin);
+  }
+
+  .pl-combobox__options {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .pl-combobox__match {
+    font-weight: tokens.$combobox-match-font-weight;
+  }
+
+  .pl-combobox__empty {
+    padding-block: tokens.$combobox-empty-padding-block;
+    padding-inline: tokens.$combobox-empty-padding-inline;
+    color: tokens.$combobox-empty-fg;
+  }
+}

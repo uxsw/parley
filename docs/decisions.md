@@ -16,6 +16,42 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Select refresh (2026-12-20)
+
+- **Question:** What should make a select recognisable as a select, rather than a text input or a button?
+- **Outcome:** Replace. Decided by John, from three working directions.
+- **Why:** The old Select was a text input with a chevron. The new one is filled, with no outline, and its
+  arrow sits in a round eye, from the Parley mark, which blinks as the list opens and closes. The two
+  directions not taken: a stone fill with a bare arrow (stone is also the colour of a disabled control,
+  and its list covered the field), and a petrol tint split in two by a seam. Squeezing the whole eye shut
+  looked like a coin turning over, so a lid comes down over it instead.
+- **Changed:**
+  - [Select](../src/components/Select/Select.guidance.md): 44px by default, 8px corners, no beak. Options
+    can have an icon, a second line and groups. The open list has a name for screen readers.
+  - Breaking: the default size is `lg`, not `md`, so `pl-select--lg` is gone and `pl-select--md` is new. A
+    native select needs `pl-select--native` and a `pl-select__eye`, and gets the styled list in browsers
+    that support it.
+  - New tokens: `color.field.choice`, `choice-hover`, `text-subtle` and `check` on every surface,
+    `duration.blink` and `size.list`. The tick now shows on the brand surface, where it was white on
+    white.
+- **Figma:** updated (2026-12-20): Select,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=32-442, with an `open` state.
+  `Select option` and `Select menu` are redrawn, and `Select group label` is new.
+
+## Combobox (2026-12-20)
+
+- **Question:** How should people choose one option from a list that is too long to scan?
+- **Outcome:** New component. Decided by John.
+- **Why:** Select's guidance sent long lists to a searchable combobox that didn't exist. It is separate from
+  Select, not a `searchable` prop, because it is a text field: the keyboard, the on-screen keyboard and
+  screen readers all treat it differently.
+- **Changed:** [Combobox](../src/components/Combobox/Combobox.guidance.md), and a `search` icon role. It uses
+  Select's classes for its field, eye and list. Move those somewhere shared if a third component, such
+  as a Menu, needs them. Loading options from a server, and choosing more than one, aren't covered.
+- **Figma:** drawn (2026-12-20): Combobox,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=106-789, its
+  `Combobox menu`, and `Icon/search`.
+
 ## Near-black links, and softer buttons with a tip (2026-12-20)
 
 - **Question:** Should links be petrol, and how should a button's corners look?

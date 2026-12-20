@@ -155,6 +155,7 @@
     --pl-size-md: 32rem;
     --pl-size-prose: 36rem;
     --pl-size-lg: 48rem;
+    --pl-size-list: 22rem;
     --pl-shadow-float: 0rem 0.0625rem 0.125rem 0rem #1c191614, 0rem 0.75rem 2rem -0.25rem #1c19162e;
     --pl-duration-beat: 60ms;
     --pl-duration-fast: 120ms;
@@ -162,6 +163,7 @@
     --pl-duration-slow: 240ms;
     --pl-duration-unfold: 320ms;
     --pl-duration-speak: 420ms;
+    --pl-duration-blink: 480ms;
     --pl-easing-standard: cubic-bezier(0.2, 0, 0, 1);
     --pl-easing-enter: cubic-bezier(0.16, 1, 0.3, 1);
     --pl-easing-unfold: cubic-bezier(0.45, 0, 0.15, 1);
@@ -291,6 +293,10 @@
     --pl-color-field-text: var(--pl-color-neutral-950);
     --pl-color-field-placeholder: var(--pl-color-neutral-600);
     --pl-color-field-highlight: var(--pl-color-petrol-100);
+    --pl-color-field-choice: var(--pl-color-emphasis-on-light-tint);
+    --pl-color-field-choice-hover: var(--pl-color-petrol-200);
+    --pl-color-field-text-subtle: var(--pl-color-neutral-700);
+    --pl-color-field-check: var(--pl-color-emphasis-on-light-selected);
     --pl-color-action-primary-background: var(--pl-color-emphasis-on-light-strong);
     --pl-color-action-primary-background-hover: var(--pl-color-emphasis-on-light-strong-hover);
     --pl-color-action-primary-text: var(--pl-color-white);
@@ -338,6 +344,10 @@
     --pl-color-field-text: var(--pl-color-neutral-950);
     --pl-color-field-placeholder: var(--pl-color-neutral-600);
     --pl-color-field-highlight: var(--pl-color-petrol-100);
+    --pl-color-field-choice: var(--pl-color-emphasis-on-light-tint-on-subtle);
+    --pl-color-field-choice-hover: var(--pl-color-petrol-200);
+    --pl-color-field-text-subtle: var(--pl-color-neutral-700);
+    --pl-color-field-check: var(--pl-color-emphasis-on-light-selected);
     --pl-color-action-primary-background: var(--pl-color-emphasis-on-light-strong);
     --pl-color-action-primary-background-hover: var(--pl-color-emphasis-on-light-strong-hover);
     --pl-color-action-primary-text: var(--pl-color-white);
@@ -385,6 +395,10 @@
     --pl-color-field-text: var(--pl-color-neutral-50);
     --pl-color-field-placeholder: var(--pl-color-neutral-400);
     --pl-color-field-highlight: var(--pl-color-neutral-800);
+    --pl-color-field-choice: var(--pl-color-neutral-900);
+    --pl-color-field-choice-hover: var(--pl-color-neutral-800);
+    --pl-color-field-text-subtle: var(--pl-color-neutral-300);
+    --pl-color-field-check: var(--pl-color-emphasis-on-dark-selected);
     --pl-color-action-primary-background: var(--pl-color-emphasis-on-dark-strong);
     --pl-color-action-primary-background-hover: var(--pl-color-emphasis-on-dark-strong-hover);
     --pl-color-action-primary-text: var(--pl-color-neutral-950);
@@ -432,6 +446,10 @@
     --pl-color-field-text: var(--pl-color-neutral-950);
     --pl-color-field-placeholder: var(--pl-color-neutral-600);
     --pl-color-field-highlight: var(--pl-color-petrol-100);
+    --pl-color-field-choice: var(--pl-color-brand-700);
+    --pl-color-field-choice-hover: var(--pl-color-brand-750);
+    --pl-color-field-text-subtle: var(--pl-color-neutral-700);
+    --pl-color-field-check: var(--pl-color-emphasis-on-light-selected);
     --pl-color-action-primary-background: var(--pl-color-white);
     --pl-color-action-primary-background-hover: var(--pl-color-brand-50);
     --pl-color-action-primary-text: var(--pl-color-brand-700);

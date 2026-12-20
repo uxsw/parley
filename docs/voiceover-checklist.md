@@ -55,6 +55,9 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Select: Default                        | Tab to it                                                | The label, the placeholder, and that it opens a list                                  |
 |                                        | Press Down Arrow, then move through the options          | Each option as you reach it                                                           |
 |                                        | Press Enter                                              | The field again, with the option you chose                                            |
+| Select: With a second line             | Press Down Arrow, then move through the options          | Each option, then its second line. Nothing for the icons                              |
+| Combobox: Default                      | Tab to it and type "uni"                                 | The label, then how many countries were found, and the first match                    |
+|                                        | Press Down Arrow, then Enter                             | Each option as you reach it, then the one you chose                                   |
 | Select: With a hint and an error       | Tab to it and wait                                       | The label, then the hint and the error                                                |
 | TextInput: With an error           | Tab to it and wait                                       | The label, that it's invalid, then the hint and the error                             |
 | RadioGroup: Default                    | Tab in, then press Down Arrow                            | The question, then each option, whether it's chosen, and its place in the set         |

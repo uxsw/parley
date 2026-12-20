@@ -84,13 +84,15 @@ Each component has its own page, named as in its guidance, with the component in
 examples below it; Icons is the last page. Each component's guidance links to its Figma
 component (the `figma` field). Stack has no Figma component: use auto layout. Some pages also
 hold parts that only exist in Figma, to build the component from: `Radio` (Radio group), `Tab`
-(Tabs), `Select option` and `Select menu` (Select), and `_Field control` (Field's placeholder
+(Tabs), `Select option`, `Select group label` and `Select menu` (Select),
+`Combobox menu` (Combobox), and `_Field control` (Field's placeholder
 control, to swap for a real one).
 
 Figma component properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
 
-- `state` (default, hover, focus, disabled), which in code comes from the browser.
-- `filled` on Text input, Textarea and Select: whether it has a value, which switches between
+- `state` (default, hover, focus, disabled), which in code comes from the browser. Select and
+  Combobox also have `open`, while their list is showing.
+- `filled` on Text input, Textarea, Select and Combobox: whether it has a value, which switches between
   the placeholder and value text.
 - Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
   (`iconStart icon`).

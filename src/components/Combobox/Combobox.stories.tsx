@@ -1,11 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor, within } from 'storybook/test';
-import { Search } from '@carbon/icons-react';
-import { Stack } from '../../src';
-import { proposalDecorator } from '../../src/stories/proposal';
+import { Stack } from '../Stack/Stack';
 import { Combobox } from './Combobox';
-import '../select-refresh/_select-refresh.scss';
-import './_combobox.scss';
 
 const countries = (
   'Argentina,Australia,Austria,Belgium,Brazil,Canada,Chile,China,Colombia,Costa Rica,Côte d’Ivoire,' +
@@ -36,12 +32,6 @@ const people = [
   },
 ];
 
-/** Nested, because the field and list use the refreshed Select's styles as well as their own. */
-const both: Decorator = (Story) => (
-  <div data-proposal="select-refresh">
-    <Story />
-  </div>
-);
 const narrow: Decorator = (Story) => (
   <div style={{ maxWidth: '20rem' }}>
     <Story />
@@ -49,22 +39,18 @@ const narrow: Decorator = (Story) => (
 );
 
 const meta = {
-  title: 'Proposals/Combobox',
+  title: 'Components/Combobox',
   component: Combobox,
-  tags: ['proposal'],
-  decorators: [proposalDecorator('combobox'), both],
   args: {
     label: 'Country',
     placeholder: 'Search countries',
     options: countries,
-    icon: <Search size={16} />,
     size: 'lg',
     onValueChange: fn(),
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     options: { control: false },
-    icon: { control: false },
   },
 } satisfies Meta<typeof Combobox>;
 
@@ -141,15 +127,26 @@ export const Open: Story = {
   },
 };
 
-export const States: Story = {
+export const WithHintAndError: Story = {
+  name: 'With a hint and an error',
+  decorators: [narrow],
+  args: { hint: 'Where you live most of the time', error: 'Choose a country' },
+};
+
+export const Sizes: Story = {
+  decorators: [narrow],
   render: (args) => (
-    <div className="sb-compare">
-      <Combobox {...args} label="Empty" />
-      <Combobox {...args} label="Chosen" defaultValue="france" />
-      <Combobox {...args} label="Error" error="Choose a country" />
-      <Combobox {...args} label="Disabled" defaultValue="france" disabled />
-    </div>
+    <Stack gap={4}>
+      <Combobox {...args} label="Small" size="sm" />
+      <Combobox {...args} label="Medium" size="md" />
+      <Combobox {...args} label="Large" size="lg" />
+    </Stack>
   ),
+};
+
+export const Disabled: Story = {
+  decorators: [narrow],
+  args: { defaultValue: 'france', disabled: true },
 };
 
 export const OnEverySurface: Story = {

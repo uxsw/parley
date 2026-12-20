@@ -1,18 +1,18 @@
-// PROPOSAL: Combobox. See proposal.md. A Select you can type in, for long lists.
 // Follows the WAI-ARIA editable combobox pattern: focus stays in the input, and
 // aria-activedescendant points at the highlighted option.
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Popover } from 'radix-ui';
-import { Field, Icon } from '../../src';
-import { cx } from '../../src/utils/cx';
+import { cx } from '../../utils/cx';
+import { Field } from '../Field/Field';
+import { Icon } from '../Icon/Icon';
 import {
   isGroup,
   OptionDescription,
   OptionLabel,
   type SelectOption,
   type SelectOptionGroup,
-} from '../select-refresh/Select';
+} from '../Select/Select';
 
 /** Labels are text, so they can be searched. */
 export type ComboboxOption = SelectOption & { label: string };
@@ -21,22 +21,26 @@ export interface ComboboxGroup extends SelectOptionGroup {
 }
 
 export interface ComboboxProps {
+  /** Visible label. Required. */
   label: string;
   hint?: ReactNode;
   error?: ReactNode;
+  /** Options, or groups of options. */
   options: (ComboboxOption | ComboboxGroup)[];
   /** Says what can be searched, e.g. "Search countries". */
   placeholder?: string;
+  /** Selected value (controlled). */
   value?: string;
+  /** Selected value to start with (uncontrolled). */
   defaultValue?: string;
   /** Called with the chosen value, or '' when the field is cleared. */
   onValueChange?: (value: string) => void;
+  /** Name for form submission. */
   name?: string;
   required?: boolean;
   disabled?: boolean;
+  /** Height. Large (44px) is the default. Use the others in dense places such as toolbars. */
   size?: 'sm' | 'md' | 'lg';
-  /** Drawn at the start of the field, to show it can be searched. */
-  icon?: ReactNode;
   id?: string;
 }
 
@@ -63,6 +67,10 @@ function Highlighted({ label, search }: { label: string; search: string }) {
   );
 }
 
+/**
+ * Find one option in a long list by typing. React only: plain HTML has no equivalent that can be
+ * styled, so use a native <select class="pl-select pl-select--native"> there.
+ */
 export function Combobox({
   label,
   hint,
@@ -76,7 +84,6 @@ export function Combobox({
   required,
   disabled,
   size = 'lg',
-  icon,
   id,
 }: ComboboxProps) {
   const listId = useId();
@@ -204,17 +211,15 @@ export function Combobox({
           <Popover.Anchor asChild>
             <div
               ref={field}
-              className={cx('pl-select-refresh', `pl-select-refresh--${size}`, 'pl-combobox')}
+              className={cx('pl-select', size !== 'lg' && `pl-select--${size}`, 'pl-combobox')}
               data-state={open ? 'open' : 'closed'}
               data-disabled={disabled ? '' : undefined}
               data-placeholder={!chosen && !typed ? '' : undefined}
               aria-invalid={control['aria-invalid']}
             >
-              {icon && (
-                <span className="pl-select-refresh__option-icon" aria-hidden="true">
-                  {icon}
-                </span>
-              )}
+              <span className="pl-select__option-icon">
+                <Icon name="search" />
+              </span>
               <input
                 {...control}
                 ref={input}
@@ -245,7 +250,7 @@ export function Combobox({
               />
               {/* A shortcut for the mouse. The keyboard and screen readers have the arrow keys. */}
               <span
-                className="pl-select-refresh__eye pl-combobox__eye"
+                className="pl-select__eye pl-combobox__eye"
                 aria-hidden="true"
                 onMouseDown={(e) => {
                   e.preventDefault();
@@ -264,95 +269,84 @@ export function Combobox({
             </div>
           </Popover.Anchor>
           <Popover.Portal>
-            {/* Only for the proposal: its CSS applies inside these attributes. */}
-            <div data-proposal="select-refresh">
-              <div data-proposal="combobox">
-                <Popover.Content
-                  // Radix makes this a dialog. It only holds the list, which has its own role.
-                  role="presentation"
-                  className={cx(
-                    'pl-select-refresh__list',
-                    `pl-select-refresh__list--${size}`,
-                    'pl-combobox__list',
-                  )}
-                  align="start"
-                  sideOffset={4}
-                  data-theme={context.theme}
-                  data-surface={context.surface}
-                  // Focus stays in the input, so clicking the list must not take it.
-                  onOpenAutoFocus={(e) => {
-                    e.preventDefault();
-                    reveal(active);
-                  }}
-                  onCloseAutoFocus={(e) => e.preventDefault()}
-                  onMouseDown={(e) => e.preventDefault()}
+            <Popover.Content
+              // Radix makes this a dialog. It only holds the list, which has its own role.
+              role="presentation"
+              className={cx(
+                'pl-select__menu',
+                size !== 'lg' && `pl-select__menu--${size}`,
+                'pl-combobox__menu',
+              )}
+              align="start"
+              sideOffset={4}
+              data-theme={context.theme}
+              data-surface={context.surface}
+              // Focus stays in the input, so clicking the list must not take it.
+              onOpenAutoFocus={(e) => {
+                e.preventDefault();
+                reveal(active);
+              }}
+              onCloseAutoFocus={(e) => e.preventDefault()}
+              onMouseDown={(e) => e.preventDefault()}
+            >
+              {count ? (
+                <div
+                  id={listId}
+                  role="listbox"
+                  aria-label={label}
+                  className="pl-select__options pl-combobox__options"
                 >
-                  {count ? (
-                    <div
-                      id={listId}
-                      role="listbox"
-                      aria-label={label}
-                      className="pl-select-refresh__options pl-combobox__options"
-                    >
-                      {shown.map((group, i) => {
-                        const items = (group.options as ComboboxOption[]).map((o) => (
-                          <div
-                            key={o.value}
-                            id={optionId(o.value)}
-                            role="option"
-                            aria-selected={o.value === current}
-                            aria-disabled={o.disabled}
-                            aria-labelledby={`${optionId(o.value)}-label`}
-                            aria-describedby={
-                              o.description ? `${optionId(o.value)}-description` : undefined
-                            }
-                            data-highlighted={o.value === active ? '' : undefined}
-                            data-disabled={o.disabled ? '' : undefined}
-                            className="pl-select-refresh__option"
-                            onMouseMove={() => !o.disabled && setActive(o.value)}
-                            onClick={() => !o.disabled && choose(o.value)}
-                          >
-                            <span className="pl-select-refresh__option-body">
-                              <OptionLabel icon={o.icon} id={`${optionId(o.value)}-label`}>
-                                <Highlighted label={o.label} search={search} />
-                              </OptionLabel>
-                              <OptionDescription
-                                option={o}
-                                id={`${optionId(o.value)}-description`}
-                              />
-                            </span>
-                            {o.value === current && (
-                              <span className="pl-select-refresh__check">
-                                <Icon name="check" />
-                              </span>
-                            )}
-                          </div>
-                        ));
-                        if (!group.label) return items;
-                        return (
-                          <div
-                            key={group.label}
-                            role="group"
-                            aria-labelledby={`${listId}-group-${i}`}
-                            className="pl-select-refresh__group"
-                          >
-                            <div
-                              id={`${listId}-group-${i}`}
-                              className="pl-select-refresh__group-label"
-                            >
-                              {group.label}
-                            </div>
-                            {items}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <p className="pl-combobox__empty">Nothing matches “{typed ?? search}”</p>
-                  )}
-                </Popover.Content>
-              </div>
-            </div>
+                  {shown.map((group, i) => {
+                    const items = (group.options as ComboboxOption[]).map((o) => (
+                      <div
+                        key={o.value}
+                        id={optionId(o.value)}
+                        role="option"
+                        aria-selected={o.value === current}
+                        aria-disabled={o.disabled}
+                        aria-labelledby={`${optionId(o.value)}-label`}
+                        aria-describedby={
+                          o.description ? `${optionId(o.value)}-description` : undefined
+                        }
+                        data-highlighted={o.value === active ? '' : undefined}
+                        data-disabled={o.disabled ? '' : undefined}
+                        className="pl-select__option"
+                        onMouseMove={() => !o.disabled && setActive(o.value)}
+                        onClick={() => !o.disabled && choose(o.value)}
+                      >
+                        <span className="pl-select__option-body">
+                          <OptionLabel icon={o.icon} id={`${optionId(o.value)}-label`}>
+                            <Highlighted label={o.label} search={search} />
+                          </OptionLabel>
+                          <OptionDescription option={o} id={`${optionId(o.value)}-description`} />
+                        </span>
+                        {o.value === current && (
+                          <span className="pl-select__check">
+                            <Icon name="check" />
+                          </span>
+                        )}
+                      </div>
+                    ));
+                    if (!group.label) return items;
+                    return (
+                      <div
+                        key={group.label}
+                        role="group"
+                        aria-labelledby={`${listId}-group-${i}`}
+                        className="pl-select__group"
+                      >
+                        <div id={`${listId}-group-${i}`} className="pl-select__group-label">
+                          {group.label}
+                        </div>
+                        {items}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="pl-combobox__empty">Nothing matches “{typed ?? search}”</p>
+              )}
+            </Popover.Content>
           </Popover.Portal>
         </Popover.Root>
       )}

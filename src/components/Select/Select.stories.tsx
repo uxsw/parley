@@ -1,5 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor, within } from 'storybook/test';
+import {
+  Currency,
+  Delivery,
+  Enterprise,
+  Purchase,
+  User,
+  UserMultiple,
+  Wallet,
+} from '@carbon/icons-react';
 import { Icon } from '../Icon/Icon';
 import { Stack } from '../Stack/Stack';
 import { Select } from './Select';
@@ -9,8 +18,131 @@ const countries = [
   { value: 'scotland', label: 'Scotland' },
   { value: 'wales', label: 'Wales' },
   { value: 'northern-ireland', label: 'Northern Ireland' },
-  { value: 'elsewhere', label: 'Somewhere else', disabled: false },
+  { value: 'elsewhere', label: 'Somewhere else' },
 ];
+
+const payments = [
+  { value: 'card', label: 'Card', icon: <Purchase size={16} /> },
+  { value: 'wallet', label: 'Digital wallet', icon: <Wallet size={16} /> },
+  { value: 'transfer', label: 'Bank transfer', icon: <Currency size={16} /> },
+  { value: 'delivery', label: 'Cash on delivery', icon: <Delivery size={16} /> },
+];
+
+const timeZones = [
+  {
+    label: 'Americas',
+    options: [
+      { value: 'pacific', label: 'Pacific Time' },
+      { value: 'mountain', label: 'Mountain Time' },
+      { value: 'central', label: 'Central Time' },
+      { value: 'eastern', label: 'Eastern Time' },
+    ],
+  },
+  {
+    label: 'Europe',
+    options: [
+      { value: 'london', label: 'London' },
+      { value: 'paris', label: 'Paris' },
+      { value: 'athens', label: 'Athens' },
+    ],
+  },
+  {
+    label: 'Asia and Pacific',
+    options: [
+      { value: 'delhi', label: 'Delhi' },
+      { value: 'tokyo', label: 'Tokyo' },
+      { value: 'sydney', label: 'Sydney' },
+    ],
+  },
+];
+
+const plans = [
+  {
+    value: 'starter',
+    label: 'Starter',
+    icon: <User size={16} />,
+    description: 'One person, three projects',
+  },
+  {
+    value: 'team',
+    label: 'Team',
+    icon: <UserMultiple size={16} />,
+    description: 'Up to 20 people, unlimited projects',
+  },
+  {
+    value: 'business',
+    label: 'Business',
+    icon: <Enterprise size={16} />,
+    description: 'Single sign-on and an audit log',
+  },
+];
+
+/** A realistic width for a select on its own. */
+const narrow: Decorator = (Story) => (
+  <div style={{ maxWidth: '20rem' }}>
+    <Story />
+  </div>
+);
+
+// The plain HTML version, as it would be written by hand.
+const nativeCountries = `
+  <button><selectedcontent></selectedcontent></button>
+  <option value="" disabled selected hidden>Choose a country</option>
+  ${countries.map((c) => `<option value="${c.value}">${c.label}</option>`).join('')}`;
+const nativeZones = `
+  <button><selectedcontent></selectedcontent></button>
+  ${timeZones
+    .map(
+      (g) => `<optgroup label="${g.label}">
+        <legend>${g.label}</legend>
+        ${g.options.map((o) => `<option value="${o.value}">${o.label}</option>`).join('')}
+      </optgroup>`,
+    )
+    .join('')}`;
+// The hidden full stop keeps the two lines apart where the browser shows them as one.
+const nativePlans = `
+  <button><selectedcontent></selectedcontent></button>
+  ${plans
+    .map(
+      (p) => `<option value="${p.value}">
+        <span class="pl-select__option-body">
+          <span>${p.label}<span class="pl-visually-hidden">. </span></span>
+          <span class="pl-select__description">${p.description}</span>
+        </span>
+      </option>`,
+    )
+    .join('')}`;
+
+function NativeSelect({
+  id,
+  label,
+  html,
+  disabled,
+}: {
+  id: string;
+  label: string;
+  html: string;
+  disabled?: boolean;
+}) {
+  return (
+    <div className="pl-field">
+      <label className="pl-field__label" htmlFor={id}>
+        {label}
+      </label>
+      <div className="pl-select__wrap">
+        <select
+          className="pl-select pl-select--native"
+          id={id}
+          disabled={disabled}
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+        <span className="pl-select__eye" aria-hidden="true">
+          <Icon name="chevron-down" />
+        </span>
+      </div>
+    </div>
+  );
+}
 
 const meta = {
   title: 'Components/Select',
@@ -19,79 +151,156 @@ const meta = {
     label: 'Where do you live?',
     placeholder: 'Choose a country',
     options: countries,
-    size: 'md',
+    size: 'lg',
     disabled: false,
   },
   argTypes: {
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     options: { control: false },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ maxWidth: '20rem' }}>
-        <Story />
-      </div>
-    ),
-  ],
 } satisfies Meta<typeof Select>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  // Opens a labelled listbox, chooses an option and shows it in the trigger.
+  decorators: [narrow],
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('combobox', { name: 'Where do you live?' });
     await userEvent.click(trigger);
     const listbox = await within(document.body).findByRole('listbox');
     await userEvent.click(within(listbox).getByRole('option', { name: 'Wales' }));
     await waitFor(() => expect(trigger).toHaveTextContent('Wales'));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await waitFor(() => expect(within(document.body).queryByRole('listbox')).toBeNull());
   },
 };
 
-export const WithValue: Story = { name: 'With a value', args: { defaultValue: 'wales' } };
+export const WithValue: Story = {
+  name: 'With a value',
+  decorators: [narrow],
+  args: { defaultValue: 'wales' },
+};
+
+/** The icon is copied into the closed field with the label. Screen readers hear only the label. */
+export const WithIcons: Story = {
+  decorators: [narrow],
+  name: 'With icons',
+  args: { label: 'Pay with', placeholder: 'Choose how to pay', options: payments },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Pay with' });
+    await userEvent.click(trigger);
+    const option = await within(document.body).findByRole('option', { name: 'Digital wallet' });
+    await userEvent.click(option);
+    await waitFor(() => expect(trigger).toHaveTextContent('Digital wallet'));
+    await expect(trigger.querySelector('.pl-select__option-icon svg')).toBeInTheDocument();
+    await waitFor(() => expect(within(document.body).queryByRole('listbox')).toBeNull());
+  },
+};
+
+/** Group labels are announced with the first option in each group. */
+export const Grouped: Story = {
+  decorators: [narrow],
+  args: { label: 'Time zone', placeholder: 'Choose a time zone', options: timeZones },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Time zone' }));
+    const group = await within(document.body).findByRole('group', { name: 'Europe' });
+    await expect(within(group).getAllByRole('option')).toHaveLength(3);
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(canvas.getByRole('combobox')).toHaveFocus());
+    await waitFor(() => expect(within(document.body).queryByRole('listbox')).toBeNull());
+  },
+};
+
+/** The second line is in the list only, and is read out as a description of the option. */
+export const WithDescriptions: Story = {
+  name: 'With a second line',
+  decorators: [narrow],
+  args: { label: 'Plan', placeholder: 'Choose a plan', options: plans },
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Plan' });
+    await userEvent.click(trigger);
+    const option = await within(document.body).findByRole('option', { name: 'Team' });
+    await expect(option).toHaveAccessibleDescription('Up to 20 people, unlimited projects');
+    await userEvent.click(option);
+    await waitFor(() => expect(trigger).toHaveTextContent(/^Team$/));
+    await waitFor(() => expect(within(document.body).queryByRole('listbox')).toBeNull());
+  },
+};
+
+/** A native select, no JavaScript. Where the browser can't style the list, it shows its own. */
+export const PlainHtml: Story = {
+  name: 'Plain HTML',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="sb-compare">
+      <NativeSelect id="html-country" label="Country" html={nativeCountries} />
+      <NativeSelect id="html-zone" label="Time zone" html={nativeZones} />
+      <NativeSelect id="html-plan" label="Plan" html={nativePlans} />
+      <NativeSelect id="html-disabled" label="Disabled" html={nativeZones} disabled />
+    </div>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const select = canvas.getByRole('combobox', { name: 'Country' });
+    await userEvent.selectOptions(select, 'wales');
+    await expect(select).toHaveValue('wales');
+  },
+};
+
+/** Left open, so the open list gets the accessibility check too. */
+export const Open: Story = {
+  decorators: [narrow],
+  parameters: {
+    a11y: {
+      // While the list is open Radix hides the rest of the page from screen readers and keeps
+      // focus in the list, so the controls this rule finds behind it can't be reached.
+      config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] },
+    },
+  },
+  args: { label: 'Time zone', defaultValue: 'london', options: timeZones },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Time zone' }));
+    const listbox = await within(document.body).findByRole('listbox', { name: 'Time zone' });
+    await waitFor(() =>
+      expect(within(listbox).getByRole('option', { name: 'London' })).toHaveFocus(),
+    );
+  },
+};
 
 export const WithHintAndError: Story = {
   name: 'With a hint and an error',
+  decorators: [narrow],
   args: { hint: 'Where you live most of the time', error: 'Select where you live' },
 };
 
-export const Disabled: Story = { args: { defaultValue: 'england', disabled: true } };
-
-export const NativeHtml: Story = {
-  name: 'Plain HTML (native select)',
-  parameters: { controls: { disable: true } },
-  render: () => (
-    <div className="pl-field">
-      <label className="pl-field__label" htmlFor="native-country">
-        Where do you live?
-      </label>
-      <div className="pl-select__wrap">
-        <select className="pl-select" id="native-country" defaultValue="">
-          <option value="" disabled>
-            Choose a country
-          </option>
-          {countries.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.label}
-            </option>
-          ))}
-        </select>
-        <Icon name="chevron-down" />
-      </div>
-    </div>
+/** Large is the default. The smaller sizes are for dense places, such as toolbars. */
+export const Sizes: Story = {
+  decorators: [narrow],
+  render: (args) => (
+    <Stack gap={4}>
+      <Select {...args} label="Small" size="sm" />
+      <Select {...args} label="Medium" size="md" />
+      <Select {...args} label="Large" size="lg" />
+    </Stack>
   ),
+};
+
+export const Disabled: Story = {
+  decorators: [narrow],
+  args: { defaultValue: 'england', disabled: true },
 };
 
 export const OnEverySurface: Story = {
   name: 'On every surface',
-  parameters: { controls: { disable: true } },
-  decorators: [(Story) => <Story />],
-  render: () => (
+  render: (args) => (
     <Stack gap={4}>
       {(['default', 'subtle', 'inverse', 'brand'] as const).map((s) => (
         <div key={s} data-surface={s} className="sb-surface">
-          <Select label="Where do you live?" placeholder="Choose a country" options={countries} />
+          <div className="sb-compare">
+            <Select {...args} label="Empty" />
+            <Select {...args} label="Chosen" defaultValue="wales" />
+            <NativeSelect id={`surface-${s}`} label="Plain HTML" html={nativeCountries} />
+          </div>
         </div>
       ))}
     </Stack>

@@ -11,6 +11,7 @@ import '../../src/styles/parley.scss';
 import {
   Button,
   Checkbox,
+  Combobox,
   Dialog,
   RadioGroup,
   Select,
@@ -192,6 +193,80 @@ describe('Select', () => {
     await expect.element(trigger).toHaveFocus();
     await expect.element(trigger).toHaveTextContent('Choose a country');
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('Combobox', () => {
+  const onValueChange = vi.fn();
+  const input = page.getByRole('combobox', { name: 'Country' });
+  const highlighted = () =>
+    document.getElementById(input.element().getAttribute('aria-activedescendant') ?? '')
+      ?.textContent;
+
+  beforeEach(async () => {
+    onValueChange.mockClear();
+    render(
+      <>
+        <Combobox
+          label="Country"
+          onValueChange={onValueChange}
+          defaultValue="france"
+          options={[
+            { value: 'finland', label: 'Finland' },
+            { value: 'france', label: 'France' },
+            { value: 'germany', label: 'Germany', disabled: true },
+            { value: 'ghana', label: 'Ghana' },
+          ]}
+        />
+        <Button>Next</Button>
+      </>,
+    );
+    await userEvent.keyboard('{Tab}');
+    await expect.element(input).toHaveFocus();
+  });
+
+  test('arrow keys open the list, skip disabled options and go round', async () => {
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(highlighted).toBe('France');
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(highlighted).toBe('Ghana');
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.poll(highlighted).toBe('Finland');
+    await userEvent.keyboard('{ArrowUp}');
+    await expect.poll(highlighted).toBe('Ghana');
+    await expect.element(input).toHaveFocus();
+  });
+
+  test('typing replaces the choice, and Enter chooses the first match', async () => {
+    await userEvent.keyboard('gha{Enter}');
+    await expect.element(input).toHaveValue('Ghana');
+    await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('ghana');
+  });
+
+  test('Escape closes the list and goes back to the last choice', async () => {
+    await userEvent.keyboard('gha');
+    await expect.element(page.getByRole('listbox')).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(page.getByRole('listbox')).not.toBeInTheDocument();
+    await expect.element(input).toHaveValue('France');
+    await expect.element(input).toHaveFocus();
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  test('Tab leaves, keeping a full name and dropping anything else', async () => {
+    await userEvent.keyboard('gh{Tab}');
+    await expect.element(page.getByRole('button', { name: 'Next' })).toHaveFocus();
+    await expect.element(input).toHaveValue('France');
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}finland{Tab}');
+    await expect.element(input).toHaveValue('Finland');
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('finland');
+  });
+
+  test('clearing the field clears the choice', async () => {
+    await userEvent.keyboard('{Backspace}{Tab}');
+    await expect.element(input).toHaveValue('');
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith('');
   });
 });
 

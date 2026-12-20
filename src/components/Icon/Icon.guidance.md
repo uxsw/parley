@@ -26,17 +26,18 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=7-2
 Parley names its icons by what they mean, not what they look like. These are the roles its
 own components use (`icons/contract.json`):
 
-| Role             | Meaning                             | Used by |
-| ---------------- | ----------------------------------- | ------- |
-| `close`          | Closes or dismisses something.      | Dialog  |
-| `chevron-down`   | Opens a list below.                 | Select  |
-| `check`          | The chosen option.                  | Select  |
-| `go`             | Leads to another page.              | Card    |
-| `external-link`  | Opens in a new tab or another site. | Link    |
-| `status-info`    | Information.                        | Alert   |
-| `status-success` | Something worked.                   | Alert   |
-| `status-warning` | Needs attention.                    | Alert   |
-| `status-danger`  | Something went wrong.               | Alert   |
+| Role             | Meaning                             | Used by          |
+| ---------------- | ----------------------------------- | ---------------- |
+| `close`          | Closes or dismisses something.      | Dialog           |
+| `chevron-down`   | Opens a list below.                 | Select, Combobox |
+| `check`          | The chosen option.                  | Select, Combobox |
+| `search`         | Something you can search.           | Combobox         |
+| `go`             | Leads to another page.              | Card             |
+| `external-link`  | Opens in a new tab or another site. | Link             |
+| `status-info`    | Information.                        | Alert            |
+| `status-success` | Something worked.                   | Alert            |
+| `status-warning` | Needs attention.                    | Alert            |
+| `status-danger`  | Something went wrong.               | Alert            |
 
 ## Sizes
 

@@ -8,7 +8,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 ## Rules
 
 1. **Use Parley components first.** In React, import from Parley:
-   `import { Alert, Button, Card, Checkbox, Dialog, Field, Fieldset, Icon, Link, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -22,7 +22,8 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 5. **Space things with Stack.** Parley elements have no margins.
 6. **Use surfaces for coloured sections.** Put `data-surface="subtle | inverse | brand"` on a
    container and everything inside adapts. Do not set background or text colours yourself.
-7. **Dense by default.** Text is 14px and controls 36px tall. For long-form reading pages
+7. **Dense by default.** Text is 14px and controls 36px tall (Select and Combobox are 44px:
+   put `size="lg"` on a TextInput beside one). For long-form reading pages
    (articles, guides, policies), put `data-type-scale="content"` on the page or section: text
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
@@ -72,6 +73,10 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-field-text` | Text typed into a field. |
 | `--pl-color-field-placeholder` | Placeholder text. Meets 4.5:1, but never use it instead of a label. |
 | `--pl-color-field-highlight` | Option under the pointer or keyboard focus in a list, such as a select menu. |
+| `--pl-color-field-choice` | Fill of a field you choose from, such as a select. It has no outline, so the fill and its arrow mark it out. |
+| `--pl-color-field-choice-hover` | The same field under the pointer, or with its list open. |
+| `--pl-color-field-text-subtle` | Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight. |
+| `--pl-color-field-check` | Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight. |
 | `--pl-color-action-primary-background` |  |
 | `--pl-color-action-primary-background-hover` |  |
 | `--pl-color-action-primary-text` |  |
@@ -531,6 +536,122 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 </div>
 ```
 
+### Combobox
+
+Lets people find one option in a long list by typing part of its name.
+
+- React: `<Combobox>` · CSS: `.pl-combobox` · Status: alpha
+
+```ts
+interface ComboboxGroup extends SelectOptionGroup {
+  options: ComboboxOption[];
+}
+
+interface ComboboxProps {
+  /** Visible label. Required. */
+  label: string;
+  hint?: ReactNode;
+  error?: ReactNode;
+  /** Options, or groups of options. */
+  options: (ComboboxOption | ComboboxGroup)[];
+  /** Says what can be searched, e.g. "Search countries". */
+  placeholder?: string;
+  /** Selected value (controlled). */
+  value?: string;
+  /** Selected value to start with (uncontrolled). */
+  defaultValue?: string;
+  /** Called with the chosen value, or '' when the field is cleared. */
+  onValueChange?: (value: string) => void;
+  /** Name for form submission. */
+  name?: string;
+  required?: boolean;
+  disabled?: boolean;
+  /** Height. Large (44px) is the default. Use the others in dense places such as toolbars. */
+  size?: 'sm' | 'md' | 'lg';
+  id?: string;
+}
+```
+
+#### When to use
+
+- To choose one option from a list too long to scan, about 15 or more, such as a country or a colleague.
+- When people already know the name of what they want.
+
+#### When not to use
+
+- For shorter lists. Use a Select, or a RadioGroup for six options or fewer.
+- When any answer is allowed. Use a TextInput: a Combobox only accepts what is in its list.
+- To search a site or filter a page. A Combobox chooses a value.
+- When people can choose more than one, or when the options come from a server as people type. Neither
+  is built yet.
+
+#### Content
+
+- See Field for labels, hints and errors. The label and each option's label are plain text, so they can
+  be searched and read out.
+- Use a placeholder that says what can be searched ("Search countries").
+- Use the names people would type. Capitals and accents don't matter: "cote" finds "Côte d’Ivoire".
+
+#### Behaviour
+
+- Names that start with what was typed come first, and the matching letters are semibold. The first
+  match is highlighted, so people can type and press Enter.
+- Leaving the field keeps what was typed if it is the name of an option. An empty field clears the
+  choice. Anything else goes back to the last choice.
+- `onValueChange` is called with the chosen value, or an empty string when the choice is cleared.
+- When nothing matches, the list says so.
+- Options can have an icon, a second line and groups, as in Select.
+
+#### Size
+
+- `lg` (44px) is the default, as in Select. Use `md` or `sm` in dense places.
+
+#### Plain HTML
+
+React only. HTML has no equivalent that can be styled, so use a native select there (see Select).
+
+#### Accessibility
+
+- Follows the WAI-ARIA editable combobox pattern. Focus stays in the field while the arrow keys move
+  through the list.
+- Down and Up open the list and move through it, going round at each end. Enter chooses. Escape closes
+  the list and goes back to the last choice. Tab leaves the field.
+- The number of matches is announced as people type.
+- Options that are disabled can be seen but not chosen, and the arrow keys skip them.
+- Not yet tested by a person with a screen reader. Check it with VoiceOver and NVDA before relying on it.
+
+#### Examples
+
+```tsx
+<Combobox
+  label="Country"
+  placeholder="Search countries"
+  name="country"
+  options={[
+    { value: 'france', label: 'France' },
+    { value: 'germany', label: 'Germany' },
+    { value: 'ghana', label: 'Ghana' },
+  ]}
+/>
+```
+
+```tsx
+<Combobox
+  label="Assign to"
+  placeholder="Search people"
+  options={[
+    {
+      label: 'Design',
+      options: [{ value: 'amara', label: 'Amara Osei', description: 'Product designer' }],
+    },
+    {
+      label: 'Engineering',
+      options: [{ value: 'mei', label: 'Mei Tanaka', description: 'Front-end engineer' }],
+    },
+  ]}
+/>
+```
+
 ### Dialog
 
 A modal window for a short, focused task or decision that needs an answer before carrying on.
@@ -834,17 +955,18 @@ interface IconProps {
 Parley names its icons by what they mean, not what they look like. These are the roles its
 own components use (`icons/contract.json`):
 
-| Role             | Meaning                             | Used by |
-| ---------------- | ----------------------------------- | ------- |
-| `close`          | Closes or dismisses something.      | Dialog  |
-| `chevron-down`   | Opens a list below.                 | Select  |
-| `check`          | The chosen option.                  | Select  |
-| `go`             | Leads to another page.              | Card    |
-| `external-link`  | Opens in a new tab or another site. | Link    |
-| `status-info`    | Information.                        | Alert   |
-| `status-success` | Something worked.                   | Alert   |
-| `status-warning` | Needs attention.                    | Alert   |
-| `status-danger`  | Something went wrong.               | Alert   |
+| Role             | Meaning                             | Used by          |
+| ---------------- | ----------------------------------- | ---------------- |
+| `close`          | Closes or dismisses something.      | Dialog           |
+| `chevron-down`   | Opens a list below.                 | Select, Combobox |
+| `check`          | The chosen option.                  | Select, Combobox |
+| `search`         | Something you can search.           | Combobox         |
+| `go`             | Leads to another page.              | Card             |
+| `external-link`  | Opens in a new tab or another site. | Link             |
+| `status-info`    | Information.                        | Alert            |
+| `status-success` | Something worked.                   | Alert            |
+| `status-warning` | Needs attention.                    | Alert            |
+| `status-danger`  | Something went wrong.               | Alert            |
 
 #### Sizes
 
@@ -1021,7 +1143,7 @@ interface RadioGroupProps {
 #### When not to use
 
 - When people can choose more than one. Use a CheckboxGroup.
-- For long lists. Use a Select.
+- For long lists. Use a Select, or a Combobox for lists too long to scan.
 - For an on/off setting that takes effect straight away. Use a Switch.
 
 #### Content
@@ -1075,7 +1197,16 @@ Lets people choose one option from a list that's too long for radios.
 interface SelectOption {
   value: string;
   label: ReactNode;
+  /** Drawn before the label, in the list and in the closed field. Decorative. */
+  icon?: ReactNode;
+  /** A second line in the list. Not shown in the closed field. */
+  description?: ReactNode;
   disabled?: boolean;
+}
+
+interface SelectOptionGroup {
+  label: string;
+  options: SelectOption[];
 }
 
 interface SelectProps {
@@ -1083,7 +1214,8 @@ interface SelectProps {
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
-  options: SelectOption[];
+  /** Options, or groups of options. */
+  options: (SelectOption | SelectOptionGroup)[];
   /** Shown until something is chosen, e.g. "Choose a country". */
   placeholder?: ReactNode;
   /** Selected value (controlled). */
@@ -1095,7 +1227,7 @@ interface SelectProps {
   name?: string;
   required?: boolean;
   disabled?: boolean;
-  /** Height and text size. Match nearby inputs and buttons. */
+  /** Height. Large (44px) is the default. Use the others in dense places such as toolbars. */
   size?: 'sm' | 'md' | 'lg';
   id?: string;
 }
@@ -1103,14 +1235,14 @@ interface SelectProps {
 
 #### When to use
 
-- To choose one option from a list of more than about six, such as a country or a month.
+- To choose one option from a list of about seven to 15, such as a month or a time zone.
 
 #### When not to use
 
 - For six options or fewer. Use a RadioGroup: every option is visible without opening anything.
 - When people can choose more than one. Use a CheckboxGroup.
-- For very long lists people would rather type, such as every country in the world. A searchable
-  combobox (not built yet) works better.
+- For lists too long to scan, such as every country in the world. Use a Combobox, so people can type.
+- For a menu of actions. Select is for answering a question, not for doing something.
 
 #### Content
 
@@ -1119,20 +1251,44 @@ interface SelectProps {
   answer.
 - Order options logically: alphabetically, or most common first.
 
+#### Options
+
+- **Icon:** shown in the list and in the closed field. Use one only when it helps people find an
+  option faster, and give one to every option or to none.
+- **Second line (`description`):** a few words that help people choose between options. It shows in the
+  list but not in the closed field, so never put anything there that people need afterwards.
+- **Groups:** give `options` a list of groups, each with a `label` and its own `options`, when a list
+  has natural sections. Two options don't need a group.
+
+#### Size
+
+- `lg` (44px) is the default. Use `md` or `sm` in dense places, such as a toolbar.
+- TextInput and Textarea are still 36px by default. Set `size="lg"` on a TextInput beside a Select.
+
 #### Plain HTML
 
-React uses Radix Select for a fully styled option list. In plain HTML, use a native `<select>`
-with the same class, wrapped in `pl-select__wrap` with the `chevron-down` icon after it (see Icon). It looks the same closed;
-the open list is the browser's own.
+Use a native `<select>` with `pl-select pl-select--native`, wrapped in `pl-select__wrap`, with the
+`chevron-down` icon in a `pl-select__eye` after it. It needs no JavaScript.
+
+- Start with `<button><selectedcontent></selectedcontent></button>`, so browsers that support it can
+  show the list in Parley's style. Others ignore it and show their own list. So do phones and
+  tablets, where the built-in picker is easier to use.
+- For a group, give `<optgroup>` both a `label` and a `<legend>` with the same text. Browsers with
+  their own list use the first, and Parley's uses the second.
+- For a second line, see the Plain HTML story. Put a visually hidden full stop after the label, because
+  browsers with their own list run the two lines together.
 
 #### Accessibility
 
-- React: Radix Select gives full keyboard support (arrows, typing to jump, Escape) and is
-  announced as a combobox with its label, hint and error.
-- The option list opens on the trigger's surface, so it matches inverse or brand sections.
+- React: Radix Select gives full keyboard support (arrows, typing to jump, Enter, Escape). The field is
+  announced as a combobox with its label, hint and error, and focus returns to it when the list closes.
 - Plain HTML: a native `<select>` is accessible by default.
-- While it has focus or is open the field takes the beak corner, and the arrow turns over when
-  the list is open.
+- The second line is read out as a description of its option. Icons are decorative and silent.
+- The field has no outline, and its fill is faint. Its label, text and arrow identify it, and they
+  all meet contrast. In forced colours it gets an outline.
+- The eye blinks as the list opens and closes. With reduced motion, its colour and arrow change at
+  once. The list never waits for it.
+- The option list opens on the field's surface, so it matches inverse or brand sections.
 
 #### Examples
 
@@ -1148,17 +1304,32 @@ the open list is the browser's own.
 />
 ```
 
+```tsx
+<Select
+  label="Time zone"
+  defaultValue="london"
+  options={[
+    { label: 'Americas', options: [{ value: 'pacific', label: 'Pacific Time' }] },
+    { label: 'Europe', options: [{ value: 'london', label: 'London', description: 'GMT' }] },
+  ]}
+/>
+```
+
 ```html
 <div class="pl-field">
   <label class="pl-field__label" for="country">Where do you live?</label>
   <div class="pl-select__wrap">
-    <select class="pl-select" id="country" name="country">
+    <select class="pl-select pl-select--native" id="country" name="country">
+      <button><selectedcontent></selectedcontent></button>
+      <option value="" disabled selected hidden>Choose a country</option>
       <option value="england">England</option>
       <option value="wales">Wales</option>
     </select>
-    <span class="pl-icon" aria-hidden="true"
-      ><svg><use href="/icons.svg#pl-icon-chevron-down" /></svg
-    ></span>
+    <span class="pl-select__eye" aria-hidden="true">
+      <span class="pl-icon"
+        ><svg><use href="/icons.svg#pl-icon-chevron-down" /></svg
+      ></span>
+    </span>
   </div>
 </div>
 ```

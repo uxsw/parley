@@ -25,6 +25,10 @@
     "speak": {
       "$value": "420ms",
       "$description": "The one longer moment: an alert or dialog arriving to say something. Never for hover or selection."
+    },
+    "blink": {
+      "$value": "480ms",
+      "$description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
     }
   },
   "easing": {

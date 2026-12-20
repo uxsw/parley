@@ -166,7 +166,7 @@
   },
   "size": {
     "$type": "dimension",
-    "$description": "Widths for containers such as dialogs and readable text columns.",
+    "$description": "Sizes for containers such as dialogs, readable text columns and floating lists.",
     "sm": {
       "$value": "24rem"
     },
@@ -179,6 +179,10 @@
     },
     "lg": {
       "$value": "48rem"
+    },
+    "list": {
+      "$value": "22rem",
+      "$description": "The tallest a floating list of options gets, about eight options. Longer lists scroll."
     }
   },
   "shadow": {

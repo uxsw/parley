@@ -1,43 +1,63 @@
 // Select. See Select.guidance.md.
-// .pl-select styles both the Radix trigger (React) and a native <select> (plain HTML).
+// .pl-select styles the Radix trigger (React), a native <select> (plain HTML, with --native) and
+// Combobox's field. Combobox uses the list too.
 @use 'select-tokens' as tokens;
+
+// How far through a blink the eye is. Registered so it can be animated. See __eye.
+@property --_select-lid {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+// The eye while the list is open: petrol, with the arrow pointing back at the field.
+@mixin eye-open {
+  --_select-lid: 1;
+
+  background-color: tokens.$select-eye-bg-open;
+  color: tokens.$select-eye-fg-open;
+
+  > .pl-icon {
+    rotate: 180deg;
+  }
+}
 
 @layer pl.components {
   .pl-select {
-    --_select-height: #{tokens.$select-height-md};
-    --_select-padding-inline: #{tokens.$select-padding-inline-md};
-    --_select-font-size: #{tokens.$select-font-size-md};
-    --_select-border: #{tokens.$select-border};
-    --_select-beak: #{tokens.$select-beak-md};
-    --_select-border-width: #{tokens.$select-border-width};
+    --_select-height: #{tokens.$select-height-lg};
+    --_select-padding: #{tokens.$select-padding-inline-lg};
+    --_select-font-size: #{tokens.$select-font-size-lg};
+    --_select-radius: #{tokens.$select-radius};
+    --_select-fill: #{tokens.$select-bg};
+    --_select-fill-hover: #{tokens.$select-bg-hover};
+    --_select-edge: transparent;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: tokens.$select-gap;
     width: 100%;
-    min-height: var(--_select-height);
+    height: var(--_select-height);
     padding-block: 0;
-    padding-inline: var(--_select-padding-inline);
-    border: var(--_select-border-width) solid var(--_select-border);
-    border-radius: tokens.$select-radius;
-    background-color: tokens.$select-bg;
+    padding-inline: var(--_select-padding) tokens.$select-eye-inset;
+
+    // Always there, usually clear: it shows errors, and forced colours make it visible.
+    border: tokens.$select-border-width solid var(--_select-edge);
+    border-radius: var(--_select-radius);
+    background-color: var(--_select-fill);
     color: tokens.$select-fg;
+    font-family: inherit;
     font-size: var(--_select-font-size);
     text-align: start;
     cursor: pointer;
-    appearance: none;
-    transition: border-color tokens.$select-transition-duration tokens.$select-transition-easing;
+    user-select: none;
+    transition:
+      background-color tokens.$select-transition-duration tokens.$select-transition-easing,
+      border-color tokens.$select-transition-duration tokens.$select-transition-easing;
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition:
-        border-color tokens.$select-transition-duration tokens.$select-transition-easing,
-        border-radius tokens.$select-beak-duration tokens.$select-beak-easing;
-    }
-
-    // A step darker on hover. Errors and disabled selects keep their own border.
-    &:hover:not(:disabled, [data-disabled], [aria-invalid='true']) {
-      border-color: tokens.$select-border-hover;
+    &:hover:not(:disabled, [data-disabled], [aria-invalid='true']),
+    &[data-state='open']:not([aria-invalid='true']) {
+      background-color: var(--_select-fill-hover);
     }
 
     &[data-placeholder] {
@@ -45,128 +65,429 @@
     }
 
     &[aria-invalid='true'] {
-      --_select-border: #{tokens.$select-border-error};
+      --_select-edge: #{tokens.$select-border-error};
     }
 
-    // Your turn to speak: the field takes the beak while it has focus. The ring covers the border
-    // and steps 1px outside it, so the field's whole edge changes.
-    &:focus-visible {
-      border-start-end-radius: var(--_select-beak);
-      outline: tokens.$select-focus-width solid tokens.$select-focus;
-      outline-offset: calc(-1 * #{tokens.$select-border-width});
+    // Disabled loses the fill and the marker, not just some contrast.
+    &[data-disabled] {
+      --_select-fill: #{tokens.$select-bg-disabled};
 
-      // The ring doesn't fly in here: it would hide the beak opening.
-      animation: none;
-    }
+      color: tokens.$select-fg-disabled;
+      cursor: not-allowed;
 
-    // The list is open: the field still has the floor, and the chevron points back at it.
-    &[data-state='open'] {
-      border-start-end-radius: var(--_select-beak);
-
-      > .pl-select__icon {
-        rotate: 180deg;
+      > .pl-select__eye {
+        background-color: transparent;
+        color: inherit;
       }
     }
 
-    &:disabled,
-    &[data-disabled] {
-      border-color: tokens.$select-border-disabled;
-      background-color: tokens.$select-bg-disabled;
-      color: tokens.$select-fg-disabled;
-      cursor: not-allowed;
+    > span:first-child {
+      min-width: 0;
     }
   }
 
+  // Sizes
   .pl-select--sm {
     --_select-height: #{tokens.$select-height-sm};
-    --_select-padding-inline: #{tokens.$select-padding-inline-sm};
+    --_select-padding: #{tokens.$select-padding-inline-sm};
     --_select-font-size: #{tokens.$select-font-size-sm};
-    --_select-beak: #{tokens.$select-beak-sm};
   }
 
-  .pl-select--lg {
-    --_select-height: #{tokens.$select-height-lg};
-    --_select-padding-inline: #{tokens.$select-padding-inline-lg};
-    --_select-font-size: #{tokens.$select-font-size-lg};
-    --_select-beak: #{tokens.$select-beak-lg};
+  .pl-select--md {
+    --_select-height: #{tokens.$select-height-md};
+    --_select-padding: #{tokens.$select-padding-inline-md};
+    --_select-font-size: #{tokens.$select-font-size-md};
   }
 
-  .pl-select__icon {
+  // The eye: a round disc, as in the Parley mark. It blinks as the list opens and as it closes.
+  // The disc never moves or changes shape: that looked like a coin turning over. Instead a curved
+  // lid comes down over it, leaving a sliver at the bottom, then lifts. The lid is a hole in the
+  // disc's mask. The arrow and the colours change while it is down.
+  .pl-select__eye {
+    --_select-lid: 0;
+
     display: inline-flex;
     flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: calc(100% - #{tokens.$select-eye-inset} * 1.5);
+    aspect-ratio: 1;
+    border-radius: tokens.$select-eye-radius;
+    background-color: tokens.$select-eye-bg;
+    color: tokens.$select-fg;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition: rotate tokens.$select-beak-duration tokens.$select-beak-easing;
+      --_select-blink-time: #{tokens.$select-eye-blink};
+
+      // How far down the lid is: 0 at either end of --_select-lid, 1 in the middle.
+      --_select-lid-down: calc(1 - max(2 * var(--_select-lid) - 1, 1 - 2 * var(--_select-lid)));
+
+      mask-image: radial-gradient(
+        ellipse 60% 60% at 50% calc(var(--_select-lid-down) * 96% - 62%),
+        transparent 97%,
+        currentcolor 100%
+      );
+
+      // Down quickly, shut for a moment, then up more slowly, as an eyelid does.
+      transition:
+        --_select-lid var(--_select-blink-time)
+          linear(0, 0.18 14%, 0.5 32%, 0.5 44%, 0.78 60%, 0.93 78%, 1),
+        background-color 0s calc(var(--_select-blink-time) * 0.38),
+        color 0s calc(var(--_select-blink-time) * 0.38);
+
+      > .pl-icon {
+        transition: rotate 0s calc(var(--_select-blink-time) * 0.38);
+      }
     }
   }
 
-  // Plain HTML: wrap a native <select class="pl-select"> with the chevron icon after it.
-  .pl-select__wrap {
-    position: relative;
-
-    > .pl-select {
-      padding-inline-end: calc(var(--_select-padding-inline) + #{tokens.$select-icon-space});
-    }
-
-    > .pl-icon {
-      position: absolute;
-      inset-block: 0;
-      inset-inline-end: tokens.$select-padding-inline-md;
-      margin-block: auto;
-      color: tokens.$select-fg;
-      pointer-events: none;
-    }
+  // Two rules, not one list: a browser that doesn't know :open would drop the whole rule.
+  .pl-select[data-state='open'] > .pl-select__eye {
+    @include eye-open;
   }
 
-  // The option list (React only).
+  .pl-select:open + .pl-select__eye {
+    @include eye-open;
+  }
+
+  .pl-select__value {
+    display: flex;
+    align-items: center;
+    gap: tokens.$select-gap;
+    min-width: 0;
+  }
+
+  .pl-select__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pl-select__option-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  // The list.
   .pl-select__menu {
+    --_select-height: #{tokens.$select-height-lg};
+    --_select-padding: #{tokens.$select-padding-inline-lg};
+    --_select-font-size: #{tokens.$select-font-size-lg};
+
     z-index: 100;
     min-width: var(--radix-select-trigger-width);
-    max-height: var(--radix-select-content-available-height);
-    padding: tokens.$select-menu-padding;
+    max-height: min(
+      #{tokens.$select-menu-max-height},
+      var(
+        --radix-select-content-available-height,
+        var(--radix-popover-content-available-height, 100vh)
+      )
+    );
     overflow: hidden;
     border: tokens.$select-border-width solid tokens.$select-menu-border;
     border-radius: tokens.$select-menu-radius;
-    border-start-end-radius: tokens.$select-menu-beak;
     background-color: tokens.$select-menu-bg;
     box-shadow: tokens.$select-menu-shadow;
+    color: tokens.$select-option-fg;
+    font-size: var(--_select-font-size);
+    transform-origin: var(--radix-select-content-transform-origin, center);
+
+    &[data-state='open'] {
+      animation: pl-select-fade tokens.$select-transition-duration tokens.$select-menu-easing;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pl-select-open tokens.$select-menu-duration tokens.$select-menu-easing;
+      }
+    }
+
+    &[data-state='closed'] {
+      animation: pl-select-fade tokens.$select-transition-duration tokens.$select-transition-easing
+        reverse;
+    }
+  }
+
+  .pl-select__menu--sm {
+    --_select-height: #{tokens.$select-height-sm};
+    --_select-padding: #{tokens.$select-padding-inline-sm};
+    --_select-font-size: #{tokens.$select-font-size-sm};
+  }
+
+  .pl-select__menu--md {
+    --_select-height: #{tokens.$select-height-md};
+    --_select-padding: #{tokens.$select-padding-inline-md};
+    --_select-font-size: #{tokens.$select-font-size-md};
+  }
+
+  .pl-select__options {
+    position: relative;
+    isolation: isolate;
+    padding: tokens.$select-menu-padding;
+
+    // One highlight that slides between options. Browsers without anchor positioning get a
+    // plain highlight on the option instead (below).
+    @supports (position-anchor: --_select-active) {
+      &:has([data-highlighted])::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: calc(#{tokens.$select-menu-radius} - #{tokens.$select-menu-padding});
+        background-color: tokens.$select-option-bg-highlight;
+        pointer-events: none;
+        position-anchor: --_select-active;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: inset tokens.$select-transition-duration tokens.$select-transition-easing;
+        }
+      }
+    }
   }
 
   .pl-select__option {
-    display: grid;
-    grid-template-columns: 1.25em 1fr;
-    gap: tokens.$select-gap;
+    display: flex;
     align-items: center;
-    padding-block: tokens.$select-option-padding-block;
-    padding-inline: tokens.$select-option-padding-inline;
-    border-radius: tokens.$select-radius;
-    color: tokens.$select-option-fg;
+    justify-content: space-between;
+    gap: tokens.$select-gap;
+    min-height: var(--_select-height);
+    padding-block: tokens.$select-menu-padding;
+    padding-inline: calc(var(--_select-padding) - #{tokens.$select-menu-padding});
+    border-radius: calc(#{tokens.$select-menu-radius} - #{tokens.$select-menu-padding});
     cursor: pointer;
     user-select: none;
-
-    &:first-child {
-      border-start-end-radius: tokens.$select-option-beak;
-    }
 
     &[data-highlighted] {
       outline: none;
       background-color: tokens.$select-option-bg-highlight;
+
+      @supports (position-anchor: --_select-active) {
+        background-color: transparent;
+        anchor-name: --_select-active;
+      }
+
+      @media (forced-colors: active) {
+        outline: tokens.$select-option-highlight-width solid Highlight;
+        outline-offset: calc(-1 * #{tokens.$select-option-highlight-width});
+      }
     }
 
     &[data-disabled] {
       color: tokens.$select-fg-disabled;
       cursor: not-allowed;
     }
+  }
 
-    // The option text (Radix ItemText takes no class). Always column 2, with or without the tick.
-    > :last-child {
-      grid-column: 2;
-    }
+  // The label, with a second line under it.
+  .pl-select__option:has(.pl-select__description) {
+    padding-block: tokens.$select-option-padding-block;
+  }
+
+  .pl-select__option-body {
+    display: grid;
+    min-width: 0;
+  }
+
+  .pl-select__description {
+    color: tokens.$select-description-fg;
+    font-size: tokens.$select-description-font-size;
+  }
+
+  .pl-select__description--indented {
+    padding-inline-start: calc(#{tokens.$select-description-indent} + #{tokens.$select-gap});
   }
 
   .pl-select__check {
     display: inline-flex;
-    grid-column: 1;
+    flex-shrink: 0;
     color: tokens.$select-option-check;
+  }
+
+  // Groups: a hairline and a small label, like sections of a page.
+  .pl-select__group {
+    & + & {
+      margin-block-start: tokens.$select-menu-padding;
+      padding-block-start: tokens.$select-menu-padding;
+      border-block-start: tokens.$select-border-width solid tokens.$select-menu-divider;
+    }
+  }
+
+  .pl-select__group-label {
+    padding-block: tokens.$select-option-padding-block tokens.$select-menu-padding;
+    padding-inline: calc(var(--_select-padding) - #{tokens.$select-menu-padding});
+    color: tokens.$select-group-fg;
+    font-family: tokens.$select-group-font-family;
+    font-size: tokens.$select-group-font-size;
+  }
+
+  // Shown only when there is more to scroll to.
+  .pl-select__scroll {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    padding-block: tokens.$select-menu-padding;
+    border-block-start: tokens.$select-border-width solid tokens.$select-menu-divider;
+    cursor: default;
+  }
+
+  .pl-select__scroll--up {
+    border-block-start: 0;
+    border-block-end: tokens.$select-border-width solid tokens.$select-menu-divider;
+
+    > .pl-icon {
+      rotate: 180deg;
+    }
+  }
+
+  // Plain HTML: a native <select> with the eye after it, both inside __wrap.
+  .pl-select__wrap {
+    position: relative;
+
+    > .pl-select__eye {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: calc(#{tokens.$select-eye-inset} + #{tokens.$select-border-width});
+      height: calc(100% - #{tokens.$select-eye-inset} * 1.5 - #{tokens.$select-border-width} * 2);
+      margin-block: auto;
+      pointer-events: none;
+    }
+  }
+
+  .pl-select--native {
+    padding-inline-end: var(--_select-height);
+    appearance: none;
+
+    &:open {
+      background-color: var(--_select-fill-hover);
+    }
+
+    &:has(> option[value='']:checked) {
+      color: tokens.$select-placeholder;
+    }
+
+    &:disabled {
+      background-color: tokens.$select-bg-disabled;
+      color: tokens.$select-fg-disabled;
+      cursor: not-allowed;
+
+      + .pl-select__eye {
+        background-color: transparent;
+        color: tokens.$select-fg-disabled;
+      }
+    }
+
+    // The closed field shows the label and icon, not the second line.
+    selectedcontent {
+      display: flex;
+      align-items: center;
+      gap: tokens.$select-gap;
+
+      .pl-select__description {
+        display: none;
+      }
+    }
+
+    // Browsers that can style the open list get Parley's. The rest, and phones and tablets, keep
+    // their own list, which on a touchscreen is the better one.
+    @supports (appearance: base-select) {
+      @media (pointer: fine) {
+        appearance: base-select;
+
+        &::picker(select) {
+          min-width: anchor-size(width);
+          max-height: tokens.$select-menu-max-height;
+          margin-block: tokens.$select-menu-padding;
+          padding: tokens.$select-menu-padding;
+          border: tokens.$select-border-width solid tokens.$select-menu-border;
+          border-radius: tokens.$select-menu-radius;
+          background-color: tokens.$select-menu-bg;
+          box-shadow: tokens.$select-menu-shadow;
+          color: tokens.$select-option-fg;
+          opacity: 0;
+          transition:
+            opacity tokens.$select-transition-duration tokens.$select-transition-easing,
+            scale tokens.$select-menu-duration tokens.$select-menu-easing,
+            overlay tokens.$select-menu-duration,
+            display tokens.$select-menu-duration;
+          transition-behavior: allow-discrete;
+          appearance: base-select;
+        }
+
+        &:open::picker(select) {
+          opacity: 1;
+
+          @starting-style {
+            opacity: 0;
+          }
+        }
+
+        &::picker-icon {
+          display: none;
+        }
+
+        option {
+          display: flex;
+          align-items: center;
+          gap: tokens.$select-gap;
+          min-height: var(--_select-height);
+          padding-block: tokens.$select-menu-padding;
+          padding-inline: calc(var(--_select-padding) - #{tokens.$select-menu-padding});
+          border-radius: calc(#{tokens.$select-menu-radius} - #{tokens.$select-menu-padding});
+          cursor: pointer;
+        }
+
+        option:hover,
+        option:focus-visible {
+          outline: none;
+          background-color: tokens.$select-option-bg-highlight;
+        }
+
+        option:has(.pl-select__description) {
+          padding-block: tokens.$select-option-padding-block;
+        }
+
+        option::checkmark {
+          order: 1;
+          margin-inline-start: auto;
+          color: tokens.$select-option-check;
+        }
+
+        optgroup + optgroup {
+          margin-block-start: tokens.$select-menu-padding;
+          padding-block-start: tokens.$select-menu-padding;
+          border-block-start: tokens.$select-border-width solid tokens.$select-menu-divider;
+        }
+
+        optgroup {
+          color: tokens.$select-group-fg;
+          font-family: tokens.$select-group-font-family;
+          font-size: tokens.$select-group-font-size;
+          font-weight: inherit;
+        }
+
+        // The label attribute can't be lined up with the options, so a <legend> stands in for it.
+        optgroup > legend {
+          padding-block: tokens.$select-option-padding-block tokens.$select-menu-padding;
+          padding-inline: calc(var(--_select-padding) - #{tokens.$select-menu-padding});
+        }
+
+        optgroup > option {
+          color: tokens.$select-option-fg;
+          font-family: tokens.$select-option-font-family;
+          font-size: var(--_select-font-size);
+        }
+      }
+    }
+  }
+}
+
+@keyframes pl-select-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pl-select-open {
+  from {
+    opacity: 0;
+    scale: 0.97;
   }
 }

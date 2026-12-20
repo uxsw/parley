@@ -6,7 +6,7 @@ in step, and AI tools can read all of them.
 [See it in Storybook](https://parley.johncowen.co.uk)
 
 You don't install Parley as a package. Each project takes its own copy, rebrands it and changes what
-it needs. It's still early: there are 16 components, all at alpha, in light mode only.
+it needs. It's still early: there are 17 components, all at alpha, in light mode only.
 
 ## Start a project with it
 

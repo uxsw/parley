@@ -294,18 +294,18 @@ function scopes(name) {
     if (/^data\//.test(part)) return [...fill, 'STROKE_COLOR'];
     if (/on-solid$/.test(part)) return [...fill, 'TEXT_FILL'];
     if (/(^|\/)border(\/|$)|^focus$/.test(part)) return ['STROKE_COLOR'];
-    if (/^text\/|(^|\/)(text|placeholder)$/.test(part)) return ['TEXT_FILL'];
+    if (/^text\/|(^|\/)(text|text-subtle|placeholder)$/.test(part)) return ['TEXT_FILL'];
     return fill;
   }
   if (/shift|enter-offset|line-height/.test(part)) return [];
   if (/beak|radius/.test(part)) return ['CORNER_RADIUS'];
   if (/underline-hover/.test(part)) return ['WIDTH_HEIGHT', 'STROKE_FLOAT'];
-  if (/border-width|focus-width/.test(part)) return ['STROKE_FLOAT'];
+  if (/(border|focus|highlight)-width/.test(part)) return ['STROKE_FLOAT'];
   if (/font-family/.test(part)) return ['FONT_FAMILY'];
   if (/font-weight/.test(part)) return ['FONT_WEIGHT'];
   if (/font-size/.test(part)) return ['FONT_SIZE'];
-  if (/gap|padding|focus-(offset|inset)|icon-space/.test(part)) return ['GAP'];
-  if (/border|^focus$/.test(part)) return ['STROKE_COLOR'];
+  if (/gap|padding|focus-(offset|inset)|^eye\/inset$/.test(part)) return ['GAP'];
+  if (/border|divider|^focus$/.test(part)) return ['STROKE_COLOR'];
   if (/(^|[-/])fg([-/]|$)|^placeholder$/.test(part) && part !== 'go-fg') return ['TEXT_FILL'];
   return typeof resolved(name) === 'number' ? ['WIDTH_HEIGHT'] : fill;
 }
