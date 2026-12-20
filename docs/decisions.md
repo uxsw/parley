@@ -16,6 +16,29 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## A lighter Alert, with an action and a dismiss button (2026-12-20)
+
+- **Question:** How should an alert look beside the new Select, and what should a banner be able to do?
+- **Outcome:** Replace. Decided by John: 8px on all four corners, no solid icon block, and the icon in the
+  dark status colour on the tint. The rest was worked out from
+  [02UI's banner guide](https://02ui.com/components/banner/), and is open to change.
+- **Why:** The solid block, outline and beak made alerts louder than anything around them. Like Select, an
+  alert is now a fill with no outline. 4px corners were tried first, and looked sharper than that on a
+  wide, pale shape. The guide treats an action and a dismiss button as parts of a
+  banner, and Parley had neither. Alert keeps its name: searching for "banner" finds it.
+- **Changed:**
+  - [Alert](../src/components/Alert/Alert.guidance.md): new `action`, `onDismiss` and `dismissLabel` props.
+    This amends "The beak marks whose turn it is to speak" and the Alert part of "Ember acts, petrol is
+    chosen" below.
+  - It sets `data-surface="default"` on itself, because its tint is light on every surface. A button or
+    focus ring inside it was drawn for a dark background on inverse and brand sections.
+  - Breaking for plain HTML: the message now sits in `pl-alert__body`.
+  - Tokens: `color.feedback.*.background-hover` is new. Alert's `beak`, `icon-padding` and `*.solid` are
+    gone, and its `padding` is split in two. Nothing uses `color.feedback.*.solid` and `on-solid` now.
+- **Figma:** updated (2026-12-20): Alert,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178, with `action` and `onDismiss`
+  properties. `Alert dismiss` is new.
+
 ## Select refresh (2026-12-20)
 
 - **Question:** What should make a select recognisable as a select, rather than a text input or a button?

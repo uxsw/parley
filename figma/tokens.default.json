@@ -634,7 +634,7 @@
       "lg": {
         "value": "20px",
         "type": "dimension",
-        "description": "20px. Large controls, alerts."
+        "description": "20px. Large controls."
       },
       "xl": {
         "value": "32px",
@@ -1046,6 +1046,11 @@
             "value": "{color.petrol.100}",
             "type": "color"
           },
+          "background-hover": {
+            "value": "{color.petrol.200}",
+            "type": "color",
+            "description": "Under the pointer, for a quiet control on the background."
+          },
           "border": {
             "value": "{color.petrol.600}",
             "type": "color"
@@ -1073,6 +1078,11 @@
           "background": {
             "value": "{color.green.100}",
             "type": "color"
+          },
+          "background-hover": {
+            "value": "{color.green.200}",
+            "type": "color",
+            "description": "Under the pointer, for a quiet control on the background."
           },
           "border": {
             "value": "{color.green.600}",
@@ -1102,6 +1112,11 @@
             "value": "{color.amber.100}",
             "type": "color"
           },
+          "background-hover": {
+            "value": "{color.amber.200}",
+            "type": "color",
+            "description": "Under the pointer, for a quiet control on the background."
+          },
           "border": {
             "value": "{color.amber.600}",
             "type": "color"
@@ -1129,6 +1144,11 @@
           "background": {
             "value": "{color.red.100}",
             "type": "color"
+          },
+          "background-hover": {
+            "value": "{color.red.200}",
+            "type": "color",
+            "description": "Under the pointer, for a quiet control on the background."
           },
           "border": {
             "value": "{color.red.600}",
@@ -1417,37 +1437,44 @@
   },
   "Components": {
     "alert": {
-      "padding": {
+      "padding-block": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "With line-padding, 16px above and below the text."
+      },
+      "padding-inline": {
         "value": "{space.md}",
         "type": "dimension"
       },
+      "line-padding": {
+        "value": "{space.xs}",
+        "type": "dimension",
+        "description": "Above and below the first line of text, which makes it as tall as a small button. The icon, the action and the dismiss button centre on it."
+      },
       "gap": {
-        "value": "{space.sm}",
-        "type": "dimension"
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Between the icon, the message, the action and the dismiss button."
+      },
+      "content-gap": {
+        "value": "{space.xs}",
+        "type": "dimension",
+        "description": "Between the title and the message."
       },
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
-      },
-      "beak": {
-        "value": "{beak.lg}",
+        "value": "{radius.lg}",
         "type": "dimension",
-        "description": "Top end corner: an alert is Parley speaking."
+        "description": "All four corners, always, the same as Select. An alert has no beak: its icon and colour do the talking."
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension",
-        "description": "A thin edge in the status colour, continuing the icon block around the message."
+        "description": "A clear edge, so forced colours can draw the alert’s outline."
       },
       "icon-size": {
         "value": "{icon-size.md}",
         "type": "dimension",
         "description": "20px: the icon is the first thing seen."
-      },
-      "icon-padding": {
-        "value": "{space.3}",
-        "type": "dimension",
-        "description": "Space either side of the icon in its solid block."
       },
       "title-font-family": {
         "value": "{font-family.sans}",
@@ -1463,17 +1490,17 @@
           "value": "{color.feedback.info.background}",
           "type": "color"
         },
+        "bg-hover": {
+          "value": "{color.feedback.info.background-hover}",
+          "type": "color",
+          "description": "The dismiss button under the pointer."
+        },
         "fg": {
           "value": "{color.feedback.info.text}",
           "type": "color"
         },
-        "solid": {
-          "value": "{color.feedback.info.solid}",
-          "type": "color",
-          "description": "The block behind the icon, and the alert’s edge."
-        },
         "icon": {
-          "value": "{color.feedback.info.on-solid}",
+          "value": "{color.feedback.info.icon}",
           "type": "color"
         }
       },
@@ -1482,17 +1509,17 @@
           "value": "{color.feedback.success.background}",
           "type": "color"
         },
+        "bg-hover": {
+          "value": "{color.feedback.success.background-hover}",
+          "type": "color",
+          "description": "The dismiss button under the pointer."
+        },
         "fg": {
           "value": "{color.feedback.success.text}",
           "type": "color"
         },
-        "solid": {
-          "value": "{color.feedback.success.solid}",
-          "type": "color",
-          "description": "The block behind the icon, and the alert’s edge."
-        },
         "icon": {
-          "value": "{color.feedback.success.on-solid}",
+          "value": "{color.feedback.success.icon}",
           "type": "color"
         }
       },
@@ -1501,17 +1528,17 @@
           "value": "{color.feedback.warning.background}",
           "type": "color"
         },
+        "bg-hover": {
+          "value": "{color.feedback.warning.background-hover}",
+          "type": "color",
+          "description": "The dismiss button under the pointer."
+        },
         "fg": {
           "value": "{color.feedback.warning.text}",
           "type": "color"
         },
-        "solid": {
-          "value": "{color.feedback.warning.solid}",
-          "type": "color",
-          "description": "The block behind the icon, and the alert’s edge."
-        },
         "icon": {
-          "value": "{color.feedback.warning.on-solid}",
+          "value": "{color.feedback.warning.icon}",
           "type": "color"
         }
       },
@@ -1520,24 +1547,47 @@
           "value": "{color.feedback.danger.background}",
           "type": "color"
         },
+        "bg-hover": {
+          "value": "{color.feedback.danger.background-hover}",
+          "type": "color",
+          "description": "The dismiss button under the pointer."
+        },
         "fg": {
           "value": "{color.feedback.danger.text}",
           "type": "color"
         },
-        "solid": {
-          "value": "{color.feedback.danger.solid}",
-          "type": "color",
-          "description": "The block behind the icon, and the alert’s edge."
-        },
         "icon": {
-          "value": "{color.feedback.danger.on-solid}",
+          "value": "{color.feedback.danger.icon}",
           "type": "color"
         }
+      },
+      "dismiss-size": {
+        "value": "{touch-size.sm}",
+        "type": "dimension",
+        "description": "28px, the same as a small button."
+      },
+      "dismiss-radius": {
+        "value": "{radius.full}",
+        "type": "dimension"
+      },
+      "dismiss-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The dismiss button’s hover colour."
+      },
+      "leave-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "A dismissed alert fading and closing up. With reduced motion it only fades."
+      },
+      "leave-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
       },
       "arrive-duration": {
         "value": "{duration.speak}",
         "type": "other",
-        "description": "A live alert opening out from its icon block. Skipped with reduced motion."
+        "description": "A live alert opening out from its icon. Skipped with reduced motion."
       },
       "arrive-easing": {
         "value": "{easing.enter}",

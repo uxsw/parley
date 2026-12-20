@@ -1,37 +1,44 @@
 {
   "alert": {
-    "$description": "Status messages: info, success, warning, danger.",
-    "padding": {
+    "$description": "Status messages: info, success, warning, danger. A light tint with a dark icon, and room for one action and a dismiss button.",
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "With line-padding, 16px above and below the text."
+    },
+    "padding-inline": {
       "$type": "dimension",
       "$value": "{space.md}"
     },
+    "line-padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Above and below the first line of text, which makes it as tall as a small button. The icon, the action and the dismiss button centre on it."
+    },
     "gap": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.3}",
+      "$description": "Between the icon, the message, the action and the dismiss button."
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the title and the message."
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
-    },
-    "beak": {
-      "$type": "dimension",
-      "$value": "{beak.lg}",
-      "$description": "Top end corner: an alert is Parley speaking."
+      "$value": "{radius.lg}",
+      "$description": "All four corners, always, the same as Select. An alert has no beak: its icon and colour do the talking."
     },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}",
-      "$description": "A thin edge in the status colour, continuing the icon block around the message."
+      "$description": "A clear edge, so forced colours can draw the alert’s outline."
     },
     "icon-size": {
       "$type": "dimension",
       "$value": "{icon-size.md}",
       "$description": "20px: the icon is the first thing seen."
-    },
-    "icon-padding": {
-      "$type": "dimension",
-      "$value": "{space.3}",
-      "$description": "Space either side of the icon in its solid block."
     },
     "title-font-family": {
       "$type": "fontFamily",
@@ -47,15 +54,15 @@
       "bg": {
         "$value": "{color.feedback.info.background}"
       },
+      "bg-hover": {
+        "$value": "{color.feedback.info.background-hover}",
+        "$description": "The dismiss button under the pointer."
+      },
       "fg": {
         "$value": "{color.feedback.info.text}"
       },
-      "solid": {
-        "$value": "{color.feedback.info.solid}",
-        "$description": "The block behind the icon, and the alert’s edge."
-      },
       "icon": {
-        "$value": "{color.feedback.info.on-solid}"
+        "$value": "{color.feedback.info.icon}"
       }
     },
     "success": {
@@ -63,15 +70,15 @@
       "bg": {
         "$value": "{color.feedback.success.background}"
       },
+      "bg-hover": {
+        "$value": "{color.feedback.success.background-hover}",
+        "$description": "The dismiss button under the pointer."
+      },
       "fg": {
         "$value": "{color.feedback.success.text}"
       },
-      "solid": {
-        "$value": "{color.feedback.success.solid}",
-        "$description": "The block behind the icon, and the alert’s edge."
-      },
       "icon": {
-        "$value": "{color.feedback.success.on-solid}"
+        "$value": "{color.feedback.success.icon}"
       }
     },
     "warning": {
@@ -79,15 +86,15 @@
       "bg": {
         "$value": "{color.feedback.warning.background}"
       },
+      "bg-hover": {
+        "$value": "{color.feedback.warning.background-hover}",
+        "$description": "The dismiss button under the pointer."
+      },
       "fg": {
         "$value": "{color.feedback.warning.text}"
       },
-      "solid": {
-        "$value": "{color.feedback.warning.solid}",
-        "$description": "The block behind the icon, and the alert’s edge."
-      },
       "icon": {
-        "$value": "{color.feedback.warning.on-solid}"
+        "$value": "{color.feedback.warning.icon}"
       }
     },
     "danger": {
@@ -95,21 +102,44 @@
       "bg": {
         "$value": "{color.feedback.danger.background}"
       },
+      "bg-hover": {
+        "$value": "{color.feedback.danger.background-hover}",
+        "$description": "The dismiss button under the pointer."
+      },
       "fg": {
         "$value": "{color.feedback.danger.text}"
       },
-      "solid": {
-        "$value": "{color.feedback.danger.solid}",
-        "$description": "The block behind the icon, and the alert’s edge."
-      },
       "icon": {
-        "$value": "{color.feedback.danger.on-solid}"
+        "$value": "{color.feedback.danger.icon}"
       }
+    },
+    "dismiss-size": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}",
+      "$description": "28px, the same as a small button."
+    },
+    "dismiss-radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "dismiss-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The dismiss button’s hover colour."
+    },
+    "leave-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "A dismissed alert fading and closing up. With reduced motion it only fades."
+    },
+    "leave-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
     },
     "arrive-duration": {
       "$type": "duration",
       "$value": "{duration.speak}",
-      "$description": "A live alert opening out from its icon block. Skipped with reduced motion."
+      "$description": "A live alert opening out from its icon. Skipped with reduced motion."
     },
     "arrive-easing": {
       "$type": "cubicBezier",

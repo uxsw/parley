@@ -1,21 +1,30 @@
 // Alert. See Alert.guidance.md.
-// Two parts split by a vertical seam, like the Parley mark: a solid block holding the icon, and the
-// message on a tint. The block is full height, so the alert reads as one flag, not a striped box.
+// A light tint with the icon on it in the dark status colour, then the message, one action and a
+// dismiss button. Everything lines up on the first line of text, however long the message is.
 @use 'alert-tokens' as tokens;
+
+// Centres something on the first line of text. The line is as tall as a small button, so an alert
+// is the same height with or without one.
+@mixin on-first-line {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: calc(1lh + 2 * #{tokens.$alert-line-padding});
+}
 
 @layer pl.components {
   @keyframes pl-alert-arrive {
-    // Holds on the icon block for a beat, then opens.
+    // Holds on the icon for a beat, then opens.
     0%,
     15% {
       clip-path: inset(
-        0 calc(100% - #{tokens.$alert-icon-size} - 2 * #{tokens.$alert-icon-padding}) 0 0 round 0
-          tokens.$alert-beak 0 0
+        0 calc(100% - #{tokens.$alert-icon-size} - 2 * #{tokens.$alert-padding-inline}) 0 0 round
+          tokens.$alert-radius
       );
     }
 
     100% {
-      clip-path: inset(0 round 0 tokens.$alert-beak 0 0);
+      clip-path: inset(0 round tokens.$alert-radius);
     }
   }
 
@@ -27,25 +36,36 @@
 
   .pl-alert {
     --_alert-bg: #{tokens.$alert-info-bg};
+    --_alert-bg-hover: #{tokens.$alert-info-bg-hover};
     --_alert-fg: #{tokens.$alert-info-fg};
     --_alert-icon: #{tokens.$alert-info-icon};
-    --_alert-solid: #{tokens.$alert-info-solid};
 
-    display: grid;
-    grid-template-columns: auto 1fr;
-    border: tokens.$alert-border-width solid var(--_alert-solid);
+    display: flex;
+    align-items: start;
+    gap: tokens.$alert-gap;
+    padding-block: tokens.$alert-padding-block;
+    padding-inline: tokens.$alert-padding-inline;
+
+    // Always clear: forced colours make it visible.
+    border: tokens.$alert-border-width solid transparent;
     border-radius: tokens.$alert-radius;
-    border-start-end-radius: tokens.$alert-beak;
     background-color: var(--_alert-bg);
     color: var(--_alert-fg);
+    transition: opacity tokens.$alert-leave-duration tokens.$alert-leave-easing;
 
-    // Links inside an alert take its text colour so they always meet contrast.
-    a {
+    // The dismiss button sits the same distance from the top and the end.
+    &:has(> .pl-alert__end) {
+      padding-inline-end: tokens.$alert-padding-block;
+    }
+
+    // Links inside an alert take its text colour so they always meet contrast. A Button styled
+    // link keeps its own.
+    a:not(.pl-button) {
       color: inherit;
     }
 
-    // A live alert arrives while someone is working, so it opens out from its icon block: first
-    // the status, then the message. Alerts that load with the page are simply there.
+    // A live alert arrives while someone is working, so it opens out from its icon: first the
+    // status, then the message. Alerts that load with the page are simply there.
     &[role='status'],
     &[role='alert'] {
       @media (prefers-reduced-motion: no-preference) {
@@ -58,60 +78,109 @@
         }
       }
     }
+
+    // Dismissed: it fades and closes up, so the page below slides up rather than jumping.
+    &[data-closing] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    // Browsers that can't animate from an automatic height only fade it.
+    @supports (interpolate-size: allow-keywords) {
+      @media (prefers-reduced-motion: no-preference) {
+        interpolate-size: allow-keywords;
+        transition-property: opacity, block-size, padding-block;
+
+        &[data-closing] {
+          overflow: hidden;
+          block-size: 0;
+          padding-block: 0;
+        }
+      }
+    }
   }
 
   .pl-alert--success {
     --_alert-bg: #{tokens.$alert-success-bg};
+    --_alert-bg-hover: #{tokens.$alert-success-bg-hover};
     --_alert-fg: #{tokens.$alert-success-fg};
     --_alert-icon: #{tokens.$alert-success-icon};
-    --_alert-solid: #{tokens.$alert-success-solid};
   }
 
   .pl-alert--warning {
     --_alert-bg: #{tokens.$alert-warning-bg};
+    --_alert-bg-hover: #{tokens.$alert-warning-bg-hover};
     --_alert-fg: #{tokens.$alert-warning-fg};
     --_alert-icon: #{tokens.$alert-warning-icon};
-    --_alert-solid: #{tokens.$alert-warning-solid};
   }
 
   .pl-alert--danger {
     --_alert-bg: #{tokens.$alert-danger-bg};
+    --_alert-bg-hover: #{tokens.$alert-danger-bg-hover};
     --_alert-fg: #{tokens.$alert-danger-fg};
     --_alert-icon: #{tokens.$alert-danger-icon};
-    --_alert-solid: #{tokens.$alert-danger-solid};
   }
 
-  // On the Icon, which becomes the block: it stretches to the alert's height, and the drawing
-  // centres on the first line of text.
   .pl-alert__icon {
-    --_alert-block-radius: calc(#{tokens.$alert-radius} - #{tokens.$alert-border-width});
+    @include on-first-line;
 
-    box-sizing: content-box;
     width: tokens.$alert-icon-size;
     height: auto;
-    padding-block: tokens.$alert-padding;
-    padding-inline: tokens.$alert-icon-padding;
-    border-start-start-radius: var(--_alert-block-radius);
-    border-end-start-radius: var(--_alert-block-radius);
-    background-color: var(--_alert-solid);
     color: var(--_alert-icon);
+  }
 
-    > svg {
-      height: 1lh;
-    }
+  // The message and its action: side by side when there is room, the action underneath when not.
+  .pl-alert__body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: tokens.$alert-content-gap tokens.$alert-gap;
+    min-width: 0;
   }
 
   .pl-alert__content {
     display: flex;
     flex-direction: column;
-    gap: tokens.$alert-gap;
+    gap: tokens.$alert-content-gap;
     min-width: 0;
-    padding: tokens.$alert-padding;
+    padding-block: tokens.$alert-line-padding;
+    overflow-wrap: anywhere;
   }
 
   .pl-alert__title {
     font-family: tokens.$alert-title-font-family;
     font-size: inherit;
     font-weight: tokens.$alert-title-font-weight;
+    line-height: inherit;
+  }
+
+  .pl-alert__action {
+    @include on-first-line;
+  }
+
+  .pl-alert__end {
+    @include on-first-line;
+  }
+
+  // Round, like a dialog's close button, but in the alert's own colours.
+  .pl-alert__dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: tokens.$alert-dismiss-size;
+    height: tokens.$alert-dismiss-size;
+    padding: 0;
+    border: 0;
+    border-radius: tokens.$alert-dismiss-radius;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color tokens.$alert-dismiss-duration tokens.$alert-leave-easing;
+
+    &:hover {
+      background-color: var(--_alert-bg-hover);
+    }
   }
 }

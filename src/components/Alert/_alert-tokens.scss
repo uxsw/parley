@@ -4,32 +4,38 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$alert-padding: fd.$space-md;
-$alert-gap: fd.$space-sm;
-$alert-radius: fd.$radius-sm;
-$alert-beak: fd.$beak-lg; // Top end corner: an alert is Parley speaking.
-$alert-border-width: fd.$border-width-thin; // A thin edge in the status colour, continuing the icon block around the message.
+$alert-padding-block: fd.$space-3; // With line-padding, 16px above and below the text.
+$alert-padding-inline: fd.$space-md;
+$alert-line-padding: fd.$space-xs; // Above and below the first line of text, which makes it as tall as a small button. The icon, the action and the dismiss button centre on it.
+$alert-gap: fd.$space-3; // Between the icon, the message, the action and the dismiss button.
+$alert-content-gap: fd.$space-xs; // Between the title and the message.
+$alert-radius: fd.$radius-lg; // All four corners, always, the same as Select. An alert has no beak: its icon and colour do the talking.
+$alert-border-width: fd.$border-width-thin; // A clear edge, so forced colours can draw the alert’s outline.
 $alert-icon-size: fd.$icon-size-md; // 20px: the icon is the first thing seen.
-$alert-icon-padding: fd.$space-3; // Space either side of the icon in its solid block.
 $alert-title-font-family: fd.$font-family-sans; // The body typeface, even when the title is a heading element: an alert title is a message at text size.
 $alert-title-font-weight: fd.$font-weight-heading;
 $alert-info-bg: sem.$color-feedback-info-background;
+$alert-info-bg-hover: sem.$color-feedback-info-background-hover; // The dismiss button under the pointer.
 $alert-info-fg: sem.$color-feedback-info-text;
-$alert-info-solid: sem.$color-feedback-info-solid; // The block behind the icon, and the alert’s edge.
-$alert-info-icon: sem.$color-feedback-info-on-solid;
+$alert-info-icon: sem.$color-feedback-info-icon;
 $alert-success-bg: sem.$color-feedback-success-background;
+$alert-success-bg-hover: sem.$color-feedback-success-background-hover; // The dismiss button under the pointer.
 $alert-success-fg: sem.$color-feedback-success-text;
-$alert-success-solid: sem.$color-feedback-success-solid; // The block behind the icon, and the alert’s edge.
-$alert-success-icon: sem.$color-feedback-success-on-solid;
+$alert-success-icon: sem.$color-feedback-success-icon;
 $alert-warning-bg: sem.$color-feedback-warning-background;
+$alert-warning-bg-hover: sem.$color-feedback-warning-background-hover; // The dismiss button under the pointer.
 $alert-warning-fg: sem.$color-feedback-warning-text;
-$alert-warning-solid: sem.$color-feedback-warning-solid; // The block behind the icon, and the alert’s edge.
-$alert-warning-icon: sem.$color-feedback-warning-on-solid;
+$alert-warning-icon: sem.$color-feedback-warning-icon;
 $alert-danger-bg: sem.$color-feedback-danger-background;
+$alert-danger-bg-hover: sem.$color-feedback-danger-background-hover; // The dismiss button under the pointer.
 $alert-danger-fg: sem.$color-feedback-danger-text;
-$alert-danger-solid: sem.$color-feedback-danger-solid; // The block behind the icon, and the alert’s edge.
-$alert-danger-icon: sem.$color-feedback-danger-on-solid;
-$alert-arrive-duration: fd.$duration-speak; // A live alert opening out from its icon block. Skipped with reduced motion.
+$alert-danger-icon: sem.$color-feedback-danger-icon;
+$alert-dismiss-size: fd.$touch-size-sm; // 28px, the same as a small button.
+$alert-dismiss-radius: fd.$radius-full;
+$alert-dismiss-duration: fd.$duration-fast; // The dismiss button’s hover colour.
+$alert-leave-duration: fd.$duration-base; // A dismissed alert fading and closing up. With reduced motion it only fades.
+$alert-leave-easing: fd.$easing-standard;
+$alert-arrive-duration: fd.$duration-speak; // A live alert opening out from its icon. Skipped with reduced motion.
 $alert-arrive-easing: fd.$easing-enter;
 $alert-blink-duration: fd.$duration-slow; // The icon of a live alert blinking once, after the alert has opened. Skipped with reduced motion.
 $alert-blink-easing: fd.$easing-standard;

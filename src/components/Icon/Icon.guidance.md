@@ -28,7 +28,7 @@ own components use (`icons/contract.json`):
 
 | Role             | Meaning                             | Used by          |
 | ---------------- | ----------------------------------- | ---------------- |
-| `close`          | Closes or dismisses something.      | Dialog           |
+| `close`          | Closes or dismisses something.      | Dialog, Alert    |
 | `chevron-down`   | Opens a list below.                 | Select, Combobox |
 | `check`          | The chosen option.                  | Select, Combobox |
 | `search`         | Something you can search.           | Combobox         |

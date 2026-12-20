@@ -137,7 +137,7 @@
     },
     "lg": {
       "$value": "1.25rem",
-      "$description": "20px. Large controls, alerts."
+      "$description": "20px. Large controls."
     },
     "xl": {
       "$value": "2rem",
