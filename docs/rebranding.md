@@ -69,9 +69,9 @@ points at `sans`, so headings match the rest unless you change it.
 
 ### Shape: `tokens/primitive/dimension.json`
 
-`radius.sm` sets the corners on most components, and `radius.md` on buttons.
+`radius.sm` sets the corners on most components, `radius.md` on buttons, and `radius.lg` on selects, alerts and cards.
 
-`beak` is the one deep top corner on buttons, cards and other things that speak. It comes from
+`beak` is the one deep top corner on buttons, dialogs and other things that speak. It comes from
 Parley's parrot logo, so you'll probably want to switch it off. To do that, set all five `beak` sizes
 to the same value as `radius.sm`.
 

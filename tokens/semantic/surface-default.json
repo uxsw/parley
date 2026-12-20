@@ -107,7 +107,7 @@
         },
         "background-active": {
           "$value": "{color.petrol.200}",
-          "$description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+          "$description": "One step past background-hover, for something already tinted that is then hovered."
         },
         "text": {
           "$value": "{color.emphasis.on-light.text}",

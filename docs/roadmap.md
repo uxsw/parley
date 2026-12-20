@@ -120,7 +120,7 @@ what Polly knows grows with each project.
 ## Refining the components
 
 **Status:** started 20 December 2026. Select is done in code and Figma, and Combobox was added with it. Alert is done
-in both too (see the [decisions log](decisions.md)).
+in both too. So is Card (see the [decisions log](decisions.md)).
 
 John is going through the components one at a time, not as one overhaul. Decisions that reach beyond
 the component being worked on are noted here, and picked up when each one's turn comes.
@@ -130,8 +130,12 @@ the component being worked on are noted here, and picked up when each one's turn
   rules in `CLAUDE.md`, [design foundations](design-foundations.md) and
   [token architecture](token-architecture.md). Until then, set `size="lg"` on a TextInput that sits
   beside a Select.
+- **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
+  checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
+- **A loading card** needs a skeleton, which Parley doesn't have.
+- **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Select, Combobox and Alert in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

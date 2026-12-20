@@ -125,10 +125,14 @@ const CONTRAST_PAIRS = [
     [`color.feedback.${v}.icon`, 'color.white', 3, `${v} icon on its own (1.4.11)`],
   ]),
   // Card
-  ['card.go-fg', 'card.go-bg', 3, 'linked card arrow (1.4.11)'],
-  ['card.go-fg', 'card.go-bg-hover', 3, 'linked card arrow on hover'],
   ['card.title-fg', 'card.bg', 4.5, 'card title'],
-  ['color.text.default', 'card.footer-bg', 4.5, 'card footer text'],
+  ['card.title-fg', 'card.bg-surface', 4.5, 'title of a card with its own surface'],
+  ['card.body-fg', 'card.bg', 4.5, 'card body'],
+  ['card.body-fg', 'card.bg-surface', 4.5, 'body of a card with its own surface'],
+  ['card.footer-fg', 'card.bg', 4.5, 'card footer text'],
+  ['card.footer-fg', 'card.bg-surface', 4.5, 'footer of a card with its own surface'],
+  ['card.go-fg', 'card.bg', 3, 'linked card arrow (1.4.11)'],
+  ['card.border-hover', 'card.bg', 3, 'linked card outline on hover'],
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
   ['text-input.border', 'color.background.default', 3, 'text input boundary (1.4.11)'],

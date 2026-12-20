@@ -639,7 +639,14 @@
       "xl": {
         "value": "32px",
         "type": "dimension",
-        "description": "32px. Cards and dialogs."
+        "description": "32px. Dialogs."
+      }
+    },
+    "aspect-ratio": {
+      "wide": {
+        "value": 1.7778,
+        "type": "number",
+        "description": "16:9. The picture on a card."
       }
     },
     "border-width": {
@@ -1304,7 +1311,7 @@
           "background-active": {
             "value": "{color.petrol.200}",
             "type": "color",
-            "description": "One step past background-hover, for something already tinted that is then hovered, such as a linked card's arrow panel."
+            "description": "One step past background-hover, for something already tinted that is then hovered."
           },
           "text": {
             "value": "{color.emphasis.on-light.text}",
@@ -1833,48 +1840,31 @@
         "type": "dimension",
         "description": "Between paragraphs or items in the body."
       },
-      "footer-padding-block": {
-        "value": "{space.3}",
-        "type": "dimension"
-      },
-      "go-width": {
-        "value": "{space.12}",
+      "footer-gap": {
+        "value": "{space.md}",
         "type": "dimension",
-        "description": "Width of the arrow panel on a linked card, when open."
-      },
-      "go-closed": {
-        "value": "{space.2}",
-        "type": "dimension",
-        "description": "How much of the panel is hidden until the card is hovered or focused."
-      },
-      "go-icon-size": {
-        "value": "{icon-size.md}",
-        "type": "dimension"
-      },
-      "go-shift": {
-        "value": "{space.1}",
-        "type": "dimension",
-        "description": "How far the arrow moves on hover. Skipped with reduced motion."
+        "description": "Between the body and the footer, and between things in the footer."
       },
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
-      },
-      "beak": {
-        "value": "{beak.xl}",
+        "value": "{radius.lg}",
         "type": "dimension",
-        "description": "Top end corner."
+        "description": "All four corners, like Select and Alert. No beak: one on every card is too busy in a grid."
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
+      },
+      "media-ratio": {
+        "value": "{aspect-ratio.wide}",
+        "type": "number",
+        "description": "Shape of the picture. The same on every card, so titles line up along a row."
       },
       "title-font-family": {
         "value": "{font-family.heading}",
         "type": "fontFamilies"
       },
       "title-font-size": {
-        "value": "{font-size.xl}",
+        "value": "{font-size.lg}",
         "type": "dimension"
       },
       "title-font-weight": {
@@ -1903,28 +1893,48 @@
         "value": "{color.border.default}",
         "type": "color"
       },
+      "border-hover": {
+        "value": "{color.border.strong}",
+        "type": "color",
+        "description": "Outline of a linked card under the pointer."
+      },
+      "media-bg": {
+        "value": "{color.background.subtle}",
+        "type": "color",
+        "description": "Shows while a picture loads, or through a transparent one."
+      },
       "title-fg": {
         "value": "{color.text.default}",
         "type": "color"
       },
-      "footer-bg": {
-        "value": "{color.background.default}",
+      "body-fg": {
+        "value": "{color.text.subtle}",
         "type": "color",
-        "description": "The footer is a band of the page colour, split from the body by a hairline."
+        "description": "Quieter than the title, so titles stand out when scanning a grid."
       },
-      "go-bg": {
-        "value": "{color.action.secondary.background-hover}",
+      "footer-fg": {
+        "value": "{color.text.subtle}",
         "type": "color",
-        "description": "The arrow panel of a linked card."
+        "description": "Metadata in the footer, such as a date. Buttons keep their own colours."
+      },
+      "go-gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Between the title and the arrow on a linked card."
+      },
+      "go-size": {
+        "value": "{icon-size.md}",
+        "type": "dimension"
+      },
+      "go-shift": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "How far the arrow moves on hover. Skipped with reduced motion."
       },
       "go-fg": {
-        "value": "{color.text.link}",
-        "type": "color"
-      },
-      "go-bg-hover": {
-        "value": "{color.action.secondary.background-active}",
+        "value": "{color.text.subtle}",
         "type": "color",
-        "description": "The panel on hover: one step stronger, not a change of colour."
+        "description": "The arrow on a linked card. It takes the title's colour on hover."
       },
       "focus-width": {
         "value": "{focus.width}",
@@ -1942,16 +1952,16 @@
       "transition-duration": {
         "value": "{duration.fast}",
         "type": "other",
-        "description": "The arrow panel deepening when a linked card is hovered."
+        "description": "The outline and arrow darkening on hover."
       },
       "transition-easing": {
         "value": "{easing.standard}",
         "type": "other"
       },
       "go-duration": {
-        "value": "{duration.slow}",
+        "value": "{duration.base}",
         "type": "other",
-        "description": "The arrow panel opening on hover."
+        "description": "The arrow moving on hover."
       },
       "go-easing": {
         "value": "{easing.enter}",

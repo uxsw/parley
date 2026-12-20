@@ -16,6 +16,36 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Card without a beak, with a picture and its own actions (2026-12-20)
+
+- **Question:** What should a card look like in a grid, and what should a linked card be able to hold?
+- **Outcome:** Replace. Decided by John: no beak, 8px on all four corners, and closer to
+  [02UI's card guide](https://02ui.com/components/card/). The details were worked out from that guide and
+  Google's Modern Web Guidance, and are open to change.
+- **Why:** A beak and an arrow panel on every card were the first things you saw in a grid. A linked card
+  also couldn't hold a button, though a Save button on a linked card is common.
+- **Changed:**
+  - [Card](../src/components/Card/Card.guidance.md): new `media` prop. A linked card can have a `footer`
+    with its own controls. A small arrow beside the title replaces the panel. The footer is no longer a
+    band, titles are 16px, not 18px, and body text is quieter. This amends "The beak marks whose turn it
+    is to speak" below.
+  - Breaking: `as` defaults to `article`, not `div`. In plain HTML, `pl-card--linked` is gone and the arrow
+    sits in the title.
+  - Tokens: `aspect-ratio.wide` is new. Card's `beak`, `go-width`, `go-closed`, `go-bg` and `footer-bg` are
+    gone. Nothing uses `color.action.secondary.background-active` now.
+- **Where it differs from the guide:**
+  - The guide asks for 3:1 contrast on a card's outline. Parley keeps its hairline, which is paler.
+    WCAG 1.4.11 covers what you need to see to recognise a control, and a linked card has its title and
+    arrow for that. An outline that dark also competes with the buttons and fields inside. To change it,
+    point `card.border` at `color.border.strong`.
+  - Outline only, with no shadow: in Parley, shadows are for things that float.
+  - Long titles and text aren't cut short, because people couldn't read the rest.
+- **Not Radix:** its primitives have no card, and the card in Radix Themes is only styling. A card needs no
+  JavaScript.
+- **Figma:** updated (2026-12-20): Card,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-224, with `media` and `detail`
+  properties.
+
 ## A lighter Alert, with an action and a dismiss button (2026-12-20)
 
 - **Question:** How should an alert look beside the new Select, and what should a banner be able to do?

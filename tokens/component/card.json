@@ -1,6 +1,6 @@
 {
   "card": {
-    "$description": "A container that groups related content and actions.",
+    "$description": "One unit of content in a set that people scan and compare.",
     "padding": {
       "$type": "dimension",
       "$value": "{space.lg}"
@@ -15,41 +15,24 @@
       "$value": "{space.md}",
       "$description": "Between paragraphs or items in the body."
     },
-    "footer-padding-block": {
+    "footer-gap": {
       "$type": "dimension",
-      "$value": "{space.3}"
-    },
-    "go-width": {
-      "$type": "dimension",
-      "$value": "{space.12}",
-      "$description": "Width of the arrow panel on a linked card, when open."
-    },
-    "go-closed": {
-      "$type": "dimension",
-      "$value": "{space.2}",
-      "$description": "How much of the panel is hidden until the card is hovered or focused."
-    },
-    "go-icon-size": {
-      "$type": "dimension",
-      "$value": "{icon-size.md}"
-    },
-    "go-shift": {
-      "$type": "dimension",
-      "$value": "{space.1}",
-      "$description": "How far the arrow moves on hover. Skipped with reduced motion."
+      "$value": "{space.md}",
+      "$description": "Between the body and the footer, and between things in the footer."
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
-    },
-    "beak": {
-      "$type": "dimension",
-      "$value": "{beak.xl}",
-      "$description": "Top end corner."
+      "$value": "{radius.lg}",
+      "$description": "All four corners, like Select and Alert. No beak: one on every card is too busy in a grid."
     },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}"
+    },
+    "media-ratio": {
+      "$type": "number",
+      "$value": "{aspect-ratio.wide}",
+      "$description": "Shape of the picture. The same on every card, so titles line up along a row."
     },
     "title-font-family": {
       "$type": "fontFamily",
@@ -57,7 +40,7 @@
     },
     "title-font-size": {
       "$type": "dimension",
-      "$value": "{font-size.xl}"
+      "$value": "{font-size.lg}"
     },
     "title-font-weight": {
       "$type": "fontWeight",
@@ -85,28 +68,48 @@
       "$type": "color",
       "$value": "{color.border.default}"
     },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "Outline of a linked card under the pointer."
+    },
+    "media-bg": {
+      "$type": "color",
+      "$value": "{color.background.subtle}",
+      "$description": "Shows while a picture loads, or through a transparent one."
+    },
     "title-fg": {
       "$type": "color",
       "$value": "{color.text.default}"
     },
-    "footer-bg": {
+    "body-fg": {
       "$type": "color",
-      "$value": "{color.background.default}",
-      "$description": "The footer is a band of the page colour, split from the body by a hairline."
+      "$value": "{color.text.subtle}",
+      "$description": "Quieter than the title, so titles stand out when scanning a grid."
     },
-    "go-bg": {
+    "footer-fg": {
       "$type": "color",
-      "$value": "{color.action.secondary.background-hover}",
-      "$description": "The arrow panel of a linked card."
+      "$value": "{color.text.subtle}",
+      "$description": "Metadata in the footer, such as a date. Buttons keep their own colours."
+    },
+    "go-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the title and the arrow on a linked card."
+    },
+    "go-size": {
+      "$type": "dimension",
+      "$value": "{icon-size.md}"
+    },
+    "go-shift": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "How far the arrow moves on hover. Skipped with reduced motion."
     },
     "go-fg": {
       "$type": "color",
-      "$value": "{color.text.link}"
-    },
-    "go-bg-hover": {
-      "$type": "color",
-      "$value": "{color.action.secondary.background-active}",
-      "$description": "The panel on hover: one step stronger, not a change of colour."
+      "$value": "{color.text.subtle}",
+      "$description": "The arrow on a linked card. It takes the title's colour on hover."
     },
     "focus-width": {
       "$type": "dimension",
@@ -124,7 +127,7 @@
     "transition-duration": {
       "$type": "duration",
       "$value": "{duration.fast}",
-      "$description": "The arrow panel deepening when a linked card is hovered."
+      "$description": "The outline and arrow darkening on hover."
     },
     "transition-easing": {
       "$type": "cubicBezier",
@@ -132,8 +135,8 @@
     },
     "go-duration": {
       "$type": "duration",
-      "$value": "{duration.slow}",
-      "$description": "The arrow panel opening on hover."
+      "$value": "{duration.base}",
+      "$description": "The arrow moving on hover."
     },
     "go-easing": {
       "$type": "cubicBezier",

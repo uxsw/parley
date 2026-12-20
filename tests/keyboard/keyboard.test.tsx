@@ -11,6 +11,7 @@ import '../../src/styles/parley.scss';
 import {
   Alert,
   Button,
+  Card,
   Checkbox,
   Combobox,
   Dialog,
@@ -353,6 +354,33 @@ describe('Alert', () => {
     await expect.element(page.getByText(/Still true/)).toBeVisible();
     expect(container.querySelector('[data-closing]')).toBeNull();
   });
+});
+
+test('Card: Tab reaches the link, then its action, and Enter uses whichever has focus', async () => {
+  const onSave = vi.fn();
+  render(
+    <Card
+      title="Monthly revenue"
+      href="#card-followed"
+      footer={
+        <Button size="sm" aria-label="Save Monthly revenue" onClick={onSave}>
+          Save
+        </Button>
+      }
+    >
+      <p>Income by product.</p>
+    </Card>,
+  );
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('link', { name: 'Monthly revenue' })).toHaveFocus();
+  await userEvent.keyboard('{Tab}');
+  await expect.element(button('Save Monthly revenue')).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  expect(onSave).toHaveBeenCalledOnce();
+  expect(location.hash).not.toBe('#card-followed');
+  await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}');
+  await vi.waitFor(() => expect(location.hash).toBe('#card-followed'));
+  history.replaceState(null, '', location.pathname + location.search);
 });
 
 test('RadioGroup: one Tab stop, and arrow keys choose', async () => {
