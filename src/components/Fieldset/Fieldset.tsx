@@ -42,15 +42,18 @@ export function Fieldset({
       <div className={cx('pl-fieldset__content', inline && 'pl-fieldset__content--row')}>
         {children}
       </div>
-      {error && (
-        <p className="pl-fieldset__error" id={errorId}>
-          <Icon name="status-danger" className="pl-fieldset__error-icon" />
-          <span>
-            <span className="pl-visually-hidden">Error: </span>
-            {error}
-          </span>
-        </p>
-      )}
+      {/* Always here, so an error that appears later is announced, without interrupting. */}
+      <div className="pl-fieldset__live" aria-live="polite">
+        {error && (
+          <p className="pl-fieldset__error" id={errorId}>
+            <Icon name="status-danger" className="pl-fieldset__error-icon" />
+            <span>
+              <span className="pl-visually-hidden">Error: </span>
+              {error}
+            </span>
+          </p>
+        )}
+      </div>
     </fieldset>
   );
 }

@@ -120,7 +120,7 @@ people notice is how orderly it is; the warmth is in the details.
 - **The beak: whose turn it is to speak.** A parley is a conversation, and one deep curve at the
   top-end corner marks who has the floor. See "Whose turn is it?" below. *Added 12 Dec 2026.*
 - **Neutrals:** warm stone and paper greys, slightly off-white backgrounds. Never cool blue-grey.
-- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons and tabs are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Selects and their lists have 8px corners and no beak. So do alerts and cards. Text inputs have 8px corners too, and open the beak while focused. Fully round only for avatars, status dots, badges, chips, and the things that act as eyes (radio, switch, a select's arrow).
+- **Shape:** sharp, 2px corners, plus the beak where something speaks. Buttons and tabs are softer, at 4px, with a square tip below the beak; whether other components follow is decided as we get to them. Checkboxes are 4px too, with no beak. Selects and their lists have 8px corners and no beak. So do alerts and cards. Text inputs have 8px corners too, and open the beak while focused. Fully round only for avatars, status dots, badges, chips, and the things that act as eyes (radio, switch, a select's arrow).
 - **Structure, by role:** hairline borders for structure (tables, panels, dividers), warm tints
   for grouping (sidebars, callouts), shadow only for things that float (menus, popovers, dialogs).
 - **Sections: a hairline and a label, not a box.** A section of a page is ruled above with a
@@ -152,8 +152,8 @@ the product and the person using it. Agreed as a first pass on 12 December 2026.
 
 | Part     | Means                  | Where                                                                                     |
 | -------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| **Beak** | This one is speaking   | Always on buttons, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not if they're read-only. Not on Select or Combobox, which have an eye instead, on alerts, whose colour and icon say enough, or on cards, which come in sets. On a checkbox, once it's ticked: you've answered. |
-| **Square** | Listening, or silent | Fields and checkboxes at rest; anything disabled.                                          |
+| **Beak** | This one is speaking   | Always on buttons, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not if they're read-only. Not on Select or Combobox, which have an eye instead, on alerts, whose colour and icon say enough, or on cards, which come in sets. Not on a checkbox, which is too small for it. |
+| **Square** | Listening, or silent | Fields at rest, and checkboxes; anything disabled.                                         |
 | **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. The arrow on a Select or Combobox sits in an eye, which blinks and turns petrol as the list opens. See the blink, below. |
 | **Seam** | Two parts, one thing   | Nothing at the moment. It was an alert's icon block and a linked card's arrow panel.       |
 
@@ -161,12 +161,14 @@ Rules that keep it a language rather than a decoration:
 
 - **One beak per object, always at the top-end corner** (top right in English; it flips in
   right-to-left languages). Never two deep curves, and never a different corner.
-- **The beak grows with the object:** `beak.xs` (8px) for a checkbox up to `beak.xl` (32px) for a
-  dialog. The other three corners stay at 2px, except on buttons and tabs (below), text inputs and textareas, where they are 8px.
+- **The beak grows with the object:** `beak.xs` (8px) for the smallest things up to `beak.xl` (32px) for a
+  dialog. The other three corners stay at 2px, except on buttons, tabs and checkboxes (below), text inputs and textareas, where they are 8px.
 - **The tip: buttons and the selected tab.** The corner below a button's beak is square, so the curve
   comes down to a point, like the beak in the mark. The other two corners are 4px. When the button
   is pressed the beak and the tip both settle to 4px, and a disabled button stays that way. A tab sits on a line, so both its bottom corners are
   square, and it doesn't change when pressed. *Added 20 Dec 2026.*
+- **A checkbox has no beak.** At 18px it was too small to read clearly, and awkward beside the tick. It has
+  four 4px corners, and the tick says it's chosen. *Changed 22 Dec 2026.*
 - **Never the only signal.** State always shows in another way too: a fill, a tick, a ring, a
   label. Someone who never notices the beak loses nothing.
 - **A field you choose from has an eye, not a beak.** Select and Combobox are filled, with no outline and
@@ -259,7 +261,7 @@ test questions above, in every theme.
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | Density             | Dense by default: 14px text and 36px controls (28px small, 44px large). Select, Combobox and TextInput are 44px by default, and a Textarea is as tall as its answer (20 Dec 2026). Controls were 32px until 12 Dec 2026, which looked slim around 14px text. Density is then set per component with size props. Showpiece and storytelling pages sit outside the system but use its foundations. | Decided (Dec 2026)    |
 | Colour              | Ember acts, petrol is chosen: ember for the primary button, the signature mark and the brand surface; petrol for checked controls, the selected tab, focus, quiet buttons, info and the emphasised value in a chart (`color.data.*`). Links are near-black and underlined. Warm-neutral chrome, generous colour for data, tags, categories and status. Add a secondary palette of around 7–8 hues, each with a default and a subtle variant, for labels, categories and data viz. Keep status colours separate from categorical colours. | Leaning (Dec 2026) |
-| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons and the selected tab have 4px corners and a square tip below the beak (20 Dec 2026); Select, Combobox, Alert and Card have 8px corners and no beak; TextInput and Textarea have 8px corners and the beak while focused; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
+| Shape               | Sharp 2px corners, plus the beak (one deep top-end curve) on whatever is speaking: see "Whose turn is it?". Buttons and the selected tab have 4px corners and a square tip below the beak (20 Dec 2026); Checkbox has 4px corners and no beak (22 Dec 2026); Select, Combobox, Alert and Card have 8px corners and no beak; TextInput and Textarea have 8px corners and the beak while focused; other components are decided one at a time. Round shape for radios, switches, avatars, status dots, icon badges and chips. Chips and labels must look different, and chips also get hover and focus states. | Leaning (Dec 2026) |
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |

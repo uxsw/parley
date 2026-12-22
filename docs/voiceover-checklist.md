@@ -66,6 +66,8 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Textarea: With a character limit       | Tab to it, type until few are left, then stop            | The limit when you arrive. After a pause, how many are left, once                     |
 | RadioGroup: Default                    | Tab in, then press Down Arrow                            | The question, then each option, whether it's chosen, and its place in the set         |
 | Checkbox: Group                        | Tab through it                                           | The question, the hint, then each option and whether it's ticked                      |
+| Checkbox: Checking on submit           | Tab to "Create account" and press Space                  | The checkbox, that it's invalid, then the error                                       |
+| Checkbox: Select all                   | Tab to "Select all documents" and press Space twice      | That it's mixed, then ticked, then not ticked                                         |
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |

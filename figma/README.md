@@ -94,6 +94,7 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
   Combobox also have `open`, while their list is showing. Text input also has `readOnly`.
 - `filled` on Text input, Textarea, Select and Combobox: whether it has a value, which switches between
   the placeholder and value text.
+- `error` on Checkbox shows its message (`error text`), on the `invalid=true` variants only.
 - Where a prop takes content, a text property (`label` for a Button's children) or an icon swap
   (`iconStart icon`). `Tab` has `count` to show the number and `count value` for the number itself.
 - A separate set where the code changes shape on its own: `Button (icon only)` is a Button with
@@ -134,8 +135,8 @@ expected, for the same reason as the third part.
 
 Corners: set a speaking component's top-right corner to its `beak` variable and the other three to
 its `radius` variable (use independent corners). Button's bottom-right corner is `button/radius/tip`,
-except when disabled. Fields only have the beak in their focus variant,
-and Checkbox only when checked.
+except when disabled. Fields only have the beak in their focus variant. Checkbox never has it: all four
+corners are `checkbox/radius`.
 
 ## What a Figma file doesn't have
 

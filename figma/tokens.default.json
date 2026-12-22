@@ -619,7 +619,7 @@
       "xs": {
         "value": "8px",
         "type": "dimension",
-        "description": "8px. A ticked checkbox, a tag."
+        "description": "8px. A tag."
       },
       "sm": {
         "value": "12px",
@@ -1977,7 +1977,12 @@
       "target": {
         "value": "{touch-size.xs}",
         "type": "dimension",
-        "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+        "description": "Target size: the box is centred in a 24px square (WCAG 2.5.8). All of it can be clicked, with the gap and the label."
+      },
+      "target-touch": {
+        "value": "{touch-size.md}",
+        "type": "dimension",
+        "description": "Height you can tap on a touchscreen. It reaches 6px above and below, into the space between options, and nothing moves."
       },
       "gap": {
         "value": "{space.sm}",
@@ -1996,14 +2001,24 @@
         "value": "{font-size.sm}",
         "type": "dimension"
       },
-      "radius": {
-        "value": "{radius.sm}",
+      "error-fg": {
+        "value": "{color.text.error}",
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
+      },
+      "error-font-size": {
+        "value": "{font-size.sm}",
         "type": "dimension"
       },
-      "beak": {
-        "value": "{beak.xs}",
+      "error-gap": {
+        "value": "{space.1}",
         "type": "dimension",
-        "description": "Top end corner once ticked: you have answered."
+        "description": "Space between the error icon and its message, and above them."
+      },
+      "radius": {
+        "value": "{radius.md}",
+        "type": "dimension",
+        "description": "All four corners, ticked or not. The box is too small for a beak."
       },
       "bg": {
         "value": "{color.control.background}",
@@ -2049,7 +2064,7 @@
       "mark-duration": {
         "value": "{duration.base}",
         "type": "other",
-        "description": "The tick drawing itself, and the beak opening. Skipped with reduced motion."
+        "description": "The tick drawing itself. Skipped with reduced motion."
       },
       "mark-easing": {
         "value": "{easing.enter}",

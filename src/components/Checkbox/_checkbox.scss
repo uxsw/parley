@@ -4,21 +4,38 @@
 
 @layer pl.components {
   .pl-checkbox {
+    --_checkbox-target: #{tokens.$checkbox-target};
+
+    // How far the area you can tap reaches above and below the 24px row.
+    --_checkbox-reach: calc((var(--_checkbox-target) - #{tokens.$checkbox-target}) / 2);
+
     display: grid;
     grid-template-columns: tokens.$checkbox-target 1fr;
     column-gap: tokens.$checkbox-gap;
     align-items: start;
+
+    // A finger is less exact than a mouse, so the space between options can be tapped too.
+    @media (pointer: coarse) {
+      --_checkbox-target: #{tokens.$checkbox-target-touch};
+    }
   }
 
   // The box is drawn smaller than its target and centred in the first 24px row, so it lines
   // up with the first line of the label.
   .pl-checkbox__input {
+    // From the box out to the edge of its target.
+    --_checkbox-edge: calc(
+      (#{tokens.$checkbox-target} - #{tokens.$checkbox-size}) / 2 + #{tokens.$checkbox-border-width}
+    );
+
+    position: relative;
     display: grid;
     place-items: center;
     place-self: start center;
     width: tokens.$checkbox-size;
     height: tokens.$checkbox-size;
-    margin: calc((#{tokens.$checkbox-target} - #{tokens.$checkbox-size}) / 2) 0;
+    margin-block: calc((#{tokens.$checkbox-target} - #{tokens.$checkbox-size}) / 2);
+    margin-inline: 0;
     border: tokens.$checkbox-border-width solid tokens.$checkbox-border;
     border-radius: tokens.$checkbox-radius;
     background-color: tokens.$checkbox-bg;
@@ -29,11 +46,6 @@
     transition-timing-function: tokens.$checkbox-transition-easing;
 
     @media (prefers-reduced-motion: no-preference) {
-      transition:
-        background-color tokens.$checkbox-transition-duration tokens.$checkbox-transition-easing,
-        border-color tokens.$checkbox-transition-duration tokens.$checkbox-transition-easing,
-        border-radius tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
-
       &::before {
         transition: clip-path tokens.$checkbox-mark-duration tokens.$checkbox-mark-easing;
       }
@@ -48,11 +60,19 @@
       border-color: tokens.$checkbox-border-hover;
     }
 
-    // Square while it waits; once ticked you have answered, so it takes the beak.
     &:checked {
-      border-start-end-radius: tokens.$checkbox-beak;
       border-color: tokens.$checkbox-checked;
       background-color: tokens.$checkbox-checked;
+    }
+
+    // Nothing to see: the rest of the target, across the gap to the label, so there is no dead space
+    // around the box.
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(-1 * (var(--_checkbox-edge) + var(--_checkbox-reach)));
+      inset-inline: calc(-1 * var(--_checkbox-edge))
+        calc(-1 * (var(--_checkbox-edge) + #{tokens.$checkbox-gap}));
     }
 
     // The tick: a mask filled with the mark colour, so it follows the tokens. It is uncovered from
@@ -99,14 +119,18 @@
       &::before {
         background-color: CanvasText;
       }
+
+      &:disabled::before {
+        background-color: GrayText;
+      }
     }
   }
 
-  // At least as tall as the control, so a one-line label centres on it.
+  // The padding makes one line of text as tall as the target, so the first line centres on the box
+  // however long the label is. Not flex: a link in the label would become a column of its own.
   .pl-checkbox__label {
-    display: flex;
-    align-items: center;
-    min-height: tokens.$checkbox-target;
+    margin-block: calc(-1 * var(--_checkbox-reach));
+    padding-block: calc((var(--_checkbox-target) - 1lh) / 2);
     cursor: pointer;
   }
 
@@ -119,5 +143,32 @@
     grid-column: 2;
     color: tokens.$checkbox-hint-fg;
     font-size: tokens.$checkbox-hint-font-size;
+  }
+
+  .pl-checkbox__live {
+    grid-column: 2;
+  }
+
+  // Screen readers announce what appears in here, so it can't be hidden while it's empty. Taking it
+  // out of the layout stops it adding a row.
+  .pl-checkbox__live:empty {
+    position: absolute;
+  }
+
+  // As on Field: small and regular weight, with an icon so it is never shown by colour alone.
+  .pl-checkbox__error {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: tokens.$checkbox-error-gap;
+    padding-block-start: tokens.$checkbox-error-gap;
+    color: tokens.$checkbox-error-fg;
+    font-size: tokens.$checkbox-error-font-size;
+  }
+
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  .pl-checkbox__error-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
   }
 }

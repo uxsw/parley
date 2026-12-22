@@ -1,6 +1,6 @@
 {
   "checkbox": {
-    "$description": "A checkbox with its label and optional hint.",
+    "$description": "A checkbox with its label, and an optional hint and error.",
     "size": {
       "$type": "dimension",
       "$value": "{selection-control.size}",
@@ -9,7 +9,12 @@
     "target": {
       "$type": "dimension",
       "$value": "{touch-size.xs}",
-      "$description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+      "$description": "Target size: the box is centred in a 24px square (WCAG 2.5.8). All of it can be clicked, with the gap and the label."
+    },
+    "target-touch": {
+      "$type": "dimension",
+      "$value": "{touch-size.md}",
+      "$description": "Height you can tap on a touchscreen. It reaches 6px above and below, into the space between options, and nothing moves."
     },
     "gap": {
       "$type": "dimension",
@@ -28,14 +33,24 @@
       "$type": "dimension",
       "$value": "{font-size.sm}"
     },
+    "error-fg": {
+      "$type": "color",
+      "$value": "{color.text.error}",
+      "$description": "Error message and its icon. Meets 4.5:1 on every surface."
+    },
+    "error-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "error-gap": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Space between the error icon and its message, and above them."
+    },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
-    },
-    "beak": {
-      "$type": "dimension",
-      "$value": "{beak.xs}",
-      "$description": "Top end corner once ticked: you have answered."
+      "$value": "{radius.md}",
+      "$description": "All four corners, ticked or not. The box is too small for a beak."
     },
     "bg": {
       "$type": "color",
@@ -81,7 +96,7 @@
     "mark-duration": {
       "$type": "duration",
       "$value": "{duration.base}",
-      "$description": "The tick drawing itself, and the beak opening. Skipped with reduced motion."
+      "$description": "The tick drawing itself. Skipped with reduced motion."
     },
     "mark-easing": {
       "$type": "cubicBezier",
