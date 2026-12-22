@@ -283,7 +283,7 @@
         },
         {
           "heading": "When not to use",
-          "body": "- For groups of radios or checkboxes. Those use a fieldset and legend (coming with Radio group\n  and Checkbox)."
+          "body": "- For groups of radios or checkboxes. Use RadioGroup or CheckboxGroup, which have a fieldset\n  and legend."
         },
         {
           "heading": "Content",
@@ -419,27 +419,35 @@
       "react": "RadioGroup",
       "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-381",
       "native": false,
-      "props": "interface RadioOption {\n  value: string;\n  label: ReactNode;\n  hint?: ReactNode;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  /** The question. */\n  legend: ReactNode;\n  hint?: ReactNode;\n  error?: ReactNode;\n  /** Name shared by every radio, for form submission and arrow-key movement. */\n  name: string;\n  options: RadioOption[];\n  /** Selected value (controlled). */\n  value?: string;\n  /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */\n  defaultValue?: string;\n  /** Called with the chosen value. */\n  onValueChange?: (value: string) => void;\n  /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */\n  inline?: boolean;\n}",
+      "props": "interface RadioOption {\n  value: string;\n  label: ReactNode;\n  hint?: ReactNode;\n  disabled?: boolean;\n}\n\ninterface RadioGroupProps {\n  /** The question. */\n  legend: ReactNode;\n  hint?: ReactNode;\n  error?: ReactNode;\n  /** Name shared by every radio, for form submission and arrow-key movement. */\n  name: string;\n  options: RadioOption[];\n  /** Selected value (controlled). Use an empty string while nothing is chosen. */\n  value?: string;\n  /** Selected value to start with (uncontrolled). Usually leave unset, so nothing is pre-selected. */\n  defaultValue?: string;\n  /** Called with the chosen value. */\n  onValueChange?: (value: string) => void;\n  /** Lay the options out in a row. Only for two or three short options, such as Yes and No. */\n  inline?: boolean;\n  /** An answer is needed. The browser checks this too, unless the form has `noValidate`. */\n  required?: boolean;\n  /** The first radio that isn't disabled, e.g. to move focus to the question with an error. */\n  ref?: Ref<HTMLInputElement>;\n}",
       "sections": [
         {
           "heading": "When to use",
-          "body": "- For a question with one answer from a short list, roughly six options or fewer.\n- For yes or no questions, with `inline`."
+          "body": "- For a question with one answer from a short list, roughly six options or fewer.\n- When seeing the options side by side helps people choose, such as delivery speeds.\n- For yes or no questions, with `inline`."
         },
         {
           "heading": "When not to use",
-          "body": "- When people can choose more than one. Use a CheckboxGroup.\n- For long lists. Use a Select, or a Combobox for lists too long to scan.\n- For an on/off setting that takes effect straight away. Use a Switch."
+          "body": "- When people can choose more than one. Use a CheckboxGroup.\n- For long lists. Use a Select, or a Combobox for lists too long to scan.\n- For an on/off setting that takes effect straight away. Use a Switch.\n- For a single option. A radio can't be cleared once it's chosen: use a Checkbox."
         },
         {
           "heading": "Content",
-          "body": "- The legend is the question. Labels are the answers, short and parallel.\n- Order options logically (alphabetically, by frequency, or in a natural sequence).\n- Usually leave nothing selected, so people make a choice rather than accept a default.\n- Add an option such as \"None of these\" or \"I don't know\" if not every answer is covered."
+          "body": "- The legend is the question. Labels are the answers: short, parallel, and clear without reading the others.\n- Put the difference first, \"Express, next day\", and any cost or consequence in the option's `hint`.\n- Order options logically (alphabetically, by frequency, or in a natural sequence), and keep that order\n  after people choose.\n- Usually leave nothing selected, so people make a choice rather than accept a default. Pre-select only an\n  answer that's right for most people, and never the one that costs or commits them most.\n- Add an option such as \"None of these\" or \"I don't know\" if not every answer is covered. People can't\n  clear their choice."
+        },
+        {
+          "heading": "Checking answers",
+          "body": "RadioGroup shows an `error` but doesn't decide when. In the form:\n\n- Check on submit, not before, and move focus to the first question with an error, using `ref`. It's the\n  first radio that isn't disabled.\n- Put the error on the group: no single option is at fault.\n- Clear the error as soon as people choose.\n- Add `required` when an answer is needed. The browser then checks it too, unless the form has `noValidate`.\n- To control the value yourself, start with `value=\"\"`, which means nothing is chosen yet.\n- Don't submit the form or change page when people choose: arrow keys choose each option they pass."
         },
         {
           "heading": "Accessibility",
-          "body": "- Native `<input type=\"radio\">` elements sharing a `name`: arrow keys move between options,\n  and they work without JavaScript.\n- Grouped in a fieldset with the question as its legend.\n- Errors go on the group; every radio in it is marked `aria-invalid`.\n- The selected radio is a filled disc with an open pupil, so it is not shown by colour\n  alone. The pupil shuts while pressed and opens again, except with reduced motion."
+          "body": "- Native `<input type=\"radio\">` elements sharing a `name`, so they work without JavaScript and submit with\n  the form.\n- The group is one Tab stop: the chosen radio, or the first if none is. Arrow keys move and choose at the\n  same time, skipping disabled options. Space chooses the radio with focus.\n- Grouped in a fieldset with the question as its legend, so the question is announced.\n- The 18px circle sits in a 24px target (WCAG 2.5.8). The label and the gap before it can be clicked too. On\n  a touchscreen the target is 36px tall, filling the space between options.\n- Errors are announced when they appear, and shown with red borders and a message with an icon, not by\n  colour alone. Every radio in the group is marked `aria-invalid`.\n- The selected radio is a filled disc with an open pupil, so it is not shown by colour alone.\n- In high contrast mode the pupil uses the system's colours.\n- Avoid disabling an option without saying why, in its hint or the group's."
+        },
+        {
+          "heading": "The blink",
+          "body": "A radio is an eye. Pressing shuts the pupil to a slit, and it opens as the radio is chosen. With\nreduced motion it opens at once, with no blink. It's part of Parley's character, so keep it."
         },
         {
           "heading": "Examples",
-          "body": "```tsx\n<RadioGroup\n  legend=\"How would you like to be contacted?\"\n  name=\"contact\"\n  options={[\n    { value: 'email', label: 'Email' },\n    { value: 'phone', label: 'Phone' },\n  ]}\n/>\n```\n\n```html\n<fieldset class=\"pl-fieldset\">\n  <legend class=\"pl-fieldset__legend\">How would you like to be contacted?</legend>\n  <div class=\"pl-fieldset__content\">\n    <div class=\"pl-radio\">\n      <input class=\"pl-radio__input\" type=\"radio\" id=\"contact-email\" name=\"contact\" value=\"email\" />\n      <label class=\"pl-radio__label\" for=\"contact-email\">Email</label>\n    </div>\n  </div>\n</fieldset>\n```"
+          "body": "```tsx\n<RadioGroup\n  legend=\"How would you like to be contacted?\"\n  name=\"contact\"\n  options={[\n    { value: 'email', label: 'Email' },\n    { value: 'phone', label: 'Phone' },\n  ]}\n/>\n\n<RadioGroup\n  ref={delivery}\n  legend=\"How should we deliver your order?\"\n  name=\"delivery\"\n  required\n  error={error}\n  onValueChange={() => setError(undefined)}\n  options={[\n    { value: 'standard', label: 'Standard', hint: '3 to 5 working days, free' },\n    { value: 'express', label: 'Express', hint: 'Next working day, £6' },\n  ]}\n/>\n```\n\n```html\n<fieldset class=\"pl-fieldset\">\n  <legend class=\"pl-fieldset__legend\">How would you like to be contacted?</legend>\n  <div class=\"pl-fieldset__content\">\n    <div class=\"pl-radio\">\n      <input class=\"pl-radio__input\" type=\"radio\" id=\"contact-email\" name=\"contact\" value=\"email\" />\n      <label class=\"pl-radio__label\" for=\"contact-email\">Email</label>\n    </div>\n    <div class=\"pl-radio\">\n      <input\n        class=\"pl-radio__input\"\n        type=\"radio\"\n        id=\"contact-phone\"\n        name=\"contact\"\n        value=\"phone\"\n        aria-describedby=\"contact-phone-hint\"\n      />\n      <label class=\"pl-radio__label\" for=\"contact-phone\">Phone</label>\n      <p class=\"pl-radio__hint\" id=\"contact-phone-hint\">Between 9am and 5pm</p>\n    </div>\n  </div>\n</fieldset>\n```\n\nFor an error, add `aria-invalid=\"true\"` to every radio, and the message to the fieldset, as in Fieldset."
         }
       ]
     },

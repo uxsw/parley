@@ -1,0 +1,16 @@
+{
+  "id": "delivery-option",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React DeliveryOption component: a form asking how to deliver an order, with standard (3 to 5 working days, free) and express (next working day, £6), and a Continue button. If they continue without choosing, say so and take them to the question.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    {
+      "pattern": "<RadioGroupATTRSlegend=",
+      "description": "radios with the question as the legend"
+    },
+    { "pattern": "<RadioGroupATTRSerror=", "description": "the error is on the group" },
+    { "pattern": "<RadioGroupATTRSref=", "description": "focus can move to the question" },
+    { "pattern": "hint: ['\"]", "description": "times and costs are in hints" },
+    { "pattern": "<ButtonATTRStype=\"submit\"", "description": "a submit button" }
+  ]
+}

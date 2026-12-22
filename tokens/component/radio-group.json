@@ -4,12 +4,17 @@
     "size": {
       "$type": "dimension",
       "$value": "{selection-control.size}",
-      "$description": "Box size: 18px in the default theme."
+      "$description": "Size of the circle: 18px in the default theme."
     },
     "target": {
       "$type": "dimension",
       "$value": "{touch-size.xs}",
-      "$description": "Target size: the box is centred in a 24px square (WCAG 2.5.8), and the label is clickable too."
+      "$description": "Target size: the circle is centred in a 24px square (WCAG 2.5.8). All of it can be clicked, with the gap and the label."
+    },
+    "target-touch": {
+      "$type": "dimension",
+      "$value": "{touch-size.md}",
+      "$description": "Height you can tap on a touchscreen. It reaches 6px above and below, into the space between options, and nothing moves."
     },
     "dot": {
       "$type": "dimension",
