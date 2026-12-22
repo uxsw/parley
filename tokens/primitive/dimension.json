@@ -125,7 +125,7 @@
     "$description": "The beak: one deep curve on the top end corner, with the other three corners sharp, from the Parley mark. It marks whose turn it is to speak. About 0.42 of the height, as in the mark. Set every step to radius.sm in a theme to switch it off.",
     "xs": {
       "$value": "0.5rem",
-      "$description": "8px. A ticked checkbox, a tag."
+      "$description": "8px. A tag."
     },
     "sm": {
       "$value": "0.75rem",

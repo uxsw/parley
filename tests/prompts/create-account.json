@@ -1,0 +1,12 @@
+{
+  "id": "create-account",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React CreateAccount component: an email address, a box people must tick to agree to the terms and conditions (link to them), and a Create account button. If they submit without ticking it, say so and take them to it.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<CheckboxATTRSerror=", "description": "the error is on the checkbox itself" },
+    { "pattern": "<CheckboxATTRSref=", "description": "focus can move to the checkbox" },
+    { "pattern": "<LinkATTRShref=", "description": "links to the terms" },
+    { "pattern": "<ButtonATTRStype=\"submit\"", "description": "a submit button" }
+  ]
+}

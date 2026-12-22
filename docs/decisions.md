@@ -16,6 +16,35 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Checkbox refresh, with its own error (2026-12-22)
+
+- **Question:** Does Checkbox still match the components refreshed around it, and does it hold up against
+  current accessibility guidance?
+- **Outcome:** Replace. Worked out by Claude at John's request from
+  [02UI's checkbox guide](https://02ui.com/components/checkbox/), Google's Modern Web Guidance and our own
+  refreshed components. John reviewed the shape and removed the beak; the rest is open to change.
+- **Why:** The beak was too small to read clearly on an 18px box, and awkward beside the tick. A larger
+  version of the same idea, with the selected tab's square tip, had the same problem. The box now has four
+  4px corners, softer than before, like Button's. The rest was faults and gaps. This amends "The beak marks
+  whose turn it is to speak" below.
+- **Changed:**
+  - [Checkbox](../src/components/Checkbox/Checkbox.guidance.md): new `error` and `ref` props, and `ref` on
+    CheckboxGroup.
+  - Fixed: a link in a label split the text into columns. A disabled tick disappeared in high contrast mode.
+    The space around the box couldn't be clicked. A "select all" box could
+    lose its dash when clicked. Firefox and Safari announced a required checkbox as invalid from the start.
+  - Fieldset: errors that appear later are announced politely, as on Field. This covers RadioGroup too.
+  - Tokens: `checkbox.beak` is gone.
+  - Breaking: `readOnly` is gone from the React props, because browsers ignore it on a checkbox.
+- **Where it differs from the guides:**
+  - Modern Web Guidance asks for a 44px target. Ours is 24px with a mouse, the WCAG 2.2 AA minimum, and 36px
+    on touchscreens, which fills the space between options. 44px would need options further apart.
+  - A group's error stays under the options, not under the legend, as on every other Parley field.
+  - A disabled checkbox has its own colours, not lower opacity, so its contrast is known.
+- **Figma:** updated (2026-12-22): Checkbox,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=33-262, with `error` and `error text`
+  properties on its invalid variants.
+
 ## Tabs refresh, with counts and a row that scrolls (2026-12-20)
 
 - **Question:** How should tabs look beside the new Button and fields, and what should happen when they

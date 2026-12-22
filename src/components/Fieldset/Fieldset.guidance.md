@@ -27,6 +27,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=35-246
 
 - A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
 - Hint and error are linked to the group with `aria-describedby`.
+- An error that appears later is announced, without interrupting.
 - An error shows its message under the options with an icon, plus "Error:" for screen reader
   users, so it is not shown by colour alone.
 

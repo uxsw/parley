@@ -13,6 +13,7 @@ import {
   Button,
   Card,
   Checkbox,
+  CheckboxGroup,
   Combobox,
   Dialog,
   RadioGroup,
@@ -578,6 +579,39 @@ test.each([
   await expect.element(control).toBeChecked();
   await userEvent.keyboard(' ');
   await expect.element(control).not.toBeChecked();
+});
+
+test('CheckboxGroup: every checkbox is a Tab stop, and Space ticks the one with focus', async () => {
+  const onValueChange = vi.fn();
+  const first = { current: null as HTMLInputElement | null };
+  render(
+    <CheckboxGroup
+      legend="Contact"
+      name="contact"
+      ref={first}
+      onValueChange={onValueChange}
+      options={[
+        { value: 'post', label: 'Post', disabled: true },
+        { value: 'email', label: 'Email' },
+        { value: 'phone', label: 'Phone' },
+      ]}
+    />,
+  );
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('checkbox', { name: 'Email' })).toHaveFocus();
+  // The ref skips a disabled checkbox, which can't take focus.
+  expect(document.activeElement).toBe(first.current);
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('checkbox', { name: 'Phone' })).toHaveFocus();
+  await userEvent.keyboard(' ');
+  expect(onValueChange).toHaveBeenLastCalledWith(['phone']);
+});
+
+test('Checkbox: still shows a dash after Space, if only some are ticked', async () => {
+  // Such as "select all" when one of the items can't be changed.
+  render(<Checkbox label="All" checked={false} indeterminate onChange={() => {}} />);
+  await userEvent.keyboard('{Tab} ');
+  await expect.element(page.getByRole('checkbox', { name: 'All' })).toBePartiallyChecked();
 });
 
 test('Button: Enter and Space press it', async () => {
