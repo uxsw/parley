@@ -6,6 +6,7 @@
 
 $link-fg-default: sem.$color-text-link;
 $link-fg-subtle: sem.$color-text-default; // Low-emphasis links, e.g. in footers. Underlined, so not identified by colour alone.
+$link-current-font-weight: fd.$font-weight-semibold; // The link to the page people are on (aria-current).
 $link-underline-hover: fd.$border-width-thick; // Underline thickness on hover.
 $link-icon-gap: fd.$space-xs;
 $link-icon-shift: fd.$border-width-thick; // How far the external icon moves up and out on hover.

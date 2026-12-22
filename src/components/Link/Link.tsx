@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes } from 'react';
+import type { AnchorHTMLAttributes, Ref } from 'react';
 import { cx } from '../../utils/cx';
 import { Icon } from '../Icon/Icon';
 
@@ -8,6 +8,8 @@ interface LinkOwnProps {
   variant?: 'default' | 'subtle';
   /** Opens in a new tab, shows an icon and tells screen reader users. Use sparingly. */
   external?: boolean;
+  /** The link itself, e.g. to move focus to it. */
+  ref?: Ref<HTMLAnchorElement>;
 }
 
 export type LinkProps = LinkOwnProps &
@@ -18,6 +20,7 @@ export function Link({
   href,
   variant = 'default',
   external = false,
+  rel,
   className,
   children,
   ...rest
@@ -26,8 +29,10 @@ export function Link({
     <a
       href={href}
       className={cx('pl-link', variant === 'subtle' && 'pl-link--subtle', className)}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...rest}
+      // Added to any rel of your own, such as nofollow, rather than replaced by it.
+      rel={cx(external && 'noopener noreferrer', rel) || undefined}
+      {...(external && { target: '_blank' })}
     >
       {children}
       {external && (

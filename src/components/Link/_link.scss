@@ -14,25 +14,41 @@
     &:hover {
       text-decoration-thickness: tokens.$link-underline-hover;
     }
+
+    // Where people are now. Weight, so it isn't shown by colour alone.
+    &[aria-current]:not([aria-current='false']) {
+      font-weight: tokens.$link-current-font-weight;
+    }
   }
 
   .pl-link--subtle {
     --_link-fg: #{tokens.$link-fg-subtle};
   }
 
+  // Stays inline, so it can't wrap onto a line without the last word: the word joiner holds it
+  // there. The drawing inside takes the size and moves.
   .pl-link__icon {
-    display: inline-block;
-    width: 0.875em;
-    height: 0.875em;
-    margin-inline-start: tokens.$link-icon-gap;
-    vertical-align: -0.05em;
+    display: inline;
+    white-space: nowrap;
 
-    // Leans the way it is about to go.
-    @media (prefers-reduced-motion: no-preference) {
-      transition: translate tokens.$link-icon-duration tokens.$link-icon-easing;
+    &::before {
+      content: '\2060';
+    }
 
-      .pl-link:hover & {
-        translate: tokens.$link-icon-shift calc(-1 * #{tokens.$link-icon-shift});
+    > svg {
+      display: inline-block;
+      width: 0.875em;
+      height: 0.875em;
+      margin-inline-start: tokens.$link-icon-gap;
+      vertical-align: -0.05em;
+
+      // Leans the way it is about to go.
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate tokens.$link-icon-duration tokens.$link-icon-easing;
+
+        .pl-link:hover & {
+          translate: tokens.$link-icon-shift calc(-1 * #{tokens.$link-icon-shift});
+        }
       }
     }
   }

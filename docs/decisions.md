@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Link refresh (2026-12-22)
+
+- **Question:** Does Link hold up against current guidance, now that links are near-black?
+- **Outcome:** Replace. Changed directly, without a proposal, at John's request from
+  [02UI's link guide](https://02ui.com/components/link/) and Google's Modern Web Guidance.
+- **Why:** The basics were sound: a real link, always underlined, with new tabs announced. What was left
+  were three faults, no style for the current page, and thin guidance.
+- **Changed:**
+  - [Link](../src/components/Link/Link.guidance.md): a link with `aria-current` is semibold, from the new
+    `link.current-font-weight` token. New `ref` prop.
+  - Fixed: the new-tab icon could wrap onto a line of its own. A long web address ran off a narrow screen
+    (fixed for every `<a>`). A `rel` of your own replaced `noopener noreferrer`, and is now added to it.
+  - `external` always opens a new tab, even if `target` is set too, because it says that it does.
+  - The "On every surface" story shows links in a sentence again.
+- **Where it differs from the guide:**
+  - 02UI lets links in menus and footers drop the underline. Ours keep it: they are near-black, so without
+    it they would look like plain text.
+  - 02UI suggests a visited colour for long lists of results, and a small shift on press. Neither is built:
+    no product needs the first yet, and the hover change is enough.
+- **Figma:** updated (2026-12-22): the new variable and a `current` state,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-132.
+
 ## Switch refresh, keeping the blink (2026-12-22)
 
 - **Question:** Does Switch still match the refreshed Checkbox and RadioGroup, and does it hold up against

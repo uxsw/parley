@@ -2341,6 +2341,11 @@
           "description": "Low-emphasis links, e.g. in footers. Underlined, so not identified by colour alone."
         }
       },
+      "current-font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights",
+        "description": "The link to the page people are on (aria-current)."
+      },
       "underline-hover": {
         "value": "{border-width.thick}",
         "type": "dimension",
