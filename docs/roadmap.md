@@ -128,14 +128,15 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Form fields become 44px tall by default**, from 36px (John, 20 December 2026). Select,
   Combobox and TextInput are done. Textarea has no height to match, and now has the same corners,
   read-only style and hover. That's every field.
-- **Switch needs the fixes Checkbox and RadioGroup had** (22 December 2026). A link in its label splits the
-  text into columns, and clicking the gap before the label does nothing.
 - **16px text on touchscreens**, so Safari on iPhone doesn't zoom in. TextInput and Textarea have it.
   Combobox still needs it.
 - **A character count on TextInput.** Textarea has `characterLimit`. Move it into Field if a short answer
   needs one too.
 - **A waiting state on a field**, for checks that go to a server, such as whether a username is taken.
-  Decide it with the [Button loading proposal](../proposals/button-loading/).
+  Decide it with the [Button loading proposal](../proposals/button-loading/). A Switch that is slow to save
+  needs one too.
+- **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
+  after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
 - **A loading card** needs a skeleton, which Parley doesn't have.
@@ -144,7 +145,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

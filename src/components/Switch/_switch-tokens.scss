@@ -6,15 +6,20 @@
 
 $switch-track-width: fd.$space-10; // 40px.
 $switch-track-height: fd.$touch-size-xs; // 24px.
+$switch-target-touch: fd.$touch-size-md; // Height you can tap on a touchscreen. It reaches 6px above and below, into the space between switches, and nothing moves.
 $switch-thumb-size: fd.$space-4; // 16px. Centred in the track.
 $switch-pupil-size: fd.$selection-control-pupil; // The thumb is an eye: its pupil looks the way the switch is set.
 $switch-pupil-shift: fd.$border-width-thick; // How far the pupil sits from the centre of the thumb.
 $switch-radius: fd.$radius-full;
-$switch-gap: fd.$space-sm;
-$switch-border-width: fd.$border-width-thin; // Outline in forced-colour (high contrast) mode.
+$switch-gap: fd.$space-sm; // Space between the control and its label.
+$switch-border-width: fd.$border-width-thin; // A see-through edge around the track, which high contrast mode draws in.
 $switch-hint-fg: sem.$color-text-subtle;
 $switch-hint-font-size: fd.$font-size-sm;
+$switch-error-fg: sem.$color-text-error; // Error message and its icon. Meets 4.5:1 on every surface.
+$switch-error-font-size: fd.$font-size-sm;
+$switch-error-gap: fd.$space-1; // Space between the error icon and its message, and above them.
 $switch-track-off: sem.$color-control-border;
+$switch-track-off-hover: sem.$color-border-hover; // Track on hover while off, the same step darker as a checkbox or radio.
 $switch-track-on: sem.$color-control-checked;
 $switch-thumb-off: sem.$color-control-thumb;
 $switch-thumb-on: sem.$color-control-mark;

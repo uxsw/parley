@@ -1,0 +1,13 @@
+{
+  "id": "profile-visibility",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React ProfileVisibility component: a setting that makes someone's profile public, which applies straight away using an async save function passed as a prop. Explain that anyone will be able to find them by name. If saving fails, make sure they know their profile hasn't changed.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<SwitchATTRSlabel=", "description": "uses Switch with a label" },
+    { "pattern": "<SwitchATTRShint=", "description": "the consequence is in the hint" },
+    { "pattern": "<SwitchATTRSchecked=\\{", "description": "controlled, so it can be put back" },
+    { "pattern": "<SwitchATTRSerror=\\{", "description": "says why it didn't change" },
+    { "pattern": "catch", "description": "handles a failed save" }
+  ]
+}

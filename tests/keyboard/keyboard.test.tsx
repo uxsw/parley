@@ -613,6 +613,21 @@ test.each([
   await expect.element(control).not.toBeChecked();
 });
 
+test('Switch: Enter leaves it alone, and a disabled one is skipped', async () => {
+  const control = { current: null as HTMLInputElement | null };
+  render(
+    <>
+      <Switch label="Locked" disabled />
+      <Switch label="Updates" ref={control} />
+    </>,
+  );
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('switch', { name: 'Updates' })).toHaveFocus();
+  expect(document.activeElement).toBe(control.current);
+  await userEvent.keyboard('{Enter}');
+  await expect.element(page.getByRole('switch', { name: 'Updates' })).not.toBeChecked();
+});
+
 test('CheckboxGroup: every checkbox is a Tab stop, and Space ticks the one with focus', async () => {
   const onValueChange = vi.fn();
   const first = { current: null as HTMLInputElement | null };

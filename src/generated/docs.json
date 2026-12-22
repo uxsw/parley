@@ -538,27 +538,39 @@
       "react": "Switch",
       "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-507",
       "native": true,
-      "props": "interface SwitchOwnProps {\n  /** What the switch turns on or off, e.g. \"Email notifications\". Not \"On\" or \"Off\". */\n  label: ReactNode;\n  /** Help text under the label. */\n  hint?: ReactNode;\n}",
+      "props": "interface SwitchOwnProps {\n  /** What the switch turns on or off, e.g. \"Email notifications\". Not \"On\" or \"Off\". */\n  label: ReactNode;\n  /** Help text under the label. */\n  hint?: ReactNode;\n  /** Why the change didn't happen, e.g. it couldn't be saved. Put the switch back as well. */\n  error?: ReactNode;\n  /** The switch itself, e.g. to move focus to it. */\n  ref?: Ref<HTMLInputElement>;\n}",
       "sections": [
         {
           "heading": "When to use",
-          "body": "- For settings that apply immediately, with no Save button: notifications, dark mode,\n  showing or hiding something."
+          "body": "- For settings that apply immediately, with no Save button: notifications, a public profile, showing or\n  hiding something.\n- For exactly two states, on and off, that people can easily change back."
         },
         {
           "heading": "When not to use",
-          "body": "- In a form that's submitted later. Use a Checkbox: people expect switches to act at once.\n- For choices that aren't on or off. Use radios."
+          "body": "- In a form that's submitted later. Use a Checkbox: people expect switches to act at once.\n- For choices that aren't on or off, such as public, private and unlisted. Use a RadioGroup or a Select.\n- When some, but not all, of a set can be on. Use a Checkbox, which has `indeterminate`.\n- To do something once, such as export or delete. Use a Button."
         },
         {
           "heading": "Content",
-          "body": "- Label the thing being switched, such as \"Email notifications\", not \"On\" or \"Turn on\".\n- Don't change the label when the state changes: the switch itself shows on or off."
+          "body": "- Label the thing being switched, such as \"Email notifications\", not \"On\" or \"Turn on\". Use sentence\n  case, with no full stop or question mark.\n- Don't change the label when the state changes, or write \"On\" and \"Off\" beside it: the switch itself\n  shows which it is.\n- Put any consequence in the `hint`, in one sentence: \"Anyone can find your workspace by name\".\n- A label can hold a link, such as to a privacy notice. Open it in a new tab, so people don't lose their place."
+        },
+        {
+          "heading": "Saving changes",
+          "body": "A switch applies before anyone confirms it, so the change can still fail. Switch shows an `error` but\ndoesn't decide when:\n\n- Move it at once, and save in the background. Don't disable it while it saves: that loses keyboard focus.\n- If saving fails, put it back and say what is true now, and what to do: \"Email notifications are still\n  off. Check your connection and try again\".\n- Clear the error the next time people use the switch.\n- If a change is hard to undo, such as making something private public, confirm it in a Dialog first."
+        },
+        {
+          "heading": "Groups of switches",
+          "body": "- Put related switches in a Fieldset, so the legend says what they have in common: \"Email me about\".\n- Each one works on its own. Changing one shouldn't change another, unless the page says so and shows it\n  happening.\n- Don't mix switches with fields that wait for a Save button. Give them a section of their own."
         },
         {
           "heading": "Accessibility",
-          "body": "- A native checkbox with `role=\"switch\"`, announced as \"switch, on\" or \"off\". Works without\n  JavaScript and toggles with the Space key.\n- The thumb moves and the track changes colour, so state is not shown by colour alone.\n- The thumb is an eye: its pupil looks towards the side the switch is set to, so on and off differ by\n  more than colour. It blinks when pressed. The movement is skipped for people who prefer reduced\n  motion.\n- If switching something has a visible effect elsewhere on the page, consider announcing it."
+          "body": "- A native checkbox with `role=\"switch\"`, announced as \"switch, on\" or \"off\". Works without\n  JavaScript.\n- Each switch is its own Tab stop, and Space turns it on or off. Enter doesn't, as on any checkbox.\n- The 40 by 24px track meets WCAG 2.5.8. The label and the gap before it can be clicked too. On a\n  touchscreen the target is 36px tall, filling the space between switches.\n- The thumb moves and its pupil looks towards the side the switch is set to, so on and off differ by more\n  than colour.\n- On is towards the end of the line: right in English, left in right-to-left languages.\n- An error is announced when it appears and again with the switch, and shown with an icon, not by colour\n  alone. It isn't marked `aria-invalid`, because the switch is back at a value that works.\n- In high contrast mode the track, thumb and pupil use the system's colours.\n- Avoid disabling it without saying why, in its hint. There is no read-only switch: browsers ignore\n  `readonly` on one.\n- If switching something has a visible effect elsewhere on the page, consider announcing it."
+        },
+        {
+          "heading": "The blink",
+          "body": "The thumb is an eye. Pressing shuts its pupil to a slit, and it opens again as it looks across. With\nreduced motion it moves at once, with no blink. It's part of Parley's character, so keep it."
         },
         {
           "heading": "Examples",
-          "body": "```tsx\n<Switch label=\"Email notifications\" checked={on} onChange={(e) => setOn(e.target.checked)} />\n```\n\n```html\n<div class=\"pl-switch\">\n  <input class=\"pl-switch__input\" type=\"checkbox\" role=\"switch\" id=\"notifications\" />\n  <label class=\"pl-switch__label\" for=\"notifications\">Email notifications</label>\n</div>\n```"
+          "body": "```tsx\n<Switch label=\"Email notifications\" checked={on} onChange={(e) => setOn(e.target.checked)} />\n\n<Fieldset legend=\"Email me about\">\n  <Switch label=\"Replies to my comments\" defaultChecked />\n  <Switch label=\"Product news\" hint=\"About once a month\" />\n</Fieldset>\n```\n\nPutting it back when a change can't be saved:\n\n```tsx\nconst saved = useRef(initial);\nconst [on, setOn] = useState(initial);\nconst [error, setError] = useState<string>();\n\nconst change = async (next: boolean) => {\n  setOn(next);\n  setError(undefined);\n  try {\n    await save(next);\n    saved.current = next;\n  } catch {\n    setOn(saved.current);\n    setError(`Email notifications are still ${saved.current ? 'on' : 'off'}. Try again`);\n  }\n};\n\n<Switch\n  label=\"Email notifications\"\n  checked={on}\n  error={error}\n  onChange={(e) => change(e.target.checked)}\n/>;\n```\n\n```html\n<div class=\"pl-switch\">\n  <input class=\"pl-switch__input\" type=\"checkbox\" role=\"switch\" id=\"notifications\" />\n  <label class=\"pl-switch__label\" for=\"notifications\">Email notifications</label>\n</div>\n```\n\nWith an error:\n\n```html\n<div class=\"pl-switch\">\n  <input\n    class=\"pl-switch__input\"\n    type=\"checkbox\"\n    role=\"switch\"\n    id=\"notifications\"\n    aria-describedby=\"notifications-error\"\n  />\n  <label class=\"pl-switch__label\" for=\"notifications\">Email notifications</label>\n  <div class=\"pl-switch__live\" aria-live=\"polite\">\n    <p class=\"pl-switch__error\" id=\"notifications-error\">\n      <span class=\"pl-icon pl-switch__error-icon\" aria-hidden=\"true\"\n        ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n      ></span>\n      <span\n        ><span class=\"pl-visually-hidden\">Error: </span>Email notifications are still off. Try\n        again</span\n      >\n    </p>\n  </div>\n</div>\n```"
         }
       ]
     },

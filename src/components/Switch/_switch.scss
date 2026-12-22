@@ -4,25 +4,45 @@
 
 @layer pl.components {
   .pl-switch {
+    --_switch-target: #{tokens.$switch-track-height};
+
+    // How far the area you can tap reaches above and below the track.
+    --_switch-reach: calc((var(--_switch-target) - #{tokens.$switch-track-height}) / 2);
+
+    position: relative;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: tokens.$switch-track-width 1fr;
     column-gap: tokens.$switch-gap;
     align-items: start;
+
+    // A finger is less exact than a mouse, so the space between switches can be tapped too.
+    @media (pointer: coarse) {
+      --_switch-target: #{tokens.$switch-target-touch};
+    }
   }
 
   .pl-switch__input {
-    --_switch-inset: calc((#{tokens.$switch-track-height} - #{tokens.$switch-thumb-size}) / 2);
-    --_switch-pupil-inset: calc(
-      (#{tokens.$switch-track-height} - #{tokens.$switch-pupil-size}) / 2
-    );
+    --_switch-track: #{tokens.$switch-track-off};
+    --_switch-thumb: #{tokens.$switch-thumb-off};
+
+    // The thumb and pupil are placed from inside the track's border.
+    --_switch-inside: calc(#{tokens.$switch-track-height} - 2 * #{tokens.$switch-border-width});
+    --_switch-inset: calc((var(--_switch-inside) - #{tokens.$switch-thumb-size}) / 2);
+    --_switch-pupil-inset: calc((var(--_switch-inside) - #{tokens.$switch-pupil-size}) / 2);
     --_switch-travel: calc(#{tokens.$switch-track-width} - #{tokens.$switch-track-height});
+
+    // On is towards the end: right in English, left in right-to-left languages.
+    --_switch-direction: 1;
 
     position: relative;
     width: tokens.$switch-track-width;
     height: tokens.$switch-track-height;
     margin: 0;
+
+    // See-through, so the track shows its full size. High contrast mode draws it in.
+    border: tokens.$switch-border-width solid transparent;
     border-radius: tokens.$switch-radius;
-    background-color: tokens.$switch-track-off;
+    background-color: var(--_switch-track);
     appearance: none;
     transition: background-color tokens.$switch-transition-duration tokens.$switch-transition-easing;
     cursor: pointer;
@@ -41,7 +61,7 @@
       inset-inline-start: var(--_switch-inset);
       width: tokens.$switch-thumb-size;
       height: tokens.$switch-thumb-size;
-      background-color: tokens.$switch-thumb-off;
+      background-color: var(--_switch-thumb);
     }
 
     &::after {
@@ -49,34 +69,38 @@
       inset-inline-start: calc(var(--_switch-pupil-inset) - #{tokens.$switch-pupil-shift});
       width: tokens.$switch-pupil-size;
       height: tokens.$switch-pupil-size;
-      background-color: tokens.$switch-track-off;
+      background-color: var(--_switch-track);
+    }
+
+    &:dir(rtl) {
+      --_switch-direction: -1;
+    }
+
+    &:hover:not(:checked, :disabled) {
+      --_switch-track: #{tokens.$switch-track-off-hover};
     }
 
     &:checked {
-      background-color: tokens.$switch-track-on;
+      --_switch-track: #{tokens.$switch-track-on};
+      --_switch-thumb: #{tokens.$switch-thumb-on};
 
       &::before {
-        background-color: tokens.$switch-thumb-on;
-        translate: var(--_switch-travel) 0;
+        translate: calc(var(--_switch-direction) * var(--_switch-travel)) 0;
       }
 
       &::after {
-        background-color: tokens.$switch-track-on;
-        translate: calc(var(--_switch-travel) + 2 * #{tokens.$switch-pupil-shift}) 0;
+        translate: calc(
+            var(--_switch-direction) * (var(--_switch-travel) + 2 * #{tokens.$switch-pupil-shift})
+          )
+          0;
       }
     }
 
     &:disabled {
-      background-color: tokens.$switch-bg-disabled;
+      --_switch-track: #{tokens.$switch-bg-disabled};
+      --_switch-thumb: #{tokens.$switch-fg-disabled};
+
       cursor: not-allowed;
-
-      &::before {
-        background-color: tokens.$switch-fg-disabled;
-      }
-
-      &::after {
-        background-color: tokens.$switch-bg-disabled;
-      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -100,8 +124,9 @@
       }
     }
 
+    // The system replaces our colours, so the eye is drawn in its own.
     @media (forced-colors: active) {
-      outline: tokens.$switch-border-width solid CanvasText;
+      border-color: CanvasText;
 
       &::before {
         background-color: CanvasText;
@@ -110,14 +135,34 @@
       &::after {
         background-color: Canvas;
       }
+
+      &:disabled {
+        border-color: GrayText;
+      }
+
+      &:disabled::before {
+        background-color: GrayText;
+      }
     }
   }
 
+  // The padding makes one line of text as tall as the target, so the first line centres on the track
+  // however long the label is. Not flex: a link in the label would become a column of its own.
   .pl-switch__label {
-    display: flex;
-    align-items: center;
-    min-height: tokens.$switch-track-height;
+    margin-block: calc(-1 * var(--_switch-reach));
+    padding-block: calc((var(--_switch-target) - 1lh) / 2);
     cursor: pointer;
+
+    // Nothing to see: the rest of the target, around the track and across the gap to the label. It
+    // belongs to the label because the track's own two pseudo-elements draw the eye.
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(-1 * var(--_switch-reach));
+      inset-inline-start: 0;
+      width: calc(#{tokens.$switch-track-width} + #{tokens.$switch-gap});
+      height: var(--_switch-target);
+    }
   }
 
   .pl-switch__input:disabled + .pl-switch__label {
@@ -129,5 +174,32 @@
     grid-column: 2;
     color: tokens.$switch-hint-fg;
     font-size: tokens.$switch-hint-font-size;
+  }
+
+  .pl-switch__live {
+    grid-column: 2;
+  }
+
+  // Screen readers announce what appears in here, so it can't be hidden while it's empty. Taking it
+  // out of the layout stops it adding a row.
+  .pl-switch__live:empty {
+    position: absolute;
+  }
+
+  // As on Checkbox: small and regular weight, with an icon so it is never shown by colour alone.
+  .pl-switch__error {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: tokens.$switch-error-gap;
+    padding-block-start: tokens.$switch-error-gap;
+    color: tokens.$switch-error-fg;
+    font-size: tokens.$switch-error-font-size;
+  }
+
+  // On the Icon: 1lh tall, one line of text, so the icon centres on the first line.
+  .pl-switch__error-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
   }
 }

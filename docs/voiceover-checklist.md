@@ -70,6 +70,7 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Checkbox: Checking on submit           | Tab to "Create account" and press Space                  | The checkbox, that it's invalid, then the error                                       |
 | Checkbox: Select all                   | Tab to "Select all documents" and press Space twice      | That it's mixed, then ticked, then not ticked                                         |
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |
+| Switch: When a change can’t be saved   | Tab to it, press Space, then wait                        | That it's on, then the error, once                                                    |
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
 | Tabs: With counts                      | Tab in, then press Right Arrow                           | Each tab's name, then its count                                                       |

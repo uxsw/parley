@@ -1,6 +1,6 @@
 {
   "switch": {
-    "$description": "An on/off switch with its label.",
+    "$description": "An on/off switch with its label, and an optional hint and error.",
     "track-width": {
       "$type": "dimension",
       "$value": "{space.10}",
@@ -10,6 +10,11 @@
       "$type": "dimension",
       "$value": "{touch-size.xs}",
       "$description": "24px."
+    },
+    "target-touch": {
+      "$type": "dimension",
+      "$value": "{touch-size.md}",
+      "$description": "Height you can tap on a touchscreen. It reaches 6px above and below, into the space between switches, and nothing moves."
     },
     "thumb-size": {
       "$type": "dimension",
@@ -32,12 +37,13 @@
     },
     "gap": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.sm}",
+      "$description": "Space between the control and its label."
     },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}",
-      "$description": "Outline in forced-colour (high contrast) mode."
+      "$description": "A see-through edge around the track, which high contrast mode draws in."
     },
     "hint-fg": {
       "$type": "color",
@@ -47,9 +53,28 @@
       "$type": "dimension",
       "$value": "{font-size.sm}"
     },
+    "error-fg": {
+      "$type": "color",
+      "$value": "{color.text.error}",
+      "$description": "Error message and its icon. Meets 4.5:1 on every surface."
+    },
+    "error-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "error-gap": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Space between the error icon and its message, and above them."
+    },
     "track-off": {
       "$type": "color",
       "$value": "{color.control.border}"
+    },
+    "track-off-hover": {
+      "$type": "color",
+      "$value": "{color.border.hover}",
+      "$description": "Track on hover while off, the same step darker as a checkbox or radio."
     },
     "track-on": {
       "$type": "color",

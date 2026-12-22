@@ -16,6 +16,37 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Switch refresh, keeping the blink (2026-12-22)
+
+- **Question:** Does Switch still match the refreshed Checkbox and RadioGroup, and does it hold up against
+  current accessibility guidance?
+- **Outcome:** Replace. Changed directly, without a proposal, at John's request from
+  [02UI's switch guide](https://02ui.com/components/switch/), Google's Modern Web Guidance, Checkbox and
+  RadioGroup.
+- **Why:** Its colours and spacing already matched. What was left were the faults its siblings had, two of
+  its own, and nothing for a change that fails to save. John asked to keep the blink, as part of Parley's
+  character, so its look and timing are unchanged.
+- **Changed:**
+  - [Switch](../src/components/Switch/Switch.guidance.md): new `error` and `ref` props. The error is for a
+    change that couldn't be saved. It doesn't mark the switch invalid or turn it red, unlike Checkbox,
+    because the switch is back at a value that works.
+  - Fixed: in high contrast mode the thumb disappeared when the switch was on or disabled, and the focus
+    ring was replaced by a thin outline. On right-to-left pages the thumb slid out of the track. A link in a label
+    split the text into columns. The gap before the label couldn't be clicked.
+  - Tokens: new `switch.target-touch`, 36px on touchscreens, `switch.track-off-hover`, and `switch.error-fg`,
+    `error-font-size` and `error-gap`, all as on Checkbox.
+  - Breaking: `readOnly` is gone from the React props, because browsers ignore it on a checkbox.
+- **Where it differs from the guides:**
+  - 02UI puts the label before the switch. Ours comes after it, to line up with Checkbox and RadioGroup. A
+    settings row is on the [roadmap](roadmap.md).
+  - 02UI builds it on a button, so Enter works too. Ours is a checkbox: it works without JavaScript and is
+    sent with a form.
+  - Modern Web Guidance suggests the new HTML `switch` attribute. Only Safari has it, and `role="switch"`
+    is announced the same way, so it adds nothing yet.
+  - 02UI has a saving state with a spinner. Ours waits for the Button loading proposal.
+- **Figma:** updated (2026-12-22): the five new variables, a hover variant, and `error` and `error text`
+  properties, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-507.
+
 ## RadioGroup refresh, keeping the blink (2026-12-22)
 
 - **Question:** Does RadioGroup still match the refreshed Checkbox, and does it hold up against current
