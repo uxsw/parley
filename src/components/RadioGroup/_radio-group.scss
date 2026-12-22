@@ -4,21 +4,39 @@
 
 @layer pl.components {
   .pl-radio {
+    --_radio-group-target: #{tokens.$radio-group-target};
+
+    // How far the area you can tap reaches above and below the 24px row.
+    --_radio-group-reach: calc((var(--_radio-group-target) - #{tokens.$radio-group-target}) / 2);
+
     display: grid;
     grid-template-columns: tokens.$radio-group-target 1fr;
     column-gap: tokens.$radio-group-gap;
     align-items: start;
+
+    // A finger is less exact than a mouse, so the space between options can be tapped too.
+    @media (pointer: coarse) {
+      --_radio-group-target: #{tokens.$radio-group-target-touch};
+    }
   }
 
-  // The box is drawn smaller than its target and centred in the first 24px row, so it lines
+  // The circle is drawn smaller than its target and centred in the first 24px row, so it lines
   // up with the first line of the label.
   .pl-radio__input {
+    // Centres the circle in its target.
+    --_radio-group-inset: calc((#{tokens.$radio-group-target} - #{tokens.$radio-group-size}) / 2);
+
+    // From inside the circle's border out to the edge of its target.
+    --_radio-group-edge: calc(var(--_radio-group-inset) + #{tokens.$radio-group-border-width});
+
+    position: relative;
     display: grid;
     place-items: center;
     place-self: start center;
     width: tokens.$radio-group-size;
     height: tokens.$radio-group-size;
-    margin: calc((#{tokens.$radio-group-target} - #{tokens.$radio-group-size}) / 2) 0;
+    margin-block: var(--_radio-group-inset);
+    margin-inline: 0;
     border: tokens.$radio-group-border-width solid tokens.$radio-group-border;
     border-radius: tokens.$radio-group-radius;
     background-color: tokens.$radio-group-bg;
@@ -37,6 +55,16 @@
       border-radius: tokens.$radio-group-radius;
       background-color: tokens.$radio-group-mark;
       scale: 1 0;
+    }
+
+    // Nothing to see: the rest of the target, across the gap to the label, so there is no dead space
+    // around the circle.
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: calc(-1 * (var(--_radio-group-edge) + var(--_radio-group-reach)));
+      inset-inline: calc(-1 * var(--_radio-group-edge))
+        calc(-1 * (var(--_radio-group-edge) + #{tokens.$radio-group-gap}));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -93,14 +121,23 @@
       &::before {
         background-color: CanvasText;
       }
+
+      // So the blink still shows on an empty radio.
+      &:active:not(:checked, :disabled)::before {
+        background-color: CanvasText;
+      }
+
+      &:disabled::before {
+        background-color: GrayText;
+      }
     }
   }
 
-  // At least as tall as the control, so a one-line label centres on it.
+  // The padding makes one line of text as tall as the target, so the first line centres on the circle
+  // however long the label is. Not flex: a link in the label would become a column of its own.
   .pl-radio__label {
-    display: flex;
-    align-items: center;
-    min-height: tokens.$radio-group-target;
+    margin-block: calc(-1 * var(--_radio-group-reach));
+    padding-block: calc((var(--_radio-group-target) - 1lh) / 2);
     cursor: pointer;
   }
 

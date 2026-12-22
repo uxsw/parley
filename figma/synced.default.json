@@ -186,6 +186,7 @@
     "Components/radio-group/radius": ">radius/full",
     "Components/radio-group/size": ">selection-control/size",
     "Components/radio-group/target": ">touch-size/xs",
+    "Components/radio-group/target-touch": ">touch-size/md",
     "Components/select/bg": ">color/field/choice",
     "Components/select/bg-disabled": ">color/action/disabled/background",
     "Components/select/bg-hover": ">color/field/choice-hover",

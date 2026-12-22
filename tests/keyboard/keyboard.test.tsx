@@ -567,6 +567,38 @@ test('RadioGroup: one Tab stop, and arrow keys choose', async () => {
   await expect.element(button('After')).toHaveFocus();
 });
 
+test('RadioGroup: Space chooses the radio with focus, and arrow keys skip a disabled one', async () => {
+  const onValueChange = vi.fn();
+  const first = { current: null as HTMLInputElement | null };
+  render(
+    <RadioGroup
+      legend="Contact"
+      name="contact"
+      ref={first}
+      onValueChange={onValueChange}
+      options={[
+        { value: 'post', label: 'Post', disabled: true },
+        { value: 'email', label: 'Email' },
+        { value: 'text', label: 'Text', disabled: true },
+        { value: 'phone', label: 'Phone' },
+      ]}
+    />,
+  );
+  const email = page.getByRole('radio', { name: 'Email' });
+  await userEvent.keyboard('{Tab}');
+  await expect.element(email).toHaveFocus();
+  // The ref skips a disabled radio, which can't take focus.
+  expect(document.activeElement).toBe(first.current);
+  // Nothing is chosen until they choose.
+  await expect.element(email).not.toBeChecked();
+  await userEvent.keyboard(' ');
+  expect(onValueChange).toHaveBeenLastCalledWith('email');
+  await userEvent.keyboard('{ArrowRight}');
+  expect(onValueChange).toHaveBeenLastCalledWith('phone');
+  await userEvent.keyboard('{ArrowUp}');
+  expect(onValueChange).toHaveBeenLastCalledWith('email');
+});
+
 test.each([
   ['Checkbox', 'checkbox', <Checkbox key="c" label="Updates" />],
   ['Switch', 'switch', <Switch key="s" label="Updates" />],

@@ -16,6 +16,29 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## RadioGroup refresh, keeping the blink (2026-12-22)
+
+- **Question:** Does RadioGroup still match the refreshed Checkbox, and does it hold up against current
+  accessibility guidance?
+- **Outcome:** Replace. Changed directly, without a proposal, at John's request from
+  [02UI's radio group guide](https://02ui.com/components/radio-group/), Google's Modern Web Guidance and
+  Checkbox.
+- **Why:** Its size, colours and spacing already matched Checkbox. What was left were the faults Checkbox
+  had, and gaps in what a form needs. John asked to keep the blink, as part of Parley's character, so its
+  look and timing are unchanged.
+- **Changed:**
+  - [RadioGroup](../src/components/RadioGroup/RadioGroup.guidance.md): new `ref` and `required` props.
+  - Fixed: a link in a label split the text into columns. A disabled radio's pupil, and the slit when an
+    empty radio is pressed, disappeared in high contrast mode. The space around the circle couldn't be
+    clicked.
+  - Tokens: new `radio-group.target-touch`, 36px on touchscreens, as on Checkbox.
+- **Where it differs from the guides:**
+  - The guides ask for 44 to 48px targets on touchscreens. Ours is 36px, for the same reason as Checkbox.
+  - 02UI shows a 20px circle with a 1.5px border. Ours is 18px and 1px, to match Checkbox.
+  - Cards you choose from aren't built. They stay on the [roadmap](roadmap.md).
+- **Figma:** the new variable is added (2026-12-22). The drawing already matched:
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-381.
+
 ## Checkbox refresh, with its own error (2026-12-22)
 
 - **Question:** Does Checkbox still match the components refreshed around it, and does it hold up against

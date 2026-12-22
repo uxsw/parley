@@ -15,8 +15,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527
 
 ## When not to use
 
-- For groups of radios or checkboxes. Those use a fieldset and legend (coming with Radio group
-  and Checkbox).
+- For groups of radios or checkboxes. Use RadioGroup or CheckboxGroup, which have a fieldset
+  and legend.
 
 ## Content
 
