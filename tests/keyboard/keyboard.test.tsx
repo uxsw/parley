@@ -16,6 +16,7 @@ import {
   CheckboxGroup,
   Combobox,
   Dialog,
+  Link,
   RadioGroup,
   Select,
   Stack,
@@ -538,6 +539,17 @@ test('Card: Tab reaches the link, then its action, and Enter uses whichever has 
   expect(location.hash).not.toBe('#card-followed');
   await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}');
   await vi.waitFor(() => expect(location.hash).toBe('#card-followed'));
+  history.replaceState(null, '', location.pathname + location.search);
+});
+
+test('Link: Tab reaches it, Enter follows it and Space does not', async () => {
+  render(<Link href="#link-followed">Refund policy</Link>);
+  await userEvent.keyboard('{Tab}');
+  await expect.element(page.getByRole('link', { name: 'Refund policy' })).toHaveFocus();
+  await userEvent.keyboard(' ');
+  expect(location.hash).not.toBe('#link-followed');
+  await userEvent.keyboard('{Enter}');
+  await vi.waitFor(() => expect(location.hash).toBe('#link-followed'));
   history.replaceState(null, '', location.pathname + location.search);
 });
 

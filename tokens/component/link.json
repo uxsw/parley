@@ -11,6 +11,11 @@
         "$description": "Low-emphasis links, e.g. in footers. Underlined, so not identified by colour alone."
       }
     },
+    "current-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}",
+      "$description": "The link to the page people are on (aria-current)."
+    },
     "underline-hover": {
       "$type": "dimension",
       "$value": "{border-width.thick}",

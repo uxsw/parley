@@ -165,6 +165,7 @@
     "Components/icon/size/lg": ">icon-size/lg",
     "Components/icon/size/md": ">icon-size/md",
     "Components/icon/size/sm": ">icon-size/sm",
+    "Components/link/current-font-weight": ">font-weight/semibold",
     "Components/link/fg/default": ">color/text/link",
     "Components/link/fg/subtle": ">color/text/default",
     "Components/link/icon-gap": ">space/xs",

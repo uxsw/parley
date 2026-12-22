@@ -84,6 +84,7 @@
     color: sem.$color-text-link;
     text-decoration-thickness: from-font;
     text-underline-offset: 0.15em;
+    overflow-wrap: break-word; // A long web address wraps, rather than running off a phone.
 
     &:hover {
       text-decoration-thickness: fd.$border-width-thick;

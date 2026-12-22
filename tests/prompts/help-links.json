@@ -1,0 +1,16 @@
+{
+  "id": "help-links",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React HelpLinks component: a menu of three help pages (Billing, Refunds and Your data) where Refunds is the page people are on, then a sentence linking to a PDF of the refund form (120KB) and another giving a support email address. Under that, link to the regulator's guidance on another site, for people part-way through a claim who mustn't lose their answers.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<nav[^>]*aria-label", "description": "the menu is a named nav" },
+    { "pattern": "<LinkATTRSaria-current=\"page\"", "description": "marks the current page" },
+    { "pattern": "<LinkATTRShref=\"mailto:", "description": "links the email address" },
+    { "pattern": "PDF, 120KB", "description": "gives the download's format and size" },
+    {
+      "pattern": "<LinkATTRSexternal",
+      "description": "opens the guidance in a new tab, and says so"
+    }
+  ]
+}
