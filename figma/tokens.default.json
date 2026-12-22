@@ -2691,6 +2691,11 @@
         "type": "dimension",
         "description": "24px."
       },
+      "target-touch": {
+        "value": "{touch-size.md}",
+        "type": "dimension",
+        "description": "Height you can tap on a touchscreen. It reaches 6px above and below, into the space between switches, and nothing moves."
+      },
       "thumb-size": {
         "value": "{space.4}",
         "type": "dimension",
@@ -2712,12 +2717,13 @@
       },
       "gap": {
         "value": "{space.sm}",
-        "type": "dimension"
+        "type": "dimension",
+        "description": "Space between the control and its label."
       },
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension",
-        "description": "Outline in forced-colour (high contrast) mode."
+        "description": "A see-through edge around the track, which high contrast mode draws in."
       },
       "hint-fg": {
         "value": "{color.text.subtle}",
@@ -2727,9 +2733,28 @@
         "value": "{font-size.sm}",
         "type": "dimension"
       },
+      "error-fg": {
+        "value": "{color.text.error}",
+        "type": "color",
+        "description": "Error message and its icon. Meets 4.5:1 on every surface."
+      },
+      "error-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension"
+      },
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Space between the error icon and its message, and above them."
+      },
       "track-off": {
         "value": "{color.control.border}",
         "type": "color"
+      },
+      "track-off-hover": {
+        "value": "{color.border.hover}",
+        "type": "color",
+        "description": "Track on hover while off, the same step darker as a checkbox or radio."
       },
       "track-on": {
         "value": "{color.control.checked}",

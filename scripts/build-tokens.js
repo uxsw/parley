@@ -168,7 +168,11 @@ const CONTRAST_PAIRS = [
   ['switch.track-off', 'color.background.default', 3, 'switch track when off'],
   ['switch.track-on', 'color.background.default', 3, 'switch track when on'],
   ['switch.thumb-off', 'switch.track-off', 3, 'switch thumb when off'],
+  ['switch.track-off-hover', 'color.background.default', 3, 'switch track on hover'],
+  ['switch.thumb-off', 'switch.track-off-hover', 3, 'switch thumb on hover'],
   ['switch.thumb-on', 'switch.track-on', 3, 'switch thumb when on'],
+  ['switch.hint-fg', 'color.background.default', 4.5, 'switch hint'],
+  ['switch.error-fg', 'color.background.default', 4.5, 'switch error message'],
   ['fieldset.error-fg', 'color.background.default', 4.5, 'group error message'],
   ...['select.bg', 'select.bg-hover'].flatMap((bg) => [
     ['select.fg', bg, 4.5, 'select value'],
