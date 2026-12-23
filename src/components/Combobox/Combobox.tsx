@@ -223,7 +223,7 @@ export function Combobox({
               data-state={open ? 'open' : 'closed'}
               data-disabled={disabled ? '' : undefined}
               data-placeholder={!chosen && !typed ? '' : undefined}
-              aria-invalid={control['aria-invalid']}
+              aria-invalid={control['aria-invalid'] || undefined}
             >
               <span className="pl-select__option-icon">
                 <Icon name="search" />

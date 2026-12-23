@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Field and Fieldset, reviewed and kept separate (2026-12-23)
+
+- **Question:** Do we need both, when Nord has deprecated its Fieldset, and do they hold up against current
+  guidance?
+- **Outcome:** Keep both. Reviewed at John's request against Google's Modern Web Guidance.
+- **Why:** A label names one control and a legend names a group, so they are different HTML. shadcn/ui, Base
+  UI, Chakra UI and Headless UI have both. Nord replaced its Fieldset with a Field Set made of separate
+  parts, rather than dropping the idea. Ours stay ready-made, because separate parts make it easier to
+  leave out a legend or not connect an error.
+- **Changed:**
+  - Fixed: a long email or web address in a label, hint or error ran off a narrow screen. Firefox and Safari
+    could announce an empty required control inside Field or Combobox as invalid from the start: Field now
+    always passes `aria-invalid`. An `aria-describedby` of your own on Fieldset replaced its hint and error,
+    and is now added to them.
+  - [Field](../src/components/Field/Field.guidance.md) and
+    [Fieldset](../src/components/Fieldset/Fieldset.guidance.md) guidance: when to check answers, and whether
+    an error goes on the group or on one control. The Fieldset HTML example announces its error.
+- **Where it differs from the guide:**
+  - Modern Web Guidance suggests one live region for the whole page. Ours is in each field and always on the
+    page, so it works without a script shared across the page.
+- **Figma:** no change needed: nothing visual changed.
+
 ## Dialog refresh, with a beak and softer corners (2026-12-23)
 
 - **Question:** Does Dialog hold up against current guidance, and does it match the refreshed components?

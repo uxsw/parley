@@ -1,0 +1,21 @@
+{
+  "id": "new-starter",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React NewStarterForm component that asks for a start date, using the browser's own date picker, then a home address in separate boxes: address line 1, town or city, and postcode. Everything is required. End with a Continue button.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    {
+      "pattern": "<FieldATTRSlabel=",
+      "description": "wraps the date input in Field, with a label"
+    },
+    { "pattern": "\\{\\.\\.\\.\\w+\\}", "description": "spreads Field's props onto the control" },
+    {
+      "pattern": "<FieldsetATTRSlegend=",
+      "description": "groups the address in a Fieldset with a legend"
+    },
+    {
+      "pattern": "autoComplete=\"postal-code\"",
+      "description": "the browser can fill in the address"
+    }
+  ]
+}

@@ -1082,7 +1082,7 @@ The label, hint and error message around a form control, connected so they are a
 interface FieldControlProps {
   id: string;
   'aria-describedby'?: string;
-  'aria-invalid'?: true;
+  'aria-invalid': boolean;
 }
 
 interface FieldProps {
@@ -1102,7 +1102,7 @@ interface FieldProps {
 
 #### When to use
 
-- You don't usually use Field directly: TextInput and Textarea include it.
+- You don't usually use Field directly: TextInput, Textarea, Select and Combobox include it.
 - Use it to wrap a control Parley doesn't have yet, such as a date or file input, so it gets
   the same label, hint and error treatment.
 
@@ -1110,6 +1110,8 @@ interface FieldProps {
 
 - For groups of radios or checkboxes. Use RadioGroup or CheckboxGroup, which have a fieldset
   and legend.
+- Around several controls that answer one question, such as an address. Use Fieldset, with a Field for
+  each control inside it.
 
 #### Content
 
@@ -1117,6 +1119,18 @@ interface FieldProps {
 - **Hint:** only when it helps, such as the format expected: "For example, 27 3 1985".
 - **Error message:** say what went wrong and how to fix it: "Enter an email address in the
   correct format, like name@example.com". Not "Invalid input".
+- Keep links and buttons out of the hint and error. Screen readers read both as plain text with the
+  control, so nobody would know there was a link.
+
+#### Checking answers
+
+Field shows an `error` but doesn't decide when. In the form:
+
+- Check when people leave the control, if they changed it, not while they type for the first time.
+- Clear the error as soon as the answer is right.
+- Check everything again on submit, and move focus to the first control with an error.
+- Add `required` to the control itself when an answer is needed. Mark whichever is rarer in the labels,
+  usually "(optional)".
 
 #### Accessibility
 
@@ -1124,6 +1138,8 @@ interface FieldProps {
 - The hint and error are linked to the control with `aria-describedby`, so they are read with it.
 - An error that appears later is announced politely, without moving focus. In plain HTML, keep the
   `pl-field__live` element on the page and put the error inside it when there is one.
+- Spread everything Field gives you onto the control. It includes `aria-invalid="false"` until there is an
+  error, because Firefox and Safari otherwise announce an empty required control as invalid from the start.
 - An error sets `aria-invalid="true"`, turns the border red and shows the message with an icon,
   plus "Error:" for screen reader users, so it is not shown by colour alone.
 - The error message sits under the control, next to what it describes. The border stays 1px, so
@@ -1132,32 +1148,39 @@ interface FieldProps {
 #### Examples
 
 ```tsx
-<Field label="Date of birth" hint="For example, 27 3 1985" error={error}>
-  {(control) => <input type="date" className="pl-text-input" {...control} />}
+<Field label="Start date" hint="The first day of your new job" error={error}>
+  {(control) => (
+    <input type="date" name="start-date" required className="pl-text-input" {...control} />
+  )}
 </Field>
 ```
 
 ```html
 <div class="pl-field">
-  <label class="pl-field__label" for="dob">Date of birth</label>
-  <p class="pl-field__hint" id="dob-hint">For example, 27 3 1985</p>
+  <label class="pl-field__label" for="start-date">Start date</label>
+  <p class="pl-field__hint" id="start-date-hint">The first day of your new job</p>
   <input
     class="pl-text-input"
     type="date"
-    id="dob"
-    aria-describedby="dob-hint dob-error"
+    id="start-date"
+    name="start-date"
+    required
+    aria-describedby="start-date-hint start-date-error"
     aria-invalid="true"
   />
   <div class="pl-field__live" aria-live="polite">
-    <p class="pl-field__error" id="dob-error">
+    <p class="pl-field__error" id="start-date-error">
       <span class="pl-icon pl-field__error-icon" aria-hidden="true"
         ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
       ></span>
-      <span><span class="pl-visually-hidden">Error: </span>Enter your date of birth</span>
+      <span><span class="pl-visually-hidden">Error: </span>Enter your start date</span>
     </p>
   </div>
 </div>
 ```
+
+Without an error, set `aria-invalid="false"`, leave the error's id out of `aria-describedby`, and keep the
+`pl-field__live` element, empty.
 
 ### Fieldset
 
@@ -1188,44 +1211,71 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 #### When not to use
 
-- Around a single control. Use Field (TextInput and Textarea include it).
+- Around a single control. Use Field (TextInput, Textarea, Select and Combobox include it).
 - For visual grouping only. Use Stack or a surface.
+- Around a whole form. Its heading already says what it's for.
 
 #### Content
 
 - The legend is the question: "What is your address?", "How would you like to be contacted?".
-- Put the group's error on the Fieldset, not on each control: "Select how you would like to be
-  contacted".
+- Keep it short: some screen readers repeat it with every control in the group. Extra detail goes in the
+  hint.
+
+#### Checking answers
+
+Fieldset shows an `error` but doesn't decide when. In the form:
+
+- When the group as a whole is wrong, put the error on the Fieldset: "Select how you would like to be
+  contacted", or "Enter an email address or a phone number".
+- When one control is wrong, such as a missing postcode, put the error on that control, so people can see
+  which one to fix. Don't repeat it on the Fieldset.
+- On submit, move focus to the control with the error, or to the first control in the group if the error is
+  on the Fieldset.
 
 #### Accessibility
 
 - A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.
 - Hint and error are linked to the group with `aria-describedby`.
-- An error that appears later is announced, without interrupting.
+- An error that appears later is announced, without interrupting. In plain HTML, keep the
+  `pl-fieldset__live` element on the page and put the error inside it when there is one.
+- `aria-invalid` isn't allowed on a fieldset. RadioGroup and CheckboxGroup set it on each option for you.
 - An error shows its message under the options with an icon, plus "Error:" for screen reader
   users, so it is not shown by colour alone.
 
 #### Examples
 
 ```tsx
-<Fieldset legend="What is your address?" error={error}>
+<Fieldset legend="What is your address?">
   <TextInput label="Address line 1" autoComplete="address-line1" />
-  <TextInput label="Postcode" autoComplete="postal-code" />
+  <TextInput label="Postcode" autoComplete="postal-code" error={postcodeError} />
+</Fieldset>
+
+<Fieldset legend="How can we contact you?" hint="Fill in at least one" error={error}>
+  <TextInput label="Email address" type="email" autoComplete="email" />
+  <TextInput label="Phone number" type="tel" autoComplete="tel" />
 </Fieldset>
 ```
 
 ```html
-<fieldset class="pl-fieldset" aria-describedby="address-error">
-  <legend class="pl-fieldset__legend">What is your address?</legend>
+<fieldset class="pl-fieldset" aria-describedby="contact-hint contact-error">
+  <legend class="pl-fieldset__legend">How can we contact you?</legend>
+  <p class="pl-fieldset__hint" id="contact-hint">Fill in at least one</p>
   <div class="pl-fieldset__content">…</div>
-  <p class="pl-fieldset__error" id="address-error">
-    <span class="pl-icon pl-fieldset__error-icon" aria-hidden="true"
-      ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
-    ></span>
-    <span><span class="pl-visually-hidden">Error: </span>Enter your address</span>
-  </p>
+  <div class="pl-fieldset__live" aria-live="polite">
+    <p class="pl-fieldset__error" id="contact-error">
+      <span class="pl-icon pl-fieldset__error-icon" aria-hidden="true"
+        ><svg><use href="/icons.svg#pl-icon-status-danger" /></svg
+      ></span>
+      <span
+        ><span class="pl-visually-hidden">Error: </span>Enter an email address or a phone
+        number</span
+      >
+    </p>
+  </div>
 </fieldset>
 ```
+
+Without an error, leave its id out of `aria-describedby` and keep the `pl-fieldset__live` element, empty.
 
 ### Icon
 

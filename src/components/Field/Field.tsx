@@ -6,7 +6,7 @@ import { Icon } from '../Icon/Icon';
 export interface FieldControlProps {
   id: string;
   'aria-describedby'?: string;
-  'aria-invalid'?: true;
+  'aria-invalid': boolean;
 }
 
 export interface FieldProps {
@@ -23,7 +23,7 @@ export interface FieldProps {
   children: (control: FieldControlProps) => ReactNode;
 }
 
-/** Label, hint and error message around a form control. TextInput and Textarea use it. */
+/** Label, hint and error message around a form control. TextInput, Textarea, Select and Combobox use it. */
 export function Field({ label, hint, error, id, className, children }: FieldProps) {
   const generated = useId();
   const controlId = id ?? `pl-${generated}`;
@@ -44,7 +44,8 @@ export function Field({ label, hint, error, id, className, children }: FieldProp
       {children({
         id: controlId,
         'aria-describedby': describedBy,
-        ...(error ? { 'aria-invalid': true as const } : {}),
+        // Never left out: Firefox and Safari announce an empty required field as invalid from the start.
+        'aria-invalid': Boolean(error),
       })}
       {/* Always here, so an error that appears later is announced, without interrupting. */}
       <div className="pl-field__live" aria-live="polite">
