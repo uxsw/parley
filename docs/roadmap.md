@@ -75,8 +75,8 @@ Nothing uses Parley yet, so we can't tell what it's missing.
 **Status:** not started
 
 A knowledge graph is a set of facts stored with the links between them. Parley already records which
-token points to which. It doesn't record which components are built from others: Text input, Textarea
-and Select all use Field, for example.
+token points to which. It doesn't record which components are built from others: Text input, Textarea,
+Select and Combobox all use Field, for example.
 
 - Work the links out from the code, so they can't go out of date.
 - Add an MCP tool that answers questions such as "what's affected if I change Field?"

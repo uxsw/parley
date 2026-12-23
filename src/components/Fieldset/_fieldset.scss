@@ -6,9 +6,11 @@
     display: flex;
     flex-direction: column;
     gap: tokens.$fieldset-gap;
+    overflow-wrap: break-word; // A long email or web address wraps, rather than running off a phone.
   }
 
   .pl-fieldset__legend {
+    max-width: 100%; // Browsers size a legend by its longest word, so it wouldn't wrap otherwise.
     margin-block-end: tokens.$fieldset-gap;
     font-size: tokens.$fieldset-legend-font-size;
     font-weight: tokens.$fieldset-legend-font-weight;
@@ -29,7 +31,7 @@
   // can stay quiet. The icon means the error is never shown by colour alone.
   .pl-fieldset__error {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: tokens.$fieldset-error-gap;
     color: tokens.$fieldset-error-fg;
     font-size: tokens.$fieldset-error-font-size;

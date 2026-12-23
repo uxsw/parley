@@ -25,12 +25,13 @@ export function Fieldset({
   inline = false,
   className,
   children,
+  'aria-describedby': describedByProp,
   ...rest
 }: FieldsetProps) {
   const id = `pl-${useId()}`;
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
+  const describedBy = cx(describedByProp, hintId, errorId) || undefined;
   return (
     <fieldset className={cx('pl-fieldset', className)} aria-describedby={describedBy} {...rest}>
       <legend className="pl-fieldset__legend">{legend}</legend>

@@ -98,8 +98,6 @@ export function TextInput({
         <div className="pl-text-input__wrap">
           <input
             {...control}
-            // Otherwise Firefox and Safari announce an empty required field as invalid from the start.
-            aria-invalid={control['aria-invalid'] ?? false}
             {...(isSearch || isPassword ? asTyped : undefined)}
             {...rest}
             // The clear button shows once the placeholder has gone, so there has to be one.

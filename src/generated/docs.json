@@ -299,27 +299,31 @@
       "react": "Field",
       "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=34-527",
       "native": false,
-      "props": "interface FieldControlProps {\n  id: string;\n  'aria-describedby'?: string;\n  'aria-invalid'?: true;\n}\n\ninterface FieldProps {\n  /** Visible label. Always required: placeholders are not labels. */\n  label: ReactNode;\n  /** Help text shown under the label. */\n  hint?: ReactNode;\n  /** Error message, shown under the control. Also marks the control as invalid. */\n  error?: ReactNode;\n  /** id for the control. Generated if not given. */\n  id?: string;\n  className?: string;\n  /** Render the control, spreading the props given: {(props) => <input {...props} />} */\n  children: (control: FieldControlProps) => ReactNode;\n}",
+      "props": "interface FieldControlProps {\n  id: string;\n  'aria-describedby'?: string;\n  'aria-invalid': boolean;\n}\n\ninterface FieldProps {\n  /** Visible label. Always required: placeholders are not labels. */\n  label: ReactNode;\n  /** Help text shown under the label. */\n  hint?: ReactNode;\n  /** Error message, shown under the control. Also marks the control as invalid. */\n  error?: ReactNode;\n  /** id for the control. Generated if not given. */\n  id?: string;\n  className?: string;\n  /** Render the control, spreading the props given: {(props) => <input {...props} />} */\n  children: (control: FieldControlProps) => ReactNode;\n}",
       "sections": [
         {
           "heading": "When to use",
-          "body": "- You don't usually use Field directly: TextInput and Textarea include it.\n- Use it to wrap a control Parley doesn't have yet, such as a date or file input, so it gets\n  the same label, hint and error treatment."
+          "body": "- You don't usually use Field directly: TextInput, Textarea, Select and Combobox include it.\n- Use it to wrap a control Parley doesn't have yet, such as a date or file input, so it gets\n  the same label, hint and error treatment."
         },
         {
           "heading": "When not to use",
-          "body": "- For groups of radios or checkboxes. Use RadioGroup or CheckboxGroup, which have a fieldset\n  and legend."
+          "body": "- For groups of radios or checkboxes. Use RadioGroup or CheckboxGroup, which have a fieldset\n  and legend.\n- Around several controls that answer one question, such as an address. Use Fieldset, with a Field for\n  each control inside it."
         },
         {
           "heading": "Content",
-          "body": "- **Label:** short and specific: \"Email address\", not \"Email\" or \"Please enter your email\".\n- **Hint:** only when it helps, such as the format expected: \"For example, 27 3 1985\".\n- **Error message:** say what went wrong and how to fix it: \"Enter an email address in the\n  correct format, like name@example.com\". Not \"Invalid input\"."
+          "body": "- **Label:** short and specific: \"Email address\", not \"Email\" or \"Please enter your email\".\n- **Hint:** only when it helps, such as the format expected: \"For example, 27 3 1985\".\n- **Error message:** say what went wrong and how to fix it: \"Enter an email address in the\n  correct format, like name@example.com\". Not \"Invalid input\".\n- Keep links and buttons out of the hint and error. Screen readers read both as plain text with the\n  control, so nobody would know there was a link."
+        },
+        {
+          "heading": "Checking answers",
+          "body": "Field shows an `error` but doesn't decide when. In the form:\n\n- Check when people leave the control, if they changed it, not while they type for the first time.\n- Clear the error as soon as the answer is right.\n- Check everything again on submit, and move focus to the first control with an error.\n- Add `required` to the control itself when an answer is needed. Mark whichever is rarer in the labels,\n  usually \"(optional)\"."
         },
         {
           "heading": "Accessibility",
-          "body": "- Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.\n- The hint and error are linked to the control with `aria-describedby`, so they are read with it.\n- An error that appears later is announced politely, without moving focus. In plain HTML, keep the\n  `pl-field__live` element on the page and put the error inside it when there is one.\n- An error sets `aria-invalid=\"true\"`, turns the border red and shows the message with an icon,\n  plus \"Error:\" for screen reader users, so it is not shown by colour alone.\n- The error message sits under the control, next to what it describes. The border stays 1px, so\n  nothing on the page moves when an error appears."
+          "body": "- Every control has a visible `<label>`. Placeholders are not labels: they disappear on typing.\n- The hint and error are linked to the control with `aria-describedby`, so they are read with it.\n- An error that appears later is announced politely, without moving focus. In plain HTML, keep the\n  `pl-field__live` element on the page and put the error inside it when there is one.\n- Spread everything Field gives you onto the control. It includes `aria-invalid=\"false\"` until there is an\n  error, because Firefox and Safari otherwise announce an empty required control as invalid from the start.\n- An error sets `aria-invalid=\"true\"`, turns the border red and shows the message with an icon,\n  plus \"Error:\" for screen reader users, so it is not shown by colour alone.\n- The error message sits under the control, next to what it describes. The border stays 1px, so\n  nothing on the page moves when an error appears."
         },
         {
           "heading": "Examples",
-          "body": "```tsx\n<Field label=\"Date of birth\" hint=\"For example, 27 3 1985\" error={error}>\n  {(control) => <input type=\"date\" className=\"pl-text-input\" {...control} />}\n</Field>\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"dob\">Date of birth</label>\n  <p class=\"pl-field__hint\" id=\"dob-hint\">For example, 27 3 1985</p>\n  <input\n    class=\"pl-text-input\"\n    type=\"date\"\n    id=\"dob\"\n    aria-describedby=\"dob-hint dob-error\"\n    aria-invalid=\"true\"\n  />\n  <div class=\"pl-field__live\" aria-live=\"polite\">\n    <p class=\"pl-field__error\" id=\"dob-error\">\n      <span class=\"pl-icon pl-field__error-icon\" aria-hidden=\"true\"\n        ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n      ></span>\n      <span><span class=\"pl-visually-hidden\">Error: </span>Enter your date of birth</span>\n    </p>\n  </div>\n</div>\n```"
+          "body": "```tsx\n<Field label=\"Start date\" hint=\"The first day of your new job\" error={error}>\n  {(control) => (\n    <input type=\"date\" name=\"start-date\" required className=\"pl-text-input\" {...control} />\n  )}\n</Field>\n```\n\n```html\n<div class=\"pl-field\">\n  <label class=\"pl-field__label\" for=\"start-date\">Start date</label>\n  <p class=\"pl-field__hint\" id=\"start-date-hint\">The first day of your new job</p>\n  <input\n    class=\"pl-text-input\"\n    type=\"date\"\n    id=\"start-date\"\n    name=\"start-date\"\n    required\n    aria-describedby=\"start-date-hint start-date-error\"\n    aria-invalid=\"true\"\n  />\n  <div class=\"pl-field__live\" aria-live=\"polite\">\n    <p class=\"pl-field__error\" id=\"start-date-error\">\n      <span class=\"pl-icon pl-field__error-icon\" aria-hidden=\"true\"\n        ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n      ></span>\n      <span><span class=\"pl-visually-hidden\">Error: </span>Enter your start date</span>\n    </p>\n  </div>\n</div>\n```\n\nWithout an error, set `aria-invalid=\"false\"`, leave the error's id out of `aria-describedby`, and keep the\n`pl-field__live` element, empty."
         }
       ]
     },
@@ -340,19 +344,23 @@
         },
         {
           "heading": "When not to use",
-          "body": "- Around a single control. Use Field (TextInput and Textarea include it).\n- For visual grouping only. Use Stack or a surface."
+          "body": "- Around a single control. Use Field (TextInput, Textarea, Select and Combobox include it).\n- For visual grouping only. Use Stack or a surface.\n- Around a whole form. Its heading already says what it's for."
         },
         {
           "heading": "Content",
-          "body": "- The legend is the question: \"What is your address?\", \"How would you like to be contacted?\".\n- Put the group's error on the Fieldset, not on each control: \"Select how you would like to be\n  contacted\"."
+          "body": "- The legend is the question: \"What is your address?\", \"How would you like to be contacted?\".\n- Keep it short: some screen readers repeat it with every control in the group. Extra detail goes in the\n  hint."
+        },
+        {
+          "heading": "Checking answers",
+          "body": "Fieldset shows an `error` but doesn't decide when. In the form:\n\n- When the group as a whole is wrong, put the error on the Fieldset: \"Select how you would like to be\n  contacted\", or \"Enter an email address or a phone number\".\n- When one control is wrong, such as a missing postcode, put the error on that control, so people can see\n  which one to fix. Don't repeat it on the Fieldset.\n- On submit, move focus to the control with the error, or to the first control in the group if the error is\n  on the Fieldset."
         },
         {
           "heading": "Accessibility",
-          "body": "- A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.\n- Hint and error are linked to the group with `aria-describedby`.\n- An error that appears later is announced, without interrupting.\n- An error shows its message under the options with an icon, plus \"Error:\" for screen reader\n  users, so it is not shown by colour alone."
+          "body": "- A `<fieldset>` and `<legend>` tell screen reader users which question each control belongs to.\n- Hint and error are linked to the group with `aria-describedby`.\n- An error that appears later is announced, without interrupting. In plain HTML, keep the\n  `pl-fieldset__live` element on the page and put the error inside it when there is one.\n- `aria-invalid` isn't allowed on a fieldset. RadioGroup and CheckboxGroup set it on each option for you.\n- An error shows its message under the options with an icon, plus \"Error:\" for screen reader\n  users, so it is not shown by colour alone."
         },
         {
           "heading": "Examples",
-          "body": "```tsx\n<Fieldset legend=\"What is your address?\" error={error}>\n  <TextInput label=\"Address line 1\" autoComplete=\"address-line1\" />\n  <TextInput label=\"Postcode\" autoComplete=\"postal-code\" />\n</Fieldset>\n```\n\n```html\n<fieldset class=\"pl-fieldset\" aria-describedby=\"address-error\">\n  <legend class=\"pl-fieldset__legend\">What is your address?</legend>\n  <div class=\"pl-fieldset__content\">…</div>\n  <p class=\"pl-fieldset__error\" id=\"address-error\">\n    <span class=\"pl-icon pl-fieldset__error-icon\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n    ></span>\n    <span><span class=\"pl-visually-hidden\">Error: </span>Enter your address</span>\n  </p>\n</fieldset>\n```"
+          "body": "```tsx\n<Fieldset legend=\"What is your address?\">\n  <TextInput label=\"Address line 1\" autoComplete=\"address-line1\" />\n  <TextInput label=\"Postcode\" autoComplete=\"postal-code\" error={postcodeError} />\n</Fieldset>\n\n<Fieldset legend=\"How can we contact you?\" hint=\"Fill in at least one\" error={error}>\n  <TextInput label=\"Email address\" type=\"email\" autoComplete=\"email\" />\n  <TextInput label=\"Phone number\" type=\"tel\" autoComplete=\"tel\" />\n</Fieldset>\n```\n\n```html\n<fieldset class=\"pl-fieldset\" aria-describedby=\"contact-hint contact-error\">\n  <legend class=\"pl-fieldset__legend\">How can we contact you?</legend>\n  <p class=\"pl-fieldset__hint\" id=\"contact-hint\">Fill in at least one</p>\n  <div class=\"pl-fieldset__content\">…</div>\n  <div class=\"pl-fieldset__live\" aria-live=\"polite\">\n    <p class=\"pl-fieldset__error\" id=\"contact-error\">\n      <span class=\"pl-icon pl-fieldset__error-icon\" aria-hidden=\"true\"\n        ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n      ></span>\n      <span\n        ><span class=\"pl-visually-hidden\">Error: </span>Enter an email address or a phone\n        number</span\n      >\n    </p>\n  </div>\n</fieldset>\n```\n\nWithout an error, leave its id out of `aria-describedby` and keep the `pl-fieldset__live` element, empty."
         }
       ]
     },

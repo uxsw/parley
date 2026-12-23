@@ -106,7 +106,7 @@ export function Textarea({
               {...control}
               aria-describedby={cx(control['aria-describedby'], counts && countId) || undefined}
               // Otherwise Firefox and Safari announce an empty required field as invalid from the start.
-              aria-invalid={control['aria-invalid'] ?? over}
+              aria-invalid={control['aria-invalid'] || over}
               {...rest}
               ref={setTextarea}
               rows={rows}
