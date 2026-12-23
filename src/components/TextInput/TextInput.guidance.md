@@ -32,6 +32,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370
 ## Types
 
 - **Search:** `type="search"` adds a search icon, and a clear button once there is something to clear.
+  See Searching.
 - **Password:** `type="password"` adds a button that shows what was typed. It hides again when the form
   is submitted. Never block pasting: password managers need it.
 - **Numbers:** use `inputMode="numeric"`, not `type="number"`, for numbers that aren't quantities,
@@ -40,6 +41,23 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370
   still has to say everything.
 - **Read only:** use `readOnly` for a value people can select and copy but not change. Unlike a
   disabled field, the keyboard can reach it and it is submitted with the form.
+
+## Searching
+
+A search is for finding things when people know part of a name or number. To choose one known value, use
+a Combobox.
+
+- Put the field, and any filters with it, in a `<search>` element, so screen reader users can jump
+  to it. If a page has more than one, give each its own `aria-label`. Results go outside it.
+- Say what is searched in the label: "Search orders", not "Search".
+- To filter a list that is already on the page, update it as people type. To ask a server, wait for a
+  pause of about 300ms, or for Enter.
+- For a search that opens a page of results, use a form with `method="get"`, a `name` and a submit Button.
+- Say how many results there are in an element with `role="status"` that is always on the page. Change it
+  once typing pauses, so it isn't announced on every key.
+- With nothing typed, show the whole list, never "no results". When nothing matches, repeat what was
+  searched and suggest what to try next.
+- Keep what people typed if the search fails.
 
 ## Content
 
@@ -69,6 +87,8 @@ TextInput shows an `error` but doesn't decide when. In the form:
   message with an icon under it, not by colour alone.
 - The clear and show password buttons are real buttons, reached with Tab. "Show password" is
   announced as pressed while the password is showing.
+- On a touchscreen, the area you can tap around those buttons is 36px at every size.
+- On a phone, the keyboard's Enter key says "Search" in a search field. Set `enterKeyHint` to change it.
 - Escape clears a search. In a dialog, the first Escape clears it and the second closes the dialog.
 - Avoid disabling inputs: disabled fields are skipped by keyboard users and give no reason.
 - While it has focus the field takes the beak corner as well as the focus ring. A read-only field only
@@ -82,6 +102,19 @@ TextInput shows an `error` but doesn't decide when. In the form:
 <TextInput label="Search orders" type="search" name="q" />
 <TextInput label="Password" type="password" autoComplete="current-password" />
 <TextInput label="Reference number" defaultValue="HDJ2123F" readOnly />
+```
+
+```tsx
+<search>
+  <form action="/orders" method="get">
+    <Stack direction="row" gap={3} style={{ alignItems: 'end' }}>
+      <TextInput label="Search orders" type="search" name="q" />
+      <Button type="submit" variant="secondary" size="lg">
+        Search
+      </Button>
+    </Stack>
+  </form>
+</search>
 ```
 
 ```html
@@ -99,7 +132,14 @@ has a placeholder, even a blank one.
 <div class="pl-field">
   <label class="pl-field__label" for="q">Search orders</label>
   <div class="pl-text-input__wrap">
-    <input class="pl-text-input" id="q" type="search" name="q" placeholder=" " />
+    <input
+      class="pl-text-input"
+      id="q"
+      type="search"
+      name="q"
+      enterkeyhint="search"
+      placeholder=" "
+    />
     <span class="pl-text-input__icon" aria-hidden="true">
       <span class="pl-icon"
         ><svg><use href="/icons.svg#pl-icon-search" /></svg

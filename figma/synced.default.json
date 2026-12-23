@@ -284,6 +284,7 @@
     "Components/text-input/action/size/lg": ">touch-size/md",
     "Components/text-input/action/size/md": ">touch-size/sm",
     "Components/text-input/action/size/sm": ">touch-size/xs",
+    "Components/text-input/action/target-touch": ">touch-size/md",
     "Components/text-input/beak/lg": ">beak/lg",
     "Components/text-input/beak/md": ">beak/md",
     "Components/text-input/beak/sm": ">beak/sm",

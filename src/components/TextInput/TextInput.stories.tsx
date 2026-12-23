@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Email } from '@carbon/icons-react';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
 import { TextInput } from './TextInput';
@@ -63,6 +63,71 @@ export const Search: Story = {
     await expect(input).toHaveValue('');
     await expect(input).toHaveFocus();
     await expect(canvas.queryByRole('button', { name: 'Clear search' })).toBeNull();
+  },
+};
+
+const ORDERS = ['Desk lamp', 'Desk chair', 'Bookcase', 'Floor lamp'];
+
+function OrderSearch() {
+  const [query, setQuery] = useState('');
+  const [message, setMessage] = useState('');
+  const search = query.trim();
+  const found = ORDERS.filter((order) => order.toLowerCase().includes(search.toLowerCase()));
+  const result = !search
+    ? ''
+    : found.length
+      ? `${found.length} of ${ORDERS.length} orders`
+      : `No orders match “${search}”. Check the spelling or try fewer words.`;
+
+  // The list changes straight away. The message waits for a pause, so it isn't announced on every key.
+  useEffect(() => {
+    const timer = setTimeout(() => setMessage(result), 500);
+    return () => clearTimeout(timer);
+  }, [result]);
+
+  return (
+    <Stack gap={4}>
+      <search>
+        <TextInput
+          label="Search orders"
+          type="search"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </search>
+      <p role="status">{message}</p>
+      <ul aria-label="Orders">
+        {found.map((order) => (
+          <li key={order}>{order}</li>
+        ))}
+      </ul>
+    </Stack>
+  );
+}
+
+export const FilteringAList: Story = {
+  name: 'Filtering a list',
+  render: () => <OrderSearch />,
+};
+
+export const FilteringAListTest: Story = {
+  ...FilteringAList,
+  // Storybook runs play as soon as a story opens, so this copy is only for npm test.
+  tags: ['!dev', '!autodocs'],
+  play: async ({ canvas, canvasElement }) => {
+    const input = canvas.getByRole('searchbox', { name: 'Search orders' });
+    // Testing Library doesn't know the role of <search> yet, so look for the element.
+    await expect(canvasElement.querySelector('search')).toContainElement(input);
+    await expect(input).toHaveAttribute('enterkeyhint', 'search');
+    await userEvent.type(input, 'lamp');
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(2);
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('2 of 4 orders'));
+    await userEvent.type(input, 'x');
+    await expect(canvas.queryAllByRole('listitem')).toHaveLength(0);
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('No orders match'));
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear search' }));
+    await expect(canvas.getAllByRole('listitem')).toHaveLength(4);
   },
 };
 

@@ -99,6 +99,8 @@ export function TextInput({
           <input
             {...control}
             {...(isSearch || isPassword ? asTyped : undefined)}
+            // Labels the Enter key on a phone's keyboard.
+            enterKeyHint={isSearch ? 'search' : undefined}
             {...rest}
             // The clear button shows once the placeholder has gone, so there has to be one.
             placeholder={rest.placeholder ?? (isSearch ? ' ' : undefined)}

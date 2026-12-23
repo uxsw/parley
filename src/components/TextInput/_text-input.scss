@@ -135,6 +135,14 @@
 
     &:has(> .pl-text-input__action) > .pl-text-input {
       --_text-input-padding-end: var(--_text-input-height);
+
+      // Keeps the text clear of the larger area a finger can tap.
+      @media (pointer: coarse) {
+        --_text-input-padding-end: max(
+          var(--_text-input-height),
+          (var(--_text-input-height) + #{tokens.$text-input-action-target-touch}) / 2
+        );
+      }
     }
   }
 
@@ -203,6 +211,16 @@
       outline-color: tokens.$text-input-action-fg-pressed;
       outline-offset: calc(-1 * #{tokens.$text-input-focus-width});
       animation: none;
+    }
+
+    // A finger is less exact than a mouse, so the space around the button can be tapped too.
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        width: tokens.$text-input-action-target-touch;
+        height: tokens.$text-input-action-target-touch;
+      }
     }
   }
 

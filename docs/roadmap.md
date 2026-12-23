@@ -130,6 +130,8 @@ the component being worked on are noted here, and picked up when each one's turn
   read-only style and hover. That's every field.
 - **16px text on touchscreens**, so Safari on iPhone doesn't zoom in. TextInput and Textarea have it.
   Combobox still needs it.
+- **A button beside a field drops when an error appears**, by about 28px, because the row lines up with the
+  bottom of the error message. The search page works around it in its own CSS. It needs one answer for every field.
 - **A character count on TextInput.** Textarea has `characterLimit`. Move it into Field if a short answer
   needs one too.
 - **A waiting state on a field**, for checks that go to a server, such as whether a username is taken.

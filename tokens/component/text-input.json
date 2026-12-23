@@ -164,6 +164,11 @@
           "$value": "{touch-size.md}"
         }
       },
+      "target-touch": {
+        "$type": "dimension",
+        "$value": "{touch-size.md}",
+        "$description": "Size of the area you can tap around the button on a touchscreen. Nothing moves."
+      },
       "radius": {
         "$type": "dimension",
         "$value": "{radius.full}"

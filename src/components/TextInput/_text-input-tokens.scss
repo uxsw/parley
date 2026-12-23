@@ -41,6 +41,7 @@ $text-input-icon-fg: sem.$color-field-text-subtle; // The icon before the text. 
 $text-input-action-size-sm: fd.$touch-size-xs;
 $text-input-action-size-md: fd.$touch-size-sm;
 $text-input-action-size-lg: fd.$touch-size-md;
+$text-input-action-target-touch: fd.$touch-size-md; // Size of the area you can tap around the button on a touchscreen. Nothing moves.
 $text-input-action-radius: fd.$radius-full;
 $text-input-action-fg: sem.$color-field-text-subtle;
 $text-input-action-fg-pressed: sem.$color-field-check; // While a password is showing. Petrol marks what is chosen.
