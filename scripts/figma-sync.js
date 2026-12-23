@@ -294,7 +294,7 @@ function scopes(name) {
     if (/^data\//.test(part)) return [...fill, 'STROKE_COLOR'];
     if (/on-solid$/.test(part)) return [...fill, 'TEXT_FILL'];
     if (/(^|\/)border(\/|$)|^focus$/.test(part)) return ['STROKE_COLOR'];
-    if (/^text\/|(^|\/)(text|text-subtle|placeholder)$/.test(part)) return ['TEXT_FILL'];
+    if (/^text\/|(^|\/)(text(-[a-z]+)?|placeholder)$/.test(part)) return ['TEXT_FILL'];
     return fill;
   }
   if (/shift|enter-offset|line-height|ratio/.test(part)) return [];
@@ -305,7 +305,7 @@ function scopes(name) {
   if (/font-weight/.test(part)) return ['FONT_WEIGHT'];
   if (/font-size/.test(part)) return ['FONT_SIZE'];
   if (/gap|padding|focus-(offset|inset)|^eye\/inset$/.test(part)) return ['GAP'];
-  if (/border|divider|^focus$/.test(part)) return ['STROKE_COLOR'];
+  if (/border|divider|(^|-)focus$/.test(part)) return ['STROKE_COLOR'];
   if (/(^|[-/])fg([-/]|$)|^placeholder$/.test(part) && part !== 'go-fg') return ['TEXT_FILL'];
   return typeof resolved(name) === 'number' ? ['WIDTH_HEIGHT'] : fill;
 }

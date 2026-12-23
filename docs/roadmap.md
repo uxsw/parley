@@ -141,6 +141,16 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Button order in page forms.** Dialogs have the main action last, at the end of the row (John, 23 December
   2026). Forms on a page still have it first, at the start. Decide whether they should match when Button's
   turn comes.
+- **More for Menu**, when something needs it: submenus, items you tick, keyboard shortcut hints, a right-click
+  menu, and a split button.
+- **One set of list styles.** Select, Combobox and Menu have lists that look the same. Select's styles are used
+  by Combobox, and Menu has its own. Decide whether to share them when Select's turn comes again.
+- **Disabled options in Select and Combobox** are almost invisible on the brand surface: pale ember on
+  white. Menu has the fix, `color.field.text-disabled`.
+- **Button's icons are bigger in Figma** (20px) than in code (about 17px), so a button with an icon is about 3px wider
+  there. Found while drawing Menu.
+- **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
+  ring too.
 - **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
   after it, like Checkbox and RadioGroup.
@@ -152,7 +162,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

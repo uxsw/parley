@@ -16,7 +16,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=32-442
 - For six options or fewer. Use a RadioGroup: every option is visible without opening anything.
 - When people can choose more than one. Use a CheckboxGroup.
 - For lists too long to scan, such as every country in the world. Use a Combobox, so people can type.
-- For a menu of actions. Select is for answering a question, not for doing something.
+- For a menu of actions. Use a Menu: Select is for answering a question, not for doing something.
 
 ## Content
 

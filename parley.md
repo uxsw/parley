@@ -8,7 +8,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 ## Rules
 
 1. **Use Parley components first.** In React, import from Parley:
-   `import { Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -77,6 +77,8 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-field-choice-hover` | The same field under the pointer, or with its list open. |
 | `--pl-color-field-text-subtle` | Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight. |
 | `--pl-color-field-check` | Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight. |
+| `--pl-color-field-text-danger` | An action in a menu that destroys something. Meets 4.5:1 on field.background and on field.highlight. |
+| `--pl-color-field-text-disabled` | An item in a menu that can’t be chosen. Exempt from contrast rules. On the brand surface, disabled buttons use a pale ember that would vanish on a white list. |
 | `--pl-color-action-primary-background` |  |
 | `--pl-color-action-primary-background-hover` |  |
 | `--pl-color-action-primary-text` |  |
@@ -318,6 +320,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - For navigation inside a sentence or a list of links. Use a link.
 - For choosing between options. Use radios, checkboxes, a switch or tabs.
+- For several actions behind one button. Pass the button to a Menu as its `trigger`.
 - To show status. Buttons look clickable; use a tag or alert instead.
 
 #### Variants
@@ -339,7 +342,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
   choice a clear label too ("Keep key"). Put `autoFocus` on the safe choice, so the dialog opens
   with focus there and not on the button that destroys something.
-- There is no red tertiary or red text link. Red is for danger and errors only, never for
+- There is no red tertiary or red text link. The one exception is a destructive item in a Menu. Red is for danger and errors only, never for
   emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
   ember is hard to read as danger.
@@ -1364,6 +1367,7 @@ own components use (`icons/contract.json`):
 | ---------------- | ----------------------------------- | ---------------- |
 | `close`          | Closes or dismisses something.      | Dialog, Alert    |
 | `chevron-down`   | Opens a list below.                 | Select, Combobox |
+| `more`           | Opens a menu of more actions.       | Menu             |
 | `check`          | The chosen option.                  | Select, Combobox |
 | `search`         | Something you can search.           | Combobox         |
 | `go`             | Leads to another page.              | Card             |
@@ -1538,6 +1542,154 @@ semibold.
   ></span>
   <span class="pl-visually-hidden"> (opens in new tab)</span>
 </a>
+```
+
+### Menu
+
+A short list of actions that opens from a button. Choosing one does it straight away and closes the menu.
+
+- React: `<Menu>` · CSS: `.pl-menu` · Status: alpha
+
+```ts
+interface MenuItem {
+  /** What it does, starting with a verb: "Rename", "Delete project". */
+  label: string;
+  /** Drawn before the label. Decorative. Give every item one, or none. */
+  icon?: ReactNode;
+  /** Called when the item is chosen, once the menu has closed. */
+  onSelect?: () => void;
+  /** Makes the item a link. Use for going to a page, not for actions. */
+  href?: string;
+  /** danger: destroys something. Put it in a group of its own, at the end. */
+  variant?: 'default' | 'danger';
+  /** Shown but can't be chosen. Leaving the item out is usually better. */
+  disabled?: boolean;
+}
+
+interface MenuItemGroup {
+  items: MenuItem[];
+}
+
+interface MenuProps {
+  /** The Button that opens the menu. Its label names the menu too. */
+  trigger: ReactElement;
+  /** Items, or groups of items. */
+  items: (MenuItem | MenuItemGroup)[];
+  /** Height of the items. On a touchscreen they are always 44px. */
+  size?: 'sm' | 'md';
+  /** Which edge of the button the menu lines up with. Use end for a button at the end of a row. */
+  align?: 'start' | 'end';
+}
+```
+
+#### When to use
+
+- For several actions on one thing, such as Rename, Duplicate and Archive on a project, when showing them
+  all as buttons would crowd the page.
+- For the actions on each row of a table or list, opened from an icon button.
+- For an account button that leads to a profile, settings and signing out.
+
+#### When not to use
+
+- For answering a question or setting a value. Use a Select or a RadioGroup: a menu does things, and
+  doesn't remember a choice.
+- For two or three actions with room to show them. Use a row of Buttons, which people can see without opening
+  anything.
+- For the most important action on the page. Keep it out as a primary Button.
+- For the pages of a site. Use a list of Links in a `<nav>`.
+- For a long list, or one people need to search. Submenus, ticked items, keyboard shortcut hints and
+  right-click menus aren't built either.
+
+#### The button
+
+- Pass a Button as `trigger`. Say what the actions are for, such as "Actions" or a person's name, and add
+  `<Icon name="chevron-down" />` as its `iconEnd`, to show that it opens something.
+- With no room for words, use `<Icon name="more" />` alone, with an `aria-label` that names the thing it acts
+  on: "More actions for Annual report", not "More".
+- Use `secondary` or `tertiary`. The button keeps its hover colour while its menu is open.
+- Use `align="end"` when the button is at the end of a row, so the menu opens inwards.
+
+#### Items
+
+- Start each label with a verb, and keep it to one to three words: "Rename", "Archive". Labels don't
+  wrap unless they have to.
+- Put the most used first, and keep the whole menu under about ten items.
+- Group items that belong together with `{ items: [...] }`. A line separates each group from the next.
+- Give every item an icon, or none of them.
+- Use `href` for an item that goes to a page, so people can open it in a new tab. Use `onSelect` for
+  everything else.
+- Leave out actions people can't use. If one has to stay visible, use `disabled` and explain why nearby.
+
+#### Destructive actions
+
+- Use `variant="danger"` for an item that deletes or destroys something. Its label is red. Put it in a group of its
+  own, at the end, so it isn't pressed by accident or marked by colour alone.
+- Name what goes: "Delete project", not "Delete".
+- Ask before anything that can't be undone: open a Dialog from `onSelect`. Focus returns to the menu's button when
+  the dialog closes.
+
+#### Size
+
+- `md` (36px items) is the default. Use `sm` (28px) with a small button in dense places, such as a table.
+- On a touchscreen, items are 44px tall at both sizes.
+- Labels wrap at 24rem, and a menu taller than about eight items scrolls.
+
+#### Plain HTML
+
+React only. A menu's keyboard behaviour needs JavaScript. In plain HTML, show the actions as buttons.
+
+#### Accessibility
+
+- Follows the WAI-ARIA menu button pattern. The menu takes its name from the button, so the button needs a
+  clear label.
+- Enter, Space and Down open the menu on its first item. Up and Down move through the items, going round at each
+  end. Home and End go to the first and last. Typing a letter goes to the next item that starts with it.
+- Enter and Space choose an item. Escape closes the menu. Both return focus to the button.
+- Tab closes the menu and moves on to whatever comes after the button.
+- The arrow keys skip disabled items, so a keyboard user may not know they are there.
+- While the menu is open, the page behind can't be scrolled or pressed. A press outside closes the menu.
+- Not yet tested by a person with a screen reader. Check it with VoiceOver and NVDA before relying on it.
+
+#### Examples
+
+```tsx
+<Menu
+  trigger={
+    <Button variant="secondary" iconEnd={<Icon name="chevron-down" />}>
+      Actions
+    </Button>
+  }
+  items={[
+    {
+      items: [
+        { label: 'Rename', onSelect: rename },
+        { label: 'Duplicate', onSelect: duplicate },
+      ],
+    },
+    // Opens a Dialog that asks first
+    { items: [{ label: 'Delete project', variant: 'danger', onSelect: askToDelete }] },
+  ]}
+/>
+```
+
+```tsx
+// At the end of a table row
+<Menu
+  size="sm"
+  align="end"
+  trigger={
+    <Button
+      variant="tertiary"
+      size="sm"
+      iconStart={<Icon name="more" />}
+      aria-label={`More actions for ${file.name}`}
+    />
+  }
+  items={[
+    { label: 'View history', href: `/files/${file.id}/history` },
+    { label: 'Archive', onSelect: () => archive(file.id) },
+  ]}
+/>
 ```
 
 ### RadioGroup
@@ -1740,7 +1892,7 @@ interface SelectProps {
 - For six options or fewer. Use a RadioGroup: every option is visible without opening anything.
 - When people can choose more than one. Use a CheckboxGroup.
 - For lists too long to scan, such as every country in the world. Use a Combobox, so people can type.
-- For a menu of actions. Select is for answering a question, not for doing something.
+- For a menu of actions. Use a Menu: Select is for answering a question, not for doing something.
 
 #### Content
 

@@ -19,7 +19,9 @@ import {
   Card,
   CheckboxGroup,
   Dialog,
+  Icon,
   Link,
+  Menu,
   RadioGroup,
   Select,
   Stack,
@@ -493,9 +495,29 @@ export const Dashboard: Story = {
           </ul>
         </nav>
         <div className="specimen-app__header-end">
-          <Button size="sm" variant="tertiary" iconStart={<UserAvatar />}>
-            Jo Bloggs
-          </Button>
+          <Menu
+            size="sm"
+            align="end"
+            trigger={
+              <Button
+                size="sm"
+                variant="tertiary"
+                iconStart={<UserAvatar />}
+                iconEnd={<Icon name="chevron-down" />}
+              >
+                Jo Bloggs
+              </Button>
+            }
+            items={[
+              {
+                items: [
+                  { label: 'Your profile', href: '#profile' },
+                  { label: 'Settings', href: '#settings' },
+                ],
+              },
+              { items: [{ label: 'Sign out' }] },
+            ]}
+          />
         </div>
       </header>
 

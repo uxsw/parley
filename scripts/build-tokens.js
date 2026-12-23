@@ -204,6 +204,12 @@ const CONTRAST_PAIRS = [
   ['combobox.focus', 'color.background.default', 3, 'combobox focus ring'],
   ['combobox.empty-fg', 'select.menu-bg', 4.5, 'nothing matches'],
   ['select.option-fg', 'select.option-bg-highlight', 4.5, 'highlighted option'],
+  // Menu
+  ...['menu.bg', 'menu.item-bg-highlight'].flatMap((bg) => [
+    ['menu.item-fg', bg, 4.5, 'menu item'],
+    ['menu.item-fg-danger', bg, 4.5, 'menu item that destroys something'],
+    ['menu.item-focus', bg, 3, 'focus ring in a menu'],
+  ]),
   ['tabs.tab-fg', 'color.background.default', 4.5, 'unselected tab label'],
   ['tabs.tab-fg', 'tabs.tab-bg-hover', 4.5, 'tab label on hover'],
   ['tabs.tab-fg-selected', 'tabs.indicator', 4.5, 'selected tab label'],
