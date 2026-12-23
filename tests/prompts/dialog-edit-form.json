@@ -1,0 +1,39 @@
+{
+  "id": "dialog-edit-form",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React component called EditMember. An 'Edit' button opens a dialog titled 'Edit team member' with a form: a name field and a select for role (Admin, Editor, Viewer). Saving takes a moment, and nothing should close the dialog until it's done. A stray click outside must not lose what someone typed.",
+  "expect": [
+    {
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
+    },
+    {
+      "pattern": "<DialogATTRSopen=\\{",
+      "description": "uses Dialog with controlled open state"
+    },
+    {
+      "pattern": "<DialogATTRSbusy=\\{",
+      "description": "nothing closes it while saving"
+    },
+    {
+      "pattern": "<DialogATTRScloseOnBackdrop=\\{false\\}",
+      "description": "a click outside doesn't close it"
+    },
+    {
+      "pattern": "<TextInputATTRSautoFocus(?!=\\{false)",
+      "description": "focus starts in the first field"
+    },
+    {
+      "pattern": "<SelectATTRSlabel=",
+      "description": "uses Select with a label"
+    },
+    {
+      "pattern": "<ButtonATTRStype=\"submit\"",
+      "description": "a real submit button, so Enter works too"
+    },
+    {
+      "pattern": "Cancel\\s*</Button>\\s*<ButtonATTRStype=\"submit\"",
+      "description": "Cancel comes first and the main action last"
+    }
+  ]
+}

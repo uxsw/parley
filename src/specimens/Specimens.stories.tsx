@@ -449,14 +449,14 @@ function DeploymentsTable() {
         title="Cancel this build?"
         size="sm"
         footer={
-          <Stack direction="row" gap={3}>
-            <Button variant="danger" onClick={close}>
-              Cancel build
-            </Button>
+          <>
             <Button variant="secondary" autoFocus onClick={close}>
               Keep building
             </Button>
-          </Stack>
+            <Button variant="danger" onClick={close}>
+              Cancel build
+            </Button>
+          </>
         }
       >
         <p>{cancelling} stops now and nothing is deployed. You can redeploy at any time.</p>
@@ -577,6 +577,12 @@ export const Dashboard: Story = {
       </div>
     </div>
   ),
+};
+
+export const DashboardTest: Story = {
+  ...Dashboard,
+  // Storybook runs play as soon as a story opens, so this copy is only for npm test.
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'Cancel dpl_8f2c1a' });
     await userEvent.click(trigger);

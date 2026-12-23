@@ -195,6 +195,7 @@ const CONTRAST_PAIRS = [
   ['tabs.tab-fg-selected', 'tabs.indicator', 4.5, 'selected tab label'],
   ['tabs.indicator', 'color.background.default', 3, 'selected tab indicator (1.4.11)'],
   ['dialog.fg', 'dialog.bg', 4.5, 'dialog text'],
+  ['color.focus', 'dialog.bg', 3, 'focus ring in a dialog'],
 ];
 
 const tierOf = (t) =>

@@ -2137,9 +2137,15 @@
         "value": "{space.md}",
         "type": "dimension"
       },
+      "footer-gap": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Between the buttons in the footer."
+      },
       "radius": {
-        "value": "{radius.sm}",
-        "type": "dimension"
+        "value": "{radius.lg}",
+        "type": "dimension",
+        "description": "The other three corners, as on Card, Alert and the fields."
       },
       "beak": {
         "value": "{beak.xl}",
@@ -2149,6 +2155,11 @@
       "border-width": {
         "value": "{border-width.thin}",
         "type": "dimension"
+      },
+      "close-target-touch": {
+        "value": "{touch-size.md}",
+        "type": "dimension",
+        "description": "Size of the area you can tap around the close button on a touchscreen. Nothing moves."
       },
       "shadow": {
         "value": "{shadow.float}",
@@ -2188,6 +2199,11 @@
         "value": "{color.border.default}",
         "type": "color"
       },
+      "divider": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "Lines above and below the body, only when it scrolls."
+      },
       "backdrop": {
         "value": "{color.overlay.backdrop}",
         "type": "color"
@@ -2214,6 +2230,11 @@
         "value": "{space.2}",
         "type": "dimension",
         "description": "How far the dialog rises as it arrives. Skipped with reduced motion."
+      },
+      "focus-width": {
+        "value": "{focus.width}",
+        "type": "dimension",
+        "description": "Keeps the focus ring inside a body that scrolls."
       }
     },
     "field": {

@@ -86,17 +86,18 @@ function Settings() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
+        role="alertdialog"
         title="Delete your account?"
         size="sm"
         footer={
-          <Stack direction="row" gap={3}>
-            <Button variant="danger" onClick={() => setOpen(false)}>
-              Delete account
-            </Button>
+          <>
             <Button variant="secondary" autoFocus onClick={() => setOpen(false)}>
               Keep account
             </Button>
-          </Stack>
+            <Button variant="danger" onClick={() => setOpen(false)}>
+              Delete account
+            </Button>
+          </>
         }
       >
         <p>Your applications and saved answers will be removed. You can’t undo this.</p>

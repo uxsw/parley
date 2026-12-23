@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dialog, Stack } from 'parley';
+import { Button, Dialog } from 'parley';
 
 export function RevokeKey() {
   const [open, setOpen] = useState(false);
@@ -13,17 +13,18 @@ export function RevokeKey() {
       <Dialog
         open={open}
         onClose={close}
+        role="alertdialog"
         title="Revoke this key?"
         size="sm"
         footer={
-          <Stack direction="row" gap={3}>
-            <Button variant="danger" onClick={close}>
-              Revoke key
-            </Button>
+          <>
             <Button variant="secondary" autoFocus onClick={close}>
               Keep key
             </Button>
-          </Stack>
+            <Button variant="danger" onClick={close}>
+              Revoke key
+            </Button>
+          </>
         }
       >
         <p>Requests signed with this key will fail straight away. You can’t undo this.</p>

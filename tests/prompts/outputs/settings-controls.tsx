@@ -47,7 +47,10 @@ export function NotificationSettings({ onReset }: { onReset: () => void }) {
         title="Reset your settings?"
         size="sm"
         footer={
-          <Stack direction="row" gap={3}>
+          <>
+            <Button variant="secondary" onClick={() => setConfirming(false)}>
+              Cancel
+            </Button>
             <Button
               onClick={() => {
                 onReset();
@@ -56,10 +59,7 @@ export function NotificationSettings({ onReset }: { onReset: () => void }) {
             >
               Reset
             </Button>
-            <Button variant="secondary" onClick={() => setConfirming(false)}>
-              Cancel
-            </Button>
-          </Stack>
+          </>
         }
       >
         <p>Your notification and language choices will go back to the defaults.</p>
