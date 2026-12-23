@@ -3129,6 +3129,11 @@
             "type": "dimension"
           }
         },
+        "target-touch": {
+          "value": "{touch-size.md}",
+          "type": "dimension",
+          "description": "Size of the area you can tap around the button on a touchscreen. Nothing moves."
+        },
         "radius": {
           "value": "{radius.full}",
           "type": "dimension"

@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Search stays part of TextInput (2026-12-23)
+
+- **Question:** Does Parley need a Search component?
+- **Outcome:** Reject. John chose to improve TextInput instead.
+- **Why:** `<TextInput type="search">` already has the icon, the clear button and Escape to clear. A
+  component would only have wrapped it in a landmark, a form and a message about results, and no product
+  needs that yet. Guidance and an example cover it for now.
+- **Changed:**
+  - [TextInput](../src/components/TextInput/TextInput.guidance.md): a Searching section, drawn from
+    [02UI's search guide](https://02ui.com/components/search/), Google's Modern Web Guidance and the ARIA
+    Authoring Practices Guide, and a "Filtering a list" story.
+  - Fixed: the clear and show password buttons were 24px and 28px to tap at the small sizes. On
+    touchscreens they are now 36px at every size, from the new `text-input.action.target-touch`, as on
+    Checkbox and Dialog. Nothing drawn moves, and the text stops short of the larger area.
+  - On a phone, the keyboard's Enter key says "Search" in a search field.
+- **Where it differs from the guides:**
+  - 02UI links the field to its results with `aria-controls`. We rely on the announced message, because
+    screen reader support for the link is patchy.
+- **Come back to it when** two products have built the same search form by hand.
+- **Figma:** the new variable, and the description and annotation (2026-12-23). The drawing didn't change,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=29-370.
+
 ## Button loading state (2026-12-23)
 
 - **Question:** Should Button show that its action is in progress, and if so, how?
