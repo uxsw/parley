@@ -5,6 +5,18 @@
 @use 'button-tokens' as tokens;
 
 @layer pl.components {
+  @keyframes pl-button-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @keyframes pl-button-fade {
+    to {
+      opacity: 0.4;
+    }
+  }
+
   .pl-button {
     --_button-bg: #{tokens.$button-bg-primary};
     --_button-bg-hover: #{tokens.$button-bg-primary-hover};
@@ -71,9 +83,11 @@
     }
 
     // Disabled. Use sparingly: see guidance. No beak: a disabled button has nothing to say, and the
-    // even corners mean it isn't shown by colour alone.
+    // even corners mean it isn't shown by colour alone. Every variant gets the fill, tertiary too:
+    // without it, the corners can't be seen.
+    // A loading button is busy, not unavailable, so it is left out: see .pl-button--loading.
     &:disabled,
-    &[aria-disabled='true'] {
+    &[aria-disabled='true']:not(.pl-button--loading) {
       --_button-bg: #{tokens.$button-bg-disabled};
       --_button-bg-hover: #{tokens.$button-bg-disabled};
       --_button-fg: #{tokens.$button-fg-disabled};
@@ -91,7 +105,7 @@
       background-image: none;
 
       &:disabled,
-      &[aria-disabled='true'] {
+      &[aria-disabled='true']:not(.pl-button--loading) {
         border-color: GrayText;
         color: GrayText;
       }
@@ -113,13 +127,6 @@
     --_button-fg: #{tokens.$button-fg-tertiary};
     --_button-border: #{tokens.$button-border-tertiary};
     --_button-border-hover: #{tokens.$button-border-tertiary-hover};
-
-    &:disabled,
-    &[aria-disabled='true'] {
-      --_button-border-hover: #{tokens.$button-border-tertiary};
-      --_button-bg: #{tokens.$button-bg-tertiary};
-      --_button-bg-hover: #{tokens.$button-bg-tertiary};
-    }
   }
 
   // Confirms a destructive action. The disabled rule above still wins: it is more specific.
@@ -161,6 +168,47 @@
 
   .pl-button--full-width {
     width: 100%;
+  }
+
+  // Loading. Keeps the variant's colours, and nothing answers a hover. No beak: it is waiting for an
+  // answer, not speaking. After the sizes and shapes, so the beak closes on all of them.
+  .pl-button--loading {
+    --_button-bg-hover: var(--_button-bg);
+    --_button-border-hover: var(--_button-border);
+    --_button-beak: var(--_button-closed);
+    --_button-tip: var(--_button-closed);
+
+    cursor: progress;
+  }
+
+  .pl-button__spinner {
+    flex-shrink: 0;
+    width: tokens.$button-spinner-size;
+    height: tokens.$button-spinner-size;
+    padding: tokens.$button-spinner-border-width;
+
+    &::before {
+      content: '';
+      display: block;
+      height: 100%;
+      border: tokens.$button-spinner-border-width solid;
+      border-block-start-color: transparent;
+      border-radius: tokens.$button-radius-round;
+      animation: pl-button-spin tokens.$button-spinner-duration linear infinite;
+
+      // Fades instead of turning, so it still shows that something is happening.
+      @media (prefers-reduced-motion: reduce) {
+        animation-name: pl-button-fade;
+        animation-direction: alternate;
+      }
+
+      // Forced colours would fill in the gap, and a whole ring doesn't look as if it turns.
+      @media (forced-colors: active) {
+        forced-color-adjust: none;
+        border-color: ButtonText;
+        border-block-start-color: transparent;
+      }
+    }
   }
 
   .pl-button__icon {

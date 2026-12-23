@@ -51,6 +51,7 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Button: Confirming a destructive action | Tab to "Delete key" and press Enter                      | The dialog's title, then "Keep key, button". Not "Delete key"                         |
 |                                        | VO + Left Arrow and Right Arrow around the dialog        | The message, both buttons and "Close". Nothing from the page behind                   |
 |                                        | Press Escape                                             | "Delete key, button": you're back where you started                                   |
+| Button: Press to load                  | Tab to it and press Enter                                | "Saving", once. Focus stays on "Save and continue"                                    |
 | Dialog: Default                        | Open it                                                  | The title and the message, then "Keep draft, button"                                  |
 | Dialog: With a form                    | Open it                                                  | The title, then the "File name" field and what's in it                                |
 |                                        | Tab to "Folder", press Enter, then choose                | The folders as you reach them, then the field with your choice                        |

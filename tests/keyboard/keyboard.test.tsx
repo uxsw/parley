@@ -832,3 +832,31 @@ test('Button: Enter and Space press it', async () => {
   await userEvent.keyboard(' ');
   expect(onClick).toHaveBeenCalledTimes(2);
 });
+
+test('Button: while loading it keeps focus, and neither it nor Enter in a field submits', async () => {
+  const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+  const onClick = vi.fn();
+  const ui = (loading: boolean) => (
+    <form onSubmit={onSubmit}>
+      <TextInput label="Email" />
+      <Button type="submit" loading={loading} onClick={onClick}>
+        Send
+      </Button>
+    </form>
+  );
+  render(ui(false));
+  await userEvent.keyboard('{Tab}{Tab}{Enter}');
+  expect(onSubmit).toHaveBeenCalledTimes(1);
+
+  render(ui(true));
+  await expect.element(button('Send')).toHaveFocus();
+  await userEvent.keyboard('{Enter} ');
+  await userEvent.keyboard('{Shift>}{Tab}{/Shift}{Enter}');
+  await expect.element(page.getByRole('textbox', { name: 'Email' })).toHaveFocus();
+  expect(onSubmit).toHaveBeenCalledTimes(1);
+  expect(onClick).toHaveBeenCalledTimes(1);
+
+  render(ui(false));
+  await userEvent.keyboard('{Enter}');
+  expect(onSubmit).toHaveBeenCalledTimes(2);
+});

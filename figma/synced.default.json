@@ -72,6 +72,8 @@
     "Components/button/radius/default": ">radius/md",
     "Components/button/radius/round": ">radius/full",
     "Components/button/radius/tip": ">radius/none",
+    "Components/button/spinner/border-width": ">border-width/thick",
+    "Components/button/spinner/size": ">icon-size/text",
     "Components/card/bg": ">color/background/raised",
     "Components/card/bg-surface": ">color/background/default",
     "Components/card/body-fg": ">color/text/subtle",

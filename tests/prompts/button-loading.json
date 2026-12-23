@@ -1,0 +1,27 @@
+{
+  "id": "button-loading",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React component called InviteTeammate. It is a form with an email field and a 'Send invite' button. Sending takes a second or two: show that it is in progress and don't let people send twice. Take an async onSend function as a prop.",
+  "expect": [
+    {
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
+    },
+    {
+      "pattern": "<ButtonATTRSloading=\\{",
+      "description": "uses the loading prop, which is false when idle"
+    },
+    {
+      "pattern": "<ButtonATTRStype=\"submit\"",
+      "description": "the button submits the form"
+    },
+    {
+      "pattern": "<ButtonATTRS>\\s*Send invite\\s*</Button>",
+      "description": "the label stays the same while loading"
+    },
+    {
+      "pattern": "<TextInputATTRSlabel=",
+      "description": "the field has a label"
+    }
+  ]
+}

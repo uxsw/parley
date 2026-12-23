@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
-import { expect, waitFor, within } from 'storybook/test';
+import { expect, fn, waitFor, within } from 'storybook/test';
 import { Add, ArrowRight } from '@carbon/icons-react';
 import { Dialog } from '../Dialog/Dialog';
 import { Icon } from '../Icon/Icon';
@@ -185,6 +185,89 @@ export const Disabled: Story = {
   ),
 };
 
+/** In progress. The spinner takes the start icon's place, and the label stays. */
+export const Loading: Story = {
+  render: () => (
+    <Stack direction="row" gap={3}>
+      <Button loading>Save and continue</Button>
+      <Button variant="secondary" loading>
+        Send again
+      </Button>
+      <Button variant="tertiary" loading>
+        Refresh
+      </Button>
+      <Button variant="danger" loading>
+        Delete key
+      </Button>
+    </Stack>
+  ),
+};
+
+export const LoadingSizesAndIcons: Story = {
+  name: 'Loading: sizes and icons',
+  render: () => (
+    <Stack direction="row" gap={3}>
+      <Button size="sm" loading>
+        Small
+      </Button>
+      <Button size="lg" loading>
+        Large
+      </Button>
+      <Button iconStart={<Add />} loading>
+        Add item
+      </Button>
+      <Button iconEnd={<ArrowRight />} loading>
+        Continue
+      </Button>
+      <Button shape="round" iconStart={<Add />} aria-label="Add item" loading />
+    </Stack>
+  ),
+};
+
+function SaveDemo({ onSave }: { onSave?: () => void }) {
+  const [saving, setSaving] = useState(false);
+  const save = () => {
+    onSave?.();
+    setSaving(true);
+    // Stands in for a request to your server.
+    setTimeout(() => setSaving(false), 2000);
+  };
+  return (
+    <Button loading={saving} loadingLabel="Saving" onClick={save}>
+      Save and continue
+    </Button>
+  );
+}
+
+/** Press it. It ignores more presses until it's done, and keeps focus. */
+export const PressToLoad: Story = {
+  name: 'Press to load',
+  parameters: { controls: { disable: true } },
+  render: () => <SaveDemo />,
+};
+
+export const PressToLoadTest: Story = {
+  ...PressToLoad,
+  tags: ['!dev', '!autodocs'],
+  args: { onClick: fn() },
+  render: (args) => <SaveDemo onSave={() => args.onClick?.({} as never)} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Save and continue' });
+    const status = canvas.getByRole('status');
+    await expect(status).toBeEmptyDOMElement();
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await expect(button).toHaveFocus();
+    await expect(status).toHaveTextContent('Saving');
+    await expect(button).toHaveAccessibleDescription('Saving');
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(button).not.toHaveAttribute('aria-disabled'), { timeout: 4000 });
+    await expect(button).toHaveFocus();
+    await expect(status).toBeEmptyDOMElement();
+  },
+};
+
 export const AsLink: Story = {
   name: 'As a link',
   args: { href: '#next', children: 'Start now', iconEnd: <ArrowRight /> },
@@ -214,6 +297,7 @@ export const OnEverySurface: Story = {
             <Button variant="danger">Danger</Button>
             <Button shape="round" iconStart={<Add />} aria-label="Add" />
             <Button disabled>Disabled</Button>
+            <Button loading>Loading</Button>
           </Stack>
         </div>
       ))}
