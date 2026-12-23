@@ -26,6 +26,10 @@
     {
       "pattern": "<ButtonATTRSautoFocus(?!=\\{false)ATTRS>\\s*Keep",
       "description": "focus starts on the safe choice"
+    },
+    {
+      "pattern": "Keep key\\s*</Button>\\s*<ButtonATTRSvariant=\"danger\"",
+      "description": "the way out comes first and the main action last"
     }
   ]
 }

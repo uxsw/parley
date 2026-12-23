@@ -70,17 +70,18 @@ function DeleteKeyDemo() {
       <Dialog
         open={open}
         onClose={close}
+        role="alertdialog"
         title="Delete this API key?"
         size="sm"
         footer={
-          <Stack direction="row" gap={3}>
-            <Button variant="danger" onClick={close}>
-              Delete key
-            </Button>
+          <>
             <Button variant="secondary" autoFocus onClick={close}>
               Keep key
             </Button>
-          </Stack>
+            <Button variant="danger" onClick={close}>
+              Delete key
+            </Button>
+          </>
         }
       >
         <p>Requests signed with this key will fail straight away. You can’t undo this.</p>
@@ -94,10 +95,16 @@ export const ConfirmingADestructiveAction: Story = {
   name: 'Confirming a destructive action',
   parameters: { controls: { disable: true } },
   render: () => <DeleteKeyDemo />,
+};
+
+export const ConfirmingADestructiveActionTest: Story = {
+  ...ConfirmingADestructiveAction,
+  // Storybook runs play as soon as a story opens, so this copy is only for npm test.
+  tags: ['!dev', '!autodocs'],
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'Delete key' });
     await userEvent.click(trigger);
-    const dialog = await canvas.findByRole('dialog', { name: 'Delete this API key?' });
+    const dialog = await canvas.findByRole('alertdialog', { name: 'Delete this API key?' });
     const confirm = within(dialog).getByRole('button', { name: 'Delete key' });
     await expect(confirm).toHaveClass('pl-button--danger');
     const keep = within(dialog).getByRole('button', { name: 'Keep key' });

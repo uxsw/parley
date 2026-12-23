@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { Select as RadixSelect } from 'radix-ui';
 import { cx } from '../../utils/cx';
+import { overlayContainer } from '../../utils/overlay';
 import { Field } from '../Field/Field';
 import { Icon } from '../Icon/Icon';
 
@@ -128,16 +129,19 @@ export function Select({
   id,
 }: SelectProps) {
   const trigger = useRef<HTMLButtonElement>(null);
-  // The list opens in a portal at the end of the page, so carry the trigger's theme and
-  // surface over to it.
-  const [context, setContext] = useState<{ theme?: string; surface: string }>({
-    surface: 'default',
-  });
+  // The list opens in a portal at the end of the page, or of the dialog it's in, so carry the
+  // trigger's theme and surface over to it.
+  const [context, setContext] = useState<{
+    theme?: string;
+    surface: string;
+    container?: HTMLElement;
+  }>({ surface: 'default' });
   const onOpenChange = (open: boolean) => {
     if (!open || !trigger.current) return;
     setContext({
       theme: trigger.current.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined,
       surface: trigger.current.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
+      container: overlayContainer(trigger.current),
     });
   };
 
@@ -163,7 +167,7 @@ export function Select({
               <Icon name="chevron-down" />
             </RadixSelect.Icon>
           </RadixSelect.Trigger>
-          <RadixSelect.Portal>
+          <RadixSelect.Portal container={context.container}>
             <RadixSelect.Content
               className={cx('pl-select__menu', size !== 'lg' && `pl-select__menu--${size}`)}
               // Radix leaves the open list without a name.

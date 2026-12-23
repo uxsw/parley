@@ -4,6 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'rea
 import { flushSync } from 'react-dom';
 import { Popover } from 'radix-ui';
 import { cx } from '../../utils/cx';
+import { overlayContainer } from '../../utils/overlay';
 import { Field } from '../Field/Field';
 import { Icon } from '../Icon/Icon';
 import {
@@ -96,9 +97,11 @@ export function Combobox({
   // What the list is filtered by. Kept while the list closes, so it doesn't jump.
   const [search, setSearch] = useState('');
   const [active, setActive] = useState<string>();
-  const [context, setContext] = useState<{ theme?: string; surface: string }>({
-    surface: 'default',
-  });
+  const [context, setContext] = useState<{
+    theme?: string;
+    surface: string;
+    container?: HTMLElement;
+  }>({ surface: 'default' });
 
   const all = options.flatMap((o) => (isGroup(o) ? o.options : [o])) as ComboboxOption[];
   const current = value ?? own;
@@ -143,10 +146,15 @@ export function Combobox({
   };
 
   const show = (query: string, highlight?: string) => {
-    // The list opens at the end of the page, so carry the theme and surface over to it.
+    // The list opens at the end of the page, or of the dialog it's in, so carry the theme and
+    // surface over to it.
     const closest = (attr: string) =>
       field.current?.closest(`[${attr}]`)?.getAttribute(attr) ?? undefined;
-    setContext({ theme: closest('data-theme'), surface: closest('data-surface') ?? 'default' });
+    setContext({
+      theme: closest('data-theme'),
+      surface: closest('data-surface') ?? 'default',
+      container: overlayContainer(field.current),
+    });
     setSearch(query);
     setActive(highlight);
     setOpen(true);
@@ -268,7 +276,7 @@ export function Combobox({
               </span>
             </div>
           </Popover.Anchor>
-          <Popover.Portal>
+          <Popover.Portal container={context.container}>
             <Popover.Content
               // Radix makes this a dialog. It only holds the list, which has its own role.
               role="presentation"

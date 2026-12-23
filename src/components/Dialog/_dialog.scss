@@ -1,5 +1,6 @@
 // Dialog. See Dialog.guidance.md. A native <dialog> opened with showModal(), which traps
 // focus, makes the page behind inert, closes on Escape and returns focus to the opener.
+// Three parts, always in this order: header, body, footer.
 @use 'dialog-tokens' as tokens;
 
 @layer pl.components {
@@ -9,6 +10,11 @@
     width: min(var(--_dialog-width), 100% - 2 * #{tokens.$dialog-viewport-margin});
     max-height: calc(100% - 2 * #{tokens.$dialog-viewport-margin});
     padding: 0;
+
+    // Only the body scrolls. Being a scroll container still matters: it lets overscroll-behavior
+    // stop a scroll here from moving the page behind.
+    overflow: hidden;
+    overscroll-behavior: contain;
     border: tokens.$dialog-border-width solid tokens.$dialog-border;
     border-radius: tokens.$dialog-radius;
     border-start-end-radius: tokens.$dialog-beak;
@@ -25,6 +31,10 @@
 
     &:not([open]) {
       opacity: 0;
+    }
+
+    &[open] {
+      display: flex;
     }
 
     // Arriving: a fade, and when motion is allowed a small rise while the beak opens.
@@ -44,7 +54,11 @@
       }
     }
 
+    // A scroll container, so that scrolling over it doesn't move the page behind. Locking the page
+    // instead would remove its scrollbar and shift everything sideways.
     &::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
       background-color: tokens.$dialog-backdrop;
       transition-property: opacity, display, overlay;
       transition-duration: tokens.$dialog-exit-duration;
@@ -69,41 +83,114 @@
     --_dialog-width: #{tokens.$dialog-width-sm};
   }
 
+  // Room for a longer task, so on a phone it takes the whole screen.
   .pl-dialog--lg {
     --_dialog-width: #{tokens.$dialog-width-lg};
+
+    @media (width < 40rem) {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      max-height: 100%;
+      border: 0;
+      border-radius: 0;
+    }
   }
 
-  // Padding lives on the inner wrapper, so a click on the <dialog> itself is a click on the backdrop.
+  // Fills the <dialog>, so a click on the <dialog> itself is a click on the backdrop.
+  // Each part has its own side padding, so the body's scrollbar and focus rings have room.
   .pl-dialog__inner {
     display: flex;
+    flex: 1;
     flex-direction: column;
-    gap: tokens.$dialog-gap;
-    padding: tokens.$dialog-padding;
+    min-width: 0;
+    min-height: 0;
+    padding-block-start: tokens.$dialog-padding;
+
+    > :last-child {
+      padding-block-end: tokens.$dialog-padding;
+    }
   }
 
   .pl-dialog__header {
     display: flex;
+    flex-shrink: 0;
     align-items: start;
     justify-content: space-between;
     gap: tokens.$dialog-gap;
+    padding-inline: tokens.$dialog-padding;
+
+    &:has(+ .pl-dialog__body--scrolls) {
+      padding-block-end: tokens.$dialog-gap;
+    }
   }
 
   .pl-dialog__title {
+    min-width: 0;
     font-family: tokens.$dialog-title-font-family;
     font-size: tokens.$dialog-title-font-size;
     font-weight: tokens.$dialog-title-font-weight;
     letter-spacing: tokens.$dialog-title-letter-spacing;
     line-height: tokens.$dialog-title-line-height;
+    overflow-wrap: anywhere;
+  }
+
+  .pl-dialog__close {
+    position: relative;
+    flex-shrink: 0;
+
+    // A finger is less exact than a mouse, so the space around the button can be tapped too.
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        width: tokens.$dialog-close-target-touch;
+        height: tokens.$dialog-close-target-touch;
+      }
+    }
   }
 
   .pl-dialog__body {
     display: flex;
     flex-direction: column;
     gap: tokens.$dialog-gap;
+    min-height: 0;
+    padding-block: tokens.$dialog-gap;
+    padding-inline: tokens.$dialog-padding;
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    overscroll-behavior: contain;
+
+    // In a column that scrolls, nothing should be squashed to fit.
+    > * {
+      flex-shrink: 0;
+    }
   }
 
-  // Stop the page behind scrolling while a modal dialog is open.
-  :root:has(.pl-dialog:modal) {
-    overflow: hidden;
+  // Too long for the screen: lines show that there is more, and the header and footer stay put.
+  .pl-dialog__body--scrolls {
+    border-block: tokens.$dialog-border-width solid tokens.$dialog-divider;
+
+    // The dialog cuts off anything outside it, so the ring goes inside.
+    &:focus-visible {
+      outline-offset: calc(-1 * #{tokens.$dialog-focus-width});
+    }
+  }
+
+  // At the end, with the main action last: Cancel, then Save.
+  .pl-dialog__footer {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: tokens.$dialog-footer-gap;
+    padding-inline: tokens.$dialog-padding;
+
+    // The body has its own space below it, unless it scrolls or there isn't one.
+    .pl-dialog__header + &,
+    .pl-dialog__body--scrolls + & {
+      padding-block-start: tokens.$dialog-gap;
+    }
   }
 }

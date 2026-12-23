@@ -69,7 +69,7 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
   Fields take it only while focused, disabled things never. Select and
   Combobox never do: they have 8px corners and a round eye that blinks. Nor do Alert and Card, which have 8px corners too, or Checkbox, which has 4px corners and is too small for one. TextInput and Textarea have 8px corners, and the beak only
-  while focused and editable. All other corners are 2px, except on Checkbox, and on Button and the selected tab, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
+  while focused and editable. All other corners are 2px, except on Dialog, where they are 8px, on Checkbox, and on Button and the selected tab, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
   `docs/design-foundations.md` before designing a component or its motion.
 
 ## Surfaces
@@ -113,6 +113,8 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
 4. `<Name>.stories.tsx`: one story per variant, size, state, plus "On every surface". Stories are
    examples AI tools learn from: keep them clean and idiomatic. Give interactive behaviour a
    `play` function (open, choose, toggle, close, focus returns) so it is tested on every push.
+   Storybook runs `play` as soon as a story is opened. If it opens and closes something, put it on a copy
+   tagged `['!dev', '!autodocs']`, as in `Dialog.stories.tsx`, so the story people see stays still.
    Every key the guidance promises also gets a test in `tests/keyboard/`, which presses real keys:
    simulated ones in `play` can't trigger native behaviour, such as Escape closing a dialog.
 5. `<Name>.guidance.md`: frontmatter (`name`, `status`, `summary`, `css`, `react`, `figma`) and

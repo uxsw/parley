@@ -162,7 +162,7 @@ Rules that keep it a language rather than a decoration:
 - **One beak per object, always at the top-end corner** (top right in English; it flips in
   right-to-left languages). Never two deep curves, and never a different corner.
 - **The beak grows with the object:** `beak.xs` (8px) for the smallest things up to `beak.xl` (32px) for a
-  dialog. The other three corners stay at 2px, except on buttons, tabs and checkboxes (below), text inputs and textareas, where they are 8px.
+  dialog. The other three corners stay at 2px, except on buttons, tabs and checkboxes (below), and on dialogs, text inputs and textareas, where they are 8px.
 - **The tip: buttons and the selected tab.** The corner below a button's beak is square, so the curve
   comes down to a point, like the beak in the mark. The other two corners are 4px. When the button
   is pressed the beak and the tip both settle to 4px, and a disabled button stays that way. A tab sits on a line, so both its bottom corners are
@@ -180,6 +180,9 @@ Rules that keep it a language rather than a decoration:
   the thing to press. *Added 20 Dec 2026.*
 - **A card has no beak.** Cards come in sets, and a deep curve on every one is the first thing you see
   in a grid. They have four 8px corners, and the beaks are left to the buttons inside. *Added 20 Dec 2026.*
+- **A dialog keeps its beak.** It interrupts to ask something, so it is speaking. Its other three corners are
+  8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
+  there. *Added 23 Dec 2026.*
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
   seam. Nothing loops, bounces, or moves before it is asked to.
 - **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
@@ -210,6 +213,14 @@ Directions for components that don't exist yet, not designs. Test each against t
   may need a second corner.
 - **Charts:** the bar that matters is petrol; bars have one curved corner.
 - **Success after a long task:** the mark itself may blink. Once, and only there.
+
+### Button order
+
+In a dialog, buttons sit at the end of the row, with the way out first and the main action last, in the
+corner: Cancel, then Save. A destructive action goes in the same place as a constructive one: Keep draft, then
+Delete draft. So the button in the corner always goes ahead, and the one before it always backs out. Colour says
+which kind it is: ember to go ahead, red to destroy. *Added 23 Dec 2026, for dialogs. Forms on a page still
+start with the main action; see the roadmap.*
 
 ### Voice
 

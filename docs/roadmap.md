@@ -134,7 +134,11 @@ the component being worked on are noted here, and picked up when each one's turn
   needs one too.
 - **A waiting state on a field**, for checks that go to a server, such as whether a username is taken.
   Decide it with the [Button loading proposal](../proposals/button-loading/). A Switch that is slow to save
-  needs one too.
+  needs one too. Dialog has `busy`, which keeps it open while saving, but nothing that shows a wait.
+- **Button order in page forms.** Dialogs have the main action last, at the end of the row (John, 23 December
+  2026). Forms on a page still have it first, at the start. Decide whether they should match when Button's
+  turn comes.
+- **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
   after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
@@ -145,7 +149,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Alert and Card in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

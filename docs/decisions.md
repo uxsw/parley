@@ -16,6 +16,39 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Dialog refresh, with a beak and softer corners (2026-12-23)
+
+- **Question:** Does Dialog hold up against current guidance, and does it match the refreshed components?
+- **Outcome:** Replace. Changed directly, without a proposal, at John's request from
+  [02UI's modal guide](https://02ui.com/components/modal/), Google's Modern Web Guidance and our own
+  refreshed components.
+- **Why:** The base was sound: a native `<dialog>` that keeps focus inside, closes on Escape and returns
+  focus. What was left were five faults, 2px corners beside 8px fields, and nothing for a dialog that is
+  saving. It keeps its beak, because a dialog is speaking.
+- **Changed:**
+  - [Dialog](../src/components/Dialog/Dialog.guidance.md): new `role="alertdialog"` for decisions that are
+    hard to undo, `busy` while saving, and `ref`. `size="lg"` fills the screen on phones.
+  - Fixed: Select and Combobox lists opened behind the dialog and couldn't be used. The fix is in those two
+    components. Dragging to select text could close the dialog. Long content scrolled the title and buttons
+    away. The page behind shifted sideways as a dialog opened. The dialog could close while the page still
+    had `open` set, and then not reopen.
+  - Tokens: `dialog.radius` is 8px, from 2px. New `dialog.close-target-touch`, 36px on touchscreens, as on
+    Checkbox, `dialog.divider` and `dialog.focus-width`.
+  - Buttons sit at the end of the footer, with the way out first and the main action last: Cancel, then
+    Save; Keep draft, then Delete draft. John asked for this after trying it, and 02UI does the same. The
+    footer lays them out, from the new `dialog.footer-gap`, so they no longer need a Stack.
+  - Breaking: `onClose` is no longer called when the page itself closes the dialog, and the dialog stays open
+    until `open` is false. In plain HTML, the header, body and footer have their own side padding.
+- **Where it differs from the guides:**
+  - 02UI's alert dialog often ignores Escape. Ours closes, because closing is the safe choice.
+  - 02UI adds `inert` to the page and returns focus with code. The browser already does both.
+  - Modern Web Guidance closes on a backdrop click with `closedby="any"`, which Safari doesn't have. In React
+    we check the click ourselves, so every browser is the same. Plain HTML uses `closedby`.
+  - We follow Modern Web Guidance in not locking the page's scroll. In Safari the page behind can still
+    scroll when the dialog itself doesn't.
+- **Figma:** updated (2026-12-23): the corners, the four new variables, the button order and the description,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-334.
+
 ## Link refresh (2026-12-22)
 
 - **Question:** Does Link hold up against current guidance, now that links are near-black?

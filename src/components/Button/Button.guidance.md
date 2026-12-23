@@ -87,11 +87,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
   <Button variant="secondary">Cancel</Button>
 </Stack>
 
-// In the footer of the dialog that explains what will happen
-<Stack direction="row" gap={3}>
-  <Button variant="danger">Delete key</Button>
-  <Button variant="secondary">Keep key</Button>
-</Stack>
+// In the footer of the dialog that explains what will happen: the way out, then the main action
+<Button variant="secondary" autoFocus>Keep key</Button>
+<Button variant="danger">Delete key</Button>
 
 // Icons Parley names (see Icon), or any icon from the project's icon set package
 <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />

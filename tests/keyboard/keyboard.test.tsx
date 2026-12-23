@@ -19,7 +19,6 @@ import {
   Link,
   RadioGroup,
   Select,
-  Stack,
   Switch,
   Tabs,
   Textarea,
@@ -57,14 +56,14 @@ describe('Dialog', () => {
           onClose={close}
           title="Delete this draft?"
           footer={
-            <Stack direction="row" gap={3}>
-              <Button variant="danger" onClick={onDelete}>
-                Delete draft
-              </Button>
+            <>
               <Button variant="secondary" autoFocus onClick={close}>
                 Keep draft
               </Button>
-            </Stack>
+              <Button variant="danger" onClick={onDelete}>
+                Delete draft
+              </Button>
+            </>
           }
         />
       </>
@@ -141,6 +140,158 @@ describe('Dialog', () => {
     render(ui(false));
     render(ui(true));
     await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+  });
+
+  const fruit = [
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+  ];
+
+  function EditFruit({ onClose = () => {} }: { onClose?: () => void }) {
+    const [open, setOpen] = useState(true);
+    return (
+      <Dialog
+        open={open}
+        onClose={() => {
+          onClose();
+          setOpen(false);
+        }}
+        title="Edit fruit"
+      >
+        <TextInput label="Name" autoFocus defaultValue="Annual report" />
+        <Select label="Fruit" options={fruit} />
+        <Combobox label="Search fruit" options={fruit} />
+      </Dialog>
+    );
+  }
+  const editFruit = page.getByRole('dialog', { name: 'Edit fruit' });
+
+  // The list has to open inside the dialog: everything outside it is inert.
+  test('Select works inside it, and Escape closes the list before the dialog', async () => {
+    render(<EditFruit />);
+    const select = page.getByRole('combobox', { name: 'Fruit', exact: true });
+    await userEvent.keyboard('{Tab}{Enter}');
+    await expect.element(page.getByRole('option', { name: 'Apple' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(page.getByRole('option', { name: 'Banana' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(select).toHaveTextContent('Banana');
+    await expect.element(select).toHaveFocus();
+
+    await userEvent.keyboard('{Enter}');
+    await expect.element(page.getByRole('option', { name: 'Banana' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(page.getByRole('option', { name: 'Banana' })).not.toBeInTheDocument();
+    await expect.element(editFruit).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(editFruit).not.toBeInTheDocument();
+  });
+
+  test('Combobox works inside it, and Escape closes the list before the dialog', async () => {
+    render(<EditFruit />);
+    const combobox = page.getByRole('combobox', { name: 'Search fruit' });
+    await userEvent.keyboard('{Tab}{Tab}ban');
+    // A real click fails if anything covers the option.
+    await userEvent.click(page.getByRole('option', { name: 'Banana' }));
+    await expect.element(combobox).toHaveValue('Banana');
+
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(page.getByRole('option', { name: 'Apple' })).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(page.getByRole('option', { name: 'Apple' })).not.toBeInTheDocument();
+    await expect.element(editFruit).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(editFruit).not.toBeInTheDocument();
+  });
+
+  test('a click on the backdrop closes it, but dragging out of a field does not', async () => {
+    const onClose = vi.fn();
+    render(<EditFruit onClose={onClose} />);
+    await expect.element(editFruit).toBeVisible();
+    const input = page.getByRole('textbox', { name: 'Name' });
+    await userEvent.dragAndDrop(input, document.documentElement, {
+      targetPosition: { x: 2, y: 2 },
+      force: true,
+    });
+    await expect.element(editFruit).toBeVisible();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await userEvent.click(document.documentElement, { position: { x: 2, y: 2 }, force: true });
+    await expect.element(editFruit).not.toBeInTheDocument();
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  test('stays open while busy, and whenever the page keeps it open', async () => {
+    const onClose = vi.fn();
+    const ui = (busy: boolean) => (
+      <Dialog open onClose={onClose} busy={busy} title="Edit fruit">
+        <TextInput label="Name" autoFocus />
+      </Dialog>
+    );
+    render(ui(true));
+    await expect.element(editFruit).toBeVisible();
+    // More than once: browsers don't let a page prevent every Escape.
+    await userEvent.keyboard('{Escape}{Escape}{Escape}');
+    await expect.element(editFruit).toBeVisible();
+    expect(onClose).not.toHaveBeenCalled();
+
+    render(ui(false));
+    await userEvent.keyboard('{Escape}{Escape}{Escape}');
+    await expect.element(editFruit).toBeVisible();
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  test('onClose is only for people closing it, not for the page closing it', async () => {
+    const onClose = vi.fn();
+    const ui = (open: boolean) => <Dialog open={open} onClose={onClose} title="Edit fruit" />;
+    render(ui(true));
+    await expect.element(editFruit).toBeVisible();
+    render(ui(false));
+    await expect.element(editFruit).not.toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  test('a form with method="dialog" closes it, and calls onClose once', async () => {
+    const onClose = vi.fn();
+    function Rename() {
+      const [open, setOpen] = useState(true);
+      return (
+        <Dialog
+          open={open}
+          onClose={() => {
+            onClose();
+            setOpen(false);
+          }}
+          title="Edit fruit"
+        >
+          <form method="dialog">
+            <TextInput label="Name" autoFocus />
+          </form>
+        </Dialog>
+      );
+    }
+    render(<Rename />);
+    await expect.element(page.getByRole('textbox', { name: 'Name' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(editFruit).not.toBeInTheDocument();
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+  });
+
+  test('a long body can be reached and scrolled with the keyboard', async () => {
+    render(
+      <Dialog open onClose={() => {}} title="Terms of use">
+        {Array.from({ length: 60 }, (_, i) => (
+          <p key={i}>Paragraph {i + 1}</p>
+        ))}
+      </Dialog>,
+    );
+    const body = page.getByRole('group', { name: 'Terms of use' });
+    await expect.element(body).toBeVisible();
+    await userEvent.keyboard('{Tab}');
+    await expect.element(body).toHaveFocus();
+    await userEvent.keyboard('{End}');
+    await vi.waitFor(() => expect(body.element().scrollTop).toBeGreaterThan(0));
   });
 });
 
