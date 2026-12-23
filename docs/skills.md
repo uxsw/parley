@@ -5,10 +5,25 @@ your copy of Parley in Claude Code, then type the command, or ask in your own wo
 
 | When you want to…                                              | Type this                        |
 | -------------------------------------------------------------- | -------------------------------- |
+| Build a component, or review and refresh one                   | `/parley-component <Name>`       |
 | Copy token changes between Figma and code, or check they match | `/parley-figma-sync`                    |
 | Find out whether a component is ready to use                   | `/parley-component-eval <Name>`  |
 
 Can't remember the name? Type `/parley` in Claude Code to see them all.
+
+## Build or refresh a component
+
+`/parley-component Button`
+
+Takes one component through the same steps each time: check it against outside guidance and the rest of
+Parley, agree what to change, build it, update Figma, and record why.
+
+- **Or ask:** "Can we review Button?" or "Let's add a Tooltip."
+- **You need:** Claude connected to Figma, with edit access to the file. Without it, the code can still be
+  done, and you get a list of what's left for Figma.
+- **What it changes:** the component's code, guidance and Figma page, after you agree the list of
+  changes. It doesn't commit anything until you ask.
+- **Afterwards:** evaluate the component in a new session, so Claude isn't marking its own work.
 
 ## Sync Figma and code
 
