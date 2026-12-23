@@ -63,6 +63,42 @@
       "weight": 5
     },
     {
+      "id": "HIGH-CONTRAST",
+      "claim": "With forced colours on (Windows high contrast mode), every part, state and focus ring can still be seen.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
+      "id": "LONG-CONTENT",
+      "claim": "At 320px wide, long words, web addresses, wrapped text and links inside labels stay readable: nothing runs off, overlaps or splits into columns.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
+      "id": "RIGHT-TO-LEFT",
+      "claim": "On a right-to-left page, the layout, icons that point and anything that moves are mirrored.",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
+      "id": "FIRST-STATE",
+      "claim": "An empty required control isn't marked invalid until there is an error: it has aria-invalid=\"false\".",
+      "side": "code",
+      "type": "measured",
+      "mustPass": false,
+      "mayNotApply": true,
+      "weight": 5
+    },
+    {
       "id": "PARTS",
       "claim": "The component has every part that npm run parity checks for.",
       "side": "code",
@@ -104,7 +140,7 @@
     },
     {
       "id": "API-FIT",
-      "claim": "Prop names, values and patterns follow CLAUDE.md and the components most like this one.",
+      "claim": "Prop names, values and patterns follow CLAUDE.md and the components most like this one, including whether they take a ref.",
       "side": "code",
       "type": "judged",
       "mustPass": false,
