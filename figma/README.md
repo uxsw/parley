@@ -92,7 +92,7 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 
 - `state` (default, hover, focus, disabled), which in code comes from the browser. Select and
   Combobox also have `open`, while their list is showing. Text input also has `readOnly`.
-  Link has `current`, which in code comes from `aria-current`.
+  Link has `current`, which in code comes from `aria-current`. Button has `loading`, which in code is a prop.
 - `filled` on Text input, Textarea, Select and Combobox: whether it has a value, which switches between
   the placeholder and value text.
 - `error` on Checkbox shows its message (`error text`), on the `invalid=true` variants only.

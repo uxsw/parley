@@ -16,6 +16,34 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Button loading state (2026-12-23)
+
+- **Question:** Should Button show that its action is in progress, and if so, how?
+- **Outcome:** Variant. A `loading` state, with a spinner beside the label. Chosen by John over the
+  half-closed eye, and over a spinner in place of the label.
+- **Why:** Teams either disabled the button, which drops keyboard focus and looks like a fault, or showed
+  nothing, and people pressed again. A spinner is understood at a glance at 16px. The label stays, so
+  people can still read what they started.
+- **Changed:**
+  - [Button](../src/components/Button/Button.guidance.md): new `loading` and `loadingLabel`, and
+    `pl-button--loading` in plain HTML. It keeps focus and its colours, closes its beak and ignores presses.
+  - Tokens: `duration.wait` (800ms) and `button.spinner.*`. The spinner is the one exception to "nothing
+    loops" in the design foundations.
+  - Fixed from the proposal: it had no danger variant, a secondary button lost its outline on hover, and
+    screen readers weren't told anything. The spinner is drawn in CSS, not as an SVG in the component.
+  - Disabled tertiary buttons now have the grey fill, like the others. Without it, only the text colour
+    showed they were disabled. Four contrast checks were added for buttons on a card.
+- **Known trade-off:** a button with no start icon gets about 25px wider as it starts.
+- **Where it differs from the guides:**
+  - Modern Web Guidance slows a spinner down for reduced motion. Ours fades and doesn't turn, because
+    nothing in Parley travels with reduced motion.
+  - 02UI adds `aria-busy`. We don't: it can tell screen readers to hold back changes. We announce the
+    start in a live region instead.
+  - 02UI mentions waiting about 300ms before showing a spinner. That is left to the page.
+- **Figma:** drawn (2026-12-23) as `state=loading` on Button and Button (icon only), with the two spinner
+  variables, the disabled tertiary fill and the descriptions,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452.
+
 ## Field and Fieldset, reviewed and kept separate (2026-12-23)
 
 - **Question:** Do we need both, when Nord has deprecated its Fieldset, and do they hold up against current

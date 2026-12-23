@@ -130,7 +130,7 @@ Layout primitives (Stack) may skip the tokens file and use `fd.` and `scales.` d
 ## Proposals
 
 Design ideas (usually from Figma) are built as proposals in `proposals/<slug>/` before they can
-change the system. Read `docs/proposals.md` before making one; `proposals/button-loading/` is the
+change the system. Read `docs/proposals.md` before making one; `proposals/kicker/` is the
 example. In short:
 
 - Never import from `proposals/` in `src/` or `playground/`, and never build UI with a proposal.

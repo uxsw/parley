@@ -11,7 +11,7 @@ and the work to bring it into the system, are deliberate steps.
 
 A folder in `proposals/<slug>/`, shown in Storybook under **Proposals**, that asks one question:
 
-> Should Button show that its action is in progress, and if so, how?
+> Should Parley have a kicker, a small mono label above a heading or a section?
 
 A proposal is also how you create something Parley doesn't have yet, such as a carousel.
 
@@ -49,7 +49,7 @@ It sits apart from the system:
 `opened`. Sections: **Why**, **What changes**, **Proposed tokens** (if any), **Open questions**
 and **To promote** (the steps to bring it into the system if accepted).
 
-`proposals/button-loading/` is a worked example.
+`proposals/kicker/` is a worked example.
 
 ## How strict proposals are
 
@@ -60,7 +60,7 @@ Strict enough that promoting one is mostly moving files, loose enough to make on
 - **Existing tokens wherever they fit.** The CSS may `@use` the component's own token module
   (`../../src/components/Button/button-tokens`) as well as its proposed tokens.
 - **New values go in `tokens.json`, and only there.** Name them as they would be named if
-  promoted (`button.spinner.size`). They may reference foundation, semantic or component tokens,
+  promoted (`kicker.font-size`). They may reference foundation, semantic or component tokens,
   or hold a raw value. `npm run tokens` lists each raw value as a new value that needs a token
   before promotion, so the proposal shows what it would add to the system. It refuses palette
   colours and unknown references.

@@ -131,9 +131,8 @@ You can delete these. They record how Parley was made, and your copy works witho
   remove `sitePages` from `.storybook/main.ts`, `site` from `package.json`, `tsconfig.json`,
   `vitest.config.ts` and `.claude/launch.json`, and the `tests/site/` folder.
 - The entries in `docs/decisions.md`. Keep the file and its template for your own.
-- `proposals/button-loading/` and `proposals/kicker/`: design ideas Parley hasn't decided on.
-  Look at them first in case you want one. If you delete them, also remove the mentions of
-  `button-loading` in `CLAUDE.md` and `docs/proposals.md`.
+- `proposals/kicker/`: a design idea Parley hasn't decided on. Look at it first in case you want
+  it. If you delete it, also remove the mentions of `kicker` in `CLAUDE.md` and `docs/proposals.md`.
 
 **Keep the `LICENSE` file.** Parley's MIT licence asks for its notice to stay with the code.
 

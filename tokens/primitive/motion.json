@@ -29,6 +29,10 @@
     "blink": {
       "$value": "480ms",
       "$description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
+    },
+    "wait": {
+      "$value": "800ms",
+      "$description": "One turn of a spinner, or one fade of it with reduced motion. The only motion that repeats, and only while something is in progress."
     }
   },
   "easing": {

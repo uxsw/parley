@@ -42,6 +42,20 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
   ember is hard to read as danger.
 
+## Loading
+
+- Set `loading` while the button's own action is in progress, such as saving or sending. A spinner
+  takes the start icon's place and the label stays. The button keeps its colours, closes its beak
+  and ignores presses, so nothing is sent twice.
+- Pass `loading={saving}`, so it is `false` when idle. Screen readers then hear `loadingLabel`
+  ("Loading") when it starts. Make it say more if you can, such as "Saving".
+- Don't change the label to "Saving…" or use `disabled`. Disabling moves keyboard focus away.
+- A button with no start icon gets a little wider as it starts. Leave room beside it, or use
+  `fullWidth` on narrow screens.
+- Skip it for anything that finishes at once: a spinner that flashes looks like a fault.
+- Say how it ended. Loading only says that something started, so show the result or an Alert.
+- Links can't load. With reduced motion the spinner fades instead of turning.
+
 ## Size and shape
 
 - `md` is the default. Use `sm` in dense UI such as tables and toolbars, and `lg` for a hero
@@ -49,6 +63,8 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - `shape="default"` is the standard button. The beak, a deep curve at the top-end corner, says it
   is speaking, and the square corner below it (the tip) brings the beak to a point. The other two
   corners are 4px. A disabled button has no beak or tip: all four corners are 4px.
+- While a default button is pressed, the beak and tip close to 4px, and they open again on release. A
+  round button keeps its shape. This is built in, so don't add a pressed style of your own.
 - `shape="round"` makes a pill, or a circle when the button only has an icon. Use it for
   floating actions and icon buttons, and keep shapes consistent within a group.
 
@@ -64,7 +80,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 ## Layout
 
 - Put related buttons in a row with `Stack direction="row" gap={3}`.
-- Order: primary first, then secondary, then tertiary.
+- On a page, such as at the end of a form, put the primary first, then secondary, then tertiary.
+- In a dialog, the order is the other way round: the way out first and the main action last, such as
+  "Cancel", then "Save changes". Pass the buttons to the dialog's `footer` without a `Stack`. See Dialog.
 - Use `fullWidth` on narrow screens or in narrow containers only.
 
 ## Accessibility
@@ -76,6 +94,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - Avoid disabling buttons. A disabled button gives no reason and is skipped by keyboard users.
   Prefer letting people press it and explaining what is missing. If you must disable it, say
   why nearby.
+- A loading button can still be focused, and is announced as unavailable with `loadingLabel` as its
+  description. In plain HTML, add `aria-disabled="true"` and the class, stop the click yourself, and
+  put the message in a `role="status"` element that is on the page from the start.
 - Every size meets the 24 × 24px minimum target size (WCAG 2.5.8). Colours meet contrast on every
   surface; the token build checks this.
 
@@ -95,6 +116,9 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 <Button variant="tertiary" iconStart={<Icon name="close" />} aria-label="Close panel" />
 <Button href="/apply" size="lg" iconEnd={<ArrowRight />}>Start now</Button>
 <Button shape="round" iconStart={<Add />} aria-label="Add item" />
+
+// While it saves
+<Button type="submit" loading={saving} loadingLabel="Saving">Save and continue</Button>
 ```
 
 ```html
@@ -106,6 +130,18 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 <button type="button" class="pl-button pl-button--round pl-button--icon-only" aria-label="Add item">
   <span class="pl-button__icon" aria-hidden="true"><svg viewBox="0 0 32 32">…</svg></span>
 </button>
+
+<!-- While it saves -->
+<button
+  type="submit"
+  class="pl-button pl-button--loading"
+  aria-disabled="true"
+  aria-describedby="save-status"
+>
+  <span class="pl-button__spinner" aria-hidden="true"></span>
+  Save and continue
+</button>
+<span id="save-status" role="status" class="pl-visually-hidden">Saving</span>
 ```
 
 | Class                    | Effect                              |
@@ -118,4 +154,6 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 | `pl-button--round`       | Pill, or circle with `--icon-only`  |
 | `pl-button--icon-only`   | Square (or circle) icon-only button |
 | `pl-button--full-width`  | Fills its container                 |
+| `pl-button--loading`     | In progress. Add `aria-disabled`    |
 | `pl-button__icon`        | Wrapper for an icon, `aria-hidden`  |
+| `pl-button__spinner`     | The spinner, in the icon's place    |

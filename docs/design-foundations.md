@@ -153,7 +153,7 @@ the product and the person using it. Agreed as a first pass on 12 December 2026.
 | Part     | Means                  | Where                                                                                     |
 | -------- | ---------------------- | ----------------------------------------------------------------------------------------- |
 | **Beak** | This one is speaking   | Always on buttons, dialogs and the selected tab. On fields you type in, only while they have focus: it's your turn. Not if they're read-only. Not on Select or Combobox, which have an eye instead, on alerts, whose colour and icon say enough, or on cards, which come in sets. Not on a checkbox, which is too small for it. |
-| **Square** | Listening, or silent | Fields at rest, and checkboxes; anything disabled.                                         |
+| **Square** | Listening, or silent | Fields at rest, and checkboxes; anything disabled, and a button that is loading.                                         |
 | **Eye**  | Open when chosen       | A radio's pupil opens. A switch's pupil looks the way it is set. A live alert's icon blinks once. The arrow on a Select or Combobox sits in an eye, which blinks and turns petrol as the list opens. See the blink, below. |
 | **Seam** | Two parts, one thing   | Nothing at the moment. It was an alert's icon block and a linked card's arrow panel.       |
 
@@ -184,7 +184,8 @@ Rules that keep it a language rather than a decoration:
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
-  seam. Nothing loops, bounces, or moves before it is asked to.
+  seam. Nothing loops, bounces, or moves before it is asked to. The one exception is the spinner in a
+  loading button, which turns only while something is in progress. *Added 23 Dec 2026.*
 - **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
   reasons: you changed it (switch, radio, a select's list opening or closing), or it has just arrived to tell you something (a live
   alert, once, after it opens). Never on hover, never on keyboard focus, never repeating. The one
@@ -206,7 +207,8 @@ Directions for components that don't exist yet, not designs. Test each against t
 
 - **Toast:** an alert that arrives, so it opens from its icon in the same way.
 - **Tooltip and popover:** they speak, so they have the beak, but quickly and without the long moment.
-- **Loading:** the eye, half closed, rather than another spinner. It needs a still version.
+- **Loading a page or a section:** the eye, half closed, rather than another spinner. It needs a still
+  version. Buttons use a spinner, because it is understood at a glance at 16px.
 - **Empty states:** nothing has been said yet. Square, quiet, with one button to start.
 - **Avatars and presence:** round, because they are people: an open eye for present, shut for away.
 - **Comments and chat:** the beak points towards whoever is speaking. This is the one place it
@@ -279,7 +281,7 @@ test questions above, in every theme.
 | Typeface            | Geist for everything, in two weights (semibold headings, regular elsewhere), with IBM Plex Mono for code and data. Chosen by John on 20 Dec 2026 after trying it in Figma. Replaced IBM Plex Sans with Bricolage Grotesque headings. More weights may come later. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving, `wait` (800ms) for one turn of a spinner; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
 | Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions

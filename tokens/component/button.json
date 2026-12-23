@@ -83,6 +83,22 @@
       "$value": "{icon-size.text}",
       "$description": "Icons follow the label's text size."
     },
+    "spinner": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{icon-size.text}",
+        "$description": "loading: the spinner takes the start icon's place, at the same size."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.thick}",
+        "$description": "Thickness of the spinner's ring, and the space around it."
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.wait}"
+      }
+    },
     "border-width": {
       "$type": "dimension",
       "$value": "{border-width.thin}"
