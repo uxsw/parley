@@ -16,6 +16,37 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Menu (2026-12-23)
+
+- **Question:** How should people reach several actions on one thing without a row of buttons?
+- **Outcome:** New component. Scope and look agreed by John before it was built.
+- **Why:** Select's guidance already turned menus of actions away, and nothing else did the job. No product needs
+  it yet. The Dashboard example uses it for the account button, which did nothing before.
+- **Changed:**
+  - [Menu](../src/components/Menu/Menu.guidance.md): opens from any Button, with groups, icons, links and
+    two sizes. React only. It looks like Select's list: 8px corners and no beak, because the button that opens it
+    already has one.
+  - Red is now allowed for an item that destroys something, in a group of its own at the end. Button's
+    guidance still keeps red for the confirming step: a menu is open only for a moment, so a page doesn't fill up
+    with red.
+  - Button keeps its hover fill while it has a menu open.
+  - Tokens: `color.field.text-danger` and `color.field.text-disabled` on every surface, and `menu.*`. A `more`
+    icon role.
+  - Radix's behaviour is changed in three places. Tab closes the menu and moves on, where Radix ignores it. On a touchscreen it
+    waits for the tap, so a scroll that starts on the button doesn't open it. It closes with no animation, so
+    focus is back on the button before an item's action runs, and a dialog it opens can return focus there.
+- **Not shared with Select yet:** the Combobox entry below said to move Select's list styles somewhere shared once a Menu
+  needed them. Menu has its own for now, pointing at the same tokens, so Select and Combobox weren't reworked.
+- **Where it differs from the guides:**
+  - The ARIA Authoring Practices Guide lets the arrow keys reach disabled items. Ours skip them, as Radix and
+    [02UI](https://02ui.com/components/menu/) do. The guidance says to leave them out instead.
+  - 02UI cuts long labels short. Ours wrap, so nothing is hidden.
+  - Modern Web Guidance builds menus on `focusgroup`, which Firefox and Safari don't have.
+- **Figma:** drawn (2026-12-23) as Menu, with a `Menu item` part, the new variables and an `Icon/more`,
+  https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=138-634. Button has no
+  separate open state: use `state=hover` above an open menu. The variable picker offers the new danger, disabled
+  and focus colours in the right places: `scripts/figma-sync.js` would have offered them as fills.
+
 ## Search stays part of TextInput (2026-12-23)
 
 - **Question:** Does Parley need a Search component?

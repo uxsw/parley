@@ -1,0 +1,137 @@
+{
+  "menu": {
+    "$description": "A list of actions that opens from a button. The list matches Select’s, so the two feel like one family.",
+    "item-height": {
+      "$type": "dimension",
+      "$description": "Medium is the default. Touch is every size on a touchscreen.",
+      "sm": {
+        "$value": "{touch-size.sm}"
+      },
+      "md": {
+        "$value": "{touch-size.md}"
+      },
+      "touch": {
+        "$value": "{touch-size.lg}"
+      }
+    },
+    "item-padding-inline": {
+      "$type": "dimension",
+      "$description": "Between the edge of the list and an item’s text.",
+      "sm": {
+        "$value": "{space.sm}"
+      },
+      "md": {
+        "$value": "{space.3}"
+      }
+    },
+    "item-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Keeps a label that wraps off the edges."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{font-size.sm}"
+      },
+      "md": {
+        "$value": "{font-size.md}"
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.snug}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between an item’s icon and its label."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "All four corners. A menu has no beak: the button that opens it does the talking."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.sm}",
+      "$description": "Longer labels wrap."
+    },
+    "max-height": {
+      "$type": "dimension",
+      "$value": "{size.list}",
+      "$description": "Longer menus scroll."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Between groups of items."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.field.background}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.float}",
+      "$description": "The menu floats over the page."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{color.field.text}"
+    },
+    "item-fg-danger": {
+      "$type": "color",
+      "$value": "{color.field.text-danger}",
+      "$description": "An action that destroys something. It is also in a group of its own, so it isn’t shown by colour alone."
+    },
+    "item-fg-disabled": {
+      "$type": "color",
+      "$value": "{color.field.text-disabled}"
+    },
+    "item-bg-highlight": {
+      "$type": "color",
+      "$value": "{color.field.highlight}",
+      "$description": "Item under the pointer or keyboard focus."
+    },
+    "item-focus": {
+      "$type": "color",
+      "$value": "{color.field.check}",
+      "$description": "Ring on the item with keyboard focus. The surface’s own focus colour is made for the page, and is lost on a white list on the brand surface."
+    },
+    "item-focus-width": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "Drawn inside the item, so the list doesn’t cut it off."
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "The highlight moving between items, and the menu fading in."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "open-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "open-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    }
+  }
+}

@@ -16,6 +16,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 
 - For navigation inside a sentence or a list of links. Use a link.
 - For choosing between options. Use radios, checkboxes, a switch or tabs.
+- For several actions behind one button. Pass the button to a Menu as its `trigger`.
 - To show status. Buttons look clickable; use a tag or alert instead.
 
 ## Variants
@@ -37,7 +38,7 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 - Say what will be destroyed in the label ("Delete key", not "Confirm"), and give the safe
   choice a clear label too ("Keep key"). Put `autoFocus` on the safe choice, so the dialog opens
   with focus there and not on the button that destroys something.
-- There is no red tertiary or red text link. Red is for danger and errors only, never for
+- There is no red tertiary or red text link. The one exception is a destructive item in a Menu. Red is for danger and errors only, never for
   emphasis; the primary button is ember, which is a different hue.
 - Avoid destructive actions on the brand surface. The variant works there, but a pale red on
   ember is hard to read as danger.

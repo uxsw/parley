@@ -180,6 +180,8 @@ Rules that keep it a language rather than a decoration:
   the thing to press. *Added 20 Dec 2026.*
 - **A card has no beak.** Cards come in sets, and a deep curve on every one is the first thing you see
   in a grid. They have four 8px corners, and the beaks are left to the buttons inside. *Added 20 Dec 2026.*
+- **A menu has no beak.** It's a list like Select's, with four 8px corners, and the button that opens it has the
+  beak. *Added 23 Dec 2026.*
 - **A dialog keeps its beak.** It interrupts to ask something, so it is speaking. Its other three corners are
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*

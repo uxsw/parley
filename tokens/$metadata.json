@@ -20,6 +20,7 @@
     "component/fieldset",
     "component/icon",
     "component/link",
+    "component/menu",
     "component/radio-group",
     "component/select",
     "component/combobox",

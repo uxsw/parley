@@ -1,0 +1,39 @@
+{
+  "id": "menu-row-actions",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React component called FileActions for the end of a table row. It takes the file's name and shows only an icon button, which opens a list of actions: Rename, Duplicate and Delete file. Deleting can't be undone.",
+  "expect": [
+    {
+      "pattern": "from ['\"](parley|[./]+src)['\"]",
+      "description": "imports from Parley"
+    },
+    {
+      "pattern": "<MenuATTRS",
+      "description": "uses a Menu"
+    },
+    {
+      "pattern": "<IconATTRSname=\"more\"",
+      "description": "the button has the more icon"
+    },
+    {
+      "pattern": "aria-label=\\{`[^`]*\\$\\{",
+      "description": "the button's label names the file"
+    },
+    {
+      "pattern": "items: \\[\\s*\\{[^\\]]*Delete file[^\\]]*\\}",
+      "description": "delete is in a group"
+    },
+    {
+      "pattern": "variant: 'danger'",
+      "description": "the delete item is marked as destructive"
+    },
+    {
+      "pattern": "<DialogATTRS",
+      "description": "asks before deleting"
+    },
+    {
+      "pattern": "<ButtonATTRSvariant=\"danger\"",
+      "description": "the confirm button uses the danger variant"
+    }
+  ]
+}

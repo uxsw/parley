@@ -57,7 +57,9 @@
       background-color tokens.$button-transition-duration tokens.$button-transition-easing,
       border-color tokens.$button-transition-duration tokens.$button-transition-easing;
 
-    &:hover {
+    // A button with a menu open keeps its hover fill, so it's clear which menu it is.
+    &:hover,
+    &[aria-expanded='true'] {
       border-color: var(--_button-border-hover);
       background-color: var(--_button-bg-hover);
     }
@@ -76,7 +78,8 @@
         border-color tokens.$button-transition-duration tokens.$button-transition-easing,
         border-radius tokens.$button-beak-duration tokens.$button-beak-easing;
 
-      &:hover {
+      &:hover,
+      &[aria-expanded='true'] {
         background-color: var(--_button-bg);
         background-size: 100% 100%;
       }

@@ -17,6 +17,7 @@ import {
   Combobox,
   Dialog,
   Link,
+  Menu,
   RadioGroup,
   Select,
   Switch,
@@ -440,6 +441,181 @@ describe('Select', () => {
     await expect.element(trigger).toHaveFocus();
     await expect.element(trigger).toHaveTextContent('Choose a country');
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('Menu', () => {
+  const chosen = vi.fn();
+  const items = [
+    {
+      items: [
+        { label: 'Rename', onSelect: () => chosen('rename') },
+        { label: 'Duplicate', disabled: true, onSelect: () => chosen('duplicate') },
+        { label: 'Archive', onSelect: () => chosen('archive') },
+      ],
+    },
+    { items: [{ label: 'Settings', href: '#menu-settings' }] },
+  ];
+  const ui = (
+    <>
+      <Button>Before</Button>
+      <Menu trigger={<Button>Actions</Button>} items={items} />
+      <Button>After</Button>
+    </>
+  );
+  const item = (name: string) => page.getByRole('menuitem', { name });
+  const menu = page.getByRole('menu', { name: 'Actions' });
+  const focusTrigger = () => (button('Actions').element() as HTMLElement).focus();
+
+  beforeEach(() => {
+    chosen.mockClear();
+    render(ui);
+    focusTrigger();
+  });
+
+  test.each(['{Enter}', ' ', '{ArrowDown}'])('"%s" opens it on the first item', async (key) => {
+    await userEvent.keyboard(key);
+    await expect.element(item('Rename')).toHaveFocus();
+    // A ring as well as the highlight.
+    expect(getComputedStyle(item('Rename').element()).outlineStyle).toBe('solid');
+  });
+
+  test('arrows skip disabled items and go round; Home, End and letters jump', async () => {
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(item('Archive')).toHaveFocus();
+    await userEvent.keyboard('{End}');
+    await expect.element(item('Settings')).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}');
+    await expect.element(item('Settings')).toHaveFocus();
+    await userEvent.keyboard('{Home}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('a');
+    await expect.element(item('Archive')).toHaveFocus();
+  });
+
+  test.each(['{Enter}', ' '])('"%s" chooses, closes and returns to the button', async (key) => {
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard(key);
+    expect(chosen.mock.calls).toEqual([['rename']]);
+    await expect.element(menu).not.toBeInTheDocument();
+    await expect.element(button('Actions')).toHaveFocus();
+  });
+
+  test('Escape closes it without choosing', async () => {
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(menu).not.toBeInTheDocument();
+    await expect.element(button('Actions')).toHaveFocus();
+    expect(chosen).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['{Tab}', 'After'],
+    ['{Shift>}{Tab}{/Shift}', 'Before'],
+  ])('%s closes it and moves on to %s', async (key, name) => {
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard(key);
+    await expect.element(menu).not.toBeInTheDocument();
+    // Wait, in case anything moves focus back to the button afterwards.
+    await new Promise((done) => setTimeout(done, 100));
+    await expect.element(button(name)).toHaveFocus();
+  });
+
+  test('Enter follows a link', async () => {
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('{End}');
+    await expect.element(item('Settings')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await vi.waitFor(() => expect(location.hash).toBe('#menu-settings'));
+    await expect.element(menu).not.toBeInTheDocument();
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  test('a loading button does not open it', async () => {
+    render(<Menu trigger={<Button loading>Actions</Button>} items={items} />);
+    focusTrigger();
+    await userEvent.keyboard('{Enter}{ArrowDown}');
+    expect(menu.query()).toBeNull();
+  });
+
+  test('an item opens a dialog, and focus returns to the button after it', async () => {
+    function Example() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Menu
+            trigger={<Button>Actions</Button>}
+            items={[{ label: 'Delete', onSelect: () => setOpen(true) }]}
+          />
+          <Dialog
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Delete it?"
+            footer={<Button autoFocus>Keep it</Button>}
+          />
+        </>
+      );
+    }
+    render(<Example />);
+    focusTrigger();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Delete')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(button('Keep it')).toHaveFocus();
+    // Nothing may still hide the dialog from screen readers.
+    expect(document.querySelector('dialog')!.closest('[aria-hidden="true"]')).toBeNull();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(button('Actions')).toHaveFocus();
+  });
+
+  test('works inside a dialog, and Escape closes the menu before the dialog', async () => {
+    render(
+      <Dialog open onClose={() => chosen('closed')} title="Project">
+        <Menu trigger={<Button>Actions</Button>} items={items} />
+      </Dialog>,
+    );
+    focusTrigger();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(item('Rename')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(menu).not.toBeInTheDocument();
+    expect(chosen).not.toHaveBeenCalled();
+    await expect.element(button('Actions')).toHaveFocus();
+  });
+
+  test('a mouse never brings up the keyboard focus ring', async () => {
+    (document.activeElement as HTMLElement).blur();
+    await userEvent.click(button('Actions'));
+    await userEvent.hover(item('Archive'));
+    await expect.element(item('Archive')).toHaveFocus();
+    expect(getComputedStyle(item('Archive').element()).outlineStyle).toBe('none');
+    // Picking up the keyboard brings it back.
+    await userEvent.keyboard('{ArrowDown}');
+    await expect.element(item('Settings')).toHaveFocus();
+    expect(getComputedStyle(item('Settings').element()).outlineStyle).toBe('solid');
+    await userEvent.click(item('Archive'));
+    await expect.element(button('Actions')).toHaveFocus();
+    expect(button('Actions').element().matches(':focus-visible')).toBe(false);
+    expect(chosen.mock.calls).toEqual([['archive']]);
+  });
+
+  // Radix opens on press, which on a touchscreen is also how a scroll starts.
+  test('on a touchscreen, waits for the tap', async () => {
+    const trigger = button('Actions').element();
+    const touch = { bubbles: true, cancelable: true, pointerType: 'touch', button: 0 };
+    trigger.dispatchEvent(new PointerEvent('pointerdown', touch));
+    await new Promise((done) => setTimeout(done, 50));
+    expect(menu.query()).toBeNull();
+    (trigger as HTMLElement).click();
+    await expect.element(menu).toBeInTheDocument();
   });
 });
 

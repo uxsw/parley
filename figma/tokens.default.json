@@ -1285,6 +1285,16 @@
           "value": "{color.emphasis.on-light.selected}",
           "type": "color",
           "description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
+        },
+        "text-danger": {
+          "value": "{color.red.700}",
+          "type": "color",
+          "description": "An action in a menu that destroys something. Meets 4.5:1 on field.background and on field.highlight."
+        },
+        "text-disabled": {
+          "value": "{color.neutral.500}",
+          "type": "color",
+          "description": "An item in a menu that can’t be chosen. Exempt from contrast rules. On the brand surface, disabled buttons use a pale ember that would vanish on a white list."
         }
       },
       "action": {
@@ -2407,6 +2417,142 @@
         "type": "other"
       },
       "icon-easing": {
+        "value": "{easing.enter}",
+        "type": "other"
+      }
+    },
+    "menu": {
+      "item-height": {
+        "sm": {
+          "value": "{touch-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{touch-size.md}",
+          "type": "dimension"
+        },
+        "touch": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        }
+      },
+      "item-padding-inline": {
+        "sm": {
+          "value": "{space.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{space.3}",
+          "type": "dimension"
+        }
+      },
+      "item-padding-block": {
+        "value": "{space.xs}",
+        "type": "dimension",
+        "description": "Keeps a label that wraps off the edges."
+      },
+      "font-size": {
+        "sm": {
+          "value": "{font-size.sm}",
+          "type": "dimension"
+        },
+        "md": {
+          "value": "{font-size.md}",
+          "type": "dimension"
+        }
+      },
+      "line-height": {
+        "value": "{line-height.snug}",
+        "type": "number"
+      },
+      "gap": {
+        "value": "{space.sm}",
+        "type": "dimension",
+        "description": "Between an item’s icon and its label."
+      },
+      "padding": {
+        "value": "{space.xs}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.lg}",
+        "type": "dimension",
+        "description": "All four corners. A menu has no beak: the button that opens it does the talking."
+      },
+      "max-width": {
+        "value": "{size.sm}",
+        "type": "dimension",
+        "description": "Longer labels wrap."
+      },
+      "max-height": {
+        "value": "{size.list}",
+        "type": "dimension",
+        "description": "Longer menus scroll."
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "border": {
+        "value": "{color.border.default}",
+        "type": "color"
+      },
+      "divider": {
+        "value": "{color.border.default}",
+        "type": "color",
+        "description": "Between groups of items."
+      },
+      "bg": {
+        "value": "{color.field.background}",
+        "type": "color"
+      },
+      "shadow": {
+        "value": "{shadow.float}",
+        "type": "boxShadow",
+        "description": "The menu floats over the page."
+      },
+      "item-fg": {
+        "value": "{color.field.text}",
+        "type": "color"
+      },
+      "item-fg-danger": {
+        "value": "{color.field.text-danger}",
+        "type": "color",
+        "description": "An action that destroys something. It is also in a group of its own, so it isn’t shown by colour alone."
+      },
+      "item-fg-disabled": {
+        "value": "{color.field.text-disabled}",
+        "type": "color"
+      },
+      "item-bg-highlight": {
+        "value": "{color.field.highlight}",
+        "type": "color",
+        "description": "Item under the pointer or keyboard focus."
+      },
+      "item-focus": {
+        "value": "{color.field.check}",
+        "type": "color",
+        "description": "Ring on the item with keyboard focus. The surface’s own focus colour is made for the page, and is lost on a white list on the brand surface."
+      },
+      "item-focus-width": {
+        "value": "{focus.width}",
+        "type": "dimension",
+        "description": "Drawn inside the item, so the list doesn’t cut it off."
+      },
+      "transition-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "The highlight moving between items, and the menu fading in."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "open-duration": {
+        "value": "{duration.base}",
+        "type": "other"
+      },
+      "open-easing": {
         "value": "{easing.enter}",
         "type": "other"
       }

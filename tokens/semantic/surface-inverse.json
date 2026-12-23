@@ -81,6 +81,14 @@
       "check": {
         "$value": "{color.emphasis.on-dark.selected}",
         "$description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
+      },
+      "text-danger": {
+        "$value": "{color.red.300}",
+        "$description": "An action in a menu that destroys something. Meets 4.5:1 on field.background and on field.highlight."
+      },
+      "text-disabled": {
+        "$value": "{color.neutral.500}",
+        "$description": "An item in a menu that can’t be chosen. Exempt from contrast rules. On the brand surface, disabled buttons use a pale ember that would vanish on a white list."
       }
     },
     "action": {

@@ -68,7 +68,7 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - **The beak marks whose turn it is to speak.** Things that speak (buttons, dialogs,
   the selected tab) have one deep corner at `border-start-end-radius`, from a `beak` token.
   Fields take it only while focused, disabled things never. Select and
-  Combobox never do: they have 8px corners and a round eye that blinks. Nor do Alert and Card, which have 8px corners too, or Checkbox, which has 4px corners and is too small for one. TextInput and Textarea have 8px corners, and the beak only
+  Combobox never do: they have 8px corners and a round eye that blinks. Nor do Alert, Card and Menu, which have 8px corners too, or Checkbox, which has 4px corners and is too small for one. TextInput and Textarea have 8px corners, and the beak only
   while focused and editable. All other corners are 2px, except on Dialog, where they are 8px, on Checkbox, and on Button and the selected tab, where they are 4px with a square tip below the beak. It is never the only signal of a state. Read "Whose turn is it?" in
   `docs/design-foundations.md` before designing a component or its motion.
 

@@ -1,0 +1,167 @@
+// Menu. See Menu.guidance.md.
+// The base rule reads private --_menu-* properties; sizes and variants only change those.
+@use 'menu-tokens' as tokens;
+
+@layer pl.components {
+  @keyframes pl-menu-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pl-menu-open {
+    from {
+      opacity: 0;
+      scale: 1 0.96;
+    }
+  }
+
+  .pl-menu {
+    --_menu-height: #{tokens.$menu-item-height-md};
+    --_menu-padding: #{tokens.$menu-item-padding-inline-md};
+    --_menu-font-size: #{tokens.$menu-font-size-md};
+
+    position: relative;
+    z-index: 100;
+    isolation: isolate;
+    min-width: var(--radix-dropdown-menu-trigger-width);
+    max-width: min(
+      #{tokens.$menu-max-width},
+      var(--radix-dropdown-menu-content-available-width, 100vw)
+    );
+    max-height: min(
+      #{tokens.$menu-max-height},
+      var(--radix-dropdown-menu-content-available-height, 100vh)
+    );
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: tokens.$menu-padding;
+    border: tokens.$menu-border-width solid tokens.$menu-border;
+    border-radius: tokens.$menu-radius;
+    background-color: tokens.$menu-bg;
+    box-shadow: tokens.$menu-shadow;
+    font-size: var(--_menu-font-size);
+    line-height: tokens.$menu-line-height;
+    transform-origin: var(--radix-dropdown-menu-content-transform-origin, center);
+
+    // It closes at once, with no animation: see close() in Menu.tsx.
+    &[data-state='open'] {
+      animation: pl-menu-fade tokens.$menu-transition-duration tokens.$menu-transition-easing;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pl-menu-open tokens.$menu-open-duration tokens.$menu-open-easing;
+      }
+    }
+
+    // One highlight that slides between items, as in Select. Browsers without anchor positioning
+    // get a plain highlight on the item instead (below).
+    @supports (position-anchor: --_menu-active) {
+      &:has([data-highlighted])::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        border-radius: calc(#{tokens.$menu-radius} - #{tokens.$menu-padding});
+        background-color: tokens.$menu-item-bg-highlight;
+        pointer-events: none;
+        position-anchor: --_menu-active;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: inset tokens.$menu-transition-duration tokens.$menu-transition-easing;
+        }
+      }
+    }
+
+    @media (pointer: coarse) {
+      --_menu-height: #{tokens.$menu-item-height-touch};
+    }
+  }
+
+  .pl-menu--sm {
+    --_menu-height: #{tokens.$menu-item-height-sm};
+    --_menu-padding: #{tokens.$menu-item-padding-inline-sm};
+    --_menu-font-size: #{tokens.$menu-font-size-sm};
+
+    @media (pointer: coarse) {
+      --_menu-height: #{tokens.$menu-item-height-touch};
+    }
+  }
+
+  .pl-menu__item {
+    --_menu-fg: #{tokens.$menu-item-fg};
+
+    display: flex;
+    align-items: center;
+    gap: tokens.$menu-gap;
+    min-height: var(--_menu-height);
+    padding-block: tokens.$menu-item-padding-block;
+    padding-inline: var(--_menu-padding);
+    border-radius: calc(#{tokens.$menu-radius} - #{tokens.$menu-padding});
+    color: var(--_menu-fg);
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+
+    &[data-highlighted] {
+      outline: none;
+      background-color: tokens.$menu-item-bg-highlight;
+
+      @supports (position-anchor: --_menu-active) {
+        background-color: transparent;
+        anchor-name: --_menu-active;
+      }
+    }
+
+    // The keyboard gets a ring as well as the highlight. The mouse gets the highlight alone.
+    &:focus-visible {
+      outline: none;
+      animation: none;
+    }
+
+    :not([data-pointing]) > &:focus-visible {
+      outline: tokens.$menu-item-focus-width solid tokens.$menu-item-focus;
+      outline-offset: calc(-1 * #{tokens.$menu-item-focus-width});
+    }
+
+    @media (forced-colors: active) {
+      &[data-highlighted] {
+        outline: tokens.$menu-item-focus-width solid Highlight;
+        outline-offset: calc(-1 * #{tokens.$menu-item-focus-width});
+      }
+    }
+
+    &[data-disabled] {
+      --_menu-fg: #{tokens.$menu-item-fg-disabled};
+
+      cursor: not-allowed;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+
+  .pl-menu__item--danger {
+    --_menu-fg: #{tokens.$menu-item-fg-danger};
+  }
+
+  .pl-menu__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .pl-menu__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pl-menu__divider {
+    height: tokens.$menu-border-width;
+    margin-block: tokens.$menu-padding;
+    background-color: tokens.$menu-divider;
+
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+}
