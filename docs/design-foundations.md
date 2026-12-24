@@ -56,14 +56,20 @@ every hue has a defined job.
 - Could a categorical colour be mistaken for a status (error, warning, success)?
 - Does the meaning still come across without colour?
 
-### 3. Foundations travel, flourishes don't
+### 3. Foundations travel, expression is tuned by the theme
 
-Tokens, type scales and core patterns carry across every theme, project and showpiece page.
-Personality lives in the named default theme and in creative pages built outside the system.
+Tokens, type scales and core patterns carry across every theme and project. Components can have
+character of their own, as long as what makes them expressive is held in tokens, so another theme can
+turn it down or off. The beak works this way: a theme that wants plain corners sets it to 2px. New
+expression is tried on creative pages first, and enters the system through a [proposal](proposals.md).
 
 - Is this decision a foundation that every theme needs, or a choice for the default theme?
 - If a project swaps the colours and typeface, does this still work?
-- Is a one-off showpiece pattern being pulled into the core system without good reason?
+- Can another theme turn this expression down using tokens alone, and does the component still work?
+- Has this idea earned its place in the system, or is it better as a one-off?
+
+*Replaced "Foundations travel, flourishes don't" on 24 Dec 2026. It kept personality out of the
+components, but the aim is now expressive pages built entirely from the system.*
 
 ### 4. Accessible by construction
 

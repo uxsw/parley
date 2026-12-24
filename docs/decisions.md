@@ -16,6 +16,19 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Expression can enter components (2026-12-24)
+
+- **Question:** Should principle 3, "Foundations travel, flourishes don't", change so components can be more
+  expressive?
+- **Outcome:** Replace. Decided by John while planning the [website](site-brief.md), not through a proposal
+  folder. It is now "Foundations travel, expression is tuned by the theme".
+- **Why:** The long-term aim is highly crafted, expressive pages built entirely from Parley. The old principle
+  kept personality in the default theme and in one-off pages, so ideas from those pages had no way in.
+- **The limit:** what makes a component expressive is held in tokens, so another theme can turn it down, as the
+  beak already allows. Ideas still go through a proposal, and some should stay one-offs.
+- **Changed:** principle 3 in [design foundations](design-foundations.md). No component changed.
+- **Figma:** nothing to change.
+
 ## Token files follow the DTCG 2025.10 format (2026-12-24)
 
 - **Question:** Should Parley's token files move to the stable Design Tokens Community Group format?
