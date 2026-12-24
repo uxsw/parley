@@ -1,0 +1,57 @@
+---
+import { Link } from '../../../src';
+import Page from './Page.astro';
+
+// A page for reading: a title, an introduction, a list of what's on the page and one column of text.
+// The text styles are in styles/_text.scss, and apply to plain elements straight inside the slot.
+interface Props {
+  title: string;
+  description: string;
+  /** One or two sentences under the title. */
+  lede: string;
+  /** When it was published, as yyyy-mm-dd. */
+  date?: string;
+  /** The h2 headings on the page: their ids and words. */
+  contents?: { id: string; label: string }[];
+}
+
+const { title, description, lede, date, contents = [] } = Astro.props;
+const written = date && new Date(`${date}T12:00:00Z`);
+---
+
+<Page title={`${title} | Parley`} description={description} width="full">
+  <article class="site-article site-width">
+    <header class="site-article__header">
+      <h1 class="site-article__title">{title}</h1>
+      <div class="site-article__intro">
+        <p class="site-article__lede">{lede}</p>
+        {written && (
+          <p class="site-article__date">
+            <time datetime={date}>
+              {written.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+            </time>
+          </p>
+        )}
+      </div>
+    </header>
+    {contents.length > 0 && (
+      <nav class="site-article__contents" aria-labelledby="site-contents">
+        <p id="site-contents" class="site-article__label">
+          On this page
+        </p>
+        <ul role="list">
+          {contents.map(({ id, label }) => (
+            <li>
+              <Link href={`#${id}`} variant="subtle">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <div class="site-text">
+      <slot />
+    </div>
+  </article>
+</Page>

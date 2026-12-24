@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## The website leads with components, not the parrot (2026-12-24)
+
+- **Question:** What should the top of the [website's](site-brief.md) home page look like, and how much of it should
+  the parrot carry?
+- **Outcome:** Direction D, "the wall of components", chosen by John from four working sketches. The parrot is a
+  supporting motif, and never the idea the system is built around.
+- **Why:** A new visitor should see at once that this is a design system. The parrot-led sketches were striking,
+  but took a moment to work out, and a metaphor stretched over everything would become tiresome as Parley grows.
+  Carbon, Material, Cedar and Garden, the sites John pointed to, say what they are first.
+- **What D is:** "Parley design system" beside a wall of large, drawn components that take turns to move. Below it are
+  real components to try, a search, a colour followed from token to Figma to button, and how to start.
+- **What stays from the parrot:** the blink, the beak, and feathers as colour swatches. The bird appears in
+  small moments, such as an eye that follows the pointer.
+- **Dropped:** A, a giant split-screen parrot, and C, a labelled diagram of one, for the reasons above. B, a sentence
+  finished with two Selects that the page replied to, was the plainest, and also didn't look like a design system.
+- **Changed:** the home page is live at `/next/`, built from `www/src/pages/index.astro` and `www/src/home/`. GSAP was added for the site's animation. It's free to use, under its own
+  licence rather than an open source one, and Parley's components don't use it.
+- **Still to sort out**, from going through the page as a first-time visitor: component links leave for Storybook with no
+  way back, "How it's made" links open plain files on GitHub, and searching "How do I start using Parley?" finds
+  nothing useful.
+- **Figma:** nothing to change.
+
 ## Expression can enter components (2026-12-24)
 
 - **Question:** Should principle 3, "Foundations travel, flourishes don't", change so components can be more

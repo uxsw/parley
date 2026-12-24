@@ -1,0 +1,57 @@
+// The page itself: its width, the skip link and the main area.
+@use 'measure';
+
+@layer site {
+  html {
+    // Keeps headings and focused controls clear of the sticky header.
+    scroll-padding-block-start: var(--pl-space-20);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  // The footer stays at the bottom of a short page.
+  body {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+  }
+
+  // Every part of the site lines up on this width.
+  .site-width {
+    inline-size: 100%;
+
+    @include measure.site-width;
+  }
+
+  .site-main {
+    flex: 1;
+
+    // It takes focus from the skip link, but isn't a control.
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .site-page {
+    padding-block: var(--pl-space-12) var(--pl-space-20);
+
+    > * {
+      max-inline-size: var(--pl-size-lg);
+    }
+  }
+
+  .site-skip {
+    position: fixed;
+    inset-block-start: var(--pl-space-2);
+    inset-inline-start: var(--pl-space-2);
+    z-index: 2;
+    padding: var(--pl-space-3) var(--pl-space-4);
+    border-radius: var(--pl-radius-md);
+
+    &:not(:focus) {
+      translate: 0 -200%;
+    }
+  }
+}

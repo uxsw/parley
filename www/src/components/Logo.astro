@@ -1,0 +1,15 @@
+---
+import mark from '../../../brand/parley-mark-inline.svg?raw';
+import wordmark from '../../../brand/parley-wordmark.svg?raw';
+import { page } from '../site';
+
+// The brand files, drawn into the page so they take its colours. The link has the name, so each
+// drawing gives up its own.
+const drawing = (svg: string) =>
+  svg.replace(/<\?xml.*?\?>|<!--.*?-->/gs, '').replace(/ (role|aria-label)="[^"]*"/g, '');
+---
+
+<a class="site-logo" href={page()} aria-label="Parley, home">
+  <span class="site-logo__mark" aria-hidden="true" set:html={drawing(mark)} />
+  <span class="site-logo__word" aria-hidden="true" set:html={drawing(wordmark)} />
+</a>

@@ -1,21 +1,252 @@
 ---
-import { Link, Stack } from '../../../src';
+import { Button, Switch, TextInput } from '../../../src';
+import config from '../../../parley.config.json';
+import color from '../../../tokens/primitive/color.json';
+import { body, head, tail, wing } from '../home/bird';
+import { Library } from '../home/Library';
+import Wall from '../home/Wall.astro';
 import Page from '../layouts/Page.astro';
+import { components } from '../site';
+
+// Styles: styles/_home.scss, _wall.scss and _bird.scss.
+const palettes = color.color as unknown as Record<
+  string,
+  Record<string, { $value: { hex: string } }>
+>;
+const choices = [
+  ['Ember', 'brand'],
+  ['Petrol', 'petrol'],
+  ['Damson', 'damson'],
+  ['Green', 'green'],
+]
+  .map(([name, key]) => ({ name, key, step: key === 'green' ? '700' : '600' }))
+  .map((c) => ({ ...c, hex: palettes[c.key][c.step].$value.hex }));
+const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 ---
 
 <Page
-  title="Parley"
-  description="Parley is a design system where design, code and documentation stay in step."
+  title="Parley design system"
+  description="Components, tokens and guidance for data-led software, kept in step between Figma and code."
+  width="full"
 >
-  <Stack gap={6}>
-    <h1>Parley</h1>
-    <p>
-      Parley is a design system where design, code and documentation stay in step. Its website is
-      being built here.
-    </p>
-    <p>
-      Until it’s ready, see the components in <Link href="/">Storybook</Link> or{' '}
-      <Link href="/search">ask a question about Parley</Link>.
-    </p>
-  </Stack>
+  <section class="site-hero">
+    <div class="site-hero__words">
+      <h1>Parley design system</h1>
+      <p>
+        Components, tokens and guidance for data-led software, kept in step between Figma and code.
+        Take a free copy and make it your own.
+      </p>
+      <div class="site-acts">
+        <Button size="lg" href="#components">
+          Browse components
+        </Button>
+        <Button size="lg" variant="secondary" href="#start">
+          Get started
+        </Button>
+      </div>
+    </div>
+    <Wall />
+  </section>
+
+  <section id="components" class="site-band">
+    <div class="site-band__lead">
+      <h2>Components you can try</h2>
+      <p>
+        These are the real ones, not pictures. Use them here, then open one in Storybook for its
+        guidance, code and examples. Parley is in alpha, so some details will still change.
+      </p>
+    </div>
+    <Library client:load components={components} />
+  </section>
+
+  <section id="colour" class="site-band">
+    <div class="site-band__lead">
+      <h2>Change a colour once</h2>
+      <p>
+        Every colour has a name and one job. Pick a new colour for the main button and see where it
+        goes.
+      </p>
+    </div>
+    <div class="site-change" id="change">
+      <fieldset class="site-feathers">
+        <legend>Main button colour</legend>
+        <div>
+          {choices.map((c, i) => (
+            <label style={`--_change-color: var(--pl-color-${c.key}-${c.step})`}>
+              <input
+                type="radio"
+                name="feather"
+                value={`${c.key}.${c.step}`}
+                data-hex={c.hex}
+                data-css={`var(--pl-color-${c.key}-${c.step})`}
+                checked={i === 0}
+              />
+              <i></i>
+              <span>{c.name}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <ol class="site-path">
+        <li>
+          <h3>The token</h3>
+          <p class="site-path__chip">
+            <i></i>
+            <code data-ref>brand.600</code>
+          </p>
+          <p class="site-path__note">One line in one file.</p>
+        </li>
+        <li>
+          <h3>The Figma variable</h3>
+          <p class="site-path__chip">
+            <i></i>
+            <code data-hexout>{choices[0].hex}</code>
+          </p>
+          <p class="site-path__note">Copied across with one command.</p>
+        </li>
+        <li>
+          <h3>The button</h3>
+          <div>
+            <Button size="lg">Save changes</Button>
+          </div>
+          <p class="site-path__note">Rebuilt, and checked for contrast.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="site-band">
+    <div class="site-band__lead">
+      <h2>Small things, done properly</h2>
+      <p>Parley’s character is in how it behaves.</p>
+    </div>
+    <div class="site-details">
+      <article>
+        <div class="site-details__try">
+          <div class="site-details__live">
+            <TextInput client:load label="Your name" autoComplete="off" />
+          </div>
+        </div>
+        <h3>A corner that says it’s your turn</h3>
+        <p>
+          Click into the field and one corner opens. The same corner marks a button, or a dialog
+          asking you something.
+        </p>
+      </article>
+      <article>
+        <div class="site-details__try">
+          <div class="site-details__live">
+            <Switch client:load label="Try me" />
+          </div>
+        </div>
+        <h3>An eye that blinks when you choose</h3>
+        <p>
+          Switches, radios and selects look the way they’re set. They only blink when you change
+          them, and never if you’ve asked for less motion.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section id="made" class="site-band">
+    <div class="site-band__lead">
+      <h2>How it’s made</h2>
+      <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
+    </div>
+    <ul class="site-made">
+      <li>
+        <h3>
+          <a href={guide('design-foundations.md')}>Principles</a>
+        </h3>
+        <p>What Parley is trying to be, with questions to test your own work against.</p>
+      </li>
+      <li>
+        <h3>
+          <a href={guide('token-architecture.md')}>Tokens</a>
+        </h3>
+        <p>How one colour or size reaches every component, in Figma and in code.</p>
+      </li>
+      <li>
+        <h3>
+          <a href={guide('mcp.md')}>Working with AI</a>
+        </h3>
+        <p>Let AI tools look up the real components, so they don’t invent their own.</p>
+      </li>
+      <li>
+        <h3>
+          <a href={guide('decisions.md')}>Decisions</a>
+        </h3>
+        <p>What was tried, what was dropped, and why.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="start" class="site-start" data-surface="inverse">
+    <svg class="site-perched" id="perched" viewBox="-60 0 260 545" aria-hidden="true">
+      <g set:html={tail} />
+      <g set:html={body} />
+      <g set:html={wing} />
+      <g set:html={head} />
+      <path
+        class="site-perched__claws"
+        d="M52,340V362M66,342V364M80,340V362M100,340V362M114,338V360"
+      ></path>
+    </svg>
+    <div class="site-start__words">
+      <h2>Get started</h2>
+      <p>
+        Parley isn’t a package you install. You take your own copy, so you can change anything in
+        it.
+      </p>
+      <div class="site-acts">
+        <Button size="lg" href={guide('rebranding.md')}>
+          Read the guide
+        </Button>
+        <Button size="lg" variant="secondary" href={config.repoUrl}>
+          View on GitHub
+        </Button>
+      </div>
+    </div>
+    <ol class="site-start__steps">
+      <li>
+        <h3>Take a copy</h3>
+        <p>Make your own project from Parley’s on GitHub, then open it on your computer.</p>
+      </li>
+      <li>
+        <h3>Change the look</h3>
+        <p>Set your colours, typeface and corners. Most of the look is in four files.</p>
+      </li>
+      <li>
+        <h3>Build a page</h3>
+        <p>
+          Use the components yourself, or give Parley to your AI tool and ask for what you want.
+        </p>
+      </li>
+    </ol>
+  </section>
 </Page>
+
+<script>
+  // The colour picker: the choice travels from the token, to Figma, to the button.
+  const change = document.getElementById('change')!;
+  change.addEventListener('change', (event) => {
+    const input = event.target as HTMLInputElement;
+    change.style.setProperty('--_change-color', input.dataset.css!);
+    change.querySelector('[data-ref]')!.textContent = input.value;
+    change.querySelector('[data-hexout]')!.textContent = input.dataset.hex!;
+  });
+
+  // The parrot at the end dozes until you come near.
+  const bird = document.getElementById('perched')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!calm.matches) bird.classList.add('site-bird--dozing');
+  document
+    .getElementById('start')!
+    .addEventListener('pointerenter', () => bird.classList.remove('site-bird--dozing'));
+  document
+    .getElementById('start')!
+    .addEventListener(
+      'pointerleave',
+      () => !calm.matches && bird.classList.add('site-bird--dozing'),
+    );
+</script>

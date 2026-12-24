@@ -1,0 +1,70 @@
+// The parrot's colours, and its closed eye. The drawing is in home/bird.ts.
+@layer site {
+  .site-bird__petrol-500 {
+    fill: var(--pl-color-petrol-500);
+  }
+
+  .site-bird__petrol-600 {
+    fill: var(--pl-color-petrol-600);
+  }
+
+  .site-bird__petrol-700 {
+    fill: var(--pl-color-petrol-700);
+  }
+
+  .site-bird__petrol-800 {
+    fill: var(--pl-color-petrol-800);
+  }
+
+  .site-bird__petrol-900 {
+    fill: var(--pl-color-petrol-900);
+  }
+
+  .site-bird__green-500 {
+    fill: var(--pl-color-green-400);
+  }
+
+  .site-bird__amber-300 {
+    fill: var(--pl-color-amber-300);
+  }
+
+  .site-bird__face,
+  .site-bird__pupil {
+    fill: var(--pl-color-white);
+  }
+
+  .site-bird__iris {
+    fill: var(--pl-color-neutral-950);
+  }
+
+  .site-bird__beak {
+    fill: var(--pl-color-brand-600);
+  }
+
+  .site-bird__lines,
+  .site-bird__lid {
+    fill: none;
+    stroke: var(--pl-color-neutral-300);
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .site-bird__lid {
+    stroke: var(--pl-color-neutral-950);
+    stroke-width: 5;
+    visibility: hidden;
+  }
+
+  .site-bird__eye {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .site-bird--dozing .site-bird__eye {
+    visibility: hidden;
+  }
+
+  .site-bird--dozing .site-bird__lid {
+    visibility: visible;
+  }
+}

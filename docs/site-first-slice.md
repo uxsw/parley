@@ -1,7 +1,6 @@
 # Parley website: the first slice
 
-**Status: started.** Written 24 December 2026, from the approved [brief](site-brief.md). Step 1 is built, and is
-done once it's live.
+**Status: started.** Written 24 December 2026, from the approved [brief](site-brief.md). Steps 1 to 3 are done, and the home page (step 6) has a first version, built early so there's one real page to improve.
 
 Three pages: the home page, the Button page and an article about the beak. They test the setup, the look
 and the writing before we commit to the rest of the site.
@@ -54,6 +53,9 @@ Each step is its own pull request, except step 2, which is a design choice.
 
 **Done when:** there is one agreed direction. Nothing after this starts until there is.
 
+**Agreed, 24 December 2026:** direction D, "the wall of components", with the parrot as a supporting motif. See
+[decisions](decisions.md). It became the home page on the same day, and the other sketches were deleted.
+
 ### 3. Build the frame
 
 - The header, footer, page layout and long-form text styles that all three pages share.
@@ -61,6 +63,10 @@ Each step is its own pull request, except step 2, which is a design choice.
 - Site class names start with `site-`, so they can't be mistaken for Parley's.
 
 **Done when:** the frame works on a phone, by keyboard and at 200% zoom, and its gaps are logged.
+
+**Where it is:** `www/src/layouts/` has `Page.astro`, which every page uses, and `Article.astro`, for reading. The
+header's links are in `www/src/site.ts`: add a section there when its first page is built. `/next/text/` shows every
+text style. Delete it once the beak article is built in step 5.
 
 ### 4. Build the Button page
 
@@ -87,6 +93,9 @@ Each step is its own pull request, except step 2, which is a design choice.
 - Expressive CSS is welcome here. Buttons and other controls still come from Parley.
 
 **Done when:** it passes the one-minute test in the brief with someone who has never seen Parley.
+
+**First version, 24 December 2026:** at `/next/`. Still to do: links to the Button page and the article once they
+exist, and the one-minute test.
 
 ### 7. Review the slice
 
