@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { expect } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
+import { TextInput } from '../TextInput/TextInput';
 import { Alert } from './Alert';
 
 const meta = {
@@ -149,6 +150,72 @@ export const ErrorSummary: Story = {
       </ul>
     ),
   },
+};
+
+function ErrorSummaryFocusDemo() {
+  const [attempts, setAttempts] = useState(0);
+  const [error, setError] = useState<string>();
+  const summary = useRef<HTMLDivElement>(null);
+
+  // On every failed attempt, not only the first.
+  useEffect(() => {
+    if (attempts) summary.current?.focus();
+  }, [attempts]);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (new FormData(event.currentTarget).get('name')) {
+      setError(undefined);
+      return;
+    }
+    setError('Enter your full name');
+    setAttempts(attempts + 1);
+  };
+
+  return (
+    <form noValidate onSubmit={handleSubmit}>
+      <Stack gap={4}>
+        {error && (
+          <Alert
+            ref={summary}
+            tabIndex={-1}
+            variant="danger"
+            title="There is a problem"
+            headingLevel={2}
+          >
+            <ul>
+              <li>
+                <a href="#full-name">{error}</a>
+              </li>
+            </ul>
+          </Alert>
+        )}
+        <TextInput
+          id="full-name"
+          name="name"
+          label="Full name"
+          autoComplete="name"
+          required
+          error={error}
+        />
+        <div>
+          <Button type="submit" size="lg">
+            Save and continue
+          </Button>
+        </div>
+      </Stack>
+    </form>
+  );
+}
+
+/**
+ * Submit it empty: focus moves to the summary, so it is read first. Tested in tests/keyboard rather
+ * than here: a play function would take focus as soon as the story opened.
+ */
+export const ErrorSummaryFocus: Story = {
+  name: 'Error summary, taking focus',
+  parameters: { controls: { disable: true } },
+  render: () => <ErrorSummaryFocusDemo />,
 };
 
 export const OnEverySurface: Story = {

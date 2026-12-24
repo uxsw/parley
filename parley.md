@@ -153,6 +153,8 @@ interface AlertOwnProps {
   onDismiss?: () => void;
   /** Label for the dismiss button, for screen readers. */
   dismissLabel?: string;
+  /** The alert itself, e.g. to move focus to an error summary. Needs tabIndex={-1} to take focus. */
+  ref?: Ref<HTMLDivElement>;
   children?: ReactNode;
 }
 ```
@@ -214,7 +216,10 @@ Each alert is a light tint of the status colour, with a darker icon and text on 
   carried by colour alone.
 - Alerts present when the page loads need no role. For alerts that appear later, set
   `live="polite"` (announced when convenient) or `live="assertive"` (interrupts: errors only).
-- Move focus to an error summary when a form submission fails, so it is read first.
+- Move focus to an error summary when a form submission fails, so it is read first. Give the alert a `ref`
+  and `tabIndex={-1}`, and call `focus()` on every failed attempt.
+- Do the same when an alert replaces the form that was submitted, because the focused button goes with it.
+- Leave `live` off an alert that takes focus, or it can be read twice.
 - Use `headingLevel` when the title should be a heading, such as an error summary.
 - The dismiss button is a real button, 28px across and labelled "Dismiss". Change its label with
   `dismissLabel` if that isn't clear enough.
@@ -246,7 +251,8 @@ Each alert is a light tint of the status colour, with a darker icon and text on 
   You can now export reports as spreadsheets.
 </Alert>
 
-<Alert variant="danger" title="There is a problem" headingLevel={2} tabIndex={-1}>
+// summary is a useRef. Call summary.current?.focus() after each failed submit
+<Alert ref={summary} variant="danger" title="There is a problem" headingLevel={2} tabIndex={-1}>
   <ul><li><a href="#email">Enter an email address</a></li></ul>
 </Alert>
 ```
