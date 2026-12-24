@@ -61,6 +61,15 @@
   align-items: center;
 }
 
+/* On a phone the button goes under the password, which would be too narrow beside it. */
+.ask__form--password {
+  flex-wrap: wrap;
+}
+
+.ask__form--password > :first-child {
+  flex-basis: 15rem;
+}
+
 .ask__hint,
 .ask__note,
 .ask__waiting {

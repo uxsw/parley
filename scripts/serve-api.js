@@ -1,6 +1,6 @@
 // Runs the MCP server and the search page's answers on this computer: npm run api
-// Online, Vercel does this job (api/). To get written answers, put ANTHROPIC_API_KEY in .env.local;
-// without it, the search page shows sources only.
+// Online, Vercel does this job (api/). To get written answers, put ANTHROPIC_API_KEY and ASK_PASSWORD
+// in .env.local; without them, the search page shows sources only.
 
 import { createServer } from 'node:http';
 import { respond } from '../mcp/node.js';

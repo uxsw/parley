@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createAskHandler, createLimiter, excerpt, MODEL } from '../../mcp/ask.js';
+import { createAskHandler as createHandler, createLimiter, excerpt, MODEL } from '../../mcp/ask.js';
 
 // The search page's answers, with a stand-in for Claude so the tests cost nothing.
 
@@ -25,12 +25,15 @@ const fakeClient = (texts, { stopReason = 'end_turn', fail = false } = {}) => {
   };
 };
 
-const ask = async (handler, question, headers = {}) => {
+const PASSWORD = 'correct horse battery staple';
+const createAskHandler = (options) => createHandler({ password: PASSWORD, ...options });
+
+const ask = async (handler, question, headers = {}, password = PASSWORD) => {
   const response = await handler(
     new Request('http://localhost/api/ask', {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...headers },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, password }),
     }),
   );
   if (!response.headers.get('content-type').includes('ndjson'))
@@ -51,6 +54,7 @@ describe('asking a question', () => {
     });
     expect(events[0].sources[0].url).toContain('components-button--docs');
     expect(events.slice(1)).toEqual([
+      { type: 'answering' },
       { type: 'text', text: 'Use a ' },
       { type: 'text', text: 'danger button [1].' },
       { type: 'done' },
@@ -139,6 +143,58 @@ describe('the limit on questions', () => {
     const { events } = await ask(handler, 'modal', { 'x-real-ip': '1.2.3.4' });
     expect(events[1].reason).toBe('too-many-questions');
     expect(client.calls).toHaveLength(0);
+  });
+});
+
+describe('the password for written answers', () => {
+  const visitor = { 'x-real-ip': '1.2.3.4' };
+  const reason = async (handler, password, headers = visitor) =>
+    (await ask(handler, 'modal', headers, password)).events[1].reason;
+
+  it.each([
+    ['none is given', null, 'password-needed'],
+    ['it is empty', '', 'password-needed'],
+    ['it is not text', { length: 1 }, 'password-needed'],
+    ['it is wrong', 'let me in', 'wrong-password'],
+    ['only the capitals differ', PASSWORD.toUpperCase(), 'wrong-password'],
+  ])('gives sources without asking Claude when %s', async (_, given, expected) => {
+    const client = fakeClient(['…']);
+    const { events } = await ask(createAskHandler({ client }), 'modal', visitor, given);
+    expect(events.map((e) => e.type)).toEqual(['sources', 'unavailable']);
+    expect(events[0].sources.length).toBeGreaterThan(0);
+    expect(events[1].reason).toBe(expected);
+    expect(client.calls).toHaveLength(0);
+  });
+
+  it.each([undefined, ''])('keeps written answers off when it is set to %j', async (password) => {
+    const client = fakeClient(['…']);
+    const handler = createHandler({ client, password });
+    for (const given of ['', 'undefined', 'anything'])
+      expect(await reason(handler, given)).toBe('not-set-up');
+    expect(client.calls).toHaveLength(0);
+  });
+
+  it('refuses a visitor after 10 wrong ones in an hour, even with the right one', async () => {
+    let time = 0;
+    const client = fakeClient(['…']);
+    const wrongPasswords = createLimiter({ perHour: 10, now: () => time });
+    const handler = createAskHandler({ client, wrongPasswords });
+    for (let i = 0; i < 10; i++) expect(await reason(handler, 'guess')).toBe('wrong-password');
+    expect(await reason(handler, PASSWORD)).toBe('too-many-passwords');
+    expect(client.calls).toHaveLength(0);
+    // Someone else isn't affected.
+    expect(await reason(handler, PASSWORD, { 'x-real-ip': '5.6.7.8' })).toBeUndefined();
+    time += 60 * 60 * 1000 + 1;
+    expect(await reason(handler, PASSWORD)).toBeUndefined();
+  });
+
+  it("doesn't use up questions while the password is missing or wrong", async () => {
+    const limiter = createLimiter({ perHour: 1 });
+    const handler = createAskHandler({ client: fakeClient(['…']), limiter });
+    await reason(handler, null);
+    await reason(handler, 'guess');
+    expect(await reason(handler, PASSWORD)).toBeUndefined();
+    expect(await reason(handler, PASSWORD)).toBe('too-many-questions');
   });
 });
 

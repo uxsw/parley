@@ -18,10 +18,18 @@ interface Source {
 }
 type Event =
   | { type: 'sources'; sources: Source[] }
+  | { type: 'answering' }
   | { type: 'text'; text: string }
   | { type: 'done' }
   | { type: 'unavailable'; reason: Reason };
-type Reason = 'not-set-up' | 'too-many-questions' | 'declined' | 'error';
+type Reason =
+  | 'not-set-up'
+  | 'password-needed'
+  | 'wrong-password'
+  | 'too-many-passwords'
+  | 'too-many-questions'
+  | 'declined'
+  | 'error';
 type Status = 'idle' | 'searching' | 'writing' | 'done' | 'unavailable';
 
 const MAX_LENGTH = 200;
@@ -38,6 +46,19 @@ const REASONS: Record<Reason, { variant: 'info' | 'warning'; text: string }> = {
     variant: 'info',
     text: 'Written answers aren’t switched on here, so these are the sections that match best.',
   },
+  'password-needed': {
+    variant: 'info',
+    text: 'Written answers cost money, so they’re for people who’ve been invited. Anyone can read the sections that match.',
+  },
+  // Only when a password that used to work stops working. A mistyped one gets an error on the field.
+  'wrong-password': {
+    variant: 'info',
+    text: 'The password has changed since you last used it. Enter the new one to get a written answer.',
+  },
+  'too-many-passwords': {
+    variant: 'warning',
+    text: 'There have been too many wrong passwords, so written answers are off for you for up to an hour. Here are the sections that match best.',
+  },
   'too-many-questions': {
     variant: 'info',
     text: 'You’ve asked a lot of questions in the last hour, so for now here are the sections that match, without a written answer.',
@@ -51,6 +72,25 @@ const REASONS: Record<Reason, { variant: 'info' | 'warning'; text: string }> = {
     text: 'Something went wrong writing an answer, so here are the sections that match best.',
   },
 };
+
+// The shared password is remembered in this browser once it has worked, so people enter it once.
+// Storage can be blocked, in which case it lasts until the page is closed.
+const PASSWORD_KEY = 'parley-ask-password';
+function readPassword() {
+  try {
+    return localStorage.getItem(PASSWORD_KEY) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+function storePassword(password?: string) {
+  try {
+    if (password) localStorage.setItem(PASSWORD_KEY, password);
+    else localStorage.removeItem(PASSWORD_KEY);
+  } catch {
+    // Blocked: it's still remembered while the page is open.
+  }
+}
 
 function Parts({ parts, sources }: { parts: Inline[]; sources: Source[] }) {
   return parts.map((part, i): ReactNode => {
@@ -98,19 +138,35 @@ function SearchPage() {
   const [answer, setAnswer] = useState('');
   const [reason, setReason] = useState<Reason | null>(null);
   const [error, setError] = useState('');
+  const [checking, setChecking] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
   const request = useRef<AbortController | null>(null);
+  const password = useRef(readPassword());
+  const passwordInput = useRef<HTMLInputElement>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
 
-  async function ask(text: string) {
+  const remember = (value?: string) => {
+    password.current = value;
+    storePassword(value);
+  };
+
+  // With `entered`, asks the same question again using the password just typed. The results stay as
+  // they are until the server has checked it, so the form doesn't vanish and come back.
+  async function ask(text: string, entered?: string) {
     const q = text.trim();
     if (!q) return setError('Enter a question.');
     if (q.length > MAX_LENGTH) return setError(`Keep questions under ${MAX_LENGTH} characters.`);
     setError('');
-    setQuestion(q);
-    setAsked(q);
-    setStatus('searching');
-    setSources([]);
-    setAnswer('');
-    setReason(null);
+    setPasswordError('');
+    setChecking(entered !== undefined);
+    if (entered === undefined) {
+      setQuestion(q);
+      setAsked(q);
+      setStatus('searching');
+      setSources([]);
+      setAnswer('');
+      setReason(null);
+    }
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -118,17 +174,36 @@ function SearchPage() {
       const response = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, password: entered ?? password.current }),
         signal: controller.signal,
       });
       if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
       await readEvents<Event>(response.body, (event) => {
         if (event.type === 'sources') {
           setSources(event.sources);
+        } else if (event.type === 'answering') {
           setStatus('writing');
+          setReason(null);
+          if (entered === undefined) return;
+          remember(entered);
+          setChecking(false);
+          // The form goes, so focus moves to where the answer is about to appear.
+          resultsHeading.current?.focus();
         } else if (event.type === 'text') setAnswer((a) => a + event.text);
         else if (event.type === 'done') setStatus('done');
         else {
+          setChecking(false);
+          if (event.reason === 'wrong-password') {
+            if (entered !== undefined) {
+              setPasswordError('That password isn’t right. Check it and try again.');
+              passwordInput.current?.focus();
+              return;
+            }
+            remember(undefined);
+          }
+          // The password is checked before the limit on questions, so it was right.
+          if (event.reason === 'too-many-questions' && entered !== undefined) remember(entered);
+          if (entered !== undefined) resultsHeading.current?.focus();
           setReason(event.reason);
           setStatus('unavailable');
         }
@@ -136,6 +211,7 @@ function SearchPage() {
     } catch (e) {
       if (controller.signal.aborted) return;
       console.error(e);
+      setChecking(false);
       setReason('error');
       setStatus('unavailable');
     }
@@ -146,6 +222,15 @@ function SearchPage() {
     ask(question);
   };
 
+  const submitPassword = (event: FormEvent) => {
+    event.preventDefault();
+    const entered = passwordInput.current?.value.trim();
+    if (entered) return ask(asked, entered);
+    setPasswordError('Enter the password.');
+    passwordInput.current?.focus();
+  };
+
+  const locked = reason === 'password-needed' || reason === 'wrong-password';
   const busy = status === 'searching' || status === 'writing';
   const announcement =
     status === 'searching'
@@ -222,9 +307,41 @@ function SearchPage() {
 
           {status !== 'idle' && (
             <Stack as="section" gap={6} aria-labelledby="results-heading" aria-busy={busy}>
-              <h2 id="results-heading">{asked}</h2>
+              <h2 id="results-heading" ref={resultsHeading} tabIndex={-1}>
+                {asked}
+              </h2>
 
-              {reason ? (
+              {reason && locked ? (
+                <Card title="Written answers need a password" headingLevel={3}>
+                  <Stack gap={4}>
+                    <p>{REASONS[reason].text}</p>
+                    <form
+                      className="ask__form ask__form--password"
+                      onSubmit={submitPassword}
+                      noValidate
+                    >
+                      <TextInput
+                        ref={passwordInput}
+                        id="ask-password"
+                        label="Password"
+                        name="password"
+                        type="password"
+                        autoComplete="current-password"
+                        required
+                        error={passwordError || undefined}
+                      />
+                      <Button
+                        type="submit"
+                        size="lg"
+                        loading={checking}
+                        loadingLabel="Checking the password"
+                      >
+                        Get the answer
+                      </Button>
+                    </form>
+                  </Stack>
+                </Card>
+              ) : reason ? (
                 <Alert variant={REASONS[reason].variant}>{REASONS[reason].text}</Alert>
               ) : (
                 <Card title="Answer" headingLevel={3} className="ask__answer">
