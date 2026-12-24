@@ -4,12 +4,16 @@
 // Answers stream back as lines of JSON (one event per line), so the page can show the sources
 // straight away and the answer as it's written:
 //   {"type":"sources","sources":[{"n":1,"name":"Button","heading":"…","excerpt":"…","url":"…"}]}
+//   {"type":"answering"}                      the password was right and Claude has been asked
 //   {"type":"text","text":"…"}               repeated, as Claude writes
 //   {"type":"done"}                           the answer is complete
 //   {"type":"unavailable","reason":"…"}      no written answer, so the sources are the answer
 //
+// Written answers cost money, so they need the shared password (ASK_PASSWORD). The sources don't.
+//
 // The sources may be empty: Claude can still answer from the component list.
 
+import { createHash, timingSafeEqual } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import { components, searchDocs, sourceUrl } from './search.js';
 
@@ -73,20 +77,28 @@ const prompt = (question, results) =>
     .join('\n\n')}\n\nQuestion: ${question}`;
 
 /**
- * Remembers how many questions each visitor asked in the last hour. It lives in the server's
- * memory, so it resets when Vercel starts a fresh copy: enough to stop casual overuse, and the
- * prepaid credit limit is the real cap (docs/search.md).
+ * Counts what each visitor did in the last hour: questions asked, or wrong passwords. Calling it
+ * counts one more, and returns false once the limit is reached; `reached` only looks. It lives in
+ * the server's memory, so it resets when Vercel starts a fresh copy: enough to stop casual overuse,
+ * and the prepaid credit limit is the real cap (docs/search.md).
  */
 export function createLimiter({ perHour = 20, now = Date.now } = {}) {
-  const asked = new Map();
-  return (visitor) => {
-    const since = now() - 60 * 60 * 1000;
-    const times = (asked.get(visitor) ?? []).filter((t) => t > since);
+  const seen = new Map();
+  const recent = (visitor) =>
+    (seen.get(visitor) ?? []).filter((time) => time > now() - 60 * 60 * 1000);
+  const limiter = (visitor) => {
+    const times = recent(visitor);
     if (times.length >= perHour) return false;
-    asked.set(visitor, [...times, now()]);
+    seen.set(visitor, [...times, now()]);
     return true;
   };
+  limiter.reached = (visitor) => recent(visitor).length >= perHour;
+  return limiter;
 }
+
+// Hashed first, so the comparison takes the same time however much of the password is right.
+const hash = (text) => createHash('sha256').update(text).digest();
+const matches = (given, password) => timingSafeEqual(hash(given), hash(password));
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -95,16 +107,35 @@ const json = (status, body) =>
   });
 
 /**
- * Builds the request handler. `client` is the Anthropic client, or null to give sources only.
- * Tests pass a fake one.
+ * Builds the request handler. `client` is the Anthropic client. Without it, or without a
+ * `password`, everyone gets sources only. Tests pass a fake client.
  */
-export function createAskHandler({ client, limiter = createLimiter(), log = console.error }) {
+export function createAskHandler({
+  client,
+  password,
+  limiter = createLimiter(),
+  wrongPasswords = createLimiter({ perHour: 10 }),
+  log = console.error,
+}) {
+  // Why this visitor can't have a written answer, or null if they can.
+  const refusal = (visitor, given) => {
+    if (!client || !password) return 'not-set-up';
+    if (typeof given !== 'string' || !given) return 'password-needed';
+    // Before checking it, so guessing can't carry on past the limit.
+    if (wrongPasswords.reached(visitor)) return 'too-many-passwords';
+    if (!matches(given, password)) {
+      wrongPasswords(visitor);
+      return 'wrong-password';
+    }
+    return limiter(visitor) ? null : 'too-many-questions';
+  };
+
   return async (request) => {
     if (request.method !== 'POST') return json(405, { error: 'Send questions with POST.' });
 
-    let question;
+    let question, given;
     try {
-      ({ question } = await request.json());
+      ({ question, password: given } = await request.json());
     } catch {
       return json(400, { error: 'Send JSON with a question.' });
     }
@@ -128,7 +159,7 @@ export function createAskHandler({ client, limiter = createLimiter(), log = cons
       request.headers.get('x-forwarded-for')?.split(',')[0].trim() ??
       'unknown';
     // A question nothing matches still goes to Claude: the component list may answer it.
-    const unavailable = !client ? 'not-set-up' : !limiter(visitor) ? 'too-many-questions' : null;
+    const unavailable = refusal(visitor, given);
 
     const encoder = new TextEncoder();
     const body = new ReadableStream({
@@ -139,6 +170,7 @@ export function createAskHandler({ client, limiter = createLimiter(), log = cons
           send({ type: 'unavailable', reason: unavailable });
           return controller.close();
         }
+        send({ type: 'answering' });
         try {
           // Fallbacks: if Opus 5.5's safety checks decline a question by mistake, the API
           // re-runs it on the model Anthropic recommends for that case, in the same call.
@@ -179,7 +211,9 @@ export function createAskHandler({ client, limiter = createLimiter(), log = cons
   };
 }
 
-/** The live handler. Without ANTHROPIC_API_KEY it still answers, with sources only. */
+/** The live handler. Without ANTHROPIC_API_KEY and ASK_PASSWORD it gives sources only. */
 export const handleAsk = createAskHandler({
   client: process.env.ANTHROPIC_API_KEY ? new Anthropic() : null,
+  // Trimmed, because a space is easy to paste into Vercel's settings by mistake.
+  password: process.env.ASK_PASSWORD?.trim(),
 });
