@@ -26,6 +26,9 @@ shape). Figma and the code both come from it:
 
 How the layers relate, and the rules between them: [docs/token-architecture.md](../docs/token-architecture.md).
 
+The files use the Design Tokens Community Group format, version 2025.10. See File format in
+[docs/token-architecture.md](../docs/token-architecture.md) for how to write each kind of value.
+
 ## Changing a token
 
 **In code:** edit the JSON and commit. The pre-commit hook runs `npm run tokens` and
@@ -83,6 +86,7 @@ component that uses them. Treat a rename as a code change, done in a pull reques
 
 ## Rules the build enforces
 
+- Every file follows the Design Tokens Community Group format.
 - Every surface file defines exactly the same tokens.
 - Foundation and semantic tokens reference primitives; they never hold raw values.
 - Component tokens reference foundation, scale or semantic tokens. Never a raw value, a palette

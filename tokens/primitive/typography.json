@@ -2,7 +2,17 @@
   "font-family": {
     "$type": "fontFamily",
     "sans": {
-      "$value": "'Geist Variable', Geist, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "$value": [
+        "Geist Variable",
+        "Geist",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
       "$description": "Default theme: Geist (variable, 100–900, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'Geist' covers other loading methods, such as Google Fonts."
     },
     "heading": {
@@ -10,7 +20,14 @@
       "$description": "Headings, and card and dialog titles. The same typeface as everything else in the default theme, set apart by weight. A switch at primitive level, so a project can give its headings their own typeface."
     },
     "mono": {
-      "$value": "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+      "$value": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ],
       "$description": "IBM Plex Mono, for code and data, then the system monospace stack."
     }
   },
@@ -18,68 +35,68 @@
     "$type": "dimension",
     "$description": "UI scale: fixed sizes off a 14px base, for components and app screens. The standard scale: font-size.* points here. Steps are hand-tuned, not a ratio.",
     "xs": {
-      "$value": "0.75rem"
+      "$value": { "value": 0.75, "unit": "rem" }
     },
     "sm": {
-      "$value": "0.8125rem"
+      "$value": { "value": 0.8125, "unit": "rem" }
     },
     "md": {
-      "$value": "0.875rem",
+      "$value": { "value": 0.875, "unit": "rem" },
       "$description": "14px. Body and control text."
     },
     "lg": {
-      "$value": "1rem"
+      "$value": { "value": 1, "unit": "rem" }
     },
     "xl": {
-      "$value": "1.125rem"
+      "$value": { "value": 1.125, "unit": "rem" }
     },
     "2xl": {
-      "$value": "1.3125rem"
+      "$value": { "value": 1.3125, "unit": "rem" }
     },
     "3xl": {
-      "$value": "1.5rem"
+      "$value": { "value": 1.5, "unit": "rem" }
     },
     "4xl": {
-      "$value": "1.75rem"
+      "$value": { "value": 1.75, "unit": "rem" }
     },
     "5xl": {
-      "$value": "2rem"
+      "$value": { "value": 2, "unit": "rem" }
     }
   },
   "font-size-content": {
     "$type": "dimension",
     "$description": "Content scale: a 16px base with fluid headings, for long-form and article pages. Opt in with data-type-scale=\"content\". xs–lg are fixed; xl–5xl are this size on large screens and font-size-content-min on small, as a clamp() between the two (viewport range in parley.config.json).",
     "xs": {
-      "$value": "0.75rem"
+      "$value": { "value": 0.75, "unit": "rem" }
     },
     "sm": {
-      "$value": "0.875rem"
+      "$value": { "value": 0.875, "unit": "rem" }
     },
     "md": {
-      "$value": "1rem",
+      "$value": { "value": 1, "unit": "rem" },
       "$description": "Body text."
     },
     "lg": {
-      "$value": "1.125rem"
+      "$value": { "value": 1.125, "unit": "rem" }
     },
     "xl": {
-      "$value": "1.3125rem",
+      "$value": { "value": 1.3125, "unit": "rem" },
       "$description": "Fluid: 19px on small screens to 21px on large."
     },
     "2xl": {
-      "$value": "1.75rem",
+      "$value": { "value": 1.75, "unit": "rem" },
       "$description": "Fluid: 23px on small screens to 28px on large."
     },
     "3xl": {
-      "$value": "2.375rem",
+      "$value": { "value": 2.375, "unit": "rem" },
       "$description": "Fluid: 28px on small screens to 38px on large."
     },
     "4xl": {
-      "$value": "3.1875rem",
+      "$value": { "value": 3.1875, "unit": "rem" },
       "$description": "Fluid: 33px on small screens to 51px on large."
     },
     "5xl": {
-      "$value": "4.1875rem",
+      "$value": { "value": 4.1875, "unit": "rem" },
       "$description": "Fluid: 40px on small screens to 67px on large."
     }
   },
@@ -87,19 +104,19 @@
     "$type": "dimension",
     "$description": "Smallest size of each fluid content step (xl–5xl), reached at the minimum viewport width. Not for direct use: use font-size.*, which follows the type scale in use.",
     "xl": {
-      "$value": "1.1875rem"
+      "$value": { "value": 1.1875, "unit": "rem" }
     },
     "2xl": {
-      "$value": "1.4375rem"
+      "$value": { "value": 1.4375, "unit": "rem" }
     },
     "3xl": {
-      "$value": "1.75rem"
+      "$value": { "value": 1.75, "unit": "rem" }
     },
     "4xl": {
-      "$value": "2.0625rem"
+      "$value": { "value": 2.0625, "unit": "rem" }
     },
     "5xl": {
-      "$value": "2.5rem"
+      "$value": { "value": 2.5, "unit": "rem" }
     }
   },
   "font-weight": {
@@ -126,22 +143,30 @@
     }
   },
   "letter-spacing": {
-    "$type": "letterSpacing",
+    "$type": "number",
     "$description": "Tracking, in em so it scales with the text. Negative values tighten large headings; themes whose typeface should not be tightened set them to 0.",
     "tight": {
-      "$value": "-0.02em",
+      "$type": "number",
+      "$value": -0.02,
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } },
       "$description": "Large headings, 28px and up (h1, h2)."
     },
     "snug": {
-      "$value": "-0.01em",
+      "$type": "number",
+      "$value": -0.01,
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } },
       "$description": "Smaller headings and titles, 18–24px (h3, h4, card and dialog titles)."
     },
     "normal": {
-      "$value": "0em",
+      "$type": "number",
+      "$value": 0,
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } },
       "$description": "Body text and small headings."
     },
     "wide": {
-      "$value": "0.06em",
+      "$type": "number",
+      "$value": 0.06,
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } },
       "$description": "Small uppercase labels (overlines)."
     }
   },

@@ -47,8 +47,9 @@
       "$value": "{font-weight.heading}"
     },
     "title-letter-spacing": {
-      "$type": "letterSpacing",
-      "$value": "{letter-spacing.snug}"
+      "$type": "number",
+      "$value": "{letter-spacing.snug}",
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } }
     },
     "title-line-height": {
       "$type": "number",

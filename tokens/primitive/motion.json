@@ -3,35 +3,35 @@
     "$type": "duration",
     "$description": "How long transitions take. Short, so the interface feels quick and tuned, never slow.",
     "beat": {
-      "$value": "60ms",
+      "$value": { "value": 60, "unit": "ms" },
       "$description": "A pause, not a movement: how long a mark waits for the colour behind it, so the two can be seen one after the other."
     },
     "fast": {
-      "$value": "120ms",
+      "$value": { "value": 120, "unit": "ms" },
       "$description": "Colour changes: hover, press, selection."
     },
     "base": {
-      "$value": "180ms",
+      "$value": { "value": 180, "unit": "ms" },
       "$description": "Small movements: a switch thumb, a tick appearing, a dialog arriving."
     },
     "slow": {
-      "$value": "240ms",
+      "$value": { "value": 240, "unit": "ms" },
       "$description": "Larger movements, such as a panel sliding in."
     },
     "unfold": {
-      "$value": "320ms",
+      "$value": { "value": 320, "unit": "ms" },
       "$description": "A shape changing while you watch it: a field's beak opening. Long enough to see, and nothing waits for it."
     },
     "speak": {
-      "$value": "420ms",
+      "$value": { "value": 420, "unit": "ms" },
       "$description": "The one longer moment: an alert or dialog arriving to say something. Never for hover or selection."
     },
     "blink": {
-      "$value": "480ms",
+      "$value": { "value": 480, "unit": "ms" },
       "$description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
     },
     "wait": {
-      "$value": "800ms",
+      "$value": { "value": 800, "unit": "ms" },
       "$description": "One turn of a spinner, or one fade of it with reduced motion. The only motion that repeats, and only while something is in progress."
     }
   },

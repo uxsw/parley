@@ -4,7 +4,9 @@
     "size": {
       "$type": "dimension",
       "inherit": {
+        "$type": "number",
         "$value": "{icon-size.text}",
+        "$extensions": { "uk.co.parley": { "type": "dimension", "unit": "em" } },
         "$description": "size=inherit (default): follows the text around it."
       },
       "sm": {

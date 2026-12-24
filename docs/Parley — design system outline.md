@@ -17,7 +17,7 @@ Ten decisions are agreed. Each can be refined as we work through its workstream.
 | # | Area | Decision |
 | --- | --- | --- |
 | 1 | CSS architecture | Sass compiled to one CSS file. BEM classes prefixed `pl-`, organised in cascade layers. React components are thin wrappers that apply these classes, with Radix for behaviour. No CSS Modules, no Tailwind. |
-| 2 | Tokens | Code first: W3C-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. `/parley-figma-sync` in Claude Code keeps Figma's variables in step, either way (revised Dec 2026: replaces Tokens Studio). |
+| 2 | Tokens | Code first: DTCG-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. `/parley-figma-sync` in Claude Code keeps Figma's variables in step, either way (revised Dec 2026: replaces Tokens Studio). |
 | 3 | Figma | Start in John's personal Figma account (free plan; paid since Dec 2026). One theme per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
 | 4 | Theming | One reference brand with nested surfaces (`data-surface`). Light mode only to start; dark mode later as a separate setting. |
 | 5 | Distribution | Teams take a clean copy from a GitHub template repo, with a light "edit these files to rebrand" guide. |

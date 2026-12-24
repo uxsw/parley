@@ -17,6 +17,8 @@
 // name takes Figma's value, `push` with a name takes the code's.
 
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { format, resolveConfig } from 'prettier';
+import { EXT, toDtcgColor } from './token-format.js';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
@@ -177,23 +179,27 @@ const pick = (groups, side) => {
 // ---- Pull: change one value in a token file and leave the rest of its text alone. Writing the
 // parsed JSON back would reorder keys such as "25" and "50".
 
+// Returns where the value starts and ends. It may be an object, such as a colour or a size.
 function valueSpan(text, path) {
   const stack = [];
+  let start = null;
   let key = null;
   let previous = '';
   for (const m of text.matchAll(/"(?:[^"\\]|\\.)*"|[{}[\],:]|[^\s{}[\],:"]+/g)) {
     const t = m[0];
+    const found =
+      previous === ':' &&
+      stack.length === path.length &&
+      [...stack.slice(1), key].join('\n') === path.join('\n');
     if (t === ':') key = JSON.parse(previous);
     else if (t === '{' || t === '[') {
+      if (found) start = m.index;
       stack.push(key);
       key = null;
-    } else if (t === '}' || t === ']') stack.pop();
-    else if (
-      previous === ':' &&
-      [...stack.slice(1), key].join('\n') === path.join('\n') &&
-      stack.length === path.length
-    )
-      return [m.index, m.index + t.length];
+    } else if (t === '}' || t === ']') {
+      stack.pop();
+      if (start !== null && stack.length === path.length) return [start, m.index + 1];
+    } else if (found) return [m.index, m.index + t.length];
     previous = t;
   }
   return null;
@@ -216,30 +222,36 @@ function sourceOf(name) {
   for (const file of [...own, ...shared]) {
     const text = readFileSync(file, 'utf8');
     const span = valueSpan(text, [...path, '$value']);
-    if (span) return { file, text, span, shared: theme !== 'default' && !own.includes(file) };
+    if (!span) continue;
+    const token = path.reduce((node, key) => node[key], JSON.parse(text));
+    return { file, text, span, token, shared: theme !== 'default' && !own.includes(file) };
   }
   return null;
 }
 
 // Figma's value in the form the token file uses: rem stays rem, px stays px.
-function toSource(value, old) {
-  if (typeof value === 'string')
+function toSource(value, token) {
+  if (typeof value === 'string') {
+    if (value.startsWith('#')) return JSON.stringify(toDtcgColor(value));
     return JSON.stringify(
       value.startsWith('>') ? `{${value.slice(1).replaceAll('/', '.')}}` : value,
     );
-  const unit = /^"-?[\d.]+(rem|em|px)"$/.exec(old)?.[1];
-  if (unit === 'px') return `"${value}px"`;
-  if (unit) return `"${+(value / 16).toFixed(5)}${unit}"`;
-  return /^-?[\d.]+$/.test(old) ? String(value) : null;
+  }
+  const old = token.$value;
+  const relative = +(value / 16).toFixed(5);
+  if (old?.unit === 'px') return JSON.stringify({ value, unit: 'px' });
+  if (old?.unit === 'rem') return JSON.stringify({ value: relative, unit: 'rem' });
+  if (typeof old !== 'number') return null;
+  return String(token.$extensions?.[EXT]?.unit === 'em' ? relative : value);
 }
 
-function pull(items) {
+async function pull(items) {
   const skipped = [];
   const done = [];
   for (const item of items) {
     const reason = problem(item);
     const source = reason ? null : sourceOf(item.name);
-    const next = source && toSource(item.figma, source.text.slice(...source.span));
+    const next = source && toSource(item.figma, source.token);
     if (reason) skipped.push({ ...item, reason });
     else if (!source) skipped.push({ ...item, reason: 'has no token file.' });
     else if (source.shared)
@@ -251,7 +263,9 @@ function pull(items) {
       skipped.push({ ...item, reason: `can't be written in ${source.file}.` });
     else {
       const [start, end] = source.span;
-      writeFileSync(source.file, source.text.slice(0, start) + next + source.text.slice(end));
+      const text = source.text.slice(0, start) + next + source.text.slice(end);
+      const options = await resolveConfig(source.file);
+      writeFileSync(source.file, await format(text, { ...options, filepath: source.file }));
       done.push({ ...item, file: source.file });
     }
   }
@@ -453,10 +467,10 @@ const commands = {
     if (!Object.values(groups).some((g) => g.length))
       console.log(`Figma and code match (${Object.keys(code).length} variables).`);
   },
-  pull() {
+  async pull() {
     const items = pick(compare(figmaValues(input)), 'figma');
     if (!items.length) return console.log('Nothing has changed in Figma.');
-    pull(items);
+    await pull(items);
   },
   push() {
     const items = pick(compare(figmaValues(input)), 'code');
@@ -487,4 +501,4 @@ const commands = {
 };
 if (!commands[command])
   fail(`Commands: ${Object.keys(commands).join(', ')}. See the top of scripts/figma-sync.js.`);
-commands[command]();
+await commands[command]();

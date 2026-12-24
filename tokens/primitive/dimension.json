@@ -1,40 +1,40 @@
 {
   "space": {
     "0": {
-      "$value": "0rem"
+      "$value": { "value": 0, "unit": "rem" }
     },
     "1": {
-      "$value": "0.25rem"
+      "$value": { "value": 0.25, "unit": "rem" }
     },
     "2": {
-      "$value": "0.5rem"
+      "$value": { "value": 0.5, "unit": "rem" }
     },
     "3": {
-      "$value": "0.75rem"
+      "$value": { "value": 0.75, "unit": "rem" }
     },
     "4": {
-      "$value": "1rem"
+      "$value": { "value": 1, "unit": "rem" }
     },
     "5": {
-      "$value": "1.25rem"
+      "$value": { "value": 1.25, "unit": "rem" }
     },
     "6": {
-      "$value": "1.5rem"
+      "$value": { "value": 1.5, "unit": "rem" }
     },
     "8": {
-      "$value": "2rem"
+      "$value": { "value": 2, "unit": "rem" }
     },
     "10": {
-      "$value": "2.5rem"
+      "$value": { "value": 2.5, "unit": "rem" }
     },
     "12": {
-      "$value": "3rem"
+      "$value": { "value": 3, "unit": "rem" }
     },
     "16": {
-      "$value": "4rem"
+      "$value": { "value": 4, "unit": "rem" }
     },
     "20": {
-      "$value": "5rem"
+      "$value": { "value": 5, "unit": "rem" }
     },
     "$type": "dimension",
     "$description": "Spacing scale on a 4px (0.25rem) grid. Token number × 4 = pixels."
@@ -43,23 +43,23 @@
     "$type": "dimension",
     "$description": "Heights for interactive controls. All meet the 24px minimum target size (WCAG 2.5.8). A primitive scale, so a theme can change it.",
     "xs": {
-      "$value": "1.5rem",
+      "$value": { "value": 1.5, "unit": "rem" },
       "$description": "24px. The minimum: the target around checkboxes and radios, and the height of a switch."
     },
     "sm": {
-      "$value": "1.75rem",
+      "$value": { "value": 1.75, "unit": "rem" },
       "$description": "28px. Dense UI: table rows, toolbars."
     },
     "md": {
-      "$value": "2.25rem",
+      "$value": { "value": 2.25, "unit": "rem" },
       "$description": "36px. Standard controls."
     },
     "lg": {
-      "$value": "2.75rem",
+      "$value": { "value": 2.75, "unit": "rem" },
       "$description": "44px. Prominent controls."
     },
     "xl": {
-      "$value": "3.25rem",
+      "$value": { "value": 3.25, "unit": "rem" },
       "$description": "52px. Not used by components yet; themes with roomier controls use it."
     }
   },
@@ -67,15 +67,15 @@
     "$type": "dimension",
     "$description": "Checkbox and radio boxes. Drawn smaller than the 24px target (touch-size.xs) so they sit with 14px text; the target stays 24px. Even sizes, so the radio dot centres exactly.",
     "size": {
-      "$value": "1.125rem",
+      "$value": { "value": 1.125, "unit": "rem" },
       "$description": "18px box."
     },
     "dot": {
-      "$value": "0.5rem",
+      "$value": { "value": 0.5, "unit": "rem" },
       "$description": "8px radio dot."
     },
     "pupil": {
-      "$value": "0.375rem",
+      "$value": { "value": 0.375, "unit": "rem" },
       "$description": "6px pupil in the switch thumb."
     }
   },
@@ -83,64 +83,66 @@
     "$type": "dimension",
     "$description": "Icon sizes. text follows the font size around it (in buttons, alerts, selects); the others are fixed. For Figma, em becomes px at 16px.",
     "text": {
-      "$value": "1.25em",
+      "$type": "number",
+      "$value": 1.25,
+      "$extensions": { "uk.co.parley": { "type": "dimension", "unit": "em" } },
       "$description": "1.25 × the text around it: 17.5px beside 14px text."
     },
     "sm": {
-      "$value": "1rem",
+      "$value": { "value": 1, "unit": "rem" },
       "$description": "16px. Dense UI: tables, toolbars."
     },
     "md": {
-      "$value": "1.25rem",
+      "$value": { "value": 1.25, "unit": "rem" },
       "$description": "20px."
     },
     "lg": {
-      "$value": "1.5rem",
+      "$value": { "value": 1.5, "unit": "rem" },
       "$description": "24px."
     }
   },
   "radius": {
     "$type": "dimension",
     "none": {
-      "$value": "0rem"
+      "$value": { "value": 0, "unit": "rem" }
     },
     "sm": {
-      "$value": "0.125rem"
+      "$value": { "value": 0.125, "unit": "rem" }
     },
     "md": {
-      "$value": "0.25rem"
+      "$value": { "value": 0.25, "unit": "rem" }
     },
     "lg": {
-      "$value": "0.5rem"
+      "$value": { "value": 0.5, "unit": "rem" }
     },
     "xl": {
-      "$value": "0.75rem"
+      "$value": { "value": 0.75, "unit": "rem" }
     },
     "full": {
-      "$value": "9999px"
+      "$value": { "value": 9999, "unit": "px" }
     }
   },
   "beak": {
     "$type": "dimension",
     "$description": "The beak: one deep curve on the top end corner, with the other three corners sharp, from the Parley mark. It marks whose turn it is to speak. About 0.42 of the height, as in the mark. Set every step to radius.sm in a theme to switch it off.",
     "xs": {
-      "$value": "0.5rem",
+      "$value": { "value": 0.5, "unit": "rem" },
       "$description": "8px. A tag."
     },
     "sm": {
-      "$value": "0.75rem",
+      "$value": { "value": 0.75, "unit": "rem" },
       "$description": "12px. Small controls."
     },
     "md": {
-      "$value": "1rem",
+      "$value": { "value": 1, "unit": "rem" },
       "$description": "16px. Standard controls."
     },
     "lg": {
-      "$value": "1.25rem",
+      "$value": { "value": 1.25, "unit": "rem" },
       "$description": "20px. Large controls."
     },
     "xl": {
-      "$value": "2rem",
+      "$value": { "value": 2, "unit": "rem" },
       "$description": "32px. Dialogs."
     }
   },
@@ -155,41 +157,41 @@
   "border-width": {
     "$type": "dimension",
     "thin": {
-      "$value": "1px"
+      "$value": { "value": 1, "unit": "px" }
     },
     "thick": {
-      "$value": "2px"
+      "$value": { "value": 2, "unit": "px" }
     }
   },
   "focus": {
     "$type": "dimension",
     "$description": "Focus ring geometry. Colour comes from the surface (color.focus).",
     "width": {
-      "$value": "2px",
+      "$value": { "value": 2, "unit": "px" },
       "$description": "2px: crisp next to hairline borders, and still the 2px minimum for a visible focus indicator."
     },
     "offset": {
-      "$value": "2px"
+      "$value": { "value": 2, "unit": "px" }
     }
   },
   "size": {
     "$type": "dimension",
     "$description": "Sizes for containers such as dialogs, readable text columns and floating lists.",
     "sm": {
-      "$value": "24rem"
+      "$value": { "value": 24, "unit": "rem" }
     },
     "md": {
-      "$value": "32rem"
+      "$value": { "value": 32, "unit": "rem" }
     },
     "prose": {
-      "$value": "36rem",
+      "$value": { "value": 36, "unit": "rem" },
       "$description": "A comfortable line length for reading: 60 to 75 characters a line of body text on the content scale. 40rem gave up to 88."
     },
     "lg": {
-      "$value": "48rem"
+      "$value": { "value": 48, "unit": "rem" }
     },
     "list": {
-      "$value": "22rem",
+      "$value": { "value": 22, "unit": "rem" },
       "$description": "The tallest a floating list of options gets, about eight options. Longer lists scroll."
     }
   },
@@ -200,17 +202,17 @@
       "$value": [
         {
           "color": "{color.shadow.near}",
-          "offsetX": "0rem",
-          "offsetY": "0.0625rem",
-          "blur": "0.125rem",
-          "spread": "0rem"
+          "offsetX": { "value": 0, "unit": "rem" },
+          "offsetY": { "value": 0.0625, "unit": "rem" },
+          "blur": { "value": 0.125, "unit": "rem" },
+          "spread": { "value": 0, "unit": "rem" }
         },
         {
           "color": "{color.shadow.far}",
-          "offsetX": "0rem",
-          "offsetY": "0.75rem",
-          "blur": "2rem",
-          "spread": "-0.25rem"
+          "offsetX": { "value": 0, "unit": "rem" },
+          "offsetY": { "value": 0.75, "unit": "rem" },
+          "blur": { "value": 2, "unit": "rem" },
+          "spread": { "value": -0.25, "unit": "rem" }
         }
       ],
       "$description": "A dialog or menu lifted off the page: a tight contact shadow and a soft lift."

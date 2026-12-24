@@ -1,7 +1,8 @@
 // Builds Parley's design tokens with Style Dictionary.
 // See docs/token-architecture.md for the layers and the rules between them.
 //
-// Input: W3C-format JSON in /tokens (kept in step with Figma by /parley-figma-sync)
+// Input: JSON in /tokens in the Design Tokens Community Group format, version 2025.10 (kept in
+// step with Figma by /parley-figma-sync). scripts/token-format.js checks and reads it.
 //   primitive/*.json          raw values: palettes and scales
 //   foundation/*.json         reusable aliases: space-md, touch-size-default…
 //   semantic/feedback.json    status colours, the same on every surface
@@ -30,6 +31,7 @@
 // between the viewport widths set in parley.config.json (fluidType). Figma gets both sizes.
 //
 // The build fails if:
+//   - a token file doesn't follow the DTCG format, or a token links to one of another type
 //   - a semantic or foundation token holds a raw value instead of referencing a primitive
 //   - a component token holds a raw value or references a palette colour directly
 //   - surfaces don't all define the same tokens
@@ -41,6 +43,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import StyleDictionary from 'style-dictionary';
+import { checkFormat, toCssValues } from './token-format.js';
 
 const PREFIX = 'pl';
 const SURFACES = ['default', 'subtle', 'inverse', 'brand'];
@@ -218,6 +221,33 @@ const CONTRAST_PAIRS = [
   ['color.focus', 'dialog.bg', 3, 'focus ring in a dialog'],
 ];
 
+// --- Format ----------------------------------------------------------------------------------
+const tokenFiles = readdirSync('tokens', { recursive: true })
+  .filter((f) => f.endsWith('.json') && !f.includes('$'))
+  .map((f) => `tokens/${f}`);
+const proposalFiles = existsSync('proposals')
+  ? readdirSync('proposals')
+      .map((d) => `proposals/${d}/tokens.json`)
+      .filter((f) => existsSync(f))
+  : [];
+const formatProblems = checkFormat(
+  Object.fromEntries(
+    [...tokenFiles, ...proposalFiles].map((f) => [f, JSON.parse(readFileSync(f, 'utf8'))]),
+  ),
+);
+if (formatProblems.length) {
+  console.error(
+    `\nNot in the DTCG format (see docs/token-architecture.md):\n  ${formatProblems.join('\n  ')}\n`,
+  );
+  process.exit(1);
+}
+// Each file becomes CSS-style values as it's read, before Style Dictionary merges them.
+StyleDictionary.registerParser({
+  name: 'parley/dtcg',
+  pattern: /\.json$/,
+  parser: ({ contents }) => toCssValues(JSON.parse(contents)),
+});
+
 const tierOf = (t) =>
   t.filePath.match(
     /tokens\/(?:themes\/[^/]+\/|modes\/[^/]+\/[^/]+\/)?(primitive|foundation|semantic|component)\//,
@@ -244,6 +274,7 @@ async function loadSurface(surface, theme, mode) {
       `tokens/semantic/surface-${surface}.json`,
       'tokens/component/**/*.json',
     ],
+    parsers: ['parley/dtcg'],
     log: { verbosity: 'silent', warnings: 'disabled' },
     platforms: { css: { prefix: PREFIX, transforms: ['name/kebab'] } },
   });
@@ -425,7 +456,7 @@ const fluid = (min, max) => {
   const intercept = a - (slope * FLUID.minViewport) / 16;
   return `clamp(${a}rem, ${round(intercept)}rem + ${round(slope * 100)}vw, ${b}rem)`;
 };
-// Shadows are W3C composite tokens: one layer or a list of them. Easings are cubic Béziers.
+// Shadows are composite tokens: one layer or a list of them. Easings are cubic Béziers.
 const shadowCss = (v) =>
   [v]
     .flat()
@@ -582,7 +613,7 @@ ${lines.join('\n')}
 });
 
 // --- Proposals -------------------------------------------------------------------------------
-// proposals/<slug>/tokens.json holds the tokens a design proposal would add, in the same W3C
+// proposals/<slug>/tokens.json holds the tokens a design proposal would add, in the same
 // format and with the names they would have if promoted (button.spinner.size). It lives outside
 // /tokens, so Tokens Studio and the system ignore it. Each token becomes a Sass alias in
 // proposals/<slug>/_tokens.scss. References resolve to fd. or sem. (component tokens resolve
@@ -611,7 +642,7 @@ for (const slug of proposalDirs) {
   const file = `proposals/${slug}/tokens.json`;
   const lines = [];
   let fresh = 0;
-  for (const t of flatten(JSON.parse(readFileSync(file, 'utf8')))) {
+  for (const t of flatten(toCssValues(JSON.parse(readFileSync(file, 'utf8'))))) {
     const name = t.path.join('-');
     const ref = typeof t.value === 'string' ? t.value.match(/^\{([^}]+)\}$/)?.[1] : undefined;
     const desc = t.description ? ` ${t.description}` : '';

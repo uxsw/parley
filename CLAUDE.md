@@ -31,7 +31,8 @@ flag where work conflicts with it rather than treating it as fixed.
 
 Read `docs/token-architecture.md` before changing tokens or component CSS. In short:
 
-- Source of truth: W3C-format JSON in `/tokens`. Changes move between it and
+- Source of truth: JSON in `/tokens`, in the Design Tokens Community Group (DTCG) format, version
+  2025.10. See File format in `docs/token-architecture.md`. Changes move between it and
   the Figma file's variables, either way, with the `/parley-figma-sync` skill (see `figma/README.md`).
   Never edit `figma/synced.*.json` by hand. Layers:
   primitive → foundation → semantic (one file per surface) → component.
@@ -50,7 +51,8 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   `data-<attribute>="<value>"`. They override foundation tokens only.
 - **Explicit colours only.** No `oklch(from …)`, `color-mix()` or other derived colours. If a
   state needs a colour, it gets a token.
-- The build fails on raw values in foundation, semantic or component tokens, on palette colours
+- Scripts that read token files pass them through `toCssValues` in `scripts/token-format.js`.
+- The build fails on anything outside the DTCG format, on raw values in foundation, semantic or component tokens, on palette colours
   in component tokens, and on any contrast failure. Fix the mapping; never lower the target.
 
 ## Themes

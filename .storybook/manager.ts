@@ -9,10 +9,10 @@ import typography from '../tokens/primitive/typography.json';
 // Storybook's own frame (sidebar, toolbar, tabs) in Parley's brand.
 // Colours come from the primitive palette, so they follow it if it changes.
 const { brand, neutral } = primitives.color;
-const ink = neutral['950'].$value;
-const ember = brand['600'].$value;
-const sans = typography['font-family'].sans.$value;
-const mono = typography['font-family'].mono.$value;
+const ink = neutral['950'].$value.hex;
+const ember = brand['600'].$value.hex;
+const sans = typography['font-family'].sans.$value.join(', ');
+const mono = typography['font-family'].mono.$value.join(', ');
 
 // The parrot mark (brand/parley-mark-colour.svg) and the wordmark (brand/parley-wordmark.svg, served
 // from the brand folder).

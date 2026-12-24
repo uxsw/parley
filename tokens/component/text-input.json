@@ -62,8 +62,9 @@
       "$description": "Between the icon and the text."
     },
     "icon-size": {
-      "$type": "dimension",
+      "$type": "number",
       "$value": "{icon-size.text}",
+      "$extensions": { "uk.co.parley": { "type": "dimension", "unit": "em" } },
       "$description": "Follows the text size."
     },
     "font-size": {

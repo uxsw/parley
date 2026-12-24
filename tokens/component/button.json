@@ -79,14 +79,16 @@
       "$description": "Space between icon and label."
     },
     "icon-size": {
-      "$type": "dimension",
+      "$type": "number",
       "$value": "{icon-size.text}",
+      "$extensions": { "uk.co.parley": { "type": "dimension", "unit": "em" } },
       "$description": "Icons follow the label's text size."
     },
     "spinner": {
       "size": {
-        "$type": "dimension",
+        "$type": "number",
         "$value": "{icon-size.text}",
+        "$extensions": { "uk.co.parley": { "type": "dimension", "unit": "em" } },
         "$description": "loading: the spinner takes the start icon's place, at the same size."
       },
       "border-width": {
