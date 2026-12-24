@@ -2,7 +2,7 @@
 // Story tests simulate keys, which can't trigger what the browser itself does, such as Escape
 // closing a native <dialog> or arrow keys moving between native radios. These can.
 
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -839,6 +839,30 @@ describe('Alert', () => {
     await vi.waitFor(() => expect(onDismiss).toHaveBeenCalledOnce());
     await expect.element(page.getByText(/Still true/)).toBeVisible();
     expect(container.querySelector('[data-closing]')).toBeNull();
+  });
+
+  test('takes focus through its ref, and Tab carries on to the link inside', async () => {
+    const summary = createRef<HTMLDivElement>();
+    render(
+      <Alert ref={summary} tabIndex={-1} variant="danger" title="There is a problem">
+        <a href="#name">Enter your full name</a>
+      </Alert>,
+    );
+    summary.current?.focus();
+    expect(container.querySelector('.pl-alert')).toBe(document.activeElement);
+    await userEvent.keyboard('{Tab}');
+    await expect.element(page.getByRole('link', { name: 'Enter your full name' })).toHaveFocus();
+  });
+
+  test('can still be dismissed when it has a ref', async () => {
+    const onDismiss = vi.fn();
+    render(
+      <Alert ref={createRef<HTMLDivElement>()} onDismiss={onDismiss}>
+        New: exports
+      </Alert>,
+    );
+    await userEvent.keyboard('{Tab}{Enter}');
+    await vi.waitFor(() => expect(onDismiss).toHaveBeenCalledOnce());
   });
 });
 

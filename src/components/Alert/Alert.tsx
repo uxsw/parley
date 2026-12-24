@@ -1,4 +1,4 @@
-import { useRef, type HTMLAttributes, type ReactNode } from 'react';
+import { useImperativeHandle, useRef, type HTMLAttributes, type ReactNode, type Ref } from 'react';
 import { cx } from '../../utils/cx';
 import { Icon, type IconName } from '../Icon/Icon';
 
@@ -25,6 +25,8 @@ interface AlertOwnProps {
   onDismiss?: () => void;
   /** Label for the dismiss button, for screen readers. */
   dismissLabel?: string;
+  /** The alert itself, e.g. to move focus to an error summary. Needs tabIndex={-1} to take focus. */
+  ref?: Ref<HTMLDivElement>;
   children?: ReactNode;
 }
 
@@ -53,16 +55,20 @@ export function Alert({
   action,
   onDismiss,
   dismissLabel = 'Dismiss',
+  ref,
   className,
   children,
   ...rest
 }: AlertProps) {
   const Title = headingLevel ? (`h${headingLevel}` as const) : 'p';
   const role = live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined;
-  const ref = useRef<HTMLDivElement>(null);
+  const alertElement = useRef<HTMLDivElement>(null);
+
+  // Alert needs the element too, to fade it out, so both share it.
+  useImperativeHandle(ref, () => alertElement.current!);
 
   const dismiss = async () => {
-    const alert = ref.current;
+    const alert = alertElement.current;
     if (!alert || alert.hasAttribute('data-closing')) return;
     alert.setAttribute('data-closing', '');
     await Promise.allSettled(alert.getAnimations().map((a) => a.finished));
@@ -73,7 +79,7 @@ export function Alert({
 
   return (
     <div
-      ref={ref}
+      ref={alertElement}
       className={cx('pl-alert', variant !== 'info' && `pl-alert--${variant}`, className)}
       role={role}
       // The tint is light on every surface, so what's inside always uses the light surface's colours.
