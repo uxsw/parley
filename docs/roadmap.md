@@ -58,7 +58,8 @@ from Parley, with nothing invented. Try the prompt before jobs 2 and 3 as well, 
 
 ### 4. Build one small real product
 
-**Status:** not started
+**Status:** planned. The product is Parley's own website: see the [brief](site-brief.md) and the plan for its
+[first slice](site-first-slice.md). It lives in this repo, so how separate projects install and update Parley is still open.
 
 Nothing uses Parley yet, so we can't tell what it's missing.
 

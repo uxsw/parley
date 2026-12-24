@@ -1,7 +1,7 @@
 # Parley website: brief
 
-**Status: draft, not approved.** Started 24 December 2026. Nothing is built from this until John
-approves it.
+**Status: approved by John, 24 December 2026.** The plan for building it starts with the
+[first slice](site-first-slice.md).
 
 ## What it is
 
@@ -14,7 +14,7 @@ job 4 on the [roadmap](roadmap.md), "Build one small real product".
 > Designers and design engineers who want to see how a system like this is made, and take it as a
 > starting point for their own.
 
-It's also John's portfolio piece and his own reference. If it works for the people above, it does both.
+It's also John's portfolio piece, and a reference for John's own work. If it works for the people above, it does both.
 We don't expect many people to use Parley as it stands on a real project.
 
 ## What a visitor should leave with
@@ -131,7 +131,7 @@ They need a site header, footer, side navigation, code block and long-form text 
 Parley has. Build them on the site first and log them as gaps. Storybook's specimen pages already have
 rough versions of some.
 
-Build the slice at a preview address. Storybook keeps the main address until the slice is approved.
+Build the slice at a preview address, following the [plan](site-first-slice.md). Storybook keeps the main address until the slice is approved.
 
 **Done when:** all three pages are live, work on a phone and by keyboard, and the log has its first
 entries.
