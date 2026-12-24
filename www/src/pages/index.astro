@@ -1,0 +1,21 @@
+---
+import { Link, Stack } from '../../../src';
+import Page from '../layouts/Page.astro';
+---
+
+<Page
+  title="Parley"
+  description="Parley is a design system where design, code and documentation stay in step."
+>
+  <Stack gap={6}>
+    <h1>Parley</h1>
+    <p>
+      Parley is a design system where design, code and documentation stay in step. Its website is
+      being built here.
+    </p>
+    <p>
+      Until it’s ready, see the components in <Link href="/">Storybook</Link> or{' '}
+      <Link href="/search">ask a question about Parley</Link>.
+    </p>
+  </Stack>
+</Page>

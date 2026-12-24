@@ -23,6 +23,7 @@
     ".storybook",
     "scripts",
     "tests/keyboard",
-    "tests/site"
+    "tests/site",
+    "tests/www"
   ]
 }

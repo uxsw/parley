@@ -3,6 +3,7 @@ dist/
 storybook-static/
 .vitest/
 playground/dist/
+www/.astro/
 *.log
 .DS_Store
 .vercel

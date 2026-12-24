@@ -178,6 +178,9 @@ sense without the sections around it. Keep `mcp/search.js` free of anything spec
 - `npm run site` — the live site's own pages (`site/`): the search page (`docs/search.md`) and the
   404 page, built along with Storybook. Showpieces, not part of Parley: never copy their CSS or
   drawing into components
+- `npm run www` — Parley's website (`www/`, Astro) on :4321/next/. Built with Parley but not part of it:
+  its classes start with `site-`, and what Parley couldn't do is logged in `docs/site-gaps.md`. Plan:
+  `docs/site-first-slice.md`. `npm run test:www` builds it and tests every page
 - `npm run build` — CSS, Storybook and playground
 - `npm run ai-docs` — regenerate `parley.md` and `src/generated/docs.json`
 - `npm run api` — the MCP server and the search page's answers on :3333, to try them before they're published

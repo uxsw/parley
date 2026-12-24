@@ -59,6 +59,7 @@ whether a component is ready. [Skills](docs/skills.md) lists them and what to ty
 | `icons/`          | Which icons the components use, and the sets to draw them from                   |
 | `playground/`     | An app for prototypes                                                            |
 | `site/`           | The live site's search page, and its 404 page. Bring a cracker for the parrot    |
+| `www/`            | Parley's website, being built at `/next/`. See `docs/site-first-slice.md`        |
 | `mcp/`            | The server that lets AI tools look things up in Parley                           |
 | `proposals/`      | Design ideas being tried out, not part of the system                             |
 | `tests/prompts/`  | Prompts that check AI tools use Parley correctly                                 |

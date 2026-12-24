@@ -1,7 +1,7 @@
 ---
 name: Alert
 status: alpha
-summary: Tells people something important about the page or what just happened: information, success, a warning or an error.
+summary: Tells people something important about the page or what just happened, whether it's information, success, a warning or an error.
 css: pl-alert
 react: Alert
 figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-178

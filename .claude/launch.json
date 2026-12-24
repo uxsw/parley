@@ -12,6 +12,13 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["vite", "--config", "site/vite.config.ts", "--strictPort"],
       "port": 5174
+    },
+    {
+      "name": "www",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "www"],
+      "port": 4321,
+      "url": "http://localhost:4321"
     }
   ]
 }

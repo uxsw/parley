@@ -1,6 +1,8 @@
 dist
 storybook-static
 playground/dist
+www/dist
+www/.astro
 package-lock.json
 # Prose docs: Prettier pads markdown tables, which makes them harder to edit
 docs
