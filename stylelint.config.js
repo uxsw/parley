@@ -70,6 +70,18 @@ export default {
   },
   overrides: [
     {
+      // The website isn't part of Parley, so its class names say so.
+      files: ['www/src/**/*.scss'],
+      rules: {
+        'selector-class-pattern': [
+          `^site-${kebab}(?:__${kebab})?(?:--${kebab})?$`,
+          {
+            message: (name) => `"${name}" must be prefixed BEM for the site, e.g. site-header__nav`,
+          },
+        ],
+      },
+    },
+    {
       files: ['src/components/**/*.scss', 'src/styles/base/**/*.scss', 'proposals/**/*.scss'],
       rules: {
         'declaration-property-value-disallowed-list': [

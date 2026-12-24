@@ -1,3 +1,5 @@
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/react-vite';
 import { build, type Plugin } from 'vite';
@@ -16,6 +18,26 @@ const sitePages = (): Plugin => {
       await build({
         configFile: fileURLToPath(new URL('../site/vite.config.ts', import.meta.url)),
         build: { outDir },
+      });
+    },
+  };
+};
+
+// Parley's website (www/) is published from the same folder, under /next/ until it's ready. Astro
+// runs on its own, because it and Storybook each expect to be in charge of Vite.
+const website = (): Plugin => {
+  let outDir: string;
+  return {
+    name: 'parley-website',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir, 'next');
+    },
+    closeBundle() {
+      execFileSync('npx', ['astro', 'build', '--root', 'www', '--outDir', outDir], {
+        cwd: fileURLToPath(new URL('..', import.meta.url)),
+        env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+        stdio: 'inherit',
       });
     },
   };
@@ -55,7 +77,10 @@ const config: StorybookConfig = {
     // The AI guidelines, so any AI tool can be given one link: <site>/parley.md.
     { from: '../parley.md', to: '/parley.md' },
   ],
-  viteFinal: (config) => ({ ...config, plugins: [...(config.plugins ?? []), sitePages()] }),
+  viteFinal: (config) => ({
+    ...config,
+    plugins: [...(config.plugins ?? []), sitePages(), website()],
+  }),
 };
 
 export default config;

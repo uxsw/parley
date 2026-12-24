@@ -1,7 +1,7 @@
 # Parley website: the first slice
 
-**Status: draft plan, waiting for John's go-ahead.** Written 24 December 2026, from the approved
-[brief](site-brief.md).
+**Status: started.** Written 24 December 2026, from the approved [brief](site-brief.md). Step 1 is built, and is
+done once it's live.
 
 Three pages: the home page, the Button page and an article about the beak. They test the setup, the look
 and the writing before we commit to the rest of the site.
@@ -17,14 +17,9 @@ A throwaway copy of Parley, built with Astro 7.5 on 24 December 2026, to check t
   100KB of compressed JavaScript, so only pages with live examples should load it.
 - **One guidance file needs a small fix.** Alert's `summary` has a colon in it, which Astro can't read.
 - **Code blocks bring their own colours**, so they need Parley's instead, checked for contrast.
-- **Astro needs Node 22.23.4 or later.** John's computer has 22.12, which is also older than Parley already asks
-  for. The project's own setting is Node 24.
+- **Astro needs Node 22.23.4 or later**, so Parley now asks for that too. The project's own setting is Node 24.
 
-## Before starting
-
-- **John:** install Node 24 from [nodejs.org](https://nodejs.org).
-- **John:** in Vercel's project settings, check that the Node version is 24, and note the build command. Step 1
-  has to add the site to it.
+Vercel needs no new settings. It already runs Storybook's build, which now builds the site as well.
 
 ## Where it lives
 

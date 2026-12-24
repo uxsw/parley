@@ -127,7 +127,7 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 
 ### Alert
 
-Tells people something important about the page or what just happened: information, success, a warning or an error.
+Tells people something important about the page or what just happened, whether it's information, success, a warning or an error.
 
 - React: `<Alert>` · CSS: `.pl-alert` · Status: alpha
 
