@@ -16,8 +16,8 @@ import typography from '../tokens/primitive/typography.json';
 // their text falls back to Storybook's default typeface instead of Parley's.
 const docsTheme = create({
   base: 'light',
-  fontBase: typography['font-family'].sans.$value,
-  fontCode: typography['font-family'].mono.$value,
+  fontBase: typography['font-family'].sans.$value.join(', '),
+  fontCode: typography['font-family'].mono.$value.join(', '),
 });
 
 const preview: Preview = {

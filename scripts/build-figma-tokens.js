@@ -6,7 +6,7 @@
 //        npm run figma:tokens -- <theme> --surfaces   every surface as a mode (needs paid plans)
 //
 // Output: figma/tokens.<theme>.json, one file in Tokens Studio's own single-file format (value and
-// type, not the W3C $value and $type, which its import can misread), with four
+// type, not the DTCG $value and $type, which its import can misread), with four
 // token sets that become four Figma variable collections:
 //   Primitives   tokens/primitive, with the theme's overrides applied
 //   Foundation   tokens/foundation
@@ -26,6 +26,7 @@
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { EXT, toCssValues } from './token-format.js';
 
 const args = process.argv.slice(2);
 const config = existsSync('parley.config.json')
@@ -35,7 +36,6 @@ const theme = args.find((a) => !a.startsWith('--')) ?? config.defaultTheme ?? 'd
 const withSurfaces = args.includes('--surfaces');
 const SURFACES = ['default', 'subtle', 'inverse', 'brand'];
 const BASE_PX = 16;
-const EXT = 'uk.co.parley';
 
 const themes = ['default', ...readdirSync('tokens/themes')];
 if (!themes.includes(theme)) {
@@ -43,7 +43,7 @@ if (!themes.includes(theme)) {
   process.exit(1);
 }
 
-const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const read = (file) => toCssValues(JSON.parse(readFileSync(file, 'utf8')));
 const jsonIn = (dir) =>
   existsSync(dir)
     ? readdirSync(dir)
@@ -156,7 +156,7 @@ if (broken.length) {
 }
 
 // Write Tokens Studio's own format (value, type, description, with its type names). Its file
-// import can read the W3C format ($value) as this format and import empty sets, so we never
+// import can read the DTCG format ($value) as this format and import empty sets, so we never
 // give it the choice.
 const STUDIO_TYPES = {
   fontFamily: 'fontFamilies',

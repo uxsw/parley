@@ -119,6 +119,36 @@ The content scale's `xl`–`5xl` (headings, titles, display) are fluid; `xs`–`
   large, off a 16px base, rounded to whole pixels. Themes override either end like any other
   primitive.
 
+## File format
+
+Token files follow the [Design Tokens Community Group format](https://www.designtokens.org/tr/2025.10/format/),
+version 2025.10, so other tools that support it can read them. Raw values look like this:
+
+| Type           | Value                                                                               |
+| -------------- | ----------------------------------------------------------------------------------- |
+| Colour         | `{ "colorSpace": "srgb", "components": [0.8118, 0.2824, 0.1412], "hex": "#cf4824" }` |
+| Size           | `{ "value": 0.25, "unit": "rem" }` (`rem` or `px`)                                  |
+| Duration       | `{ "value": 120, "unit": "ms" }`                                                    |
+| Font family    | `["Geist Variable", "Geist", "system-ui"]`                                          |
+| Easing         | `[0.2, 0, 0, 1]`                                                                    |
+| Link to a token | `"{space.md}"`                                                                     |
+
+- **To change a colour by hand,** change `hex` and run `npm run tokens`. It stops and gives you the
+  matching `components` to paste in. A see-through colour also has `alpha`, from 0 to 1.
+- **The format has no `em`.** Letter spacing and `icon-size.text`, which follow the size of the text,
+  are plain numbers with their meaning in `$extensions`, the format's place for a tool's own
+  details. A token that links to one repeats it. Another tool sees only the number:
+
+  ```json
+  "$type": "number",
+  "$value": -0.02,
+  "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } }
+  ```
+
+- A token can only link to a token of the same type.
+- `scripts/token-format.js` checks the files and turns them into CSS values. Themes, modes and surfaces
+  are still Parley's own folders, not the format's separate resolver files.
+
 ## Motion
 
 Motion tokens are primitives in `tokens/primitive/motion.json`:

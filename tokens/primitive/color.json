@@ -2,286 +2,305 @@
   "color": {
     "$type": "color",
     "white": {
-      "$value": "#ffffff"
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" }
     },
     "black": {
-      "$value": "#000000"
+      "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "hex": "#000000" }
     },
     "transparent": {
-      "$value": "#ffffff00",
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0, "hex": "#ffffff" },
       "$description": "Fully transparent. Used for fills that show the surface through."
     },
     "scrim": {
-      "$value": "#1c191673",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1098, 0.098, 0.0863],
+        "alpha": 0.451,
+        "hex": "#1c1916"
+      },
       "$description": "Translucent ink wash behind modal dialogs, 45%: dims the page without blacking it out."
     },
     "shadow": {
       "$description": "Ink at low opacity, for the shadows of floating layers.",
       "near": {
-        "$value": "#1c191614",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1098, 0.098, 0.0863],
+          "alpha": 0.0784,
+          "hex": "#1c1916"
+        },
         "$description": "8%: the tight contact shadow."
       },
       "far": {
-        "$value": "#1c19162e",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.1098, 0.098, 0.0863],
+          "alpha": 0.1804,
+          "hex": "#1c1916"
+        },
         "$description": "18%: the soft lift shadow."
       }
     },
     "neutral": {
       "25": {
-        "$value": "#fbfaf9"
+        "$value": { "colorSpace": "srgb", "components": [0.9843, 0.9804, 0.9765], "hex": "#fbfaf9" }
       },
       "50": {
-        "$value": "#f4f3f1"
+        "$value": { "colorSpace": "srgb", "components": [0.9569, 0.9529, 0.9451], "hex": "#f4f3f1" }
       },
       "100": {
-        "$value": "#ebe9e6"
+        "$value": { "colorSpace": "srgb", "components": [0.9216, 0.9137, 0.902], "hex": "#ebe9e6" }
       },
       "200": {
-        "$value": "#dfdcd8"
+        "$value": { "colorSpace": "srgb", "components": [0.8745, 0.8627, 0.8471], "hex": "#dfdcd8" }
       },
       "300": {
-        "$value": "#c9c5c0"
+        "$value": { "colorSpace": "srgb", "components": [0.7882, 0.7725, 0.7529], "hex": "#c9c5c0" }
       },
       "400": {
-        "$value": "#a8a29e"
+        "$value": { "colorSpace": "srgb", "components": [0.6588, 0.6353, 0.6196], "hex": "#a8a29e" }
       },
       "500": {
-        "$value": "#8e8883"
+        "$value": { "colorSpace": "srgb", "components": [0.5569, 0.5333, 0.5137], "hex": "#8e8883" }
       },
       "600": {
-        "$value": "#76706c"
+        "$value": { "colorSpace": "srgb", "components": [0.4627, 0.4392, 0.4235], "hex": "#76706c" }
       },
       "700": {
-        "$value": "#615b57"
+        "$value": { "colorSpace": "srgb", "components": [0.3804, 0.3569, 0.3412], "hex": "#615b57" }
       },
       "800": {
-        "$value": "#4b4541"
+        "$value": { "colorSpace": "srgb", "components": [0.2941, 0.2706, 0.2549], "hex": "#4b4541" }
       },
       "900": {
-        "$value": "#332e2b"
+        "$value": { "colorSpace": "srgb", "components": [0.2, 0.1804, 0.1686], "hex": "#332e2b" }
       },
       "950": {
-        "$value": "#1c1916"
+        "$value": { "colorSpace": "srgb", "components": [0.1098, 0.098, 0.0863], "hex": "#1c1916" }
       },
       "$description": "Stone. Warm greys for text, borders and backgrounds. The light steps (25–300) are low in chroma and lean yellow rather than peach, so the page reads as paper, not beige. 25 is the page; cards and fields on it are white."
     },
     "brand": {
       "50": {
-        "$value": "#fef5f0"
+        "$value": { "colorSpace": "srgb", "components": [0.9961, 0.9608, 0.9412], "hex": "#fef5f0" }
       },
       "100": {
-        "$value": "#ffe7dc"
+        "$value": { "colorSpace": "srgb", "components": [1, 0.9059, 0.8627], "hex": "#ffe7dc" }
       },
       "200": {
-        "$value": "#fed1bd"
+        "$value": { "colorSpace": "srgb", "components": [0.9961, 0.8196, 0.7412], "hex": "#fed1bd" }
       },
       "300": {
-        "$value": "#ffae8b"
+        "$value": { "colorSpace": "srgb", "components": [1, 0.6824, 0.5451], "hex": "#ffae8b" }
       },
       "400": {
-        "$value": "#f28153"
+        "$value": { "colorSpace": "srgb", "components": [0.949, 0.5059, 0.3255], "hex": "#f28153" }
       },
       "500": {
-        "$value": "#dd5d2a"
+        "$value": { "colorSpace": "srgb", "components": [0.8667, 0.3647, 0.1647], "hex": "#dd5d2a" }
       },
       "600": {
-        "$value": "#cf4824"
+        "$value": { "colorSpace": "srgb", "components": [0.8118, 0.2824, 0.1412], "hex": "#cf4824" }
       },
       "700": {
-        "$value": "#b63611"
+        "$value": { "colorSpace": "srgb", "components": [0.7137, 0.2118, 0.0667], "hex": "#b63611" }
       },
       "750": {
-        "$value": "#a22c0a",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.6353, 0.1725, 0.0392],
+          "hex": "#a22c0a"
+        },
         "$description": "A half step, for hovering something already on 700, where 800 is too big a jump."
       },
       "800": {
-        "$value": "#821d00"
+        "$value": { "colorSpace": "srgb", "components": [0.5098, 0.1137, 0], "hex": "#821d00" }
       },
       "900": {
-        "$value": "#5c1002"
+        "$value": { "colorSpace": "srgb", "components": [0.3608, 0.0627, 0.0078], "hex": "#5c1002" }
       },
       "950": {
-        "$value": "#340602"
+        "$value": { "colorSpace": "srgb", "components": [0.2039, 0.0235, 0.0078], "hex": "#340602" }
       },
       "$description": "Ember, the beak. The brand colour and the colour of action: the one main button on a screen, the signature mark and the brand surface. 600 is the lightest ember that keeps white text at 4.5:1; 700 is its hover and raised panels. Swap this palette to rebrand."
     },
     "petrol": {
       "50": {
-        "$value": "#f0f9fc"
+        "$value": { "colorSpace": "srgb", "components": [0.9412, 0.9765, 0.9882], "hex": "#f0f9fc" }
       },
       "100": {
-        "$value": "#def0f7"
+        "$value": { "colorSpace": "srgb", "components": [0.8706, 0.9412, 0.9686], "hex": "#def0f7" }
       },
       "200": {
-        "$value": "#c1e3f0"
+        "$value": { "colorSpace": "srgb", "components": [0.7569, 0.8902, 0.9412], "hex": "#c1e3f0" }
       },
       "300": {
-        "$value": "#96cee3"
+        "$value": { "colorSpace": "srgb", "components": [0.5882, 0.8078, 0.8902], "hex": "#96cee3" }
       },
       "400": {
-        "$value": "#61b1cf"
+        "$value": { "colorSpace": "srgb", "components": [0.3804, 0.6941, 0.8118], "hex": "#61b1cf" }
       },
       "500": {
-        "$value": "#3797ba"
+        "$value": { "colorSpace": "srgb", "components": [0.2157, 0.5922, 0.7294], "hex": "#3797ba" }
       },
       "600": {
-        "$value": "#097ea2"
+        "$value": { "colorSpace": "srgb", "components": [0.0353, 0.4941, 0.6353], "hex": "#097ea2" }
       },
       "700": {
-        "$value": "#056787"
+        "$value": { "colorSpace": "srgb", "components": [0.0196, 0.4039, 0.5294], "hex": "#056787" }
       },
       "800": {
-        "$value": "#034f69"
+        "$value": { "colorSpace": "srgb", "components": [0.0118, 0.3098, 0.4118], "hex": "#034f69" }
       },
       "900": {
-        "$value": "#023549"
+        "$value": { "colorSpace": "srgb", "components": [0.0078, 0.2078, 0.2863], "hex": "#023549" }
       },
       "950": {
-        "$value": "#001d2a"
+        "$value": { "colorSpace": "srgb", "components": [0, 0.1137, 0.1647], "hex": "#001d2a" }
       },
       "$description": "Petrol, the plumage. Deep blue-teal, opposite ember. Everything chosen or interactive that is not the main action: checked controls, the selected tab, links, focus. Also info messages and the emphasised value in a chart."
     },
     "damson": {
       "50": {
-        "$value": "#fef3f9"
+        "$value": { "colorSpace": "srgb", "components": [0.9961, 0.9529, 0.9765], "hex": "#fef3f9" }
       },
       "100": {
-        "$value": "#fce6f1"
+        "$value": { "colorSpace": "srgb", "components": [0.9882, 0.902, 0.9451], "hex": "#fce6f1" }
       },
       "200": {
-        "$value": "#f7cfe4"
+        "$value": { "colorSpace": "srgb", "components": [0.9686, 0.8118, 0.8941], "hex": "#f7cfe4" }
       },
       "300": {
-        "$value": "#eeaed1"
+        "$value": { "colorSpace": "srgb", "components": [0.9333, 0.6824, 0.8196], "hex": "#eeaed1" }
       },
       "400": {
-        "$value": "#d985b6"
+        "$value": { "colorSpace": "srgb", "components": [0.851, 0.5216, 0.7137], "hex": "#d985b6" }
       },
       "500": {
-        "$value": "#c3669d"
+        "$value": { "colorSpace": "srgb", "components": [0.7647, 0.4, 0.6157], "hex": "#c3669d" }
       },
       "600": {
-        "$value": "#a94c85"
+        "$value": { "colorSpace": "srgb", "components": [0.6627, 0.298, 0.5216], "hex": "#a94c85" }
       },
       "700": {
-        "$value": "#8e3a6e"
+        "$value": { "colorSpace": "srgb", "components": [0.5569, 0.2275, 0.4314], "hex": "#8e3a6e" }
       },
       "800": {
-        "$value": "#702a55"
+        "$value": { "colorSpace": "srgb", "components": [0.4392, 0.1647, 0.3333], "hex": "#702a55" }
       },
       "900": {
-        "$value": "#4d1b3a"
+        "$value": { "colorSpace": "srgb", "components": [0.302, 0.1059, 0.2275], "hex": "#4d1b3a" }
       },
       "950": {
-        "$value": "#2b0c20"
+        "$value": { "colorSpace": "srgb", "components": [0.1686, 0.0471, 0.1255], "hex": "#2b0c20" }
       },
       "$description": "Damson. Plum, for editorial or feature moments. Not used by any semantic role yet."
     },
     "red": {
       "50": {
-        "$value": "#fff4f3"
+        "$value": { "colorSpace": "srgb", "components": [1, 0.9569, 0.9529], "hex": "#fff4f3" }
       },
       "100": {
-        "$value": "#fee6e5"
+        "$value": { "colorSpace": "srgb", "components": [0.9961, 0.902, 0.898], "hex": "#fee6e5" }
       },
       "200": {
-        "$value": "#ffcfcc"
+        "$value": { "colorSpace": "srgb", "components": [1, 0.8118, 0.8], "hex": "#ffcfcc" }
       },
       "300": {
-        "$value": "#ffaaa7"
+        "$value": { "colorSpace": "srgb", "components": [1, 0.6667, 0.6549], "hex": "#ffaaa7" }
       },
       "400": {
-        "$value": "#fd7273"
+        "$value": { "colorSpace": "srgb", "components": [0.9922, 0.4471, 0.451], "hex": "#fd7273" }
       },
       "500": {
-        "$value": "#e94b52"
+        "$value": { "colorSpace": "srgb", "components": [0.9137, 0.2941, 0.3216], "hex": "#e94b52" }
       },
       "600": {
-        "$value": "#cd2738"
+        "$value": { "colorSpace": "srgb", "components": [0.8039, 0.1529, 0.2196], "hex": "#cd2738" }
       },
       "700": {
-        "$value": "#ae1229"
+        "$value": { "colorSpace": "srgb", "components": [0.6824, 0.0706, 0.1608], "hex": "#ae1229" }
       },
       "800": {
-        "$value": "#8a021c"
+        "$value": { "colorSpace": "srgb", "components": [0.5412, 0.0078, 0.1098], "hex": "#8a021c" }
       },
       "900": {
-        "$value": "#600110"
+        "$value": { "colorSpace": "srgb", "components": [0.3765, 0.0039, 0.0627], "hex": "#600110" }
       },
       "950": {
-        "$value": "#370106"
+        "$value": { "colorSpace": "srgb", "components": [0.2157, 0.0039, 0.0235], "hex": "#370106" }
       },
       "$description": "Danger and errors. Pinker and cooler than ember so the two don't read as one colour."
     },
     "amber": {
       "50": {
-        "$value": "#fdf6e8"
+        "$value": { "colorSpace": "srgb", "components": [0.9922, 0.9647, 0.9098], "hex": "#fdf6e8" }
       },
       "100": {
-        "$value": "#fbebcc"
+        "$value": { "colorSpace": "srgb", "components": [0.9843, 0.9216, 0.8], "hex": "#fbebcc" }
       },
       "200": {
-        "$value": "#f6d89a"
+        "$value": { "colorSpace": "srgb", "components": [0.9647, 0.8471, 0.6039], "hex": "#f6d89a" }
       },
       "300": {
-        "$value": "#f4b93c"
+        "$value": { "colorSpace": "srgb", "components": [0.9569, 0.7255, 0.2353], "hex": "#f4b93c" }
       },
       "400": {
-        "$value": "#d69718"
+        "$value": { "colorSpace": "srgb", "components": [0.8392, 0.5922, 0.0941], "hex": "#d69718" }
       },
       "500": {
-        "$value": "#b97d02"
+        "$value": { "colorSpace": "srgb", "components": [0.7255, 0.4902, 0.0078], "hex": "#b97d02" }
       },
       "600": {
-        "$value": "#9c6500"
+        "$value": { "colorSpace": "srgb", "components": [0.6118, 0.3961, 0], "hex": "#9c6500" }
       },
       "700": {
-        "$value": "#815204"
+        "$value": { "colorSpace": "srgb", "components": [0.5059, 0.3216, 0.0157], "hex": "#815204" }
       },
       "800": {
-        "$value": "#653d03"
+        "$value": { "colorSpace": "srgb", "components": [0.3961, 0.2392, 0.0118], "hex": "#653d03" }
       },
       "900": {
-        "$value": "#472800"
+        "$value": { "colorSpace": "srgb", "components": [0.2784, 0.1569, 0], "hex": "#472800" }
       },
       "950": {
-        "$value": "#291400"
+        "$value": { "colorSpace": "srgb", "components": [0.1608, 0.0784, 0], "hex": "#291400" }
       },
       "$description": "Gold in the light steps, ochre in the dark. Warnings and warm highlights."
     },
     "green": {
       "50": {
-        "$value": "#f2f9ef"
+        "$value": { "colorSpace": "srgb", "components": [0.949, 0.9765, 0.9373], "hex": "#f2f9ef" }
       },
       "100": {
-        "$value": "#e3f2df"
+        "$value": { "colorSpace": "srgb", "components": [0.8902, 0.949, 0.8745], "hex": "#e3f2df" }
       },
       "200": {
-        "$value": "#cae6c3"
+        "$value": { "colorSpace": "srgb", "components": [0.7922, 0.902, 0.7647], "hex": "#cae6c3" }
       },
       "300": {
-        "$value": "#a4d39c"
+        "$value": { "colorSpace": "srgb", "components": [0.6431, 0.8275, 0.6118], "hex": "#a4d39c" }
       },
       "400": {
-        "$value": "#76b870"
+        "$value": { "colorSpace": "srgb", "components": [0.4627, 0.7216, 0.4392], "hex": "#76b870" }
       },
       "500": {
-        "$value": "#50a04e"
+        "$value": { "colorSpace": "srgb", "components": [0.3137, 0.6275, 0.3059], "hex": "#50a04e" }
       },
       "600": {
-        "$value": "#328735"
+        "$value": { "colorSpace": "srgb", "components": [0.1961, 0.5294, 0.2078], "hex": "#328735" }
       },
       "700": {
-        "$value": "#1e7028"
+        "$value": { "colorSpace": "srgb", "components": [0.1176, 0.4392, 0.1569], "hex": "#1e7028" }
       },
       "800": {
-        "$value": "#0c571c"
+        "$value": { "colorSpace": "srgb", "components": [0.0471, 0.3412, 0.1098], "hex": "#0c571c" }
       },
       "900": {
-        "$value": "#033c12"
+        "$value": { "colorSpace": "srgb", "components": [0.0118, 0.2353, 0.0706], "hex": "#033c12" }
       },
       "950": {
-        "$value": "#002108"
+        "$value": { "colorSpace": "srgb", "components": [0, 0.1294, 0.0314], "hex": "#002108" }
       },
       "$description": "Leaf. Success."
     },

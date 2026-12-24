@@ -16,6 +16,22 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Token files follow the DTCG 2025.10 format (2026-12-24)
+
+- **Question:** Should Parley's token files move to the stable Design Tokens Community Group format?
+- **Outcome:** Replace. John chose to do it now, while there is less to convert.
+- **Why:** It is the shared format that design tools and token tools are settling on. Parley already used its
+  structure, with values in an older style. Nothing Parley builds changed: the CSS, Sass and Figma file are
+  identical.
+- **Changed:** every raw value in `tokens/`, `scripts/token-format.js`, which checks and reads the format, and the
+  build and Figma scripts that use it. See File format in [token architecture](token-architecture.md).
+- **What it costs:** a colour is longer to write by hand, because the format needs its components as well as its hex.
+- **Where it differs:** the format has no `em`, so letter spacing and `icon-size.text` are numbers with the unit in
+  `$extensions`.
+- **Not done:** the format's resolver files, which describe themes and modes. Parley keeps its own folders for
+  now. Tokens Studio's paid multi-file sync hasn't been tried with the new values.
+- **Figma:** nothing to change.
+
 ## Menu (2026-12-23)
 
 - **Question:** How should people reach several actions on one thing without a row of buttons?
