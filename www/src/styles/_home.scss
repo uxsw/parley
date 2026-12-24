@@ -1,0 +1,393 @@
+// The home page. Its headings are larger than Parley's type scales go: see docs/site-gaps.md.
+@use 'measure';
+
+$wide: 60rem;
+$gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
+
+// Headings and controls on the left, words and results on the right.
+@mixin halves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $gap;
+
+  @media (width >= #{$wide}) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+@mixin display-heading {
+  font-size: clamp(var(--pl-space-8), 3.8vw, calc(var(--pl-space-20) * 0.75));
+  // stylelint-disable-next-line declaration-property-value-disallowed-list -- tighter than Parley goes: see docs/site-gaps.md
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+@layer site {
+  .site-hero {
+    padding-block: var(--pl-space-10) var(--pl-space-12);
+
+    @include halves;
+    @include measure.site-width;
+
+    @media (width >= #{$wide}) {
+      padding-block-start: var(--pl-space-6);
+    }
+
+    h1 {
+      font-size: clamp(var(--pl-space-12), 6.6vw, calc(var(--pl-space-20) * 1.2));
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- tighter than Parley goes: see docs/site-gaps.md
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+    }
+  }
+
+  .site-hero__words {
+    display: grid;
+    gap: var(--pl-space-6);
+    align-content: center;
+
+    > p {
+      max-inline-size: 30rem;
+      font-size: var(--pl-font-size-xl);
+    }
+  }
+
+  .site-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pl-space-3);
+  }
+
+  .site-band {
+    padding-block: clamp(var(--pl-space-12), 7vw, calc(var(--pl-space-20) * 1.3));
+    border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+
+    @include measure.site-width;
+
+    h2 {
+      @include display-heading;
+    }
+
+    h3 {
+      font-size: var(--pl-font-size-xl);
+    }
+  }
+
+  .site-band__lead {
+    padding-block-end: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+
+    @include halves;
+
+    > p {
+      max-inline-size: var(--pl-size-prose);
+      font-size: var(--pl-font-size-lg);
+    }
+  }
+
+  // Working components
+  .site-library {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--pl-space-10) var(--pl-space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-library__item {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--pl-space-1);
+
+    > p {
+      color: var(--pl-color-text-subtle);
+      font-size: var(--pl-font-size-sm);
+    }
+
+    > h3 a {
+      color: inherit;
+    }
+  }
+
+  .site-library__live {
+    display: grid;
+    align-content: center;
+    min-block-size: 13rem;
+    margin-block-end: var(--pl-space-3);
+    padding: var(--pl-space-6);
+    border: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-background-raised);
+  }
+
+  .site-library__index {
+    margin-block-start: clamp(var(--pl-space-12), 5vw, var(--pl-space-20));
+
+    @include halves;
+
+    > ul {
+      columns: 3 9rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding-block: var(--pl-space-2);
+      break-inside: avoid;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .site-library__find {
+    max-inline-size: var(--pl-size-sm);
+  }
+
+  // One colour, followed from token to Figma to button
+  .site-change {
+    --_change-color: var(--pl-color-brand-600);
+
+    @include halves;
+  }
+
+  .site-feathers {
+    legend {
+      padding-block-end: var(--pl-space-4);
+      font-weight: var(--pl-font-weight-semibold);
+    }
+
+    > div {
+      display: flex;
+      align-items: start;
+    }
+
+    label {
+      display: grid;
+      gap: var(--pl-space-2);
+      justify-items: center;
+      inline-size: clamp(4rem, 7vw, 6.5rem);
+      cursor: pointer;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    i {
+      inline-size: 100%;
+      block-size: 11rem;
+      border-end-start-radius: var(--pl-radius-full);
+      border-end-end-radius: var(--pl-radius-full);
+      background: var(--_change-color);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: block-size var(--pl-duration-unfold) var(--pl-easing-unfold);
+      }
+    }
+
+    :checked + i {
+      block-size: 15rem;
+    }
+
+    :checked ~ span {
+      font-weight: var(--pl-font-weight-semibold);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    :focus-visible + i {
+      outline: var(--pl-focus-width) solid var(--pl-color-focus);
+      outline-offset: var(--pl-focus-offset);
+    }
+  }
+
+  .site-path {
+    display: grid;
+    align-content: start;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--pl-space-1) var(--pl-space-6);
+      align-items: center;
+      padding-block: var(--pl-space-5);
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+
+      > :nth-child(2) {
+        grid-area: 1 / 2 / 3;
+      }
+    }
+
+    // The colour arrives at each step a little after the last.
+    > li:nth-child(2) i {
+      transition-delay: 220ms;
+    }
+
+    button {
+      --_button-bg: var(--_change-color);
+
+      transition: background-color var(--pl-duration-slow) 440ms;
+    }
+  }
+
+  .site-path__note {
+    grid-row: 2;
+    color: var(--pl-color-text-subtle);
+    font-size: var(--pl-font-size-sm);
+  }
+
+  .site-path__chip {
+    display: flex;
+    gap: var(--pl-space-3);
+    align-items: center;
+
+    i {
+      inline-size: 2.25rem;
+      block-size: 2.25rem;
+      border-end-start-radius: var(--pl-radius-full);
+      border-end-end-radius: var(--pl-radius-full);
+      background: var(--_change-color);
+      transition: background-color var(--pl-duration-slow);
+    }
+  }
+
+  // The beak and the blink
+  .site-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: clamp(var(--pl-space-6), 3vw, var(--pl-space-12));
+
+    article {
+      display: grid;
+      gap: var(--pl-space-2);
+      align-content: start;
+    }
+
+    p {
+      max-inline-size: 34rem;
+    }
+  }
+
+  .site-details__try {
+    display: grid;
+    place-items: center;
+    min-block-size: 17rem;
+    margin-block-end: var(--pl-space-4);
+    padding: var(--pl-space-6);
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-amber-100);
+
+    article:nth-child(2) > & {
+      background: var(--pl-color-petrol-100);
+    }
+  }
+
+  .site-details__live {
+    inline-size: min(100%, 20rem);
+
+    // The switch is small, so it's shown larger.
+    article:nth-child(2) & {
+      inline-size: auto;
+      scale: 1.6;
+    }
+  }
+
+  .site-made {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--pl-space-8);
+    padding: 0;
+    list-style: none;
+
+    > li {
+      display: grid;
+      gap: var(--pl-space-2);
+      align-content: start;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  // Get started, with the parrot perched on its edge
+  .site-start {
+    position: relative;
+    margin-block-start: calc(var(--pl-space-12) * 3);
+    padding-block: clamp(var(--pl-space-12), 7vw, calc(var(--pl-space-20) * 1.2));
+    background: var(--pl-color-petrol-900);
+
+    @include halves;
+    @include measure.site-width;
+
+    h2 {
+      @include display-heading;
+    }
+
+    h3 {
+      font-size: var(--pl-font-size-xl);
+    }
+  }
+
+  .site-start__words {
+    display: grid;
+    gap: var(--pl-space-5);
+
+    @media (width >= #{$wide}) {
+      grid-column: 2;
+    }
+
+    > p {
+      max-inline-size: 34rem;
+      font-size: var(--pl-font-size-lg);
+    }
+  }
+
+  .site-start__steps {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--pl-space-8);
+    padding: var(--pl-space-8) 0 0;
+    list-style: none;
+    counter-reset: step;
+
+    > li {
+      display: grid;
+      gap: var(--pl-space-2);
+      align-content: start;
+      padding-block-start: var(--pl-space-4);
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-petrol-600);
+      counter-increment: step;
+    }
+
+    h3::before {
+      content: counter(step) '. ';
+    }
+  }
+
+  .site-perched {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: var(--pl-space-6);
+    inline-size: 7.5rem;
+
+    // Its feet are this far down the drawing, and sit on the edge.
+    translate: 0 -62%;
+
+    @media (width >= #{$wide}) {
+      inset-inline: 12vw auto;
+      inline-size: 9.5rem;
+    }
+  }
+
+  .site-perched__claws {
+    stroke: var(--pl-color-neutral-400);
+    stroke-linecap: round;
+    stroke-width: 9;
+  }
+}

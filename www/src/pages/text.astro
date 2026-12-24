@@ -1,0 +1,118 @@
+---
+import { Alert, Button } from '../../../src';
+import Article from '../layouts/Article.astro';
+
+// Every long-form text style in one place, to check them. Delete it when the first article is built.
+const contents = [
+  { id: 'words', label: 'Words' },
+  { id: 'lists', label: 'Lists and steps' },
+  { id: 'examples', label: 'Examples and pictures' },
+  { id: 'code', label: 'Code and tables' },
+];
+---
+
+<Article
+  title="How Parley’s writing looks"
+  description="Every text style Parley's articles use, on one page."
+  lede="A test page with every text style an article can use. It isn’t linked from anywhere, and goes when the first article is written."
+  date="2026-12-24"
+  contents={contents}
+>
+  <p>
+    Parley’s components are dense, because people work in them all day. Reading is different. An
+    article gets larger text, shorter lines and more room between ideas, and it still uses the same
+    typeface, colours and spacing as everything else.
+  </p>
+  <p>
+    Links are <a href="/">always underlined</a>, so nobody has to rely on colour to find them.
+    Something important can be <strong>set in bold</strong>, and a title can be <em>in italics</em>.
+  </p>
+
+  <h2 id="words">Words</h2>
+  <p>
+    Each section starts with a thin line and a heading. The line does the separating, so the heading
+    doesn’t need to be huge to be noticed.
+  </p>
+  <h3>A smaller heading</h3>
+  <p>It breaks up a long section, and sits closer to the words below it than the ones above.</p>
+  <blockquote>
+    <p>The beak marks whose turn it is to speak.</p>
+  </blockquote>
+  <p>A sentence worth stopping at can stand on its own, like the one above.</p>
+
+  <h2 id="lists">Lists and steps</h2>
+  <p>A list is for things that belong together, in any order:</p>
+  <ul>
+    <li>design, in Figma</li>
+    <li>
+      code, in React and Sass
+      <ul>
+        <li>one file of CSS</li>
+        <li>one folder for each component</li>
+      </ul>
+    </li>
+    <li>
+      documentation, for people and for AI tools, which often need the same answer in the same words
+    </li>
+  </ul>
+  <p>Steps are numbered, because their order matters:</p>
+  <ol>
+    <li>Change a colour in the token file.</li>
+    <li>
+      Run <code>npm run tokens</code>, which checks its contrast.
+    </li>
+    <li>Copy the change to Figma.</li>
+  </ol>
+
+  <h2 id="examples">Examples and pictures</h2>
+  <p>An example can be wider than the words. This is a real button, not a picture of one.</p>
+  <figure class="site-text__figure">
+    <div class="site-text__stage" data-surface="subtle">
+      <Button size="lg">Save changes</Button>
+    </div>
+    <figcaption>
+      The deep corner at the top right is the beak. Press the button and it closes.
+    </figcaption>
+  </figure>
+  <p>A note uses Parley’s own Alert, and keeps its own spacing:</p>
+  <Alert variant="info" title="Parley is in alpha">
+    Some details will change before the first full release.
+  </Alert>
+
+  <h2 id="code">Code and tables</h2>
+  <p>A long line of code scrolls in its own box, so the page never moves sideways.</p>
+  <pre tabindex="0" role="region" aria-label="Example code"><code>{`import { Button } from 'parley';
+
+<Button variant="primary" size="lg" onClick={() => save({ project: 'annual-report', notify: true })}>Save changes</Button>`}</code></pre>
+  <p>So does a table with too many columns for the screen.</p>
+  <div class="site-text__table" tabindex="0" role="region" aria-label="Where the beak is used">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Component</th>
+          <th scope="col">Beak</th>
+          <th scope="col">Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Button</th>
+          <td>Always</td>
+          <td>It’s offering you something to do.</td>
+        </tr>
+        <tr>
+          <th scope="row">TextInput</th>
+          <td>While focused</td>
+          <td>It’s your turn, but only while you type.</td>
+        </tr>
+        <tr>
+          <th scope="row">Select</th>
+          <td>Never</td>
+          <td>It has an eye that blinks.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <hr />
+  <p>A line on its own marks the end, or a change of subject too small for a heading.</p>
+</Article>

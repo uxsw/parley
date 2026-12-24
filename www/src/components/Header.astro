@@ -1,0 +1,42 @@
+---
+import { Button, Icon } from '../../../src';
+import { current, places, sections } from '../site';
+import Logo from './Logo.astro';
+
+// One list of links at every size. On a narrow screen it's a popover the Menu button opens, and on a
+// wide one CSS lays it out in the row, so it works without JavaScript. The script
+// only closes the menu after a link to somewhere on the same page.
+---
+
+<header class="site-header">
+  <div class="site-header__inner site-width">
+    <Logo />
+    <nav class="site-header__nav" aria-label="Main">
+      <Button className="site-header__menu" variant="secondary" size="lg" popoverTarget="site-menu">
+        Menu
+        <Icon slot="icon-end" name="chevron-down" />
+      </Button>
+      <ul id="site-menu" class="site-header__list" role="list" popover>
+        {[...sections, ...places].map(({ label, href }, i) => (
+          <li class={i === sections.length ? 'site-header__places' : undefined}>
+            <a
+              class="site-header__link"
+              href={href}
+              aria-current={current(href, Astro.url.pathname)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('site-menu')!;
+  menu.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a');
+    if (link && menu.matches(':popover-open')) menu.hidePopover();
+  });
+</script>

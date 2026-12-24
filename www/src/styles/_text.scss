@@ -1,0 +1,143 @@
+// Long-form text: articles, and guidance on component pages. Parley's text has no margins, so writing needs its own spacing. These styles only reach elements
+// straight inside .site-text, so a Parley component or a live example placed there keeps its own.
+@layer site {
+  .site-text {
+    min-inline-size: 0;
+    font-size: var(--pl-font-size-lg);
+
+    > * + * {
+      margin-block-start: var(--pl-space-5);
+    }
+
+    // Words keep to a comfortable line. Pictures, code and tables can use the whole column.
+    > :is(p, ul, ol, dl, h3, h4, blockquote) {
+      max-inline-size: var(--pl-size-prose);
+    }
+
+    > h2 {
+      padding-block-start: var(--pl-space-4);
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+      font-size: var(--pl-font-size-2xl);
+    }
+
+    > * + h2 {
+      margin-block-start: var(--pl-space-16);
+    }
+
+    > h3 {
+      font-size: var(--pl-font-size-xl);
+    }
+
+    > * + h3 {
+      margin-block-start: var(--pl-space-10);
+    }
+
+    > h4 {
+      font-size: var(--pl-font-size-lg);
+    }
+
+    > * + h4 {
+      margin-block-start: var(--pl-space-8);
+    }
+
+    // A heading holds on to what follows it.
+    > :is(h2, h3, h4) + * {
+      margin-block-start: var(--pl-space-3);
+    }
+
+    > :is(ul, ol) {
+      padding-inline-start: var(--pl-space-6);
+
+      li + li,
+      li > :is(ul, ol) {
+        margin-block-start: var(--pl-space-2);
+      }
+
+      li > :is(ul, ol) {
+        padding-inline-start: var(--pl-space-6);
+      }
+
+      li::marker {
+        color: var(--pl-color-text-subtle);
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    > :is(p, ul, ol) code {
+      font-size: var(--pl-font-size-md);
+    }
+
+    // Large but light, so it can't be taken for a heading.
+    > blockquote {
+      font-size: var(--pl-font-size-3xl);
+      line-height: var(--pl-line-height-tight);
+      letter-spacing: var(--pl-letter-spacing-snug);
+      text-wrap: balance;
+    }
+
+    > hr {
+      border: 0;
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+    }
+
+    > * + hr,
+    > hr + *,
+    > * + :is(figure, blockquote),
+    > :is(figure, blockquote) + * {
+      margin-block-start: var(--pl-space-10);
+    }
+
+    // A heading straight after one still starts a new section.
+    > :is(figure, blockquote) + h2 {
+      margin-block-start: var(--pl-space-16);
+    }
+  }
+
+  // Code that's long or wide scrolls in its own box, so the page never does.
+  .site-text > pre {
+    padding: var(--pl-space-5);
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-background-subtle);
+    font-size: var(--pl-font-size-sm);
+    overflow-x: auto;
+  }
+
+  .site-text__figure {
+    > figcaption {
+      max-inline-size: var(--pl-size-prose);
+      padding-block-start: var(--pl-space-3);
+      color: var(--pl-color-text-subtle);
+      font-size: var(--pl-font-size-sm);
+    }
+  }
+
+  // Where a picture or a live example sits, with room around it.
+  .site-text__stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(var(--pl-space-8), 6vw, var(--pl-space-16)) var(--pl-space-5);
+    border-radius: var(--pl-radius-lg);
+  }
+
+  .site-text__table {
+    font-size: var(--pl-font-size-md);
+    overflow-x: auto;
+
+    table {
+      inline-size: 100%;
+      border-collapse: collapse;
+    }
+
+    :is(th, td) {
+      min-inline-size: 9rem;
+      padding: var(--pl-space-3) var(--pl-space-4) var(--pl-space-3) 0;
+      border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    thead th {
+      border-block-end-color: var(--pl-color-border-strong);
+    }
+  }
+}

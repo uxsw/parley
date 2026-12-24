@@ -3,13 +3,19 @@ import '@fontsource-variable/geist/wght.css';
 import '../../../src/styles/parley.scss';
 import '../styles/site.scss';
 import favicon from '../../../brand/favicon.svg?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+// The frame every page shares: the skip link, header, main area and footer.
 
 interface Props {
   title: string;
   description: string;
+  /** text: one readable column. full: the page lays itself out, using .site-width for its sections. */
+  width?: 'text' | 'full';
 }
 
-const { title, description } = Astro.props;
+const { title, description, width = 'text' } = Astro.props;
 
 // Unlisted until the site takes the main address (base in astro.config.mjs).
 const unlisted = import.meta.env.BASE_URL !== '/';
@@ -26,8 +32,19 @@ const unlisted = import.meta.env.BASE_URL !== '/';
     <link rel="icon" href={favicon} type="image/svg+xml" />
   </head>
   <body data-type-scale="content">
-    <main class="site-page">
-      <slot />
+    <a class="site-skip" href="#content" data-surface="inverse">
+      Skip to content
+    </a>
+    <Header />
+    <main id="content" class="site-main" tabindex="-1">
+      {width === 'full' ? (
+        <slot />
+      ) : (
+        <div class="site-page site-width">
+          <slot />
+        </div>
+      )}
     </main>
+    <Footer />
   </body>
 </html>

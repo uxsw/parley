@@ -1,0 +1,79 @@
+// A page for reading. On a wide screen the title and contents sit left, and the words right.
+$wide: 60rem;
+
+@layer site {
+  .site-article {
+    display: grid;
+    gap: var(--pl-space-10) clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+    padding-block: clamp(var(--pl-space-10), 6vw, var(--pl-space-20)) var(--pl-space-20);
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      row-gap: var(--pl-space-16);
+    }
+  }
+
+  .site-article__header {
+    display: grid;
+    gap: inherit;
+
+    @media (width >= #{$wide}) {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+  }
+
+  .site-article__title {
+    font-size: var(--pl-font-size-5xl);
+    overflow-wrap: break-word;
+  }
+
+  .site-article__intro {
+    display: grid;
+    gap: var(--pl-space-4);
+    align-content: start;
+    max-inline-size: var(--pl-size-prose);
+  }
+
+  .site-article__lede {
+    font-size: var(--pl-font-size-xl);
+    line-height: var(--pl-line-height-snug);
+  }
+
+  .site-article__date {
+    color: var(--pl-color-text-subtle);
+    font-size: var(--pl-font-size-sm);
+  }
+
+  .site-article__contents {
+    align-self: start;
+    max-inline-size: var(--pl-size-sm);
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+    }
+
+    a {
+      display: block;
+      padding-block: var(--pl-space-2);
+    }
+
+    // Follows the reader down the page, if all of it fits.
+    @media (width >= #{$wide}) and (height >= 40rem) {
+      position: sticky;
+      inset-block-start: var(--pl-space-20);
+      max-block-size: calc(100dvh - var(--pl-space-20));
+      overflow-y: auto;
+    }
+  }
+
+  .site-article__label {
+    padding-block-end: var(--pl-space-2);
+    font-weight: var(--pl-font-weight-semibold);
+  }
+}

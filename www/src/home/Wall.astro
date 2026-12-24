@@ -1,0 +1,282 @@
+---
+// Parley's components, drawn large. Each takes a turn to move: see wall.ts. Styles: styles/_wall.scss.
+import { head } from './bird';
+import { componentHref, search } from '../site';
+---
+
+<div class="site-wall">
+  <div class="site-wall__tiles" id="wall" role="group" aria-label="Components, drawn large">
+    <a class="site-tile site-tile--button" data-tile="button" href={componentHref('Button')}>
+      <svg viewBox="0 0 400 200" aria-hidden="true">
+        <g id="w-button-all">
+          <path
+            id="w-button"
+            data-beak="46"
+            data-tip="0"
+            fill="var(--pl-color-brand-600)"
+            d="M60,52H304a46,46 0 0 1 46,46V148H60a10,10 0 0 1 -10,-10V62a10,10 0 0 1 10,-10Z"
+          ></path>
+          <text id="w-save" x="200" y="112" text-anchor="middle" class="site-tile__big" fill="#fff">
+            Save changes
+          </text>
+          <g id="w-saved" opacity="0">
+            <path
+              id="w-saved-tick"
+              pathLength="1"
+              class="site-tile__draw"
+              stroke="#fff"
+              stroke-width="6"
+              d="M132,101l11,11l21,-24"
+            ></path>
+            <text x="180" y="112" class="site-tile__big" fill="#fff">
+              Saved
+            </text>
+          </g>
+        </g>
+        <path
+          id="w-pointer"
+          fill="var(--pl-color-petrol-950)"
+          stroke="#fff"
+          stroke-width="3"
+          stroke-linejoin="round"
+          d="M362,166v31l8,-7l5,12l7,-3l-5,-12h11Z"
+        ></path>
+      </svg>
+      <span class="site-tile__name">Button</span>
+    </a>
+    <a class="site-tile site-tile--switch" data-tile="switch" href={componentHref('Switch')}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <clipPath id="w-thumb-clip">
+          <circle cx="130" cy="100" r="31"></circle>
+        </clipPath>
+        <rect
+          id="w-track"
+          x="30"
+          y="60"
+          width="140"
+          height="80"
+          rx="40"
+          fill="var(--pl-color-petrol-400)"
+        ></rect>
+        <g id="w-thumb">
+          <circle cx="130" cy="100" r="31" fill="#fff"></circle>
+          <circle id="w-pupil" cx="137" cy="100" r="13" fill="var(--pl-color-petrol-950)"></circle>
+          <g clip-path="url(#w-thumb-clip)">
+            <rect
+              id="w-lid"
+              x="98"
+              y="68"
+              width="64"
+              height="64"
+              fill="var(--pl-color-petrol-200)"
+              transform="scale(1 0)"
+            ></rect>
+          </g>
+        </g>
+      </svg>
+      <span class="site-tile__name">Switch</span>
+    </a>
+    <a class="site-tile site-tile--parrot" data-tile="parrot" href={search}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g transform="translate(12 28) scale(1.12)" set:html={head} />
+      </svg>
+      <span class="site-tile__name">Search the docs</span>
+    </a>
+    <a class="site-tile site-tile--select" data-tile="select" href={componentHref('Select')}>
+      <svg viewBox="0 0 200 300" aria-hidden="true">
+        <rect x="20" y="26" width="160" height="44" rx="8" fill="var(--pl-color-petrol-200)"></rect>
+        <text id="w-value-a" x="34" y="53.5">
+          Every day
+        </text>
+        <text id="w-value-b" x="34" y="53.5" opacity="0">
+          Every month
+        </text>
+        <circle id="w-select-eye" cx="157" cy="48" r="15" fill="#fff"></circle>
+        <path
+          id="w-chevron"
+          d="M151,45.5l6,6l6,-6"
+          fill="none"
+          stroke="var(--pl-color-petrol-900)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        ></path>
+        <g id="w-list">
+          <rect x="20" y="78" width="160" height="188" rx="8" fill="#fff"></rect>
+          <rect
+            id="w-marker"
+            x="26"
+            y="84"
+            width="148"
+            height="44"
+            rx="5"
+            fill="var(--pl-color-petrol-100)"
+          ></rect>
+          {['Every day', 'Every week', 'Every month', 'Never'].map((t, i) => (
+            <text x="38" y={111.5 + i * 44}>
+              {t}
+            </text>
+          ))}
+          <g id="w-tick">
+            <path
+              pathLength="1"
+              class="site-tile__draw"
+              stroke="var(--pl-color-petrol-600)"
+              stroke-width="3"
+              d="M148,106l5,5l9,-10"
+            ></path>
+          </g>
+        </g>
+      </svg>
+      <span class="site-tile__name">Select</span>
+    </a>
+    <a class="site-tile site-tile--tabs" data-tile="tabs" href={componentHref('Tabs')}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <rect x="16" y="70" width="168" height="106" fill="#fff"></rect>
+        <rect x="16" y="32" width="168" height="38" fill="var(--pl-color-brand-200)"></rect>
+        <path
+          id="w-tab"
+          fill="var(--pl-color-petrol-700)"
+          d="M20,32H56a14,14 0 0 1 14,14V70H16V36a4,4 0 0 1 4,-4Z"
+        ></path>
+        <g id="w-tab-words" class="site-tile__small" text-anchor="middle">
+          {['Code', 'Figma', 'Why'].map((t, i) => (
+            <text x={43 + i * 54} y="56" fill={i ? 'var(--pl-color-neutral-700)' : '#fff'}>
+              {t}
+            </text>
+          ))}
+        </g>
+        <g id="w-tab-lines" fill="var(--pl-color-neutral-300)">
+          <rect x="32" y="92" width="136" height="10" rx="5"></rect>
+          <rect
+            x="32"
+            y="116"
+            width="136"
+            height="10"
+            rx="5"
+            transform="matrix(.8 0 0 1 6.4 0)"
+          ></rect>
+          <rect
+            x="32"
+            y="140"
+            width="136"
+            height="10"
+            rx="5"
+            transform="matrix(.55 0 0 1 14.4 0)"
+          ></rect>
+        </g>
+      </svg>
+      <span class="site-tile__name">Tabs</span>
+    </a>
+    <a class="site-tile site-tile--checkbox" data-tile="checkbox" href={componentHref('Checkbox')}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g id="w-boxes">
+          {[0, 1, 2].map((i) => (
+            <>
+              <rect
+                x="24"
+                y={34 + i * 48}
+                width="34"
+                height="34"
+                rx="7"
+                fill="#fff"
+                stroke="#fff"
+                stroke-width="2.5"
+              ></rect>
+              <path
+                pathLength="1"
+                class="site-tile__draw"
+                stroke="var(--pl-color-petrol-700)"
+                stroke-width="5"
+                d={`M32,${52 + i * 48}l7,7l12,-14`}
+              ></path>
+            </>
+          ))}
+        </g>
+        {['Contrast', 'Keyboard', 'Zoom'].map((t, i) => (
+          <text class="site-tile__mid" x="72" y={58 + i * 48} fill="#fff">
+            {t}
+          </text>
+        ))}
+      </svg>
+      <span class="site-tile__name">Checkbox</span>
+    </a>
+    <a class="site-tile site-tile--dialog" data-tile="dialog" href={componentHref('Dialog')}>
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <g id="w-dialog">
+          <path
+            fill="#fff"
+            d="M26,38H146a36,36 0 0 1 36,36V154a8,8 0 0 1 -8,8H26a8,8 0 0 1 -8,-8V46a8,8 0 0 1 8,-8Z"
+          ></path>
+          <text class="site-tile__mid" x="32" y="70">
+            Delete draft?
+          </text>
+          <text class="site-tile__small" x="32" y="91" fill="var(--pl-color-neutral-700)">
+            You can’t undo this.
+          </text>
+          <path
+            fill="none"
+            stroke="var(--pl-color-neutral-500)"
+            stroke-width="1.5"
+            d="M35,118H82a10,10 0 0 1 10,10V146H35a3,3 0 0 1 -3,-3V121a3,3 0 0 1 3,-3Z"
+          ></path>
+          <text class="site-tile__small" x="62" y="136.500" text-anchor="middle">
+            Keep
+          </text>
+          <g id="w-dialog-act">
+            <path
+              fill="var(--pl-color-red-700)"
+              d="M103,118H156a10,10 0 0 1 10,10V146H103a3,3 0 0 1 -3,-3V121a3,3 0 0 1 3,-3Z"
+            ></path>
+            <text class="site-tile__small" x="133" y="136.500" text-anchor="middle" fill="#fff">
+              Delete
+            </text>
+          </g>
+        </g>
+      </svg>
+      <span class="site-tile__name">Dialog</span>
+    </a>
+    <a class="site-tile site-tile--input" data-tile="input" href={componentHref('TextInput')}>
+      <svg viewBox="0 0 200 100" aria-hidden="true">
+        <path
+          id="w-input"
+          data-beak="8"
+          fill="#fff"
+          stroke="var(--pl-color-neutral-600)"
+          stroke-width="1.5"
+          d="M26,26H174a8,8 0 0 1 8,8V66a8,8 0 0 1 -8,8H26a8,8 0 0 1 -8,-8V34a8,8 0 0 1 8,-8Z"
+        ></path>
+        <text id="w-typed" class="site-tile__mid" x="32" y="56">
+          {[...'Your turn'].map((l) => (
+            <tspan>{l}</tspan>
+          ))}
+        </text>
+        <rect
+          id="w-caret"
+          x="32"
+          y="39"
+          width="2"
+          height="22"
+          fill="var(--pl-color-petrol-600)"
+          opacity="0"
+        ></rect>
+      </svg>
+      <span class="site-tile__name">TextInput</span>
+    </a>
+  </div>
+  <button class="site-wall__pause" id="wall-pause" type="button" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path class="site-wall__pause-on" d="M4,3h3v10H4zM9,3h3v10H9z"></path>
+      <path class="site-wall__pause-off" d="M5,2.500l8,5.500l-8,5.500z"></path>
+    </svg>
+    <span>Pause animation</span>
+  </button>
+</div>
+
+<script>
+  import { startWall } from './wall';
+  startWall(
+    document.getElementById('wall')!,
+    document.getElementById('wall-pause') as HTMLButtonElement,
+  );
+</script>
