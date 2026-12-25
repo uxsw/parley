@@ -1,0 +1,244 @@
+// MainNav. See MainNav.guidance.md. One set of links, shown two ways: a row, or a menu that fills
+// the screen below the header. It goes by the width of the nearest container, which is Header.
+@use 'main-nav-tokens' as tokens;
+@use 'collapse';
+
+// The same as a page's edges in recipes/_page.scss, so the links line up with the logo.
+$gutter: clamp(
+  #{tokens.$main-nav-padding-inline-min},
+  3.4%,
+  #{tokens.$main-nav-padding-inline-max}
+);
+
+@layer pl.components {
+  .pl-main-nav {
+    --_main-nav-gutter: #{$gutter};
+
+    display: flex;
+    flex: 1;
+    justify-content: end;
+    min-inline-size: 0;
+  }
+
+  .pl-main-nav--full {
+    --_main-nav-gutter: #{tokens.$main-nav-padding-inline-full};
+  }
+
+  // It has no outline, so what lines up with the page's edge is the icon. Not when something comes
+  // after it: the space for tapping would overlap.
+  .pl-main-nav:last-child > .pl-main-nav__button {
+    margin-inline-end: calc(
+      (#{tokens.$main-nav-button-icon-size} - #{tokens.$main-nav-button-size}) / 2
+    );
+  }
+
+  // Lines when closed and a cross when open, in the same place.
+  .pl-main-nav__icons {
+    display: grid;
+
+    > * {
+      grid-area: 1 / 1;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          opacity tokens.$main-nav-icon-duration tokens.$main-nav-icon-easing,
+          rotate tokens.$main-nav-icon-duration tokens.$main-nav-icon-easing;
+      }
+    }
+  }
+
+  .pl-main-nav__lines {
+    .pl-main-nav__button:has(+ :popover-open) & {
+      opacity: 0;
+      rotate: 90deg;
+    }
+  }
+
+  .pl-main-nav__cross {
+    opacity: 0;
+    rotate: -90deg;
+
+    .pl-main-nav__button:has(+ :popover-open) & {
+      opacity: 1;
+      rotate: 0deg;
+    }
+  }
+
+  // The menu's place and shape are set here, not in :popover-open, which stops matching the moment
+  // it starts to close. Otherwise it would jump over the header on its way out.
+  .pl-main-nav__panel {
+    position: fixed;
+    position-anchor: --pl-header;
+
+    // Browsers without anchor() put it where a header at the top of the screen would end.
+    inset: calc(#{tokens.$main-nav-bar-height} + 2 * #{tokens.$main-nav-bar-padding}) 0 0;
+    inset-block-start: anchor(bottom);
+    inset-inline: anchor(left) anchor(right);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    gap: tokens.$main-nav-art-gap;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: tokens.$main-nav-padding-block var(--_main-nav-gutter) 0;
+    border: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    background-color: tokens.$main-nav-bg;
+    color: tokens.$main-nav-fg;
+
+    &:popover-open {
+      display: grid;
+    }
+
+    // Arriving: a fade, or when motion is allowed it unfolds from under the header.
+    @media (prefers-reduced-motion: reduce) {
+      &:popover-open {
+        transition: opacity tokens.$main-nav-exit-duration tokens.$main-nav-exit-easing;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      clip-path: inset(0 0 100%);
+
+      // Leaving: only where the browser can keep it above the page until it has gone. Elsewhere it
+      // goes at once. clip-path isn't discrete, so nothing plays when a row becomes a menu.
+      @supports (overlay: auto) {
+        transition-property: clip-path, display, overlay;
+        transition-duration: tokens.$main-nav-exit-duration;
+        transition-timing-function: tokens.$main-nav-exit-easing;
+        transition-behavior: normal, allow-discrete, allow-discrete;
+      }
+
+      &:popover-open {
+        clip-path: inset(0);
+        transition: clip-path tokens.$main-nav-enter-duration tokens.$main-nav-enter-easing;
+
+        @starting-style {
+          clip-path: inset(0 0 100%);
+        }
+      }
+    }
+  }
+
+  .pl-main-nav__links,
+  .pl-main-nav__end {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pl-main-nav__links {
+    grid-column: 1 / -1;
+
+    // The links follow the menu down, one just after another.
+    @media (prefers-reduced-motion: no-preference) {
+      :popover-open > & > li {
+        animation: pl-main-nav-arrive tokens.$main-nav-enter-duration tokens.$main-nav-enter-easing
+          backwards;
+
+        @for $i from 1 through 7 {
+          &:nth-child(#{$i}) {
+            animation-delay: calc(#{$i} * #{tokens.$main-nav-enter-stagger} / 2);
+          }
+        }
+      }
+    }
+  }
+
+  .pl-main-nav__end {
+    align-self: end;
+    padding-block-end: tokens.$main-nav-padding-block;
+
+    &:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  // The whole width of the menu, or of its column, can be pressed.
+  .pl-main-nav__link {
+    inline-size: 100%;
+    overflow-wrap: anywhere;
+
+    .pl-main-nav__links & {
+      padding-block: tokens.$main-nav-link-padding;
+      font-family: tokens.$main-nav-link-font-family;
+      font-size: tokens.$main-nav-link-font-size;
+      font-weight: tokens.$main-nav-link-font-weight;
+      letter-spacing: tokens.$main-nav-link-letter-spacing;
+      line-height: tokens.$main-nav-link-line-height;
+    }
+  }
+
+  // Stands on the bottom edge, in the end corner. Not on short screens, where links need the room.
+  .pl-main-nav__art {
+    grid-column: 2;
+    align-self: end;
+
+    @media (height < 34rem) {
+      display: none;
+    }
+  }
+
+  // Wide enough: the same links in a row. If they still don't fit, they wrap.
+  @each $name, $width in collapse.$widths {
+    .pl-main-nav--collapse-#{$name} {
+      @container (width >= #{$width}) {
+        // Stays while the menu is open, such as when a phone is turned on its side.
+        .pl-main-nav__button:not(:has(+ :popover-open)) {
+          display: none;
+        }
+
+        .pl-main-nav__panel:not(:popover-open) {
+          position: static;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 tokens.$main-nav-row-gap;
+          inline-size: 100%;
+          padding: 0;
+          overflow: visible;
+          background-color: transparent;
+          clip-path: none;
+          transition: none;
+        }
+
+        .pl-main-nav__panel:not(:popover-open) > ul {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0 tokens.$main-nav-row-gap;
+          padding: 0;
+        }
+
+        .pl-main-nav__panel:not(:popover-open) .pl-main-nav__link {
+          inline-size: auto;
+          padding: 0;
+          font: inherit;
+          letter-spacing: inherit;
+
+          &[aria-current]:not([aria-current='false']) {
+            font-weight: tokens.$main-nav-link-font-weight;
+          }
+        }
+
+        .pl-main-nav__panel:not(:popover-open) > .pl-main-nav__end {
+          margin-inline-start: auto;
+        }
+
+        .pl-main-nav__panel:not(:popover-open) > .pl-main-nav__art {
+          display: none;
+        }
+      }
+    }
+  }
+
+  @keyframes pl-main-nav-arrive {
+    from {
+      opacity: 0;
+      translate: 0 tokens.$main-nav-enter-offset;
+    }
+  }
+}

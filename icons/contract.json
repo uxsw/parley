@@ -6,6 +6,7 @@
       "usedBy": ["Dialog", "Alert", "TextInput"]
     },
     "chevron-down": { "description": "Opens a list below.", "usedBy": ["Select", "Combobox"] },
+    "menu": { "description": "Opens a site's main menu.", "usedBy": ["MainNav"] },
     "more": { "description": "Opens a menu of more actions.", "usedBy": ["Menu"] },
     "check": { "description": "The chosen option.", "usedBy": ["Select", "Combobox"] },
     "search": { "description": "Something you can search.", "usedBy": ["Combobox", "TextInput"] },

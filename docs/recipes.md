@@ -41,6 +41,9 @@ The same parts as a component, without a token file:
 5. `<Name>.mdx`: its page in Storybook.
 6. A keyboard test, a prompt test, and a Figma component made from copies of Parley's own.
 
+Build one in the same order as a component, with `/parley-component`. That includes checking it against the Modern Web
+Guidance.
+
 `npm run parity` checks these, that it's built from Parley's components, and that it has no tokens of its own.
 
 ## Recipes so far

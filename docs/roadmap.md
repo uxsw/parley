@@ -58,13 +58,8 @@ Next, from the website's home page, one at a time with John:
 - **A page container.** Header and Footer share one page width and edge spacing (`src/recipes/_page.scss`), but a
   page's own content has no class or component for it yet.
 
-**Header's menu on small screens needs its own review** (John, 25 December 2026). The list that opens was drawn while
-building the website's header, not designed as a piece of Parley. It also breaks the recipe rule: its lines, shadow and
-larger links belong to no component. Decide, probably through a [proposal](proposals.md):
-
-- What the button looks like: the word "Menu" with an arrow (now), with a hamburger icon, or the icon alone.
-- What opens: a short list under the header (now), a panel that fills the screen, or one that slides in from the side.
-- Which component it becomes, and whether it shares anything with the drawer below in "Refining the components".
+**Header's menu on small screens** is now a component, MainNav (25 December 2026, see the [decisions log](decisions.md)). It
+needs drawing in Figma. Its large links suit two to seven places, so a site with more will need another answer.
 
 Also waiting: side navigation for apps, which the Dashboard example still makes by hand, and groups of links in Footer.
 
@@ -168,7 +163,8 @@ the component being worked on are noted here, and picked up when each one's turn
   there. Found while drawing Menu.
 - **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
   ring too.
-- **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page.
+- **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page. A panel from the side
+  was also tried for the main menu, and would suit an app's long navigation on a phone.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
   after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
@@ -179,7 +175,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, Alert, Card, Header and Footer in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Header and Footer in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

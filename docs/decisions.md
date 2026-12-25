@@ -16,6 +16,31 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## MainNav, a menu that fills the screen (2026-12-25)
+
+- **Question:** On a phone, what should a site's main menu look like, and what should open it?
+- **Outcome:** New component, MainNav, used by Header. John chose it from three working menus: a short list under the header,
+  one that fills the screen, and a panel from the side.
+- **Why this one:** it feels most like Parley. A few main links get real presence, and there's room for some character.
+  The short list felt like a dropdown, and also broke the recipe rule: its look belonged to no component. The side
+  panel suits apps with long navigation, so it's kept in mind for the drawer.
+- **The button is an icon alone,** with no visible "Menu". Nielsen Norman Group advises a label. John's view is that this
+  icon at the top of a page is now understood without one, so the guidance allows it only there. Screen readers still hear "Menu".
+- **It's Carbon's icon,** like the rest of Parley's. It has four lines, where most have three.
+- **No outline on the button.** With one, it looked too big in the header. It's a tertiary Button, as other icon buttons are, and
+  its icon lines up with the page's edge.
+- **Long lists:** its large links suit two to seven places. It scrolls beyond that. What to do about longer lists
+  waits until something needs it.
+- **The jump, fixed.** As the menu closed, it lost its place and covered the header for a moment. Its place no longer
+  depends on being open, and a keyboard test checks every frame. The closing animation plays only in browsers that can
+  keep a closing menu above the page, which leaves out Safari and Firefox. There it closes at once.
+- **Why the name:** Parley already has Menu, for lists of actions.
+- **Changed:** MainNav, a `menu` icon role, `menuArt` on Header, and a parrot in the website's menu that blinks once. Tabbing past the last
+  link now closes the menu.
+- **Where it differs from the guides:** the Modern Web Guidance suggests loading extra code for browsers without
+  popovers. Every current browser has them, so it's left out. 02UI has no page on site navigation.
+- **Figma:** not drawn yet. Its variables aren't there either.
+
 ## Recipes, starting with Header and Footer (2026-12-25)
 
 - **Question:** What is a recipe, how does it differ from a component, and do a header and footer work as the first two?

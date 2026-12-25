@@ -1,15 +1,9 @@
-import { useId, useRef, type HTMLAttributes, type ReactNode } from 'react';
-import { Button } from '../../components/Button/Button';
-import { Icon } from '../../components/Icon/Icon';
+import type { HTMLAttributes, ReactNode } from 'react';
 import { Link } from '../../components/Link/Link';
+import { MainNav, type MainNavLink } from '../../components/MainNav/MainNav';
 import { cx } from '../../utils/cx';
 
-export interface HeaderLink {
-  label: string;
-  href: string;
-  /** 'page' if it's the page people are on, true if they're somewhere inside it. */
-  current?: 'page' | true;
-}
+export type HeaderLink = MainNavLink;
 
 interface HeaderOwnProps {
   /** Your logo or name. The header makes it a link home. */
@@ -36,7 +30,10 @@ interface HeaderOwnProps {
   width?: 'page' | 'full';
   /** Names the navigation for screen readers. */
   navLabel?: string;
+  /** Names the menu button, which shows only an icon. */
   menuLabel?: string;
+  /** A drawing for the bottom corner of the open menu. Decorative: hidden from assistive tech. */
+  menuArt?: ReactNode;
   skipLabel?: string;
 }
 
@@ -50,24 +47,18 @@ export function Header({
   homeHref = '/',
   skipTo,
   links,
-  endLinks = [],
+  endLinks,
   actions,
   collapseBelow = 'md',
   sticky = false,
   width = 'page',
-  navLabel = 'Main',
-  menuLabel = 'Menu',
+  navLabel,
+  menuLabel,
+  menuArt,
   skipLabel = 'Skip to content',
   className,
   ...rest
 }: HeaderProps) {
-  const listId = useId();
-  const list = useRef<HTMLUListElement>(null);
-  // Needed for a link to part of the same page, where nothing else would close the menu.
-  const close = () => {
-    if (list.current?.matches(':popover-open')) list.current.hidePopover();
-  };
-
   return (
     <header
       className={cx(
@@ -86,33 +77,15 @@ export function Header({
         <a className="pl-header__home" href={homeHref} aria-label={homeLabel}>
           {logo}
         </a>
-        {/* One list at every size. The browser opens and closes it, so it works before any
-            JavaScript has loaded. */}
-        <nav className="pl-header__nav" aria-label={navLabel}>
-          <Button
-            className="pl-header__menu"
-            variant="secondary"
-            iconEnd={<Icon name="chevron-down" className="pl-header__menu-icon" />}
-            popoverTarget={listId}
-          >
-            {menuLabel}
-          </Button>
-          <ul className="pl-header__list" id={listId} ref={list} role="list" popover="auto">
-            {[...links, ...endLinks].map(({ label, href, current }, i) => (
-              <li key={href} className={cx(i === links.length && 'pl-header__end') || undefined}>
-                <Link
-                  className="pl-header__link"
-                  href={href}
-                  variant="nav"
-                  aria-current={current}
-                  onClick={close}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MainNav
+          links={links}
+          endLinks={endLinks}
+          collapseBelow={collapseBelow}
+          width={width}
+          label={navLabel}
+          menuLabel={menuLabel}
+          art={menuArt}
+        />
         {actions && <div className="pl-header__actions">{actions}</div>}
       </div>
     </header>

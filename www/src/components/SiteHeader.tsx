@@ -1,6 +1,6 @@
 import { Header, type HeaderProps } from '../../../src';
 import { page, places } from '../site';
-import { Logo } from './Logo';
+import { Logo, MenuParrot } from './Logo';
 
 /** Parley's Header, filled in for this site. React, because Astro can't pass it a drawn logo. */
 export const SiteHeader = ({ links }: Pick<HeaderProps, 'links'>) => (
@@ -11,6 +11,7 @@ export const SiteHeader = ({ links }: Pick<HeaderProps, 'links'>) => (
     skipTo="#content"
     links={links}
     endLinks={places}
+    menuArt={<MenuParrot />}
     sticky
   />
 );

@@ -26,8 +26,8 @@ figma: Header
 | --------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
 | Skip link | A link straight to the content, shown when the keyboard reaches it | Always there. Point `skipTo` at your `main` element     |
 | Logo      | Your mark, your name or both, which goes home                      | Always there                                            |
-| Links     | Link, with `variant="nav"`                                         | Two to seven, most important first                      |
-| End links | A second group at the far end                                      | Optional. For places outside this site, such as support |
+| Links     | MainNav, which has a row and a menu for small screens              | Two to seven, most important first                      |
+| End links | A second group in MainNav, at the far end                          | Optional. For places outside this site, such as support |
 | Actions   | Buttons or a Menu                                                  | Optional. One or two, small enough for a phone          |
 
 It has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale.
@@ -42,12 +42,15 @@ It has no tokens of its own. Its parts bring theirs, and the spacing comes from 
 
 ## Small screens
 
-When the header is too narrow for a row, its links move into a panel opened by a Menu button. It goes by the
-width of the header, not the screen, so it also works beside a side panel.
+When the header is too narrow for a row, MainNav moves its links into a menu that fills the screen below the header.
+A menu icon opens it, and becomes a cross to close it. The header stays put, so people can still
+see whose site it is. It goes by the width of the header, not the screen, so it also works beside a side panel.
 
 Set when that happens with `collapseBelow`: `sm` is 40rem, `md` is 60rem and `lg` is 80rem. Use the smallest
 at which every link fits in one row, and check it with your longest language. If they still don't fit, they
-wrap onto a second row, so nothing is ever cut off.
+wrap, so nothing is ever cut off.
+
+`menuArt` puts a drawing in the corner of the open menu, such as your mark. Leave it out unless it's part of your brand.
 
 `actions` stay in view at every size, so keep them small.
 
@@ -67,13 +70,13 @@ and Footer both follow it.
 
 ## Accessibility
 
-- It's a `header` holding a named `nav` with a list, so screen reader users can jump to it and hear how many
-  links there are. If a page has a second `nav`, give each a different name.
+- It's a `header` holding a named `nav`, so screen reader users can jump to it. If a page has a second `nav`, give each
+  a different name.
 - "Skip to content" is the first thing the keyboard reaches.
 - Tab moves through the links, whether they're in a row or in the menu. They're links, not a menu of actions,
   so arrow keys do nothing.
-- Enter or Space on the Menu button opens the panel. Escape closes it and returns focus to the button, and so
-  does pressing it again. Pressing elsewhere closes it too.
+- Enter or Space on the menu button opens the menu. Escape closes it and returns focus to the button. Tabbing past the
+  last link closes it too.
 - The current link is announced, heavier and underlined, so it isn't shown by colour alone.
 
 ## Examples
@@ -117,22 +120,41 @@ and Footer both follow it.
   >
   <div class="pl-header__inner">
     <a class="pl-header__home" href="/" aria-label="Acme, home">Acme</a>
-    <nav class="pl-header__nav" aria-label="Main">
+    <nav class="pl-main-nav pl-main-nav--collapse-sm" aria-label="Main">
       <button
         type="button"
-        class="pl-button pl-button--secondary pl-header__menu"
-        popovertarget="main-links"
+        class="pl-button pl-button--tertiary pl-button--lg pl-button--icon-only pl-main-nav__button"
+        aria-label="Menu"
+        popovertarget="main-menu"
       >
-        Menu
+        <span class="pl-button__icon" aria-hidden="true">
+          <span class="pl-main-nav__icons">
+            <span class="pl-icon pl-icon--md pl-main-nav__lines"
+              ><svg><use href="/icons.svg#pl-icon-menu" /></svg
+            ></span>
+            <span class="pl-icon pl-icon--md pl-main-nav__cross"
+              ><svg><use href="/icons.svg#pl-icon-close" /></svg
+            ></span>
+          </span>
+        </span>
       </button>
-      <ul class="pl-header__list" id="main-links" role="list" popover>
-        <li>
-          <a class="pl-link pl-link--nav pl-header__link" href="/projects" aria-current="page"
-            >Projects</a
-          >
-        </li>
-        <li><a class="pl-link pl-link--nav pl-header__link" href="/usage">Usage</a></li>
-      </ul>
+      <div class="pl-main-nav__panel" id="main-menu" popover>
+        <ul class="pl-main-nav__links" role="list">
+          <li>
+            <a class="pl-link pl-link--nav pl-main-nav__link" href="/projects" aria-current="page"
+              >Projects</a
+            >
+          </li>
+          <li><a class="pl-link pl-link--nav pl-main-nav__link" href="/usage">Usage</a></li>
+        </ul>
+        <ul class="pl-main-nav__end" role="list">
+          <li>
+            <a class="pl-link pl-link--nav pl-main-nav__link" href="https://support.example.com"
+              >Support</a
+            >
+          </li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>

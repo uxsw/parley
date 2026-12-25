@@ -10,7 +10,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
    parts of a page: Footer, Header. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -243,13 +243,6 @@ The top of a site or app. A logo that goes home, the main links, and a few contr
 - React: `<Header>` · CSS: `.pl-header` · Status: alpha
 
 ```ts
-interface HeaderLink {
-  label: string;
-  href: string;
-  /** 'page' if it's the page people are on, true if they're somewhere inside it. */
-  current?: 'page' | true;
-}
-
 interface HeaderOwnProps {
   /** Your logo or name. The header makes it a link home. */
   logo: ReactNode;
@@ -275,7 +268,10 @@ interface HeaderOwnProps {
   width?: 'page' | 'full';
   /** Names the navigation for screen readers. */
   navLabel?: string;
+  /** Names the menu button, which shows only an icon. */
   menuLabel?: string;
+  /** A drawing for the bottom corner of the open menu. Decorative: hidden from assistive tech. */
+  menuArt?: ReactNode;
   skipLabel?: string;
 }
 ```
@@ -301,8 +297,8 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | --------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
 | Skip link | A link straight to the content, shown when the keyboard reaches it | Always there. Point `skipTo` at your `main` element     |
 | Logo      | Your mark, your name or both, which goes home                      | Always there                                            |
-| Links     | Link, with `variant="nav"`                                         | Two to seven, most important first                      |
-| End links | A second group at the far end                                      | Optional. For places outside this site, such as support |
+| Links     | MainNav, which has a row and a menu for small screens              | Two to seven, most important first                      |
+| End links | A second group in MainNav, at the far end                          | Optional. For places outside this site, such as support |
 | Actions   | Buttons or a Menu                                                  | Optional. One or two, small enough for a phone          |
 
 It has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale.
@@ -317,12 +313,15 @@ It has no tokens of its own. Its parts bring theirs, and the spacing comes from 
 
 #### Small screens
 
-When the header is too narrow for a row, its links move into a panel opened by a Menu button. It goes by the
-width of the header, not the screen, so it also works beside a side panel.
+When the header is too narrow for a row, MainNav moves its links into a menu that fills the screen below the header.
+A menu icon opens it, and becomes a cross to close it. The header stays put, so people can still
+see whose site it is. It goes by the width of the header, not the screen, so it also works beside a side panel.
 
 Set when that happens with `collapseBelow`: `sm` is 40rem, `md` is 60rem and `lg` is 80rem. Use the smallest
 at which every link fits in one row, and check it with your longest language. If they still don't fit, they
-wrap onto a second row, so nothing is ever cut off.
+wrap, so nothing is ever cut off.
+
+`menuArt` puts a drawing in the corner of the open menu, such as your mark. Leave it out unless it's part of your brand.
 
 `actions` stay in view at every size, so keep them small.
 
@@ -342,13 +341,13 @@ and Footer both follow it.
 
 #### Accessibility
 
-- It's a `header` holding a named `nav` with a list, so screen reader users can jump to it and hear how many
-  links there are. If a page has a second `nav`, give each a different name.
+- It's a `header` holding a named `nav`, so screen reader users can jump to it. If a page has a second `nav`, give each
+  a different name.
 - "Skip to content" is the first thing the keyboard reaches.
 - Tab moves through the links, whether they're in a row or in the menu. They're links, not a menu of actions,
   so arrow keys do nothing.
-- Enter or Space on the Menu button opens the panel. Escape closes it and returns focus to the button, and so
-  does pressing it again. Pressing elsewhere closes it too.
+- Enter or Space on the menu button opens the menu. Escape closes it and returns focus to the button. Tabbing past the
+  last link closes it too.
 - The current link is announced, heavier and underlined, so it isn't shown by colour alone.
 
 #### Examples
@@ -392,22 +391,41 @@ and Footer both follow it.
   >
   <div class="pl-header__inner">
     <a class="pl-header__home" href="/" aria-label="Acme, home">Acme</a>
-    <nav class="pl-header__nav" aria-label="Main">
+    <nav class="pl-main-nav pl-main-nav--collapse-sm" aria-label="Main">
       <button
         type="button"
-        class="pl-button pl-button--secondary pl-header__menu"
-        popovertarget="main-links"
+        class="pl-button pl-button--tertiary pl-button--lg pl-button--icon-only pl-main-nav__button"
+        aria-label="Menu"
+        popovertarget="main-menu"
       >
-        Menu
+        <span class="pl-button__icon" aria-hidden="true">
+          <span class="pl-main-nav__icons">
+            <span class="pl-icon pl-icon--md pl-main-nav__lines"
+              ><svg><use href="/icons.svg#pl-icon-menu" /></svg
+            ></span>
+            <span class="pl-icon pl-icon--md pl-main-nav__cross"
+              ><svg><use href="/icons.svg#pl-icon-close" /></svg
+            ></span>
+          </span>
+        </span>
       </button>
-      <ul class="pl-header__list" id="main-links" role="list" popover>
-        <li>
-          <a class="pl-link pl-link--nav pl-header__link" href="/projects" aria-current="page"
-            >Projects</a
-          >
-        </li>
-        <li><a class="pl-link pl-link--nav pl-header__link" href="/usage">Usage</a></li>
-      </ul>
+      <div class="pl-main-nav__panel" id="main-menu" popover>
+        <ul class="pl-main-nav__links" role="list">
+          <li>
+            <a class="pl-link pl-link--nav pl-main-nav__link" href="/projects" aria-current="page"
+              >Projects</a
+            >
+          </li>
+          <li><a class="pl-link pl-link--nav pl-main-nav__link" href="/usage">Usage</a></li>
+        </ul>
+        <ul class="pl-main-nav__end" role="list">
+          <li>
+            <a class="pl-link pl-link--nav pl-main-nav__link" href="https://support.example.com"
+              >Support</a
+            >
+          </li>
+        </ul>
+      </div>
     </nav>
   </div>
 </header>
@@ -1663,6 +1681,7 @@ own components use (`icons/contract.json`):
 | ---------------- | ----------------------------------- | ---------------- |
 | `close`          | Closes or dismisses something.      | Dialog, Alert    |
 | `chevron-down`   | Opens a list below.                 | Select, Combobox |
+| `menu`           | Opens a site's main menu.           | MainNav          |
 | `more`           | Opens a menu of more actions.       | Menu             |
 | `check`          | The chosen option.                  | Select, Combobox |
 | `search`         | Something you can search.           | Combobox         |
@@ -1853,6 +1872,155 @@ semibold. With `variant="nav"` it also gets a petrol line under it.
   ></span>
   <span class="pl-visually-hidden"> (opens in new tab)</span>
 </a>
+```
+
+### MainNav
+
+A site's main links. A row when there's room, and a menu that fills the screen below the header when there isn't.
+
+- React: `<MainNav>` · CSS: `.pl-main-nav` · Status: alpha
+
+```ts
+interface MainNavLink {
+  label: string;
+  href: string;
+  /** 'page' if it's the page people are on, true if they're somewhere inside it. */
+  current?: 'page' | true;
+}
+
+interface MainNavOwnProps {
+  /** The main places people go, most important first. */
+  links: MainNavLink[];
+  /** A second, quieter group, such as links to other sites. */
+  endLinks?: MainNavLink[];
+  /**
+   * How narrow the header gets before its links move into a menu: 40, 60 or 80rem. Use the smallest
+   * that fits every link in one row.
+   */
+  collapseBelow?: 'sm' | 'md' | 'lg';
+  /** Match the header's: page lines up with a page's content, full runs to the edges. */
+  width?: 'page' | 'full';
+  /** Names the navigation for screen readers. */
+  label?: string;
+  /** Names the menu button, which shows only an icon. */
+  menuLabel?: string;
+  /** A drawing for the bottom corner of the open menu. Decorative: hidden from assistive tech. */
+  art?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- In the Header recipe, which puts it in place for you. Use Header rather than MainNav on its own.
+- For two to seven main places, with an optional second group for places outside the site.
+
+#### When not to use
+
+- For a list of actions, such as "Rename" and "Delete". Use Menu.
+- To switch between views of one thing. Use Tabs.
+- For a long list, or places inside places. The menu scrolls, but its large links are meant for a few. That
+  needs navigation down the side, which Parley doesn't have yet.
+- For the links at the bottom of a page. Use Footer.
+
+#### Row or menu
+
+It goes by the width of the header, not the screen. Set where it changes with `collapseBelow`: `sm` is 40rem, `md` is
+60rem and `lg` is 80rem. Use the smallest at which every link fits in one row, and check it with your longest
+language. If the links still don't fit, they wrap.
+
+In the menu, the main links are large and `endLinks` are smaller, at the bottom. People can see at a glance which
+are the site's own.
+
+Links in a menu are found less often than links on the page. Put the most important ones in the page as well.
+
+#### The menu button
+
+It's an icon alone, with no outline and no visible word: lines, which become a cross while the menu is open. That only works because
+it's at the top of a page, where people expect it. Anywhere else, use a Button with a word on it.
+
+Screen readers hear its name, "Menu", and whether it's expanded. Change the name with `menuLabel` if your site isn't in
+English.
+
+#### A drawing
+
+`art` puts a drawing in the bottom corner of the open menu, such as your mark. It's decoration, so it's hidden from
+screen readers and left out on short screens. Leave it out unless it's part of your brand.
+
+#### Accessibility
+
+- It's a named `nav` with one list for each group, so screen reader users can jump to it and hear how many links there
+  are. If a page has a second `nav`, give each a different `label`.
+- They're links, not a menu of actions, so Tab moves through them and arrow keys do nothing.
+- Enter or Space on the button opens the menu. Escape closes it and returns focus to the button.
+- Tabbing past the last link closes it, so the keyboard never moves around the page hidden behind.
+- The current link is announced, and underlined as well as coloured.
+- The browser opens and closes it, so it works before any JavaScript has loaded.
+- With reduced motion set, the menu fades in instead of unfolding, and nothing moves.
+
+#### Examples
+
+```tsx
+// In a page, through Header
+<Header
+  logo="Acme"
+  homeLabel="Acme, home"
+  skipTo="#main"
+  collapseBelow="sm"
+  links={links}
+  endLinks={endLinks}
+/>
+
+// On its own, only if you're building a header of your own. Around it goes an element with the class
+// pl-header, which it takes its width and position from.
+<MainNav
+  collapseBelow="sm"
+  links={[
+    { label: 'Projects', href: '/projects', current: 'page' },
+    { label: 'Usage', href: '/usage' },
+  ]}
+  endLinks={[{ label: 'Support', href: 'https://support.example.com' }]}
+/>
+```
+
+```html
+<nav class="pl-main-nav pl-main-nav--collapse-sm" aria-label="Main">
+  <button
+    type="button"
+    class="pl-button pl-button--tertiary pl-button--lg pl-button--icon-only pl-main-nav__button"
+    aria-label="Menu"
+    popovertarget="main-menu"
+  >
+    <span class="pl-button__icon" aria-hidden="true">
+      <span class="pl-main-nav__icons">
+        <span class="pl-icon pl-icon--md pl-main-nav__lines"
+          ><svg><use href="/icons.svg#pl-icon-menu" /></svg
+        ></span>
+        <span class="pl-icon pl-icon--md pl-main-nav__cross"
+          ><svg><use href="/icons.svg#pl-icon-close" /></svg
+        ></span>
+      </span>
+    </span>
+  </button>
+  <div class="pl-main-nav__panel" id="main-menu" popover>
+    <ul class="pl-main-nav__links" role="list">
+      <li>
+        <a class="pl-link pl-link--nav pl-main-nav__link" href="/projects" aria-current="page"
+          >Projects</a
+        >
+      </li>
+      <li><a class="pl-link pl-link--nav pl-main-nav__link" href="/usage">Usage</a></li>
+    </ul>
+    <ul class="pl-main-nav__end" role="list">
+      <li>
+        <a class="pl-link pl-link--nav pl-main-nav__link" href="https://support.example.com"
+          >Support</a
+        >
+      </li>
+    </ul>
+  </div>
+</nav>
 ```
 
 ### Menu

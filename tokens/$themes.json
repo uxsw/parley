@@ -107,6 +107,7 @@
       "component/fieldset": "enabled",
       "component/icon": "enabled",
       "component/link": "enabled",
+      "component/main-nav": "enabled",
       "component/menu": "enabled",
       "component/radio-group": "enabled",
       "component/select": "enabled",

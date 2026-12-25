@@ -1129,4 +1129,36 @@ describe('Header', () => {
     await expect.element(link('Projects')).not.toBeInTheDocument();
     history.replaceState(null, '', location.pathname + location.search);
   });
+
+  test('when narrow, tabbing past the last link closes the menu', async () => {
+    show('20rem');
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    for (const name of ['Projects', 'Usage']) {
+      await userEvent.tab();
+      await expect.element(link(name)).toHaveFocus();
+    }
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+  });
+
+  test('when narrow, the menu never covers the header as it closes', async () => {
+    show('20rem');
+    const header = container.querySelector('.pl-header')!;
+    const panel = container.querySelector<HTMLElement>('.pl-main-nav__panel')!;
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(link('Projects')).toBeVisible();
+    await Promise.all(panel.getAnimations({ subtree: true }).map(({ finished }) => finished));
+
+    panel.hidePopover();
+    const gaps: number[] = [];
+    while (panel.checkVisibility()) {
+      gaps.push(panel.getBoundingClientRect().top - header.getBoundingClientRect().bottom);
+      await new Promise(requestAnimationFrame);
+    }
+    expect(gaps.length).toBeGreaterThan(0);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(-1);
+  });
 });

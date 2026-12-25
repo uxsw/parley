@@ -1,0 +1,31 @@
+{
+  "id": "site-header-html",
+  "target": "html",
+  "prompt": "Using Parley's CSS (read parley.md), write the plain HTML for the header of a website called Acme. It links to Projects (the page people are on), Usage and Team, and to a support site kept apart from them. It has to work on a phone, with no JavaScript.",
+  "expect": [
+    {
+      "pattern": "<header class=\"pl-header pl-header--collapse-",
+      "description": "uses the Header recipe"
+    },
+    {
+      "pattern": "pl-header__skip",
+      "description": "has a skip link"
+    },
+    {
+      "pattern": "<nav[^>]*aria-label",
+      "description": "names the navigation"
+    },
+    {
+      "pattern": "aria-label=\"Menu\"[^>]*popovertarget=\"([\\w-]+)\".*id=\"\\1\" popover",
+      "description": "a named button opens the menu, with no JavaScript"
+    },
+    {
+      "pattern": "pl-main-nav__links.*pl-main-nav__end",
+      "description": "keeps the support site in its own group"
+    },
+    {
+      "pattern": "aria-current=\"page\"",
+      "description": "marks the current page"
+    }
+  ]
+}

@@ -30,6 +30,7 @@ own components use (`icons/contract.json`):
 | ---------------- | ----------------------------------- | ---------------- |
 | `close`          | Closes or dismisses something.      | Dialog, Alert    |
 | `chevron-down`   | Opens a list below.                 | Select, Combobox |
+| `menu`           | Opens a site's main menu.           | MainNav          |
 | `more`           | Opens a menu of more actions.       | Menu             |
 | `check`          | The chosen option.                  | Select, Combobox |
 | `search`         | Something you can search.           | Combobox         |

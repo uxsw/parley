@@ -2,18 +2,12 @@
 // arranges them.
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
+@use '../../components/MainNav/collapse';
 @use '../page';
-
-// The widths collapseBelow stands for. Conditions can't read tokens.
-$collapse: (
-  'sm': 40rem,
-  'md': 60rem,
-  'lg': 80rem,
-);
 
 @layer pl.recipes {
   .pl-header {
-    // The menu hangs from the header it belongs to, even with several on a page.
+    // What MainNav goes by: this header's width and bottom edge, even with several on a page.
     anchor-name: --pl-header;
     anchor-scope: --pl-header;
     container: pl-header / inline-size;
@@ -71,80 +65,6 @@ $collapse: (
     text-decoration: none;
   }
 
-  .pl-header__nav {
-    display: flex;
-    flex: 1;
-    justify-content: end;
-  }
-
-  .pl-header__menu-icon {
-    @media (prefers-reduced-motion: no-preference) {
-      transition: rotate fd.$duration-base fd.$easing-standard;
-    }
-
-    .pl-header__menu:has(+ :popover-open) & {
-      rotate: 180deg;
-    }
-  }
-
-  .pl-header__list {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    color: sem.$color-text-default;
-    background-color: sem.$color-background-default;
-    list-style: none;
-
-    // Opened by the Menu button: a panel under the header. It keeps this shape if the header gets
-    // wider while it's open, such as when a phone is turned on its side.
-    &:popover-open {
-      position: fixed;
-      position-anchor: --pl-header;
-
-      // Browsers without anchor() put it where a header at the top of the screen would end.
-      inset: calc(#{fd.$touch-size-lg} + 2 * #{fd.$space-2}) 0 auto;
-      inset-block-start: anchor(bottom);
-      inset-inline: anchor(left) anchor(right);
-      inline-size: auto;
-      max-block-size: calc(100dvh - #{fd.$touch-size-lg} - 2 * #{fd.$space-2});
-      padding-block-end: fd.$space-4;
-      border-block-end: fd.$border-width-thin solid sem.$color-border-default;
-      box-shadow: fd.$shadow-float;
-
-      > li + li {
-        border-block-start: fd.$border-width-thin solid sem.$color-border-default;
-      }
-
-      @media (prefers-reduced-motion: no-preference) {
-        transition:
-          opacity fd.$duration-base fd.$easing-enter,
-          translate fd.$duration-base fd.$easing-enter;
-
-        @starting-style {
-          opacity: 0;
-          translate: 0 calc(-1 * #{fd.$space-2});
-        }
-      }
-    }
-  }
-
-  .pl-header__link {
-    :popover-open > li > & {
-      inline-size: 100%;
-      padding: fd.$space-3 page.$gutter;
-      font-size: fd.$font-size-lg;
-
-      // The edges of the menu would cut off a ring drawn outside.
-      &:focus-visible {
-        outline-offset: calc(-1 * #{fd.$focus-width});
-      }
-    }
-
-    .pl-header--full :popover-open > li > & {
-      padding-inline: fd.$space-6;
-    }
-  }
-
   .pl-header__actions {
     display: flex;
     flex: none;
@@ -152,32 +72,12 @@ $collapse: (
     align-items: center;
   }
 
-  // Wide enough: the same list, laid out in the row. If the links still don't fit, they wrap.
-  @each $name, $width in $collapse {
-    .pl-header--collapse-#{$name} {
+  // The links are in a row now, so they need more room around them.
+  @each $name, $width in collapse.$widths {
+    .pl-header--collapse-#{$name} > .pl-header__inner {
       @container pl-header (width >= #{$width}) {
-        .pl-header__inner {
-          gap: fd.$space-10;
-        }
-
-        .pl-header__menu {
-          display: none;
-        }
-
-        .pl-header__list:not(:popover-open) {
-          position: static;
-          display: flex;
-          flex-wrap: wrap;
-          gap: 0 fd.$space-8;
-          inline-size: 100%;
-          overflow: visible;
-        }
+        gap: fd.$space-10;
       }
     }
-  }
-
-  // The second group sits at the far end of the row.
-  .pl-header__end {
-    margin-inline-start: auto;
   }
 }

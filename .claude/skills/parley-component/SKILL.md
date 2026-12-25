@@ -31,7 +31,8 @@ Explain choices in plain words: the person may be a designer who doesn't read co
    - **02UI**, `https://02ui.com/components/<name>/`. Its names differ: Dialog is `modal`, Alert is
      `banner`, TextInput is `text-field`. The full list is at `https://02ui.com/components/`, with pages
      comparing similar components, such as `compare/tooltip-vs-popover/`.
-   - **Modern Web Guidance**, through its skill.
+   - **Modern Web Guidance**, through its skill. Do this every time, for recipes too. Search for each behaviour
+     separately, such as "popover exit animation", and not only the component's name.
    - For anything with its own keyboard behaviour, the **ARIA Authoring Practices Guide**, and Radix
      if Parley uses it here.
 
@@ -65,6 +66,8 @@ Follow the component pattern in `CLAUDE.md`, starting with the tokens. Then:
 
 - Give every fault you fix a test that failed before the fix, where a test can catch it. Where it
   can't, say how you checked.
+- Check the finished code against the Modern Web Guidance you read, one "must" at a time, including what it says about
+  browsers that don't support something. Note anything you chose not to follow, and why, for step 5.
 - Run `npm run ai-docs`, then the checks `CLAUDE.md` lists for finishing a change. Look at the result in
   Storybook too, on every surface: passing tests don't show that it looks right.
 

@@ -6,6 +6,7 @@
   "icons": {
     "close": "close",
     "chevron-down": "chevron--down",
+    "menu": "menu",
     "more": "overflow-menu--horizontal",
     "check": "checkmark",
     "search": "search",

@@ -9,10 +9,19 @@ const links = sections.map((link) => ({ ...link, current: current(link.href, pat
 <SiteHeader links={links} />
 
 <script>
-  // The page is plain HTML, so Header's own code never runs here. The browser opens and closes the
-  // menu; this only closes it after a link to part of the same page.
-  const menu = document.querySelector<HTMLElement>('.pl-header__list')!;
+  // The page is plain HTML, so MainNav's own code never runs here. The browser opens and closes the
+  // menu; this closes it in the two cases the browser doesn't, as MainNav does.
+  const nav = document.querySelector<HTMLElement>('.pl-main-nav')!;
+  const menu = nav.querySelector<HTMLElement>('.pl-main-nav__panel')!;
+  const close = () => {
+    if (menu.matches(':popover-open')) menu.hidePopover();
+  };
+  // A link to part of the same page
   menu.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+    if ((event.target as Element).closest('a')) close();
+  });
+  // Tabbing out, to the page hidden behind it
+  nav.addEventListener('focusout', ({ relatedTarget }) => {
+    if (relatedTarget && !nav.contains(relatedTarget as Node)) close();
   });
 </script>

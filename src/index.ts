@@ -23,6 +23,8 @@ export { Fieldset } from './components/Fieldset/Fieldset';
 export type { FieldsetProps } from './components/Fieldset/Fieldset';
 export { Link } from './components/Link/Link';
 export type { LinkProps } from './components/Link/Link';
+export { MainNav } from './components/MainNav/MainNav';
+export type { MainNavLink, MainNavProps } from './components/MainNav/MainNav';
 export { Menu } from './components/Menu/Menu';
 export type { MenuItem, MenuItemGroup, MenuProps } from './components/Menu/Menu';
 export { RadioGroup } from './components/RadioGroup/RadioGroup';
