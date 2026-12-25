@@ -43,18 +43,34 @@ custom classes only get a warning. Stylelint doesn't cover the playground's CSS 
 
 ### 3. Add recipes
 
-**Status:** not started
+**Status:** started 25 December 2026. [What a recipe is](recipes.md) is settled as a first version, and Header and
+Footer are built in code. Both still need drawing in Figma. AI tools are told to look for a recipe first.
 
 A recipe is an approved way of combining components, such as a page header, footer or settings section.
-Parley has none, so AI tools work out the layout each time. The example pages in Storybook already
-contain several, held together by their own CSS.
+Without them, AI tools and people work out the layout each time.
 
-- Choose a few from the example pages. Don't invent new ones.
-- Decide what a recipe is made of, and how it differs from a component.
-- Offer them through the MCP server, and tell AI tools to look for a recipe before building from components.
+Next, from the website's home page, one at a time with John:
+
+- The opening section: headline, introduction, buttons and a picture.
+- A section with its heading on the left and words on the right, used five times on that page.
+- A live example with a caption, which the Button page needs too.
+- A row of links with short descriptions, and numbered steps.
+- **A page container.** Header and Footer share one page width and edge spacing (`src/recipes/_page.scss`), but a
+  page's own content has no class or component for it yet.
+
+**Header's menu on small screens needs its own review** (John, 25 December 2026). The list that opens was drawn while
+building the website's header, not designed as a piece of Parley. It also breaks the recipe rule: its lines, shadow and
+larger links belong to no component. Decide, probably through a [proposal](proposals.md):
+
+- What the button looks like: the word "Menu" with an arrow (now), with a hamburger icon, or the icon alone.
+- What opens: a short list under the header (now), a panel that fills the screen, or one that slides in from the side.
+- Which component it becomes, and whether it shares anything with the drawer below in "Refining the components".
+
+Also waiting: side navigation for apps, which the Dashboard example still makes by hand, and groups of links in Footer.
 
 **Done when:** "add a footer that recreates what's in the primary navigation" gives a footer made
-from Parley, with nothing invented. Try the prompt before jobs 2 and 3 as well, to see the difference.
+from Parley, with nothing invented. There's a prompt test for it (`site-frame`), but its answer was written while
+building the recipes, so try it in a new session too.
 
 ### 4. Build one small real product
 
@@ -163,7 +179,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, Alert and Card in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, Alert, Card, Header and Footer in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

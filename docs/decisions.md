@@ -16,6 +16,25 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Recipes, starting with Header and Footer (2026-12-25)
+
+- **Question:** What is a recipe, how does it differ from a component, and do a header and footer work as the first two?
+- **Outcome:** New. John chose to start with the header and footer, and to settle what a recipe is while building them.
+- **What a recipe is:** an approved arrangement of Parley's components for part of a page, with rules for its content. It
+  has a component's parts, but no tokens of its own. See [recipes](recipes.md).
+- **Why no tokens:** it stops a recipe quietly becoming a second set of components. It worked at once: Header needed links
+  without an underline, which the website and the Dashboard example had each made up. Link has that now.
+- **Why these two:** a header was hand-made on the website and in the Dashboard example, and a footer on the website and in
+  the Article example. All four now use the recipes, and their own versions are deleted.
+- **Changed:** Header, Footer, `variant="nav"` on Link, a `size.page` token (90rem) and a `pl.recipes` layer. `npm run parity`
+  checks recipes. `parley.md` and the MCP server list them before components.
+- **Looks different:** the Dashboard example's current page is now underlined in petrol, not filled in pale blue. Its side
+  panel still has the fill.
+- **Where it differs from the guides:** the Modern Web Guidance measures the links with JavaScript to decide when they
+  become a menu. Header asks for a width (`collapseBelow`), so it works before any JavaScript loads. The cost is
+  that someone has to choose it, so links that still don't fit wrap rather than being cut off. 02UI has no page on headers or footers.
+- **Figma:** not drawn yet, and waiting for John to agree the look. The new Link and size variables aren't there yet either.
+
 ## The website leads with components, not the parrot (2026-12-24)
 
 - **Question:** What should the top of the [website's](site-brief.md) home page look like, and how much of it should

@@ -7,8 +7,10 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 
 ## Rules
 
-1. **Use Parley components first.** In React, import from Parley:
-   `import { Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
+   parts of a page: Footer, Header. If one fits, use it, and don't build your own.
+   Otherwise build from components. In React, import both from Parley:
+   `import { Footer, Header, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -122,6 +124,294 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading` (two in use: semibold for headings and titles, which have it already, and regular for everything else; don't use medium or bold)
 - Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
+
+## Recipes
+
+Components already arranged for part of a page. Look here before building from components.
+
+### Footer
+
+The bottom of a site or app. Who it belongs to, and the links people look for last.
+
+- React: `<Footer>` · CSS: `.pl-footer` · Status: alpha
+
+```ts
+interface FooterLink {
+  label: string;
+  href: string;
+  /** 'page' if it's the page people are on, true if they're somewhere inside it. */
+  current?: 'page' | true;
+}
+
+interface FooterOwnProps {
+  /** Who made it, the copyright or the licence, in a sentence or two. */
+  children?: ReactNode;
+  links: FooterLink[];
+  /** page: lines up with a page's content. full: runs to the edges, for apps. */
+  width?: 'page' | 'full';
+  /** Names the links for screen readers. */
+  navLabel?: string;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- At the bottom of every page of a site, the same each time.
+- For links people expect to find there: privacy, accessibility, contact, status.
+
+#### When not to use
+
+- As the only way to reach something important. Many people never scroll that far, so put it in the Header.
+- On app screens where people work all day, unless something in it is required by law.
+- For the buttons at the end of a form, Card or Dialog.
+
+#### What it's made of
+
+| Part  | What it is                                | Rules                          |
+| ----- | ----------------------------------------- | ------------------------------ |
+| About | Who made it, the copyright or the licence | Optional. One or two sentences |
+| Links | Link, with `variant="subtle"`             | Up to about ten                |
+
+It has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale.
+
+If you need more than ten links, they need groups with headings, which Footer doesn't have yet.
+
+#### Content
+
+- Repeat the Header's links if pages are long, so people don't have to scroll back up.
+- Say who is responsible in plain words: "Made by Acme", not a slogan.
+- Leave out "Back to top" and anything already just above it.
+
+#### Lining up with the page
+
+Use the same `width` as the Header: `page`, the default, or `full` for an app. Both follow
+`--pl-size-page` if you set a narrower page.
+
+For a footer that stands apart from the page, add `data-surface`, such as `subtle` or `inverse`.
+
+#### Small screens
+
+The two parts sit side by side when there's room. When there isn't, the links go underneath and wrap.
+
+#### Accessibility
+
+- It's a `footer` holding a named `nav` with a list, so screen reader users can jump straight to it.
+- Put it outside `main`, or screen readers won't treat it as the page's footer.
+- Every link is underlined and meets 4.5:1 contrast on every surface.
+- The keyboard reaches the links in the order they're shown.
+
+#### Examples
+
+```tsx
+<Footer
+  links={[
+    { label: 'Status', href: '/status' },
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Accessibility', href: '/accessibility' },
+  ]}
+>
+  © 2026 Acme Ltd
+</Footer>
+
+<Footer data-surface="subtle" links={links}>
+  <p>
+    Made by Acme, under the <Link href="/licence">MIT licence</Link>.
+  </p>
+</Footer>
+```
+
+```html
+<footer class="pl-footer">
+  <div class="pl-footer__inner">
+    <div class="pl-footer__about">© 2026 Acme Ltd</div>
+    <nav aria-label="Footer">
+      <ul class="pl-footer__list" role="list">
+        <li><a class="pl-link pl-link--subtle" href="/status">Status</a></li>
+        <li><a class="pl-link pl-link--subtle" href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+```
+
+### Header
+
+The top of a site or app. A logo that goes home, the main links, and a few controls.
+
+- React: `<Header>` · CSS: `.pl-header` · Status: alpha
+
+```ts
+interface HeaderLink {
+  label: string;
+  href: string;
+  /** 'page' if it's the page people are on, true if they're somewhere inside it. */
+  current?: 'page' | true;
+}
+
+interface HeaderOwnProps {
+  /** Your logo or name. The header makes it a link home. */
+  logo: ReactNode;
+  /** What screen readers call the logo's link, such as "Acme, home". */
+  homeLabel: string;
+  homeHref?: string;
+  /** Where the "Skip to content" link goes: the id of your main element, such as '#content'. */
+  skipTo: string;
+  /** The main places people go, most important first. */
+  links: HeaderLink[];
+  /** A second group at the far end, such as links to other sites. */
+  endLinks?: HeaderLink[];
+  /** One or two small controls that stay in view at every size, such as an account Menu. */
+  actions?: ReactNode;
+  /**
+   * How narrow the header gets before its links move into a menu: 40, 60 or 80rem. Use the smallest
+   * that fits every link in one row.
+   */
+  collapseBelow?: 'sm' | 'md' | 'lg';
+  /** Stays in view as the page scrolls, except on very short screens. */
+  sticky?: boolean;
+  /** page: lines up with a page's content. full: runs to the edges, for apps. */
+  width?: 'page' | 'full';
+  /** Names the navigation for screen readers. */
+  navLabel?: string;
+  menuLabel?: string;
+  skipLabel?: string;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- At the top of every page of a site or app, the same each time.
+- When people need to move between two to seven main places.
+
+#### When not to use
+
+- For a title at the top of a page's content, or the top of a Card or Dialog.
+- To switch between views of one thing. Use Tabs.
+- For a long list of places, or places inside places. That needs navigation down the side, which Parley doesn't
+  have yet.
+- On a page with nowhere else to go, such as signing in. A logo on its own is enough.
+
+#### What it's made of
+
+| Part      | What it is                                                         | Rules                                                   |
+| --------- | ------------------------------------------------------------------ | ------------------------------------------------------- |
+| Skip link | A link straight to the content, shown when the keyboard reaches it | Always there. Point `skipTo` at your `main` element     |
+| Logo      | Your mark, your name or both, which goes home                      | Always there                                            |
+| Links     | Link, with `variant="nav"`                                         | Two to seven, most important first                      |
+| End links | A second group at the far end                                      | Optional. For places outside this site, such as support |
+| Actions   | Buttons or a Menu                                                  | Optional. One or two, small enough for a phone          |
+
+It has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale.
+
+#### Content
+
+- Name each place in one or two words, as people would say it: "Projects", not "Project management".
+- Keep the same links in the same order on every page.
+- Mark where people are. Use `current: 'page'` for the page itself, and `current: true` on the section they're
+  somewhere inside.
+- Leave out "Home": the logo does that. Say so in `homeLabel`, such as "Acme, home".
+
+#### Small screens
+
+When the header is too narrow for a row, its links move into a panel opened by a Menu button. It goes by the
+width of the header, not the screen, so it also works beside a side panel.
+
+Set when that happens with `collapseBelow`: `sm` is 40rem, `md` is 60rem and `lg` is 80rem. Use the smallest
+at which every link fits in one row, and check it with your longest language. If they still don't fit, they
+wrap onto a second row, so nothing is ever cut off.
+
+`actions` stay in view at every size, so keep them small.
+
+#### Staying in view
+
+`sticky` keeps the header in view as people scroll. Use it on long pages where people move between places
+often. It switches itself off on very short screens, such as a phone on its side. Give the page's `html`
+element `scroll-padding-top`, a little taller than the header, so it doesn't cover what people jump to.
+
+#### Lining up with the page
+
+`width="page"`, the default, keeps the logo and links within 90rem. `width="full"` runs to the
+edges, for an app with a side panel. Use the same `width` on Footer.
+
+If your pages are narrower than 90rem, set `--pl-size-page` on `body`, such as `--pl-size-page: 64rem`. Header
+and Footer both follow it.
+
+#### Accessibility
+
+- It's a `header` holding a named `nav` with a list, so screen reader users can jump to it and hear how many
+  links there are. If a page has a second `nav`, give each a different name.
+- "Skip to content" is the first thing the keyboard reaches.
+- Tab moves through the links, whether they're in a row or in the menu. They're links, not a menu of actions,
+  so arrow keys do nothing.
+- Enter or Space on the Menu button opens the panel. Escape closes it and returns focus to the button, and so
+  does pressing it again. Pressing elsewhere closes it too.
+- The current link is announced, heavier and underlined, so it isn't shown by colour alone.
+
+#### Examples
+
+```tsx
+<Header
+  logo="Acme"
+  homeLabel="Acme, home"
+  skipTo="#main"
+  collapseBelow="sm"
+  links={[
+    { label: 'Projects', href: '/projects', current: 'page' },
+    { label: 'Usage', href: '/usage' },
+    { label: 'Team', href: '/team' },
+  ]}
+/>
+<main id="main">…</main>
+
+// An app, with an account menu
+<Header
+  logo={<AcmeLogo />}
+  homeLabel="Acme, home"
+  skipTo="#main"
+  width="full"
+  links={links}
+  endLinks={[{ label: 'Support', href: 'https://support.example.com' }]}
+  actions={
+    <Menu
+      align="end"
+      trigger={<Button variant="tertiary" iconEnd={<Icon name="chevron-down" />}>Jo Bloggs</Button>}
+      items={[{ label: 'Your profile', href: '/profile' }, { label: 'Sign out', onSelect: signOut }]}
+    />
+  }
+/>
+```
+
+```html
+<header class="pl-header pl-header--collapse-sm">
+  <a class="pl-link pl-link--subtle pl-header__skip" href="#main" data-surface="inverse"
+    >Skip to content</a
+  >
+  <div class="pl-header__inner">
+    <a class="pl-header__home" href="/" aria-label="Acme, home">Acme</a>
+    <nav class="pl-header__nav" aria-label="Main">
+      <button
+        type="button"
+        class="pl-button pl-button--secondary pl-header__menu"
+        popovertarget="main-links"
+      >
+        Menu
+      </button>
+      <ul class="pl-header__list" id="main-links" role="list" popover>
+        <li>
+          <a class="pl-link pl-link--nav pl-header__link" href="/projects" aria-current="page"
+            >Projects</a
+          >
+        </li>
+        <li><a class="pl-link pl-link--nav pl-header__link" href="/usage">Usage</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+```
 
 ## Components
 
@@ -1451,8 +1741,11 @@ Takes people to another page, or another place on the same page.
 ```ts
 interface LinkOwnProps {
   href: string;
-  /** default: link colour. subtle: text colour, for low-emphasis links such as footers. */
-  variant?: 'default' | 'subtle';
+  /**
+   * default: link colour. subtle: text colour, for low-emphasis links such as footers.
+   * nav: no underline until it's pointed at or current. Only for a row or list of links in a nav.
+   */
+  variant?: 'default' | 'subtle' | 'nav';
   /** Opens in a new tab, shows an icon and tells screen reader users. Use sparingly. */
   external?: boolean;
   /** The link itself, e.g. to move focus to it. */
@@ -1477,14 +1770,18 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 #### Variants
 
-| Variant   | Use for                                                        |
-| --------- | -------------------------------------------------------------- |
-| `default` | Almost everything.                                             |
-| `subtle`  | Low-emphasis links that use the text colour, such as a footer. |
+| Variant   | Use for                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| `default` | Almost everything.                                                                                        |
+| `subtle`  | Low-emphasis links that use the text colour, such as a footer.                                            |
+| `nav`     | A row or list of links inside a `nav`, such as a header's. No underline until it's pointed at or current. |
 
 Use `subtle` wherever a link should be low-emphasis, even though it looks almost the same
 as `default` in the default theme, where links are near-black. In a project that gives links a
 colour, `subtle` keeps the text colour.
+
+Only use `nav` inside a `nav` element, where every item is a link. Anywhere else, people couldn't tell it
+from ordinary text. For a site's or app's main navigation, use the Header recipe, which has it already.
 
 #### Links that open a new tab
 
@@ -1509,12 +1806,13 @@ keeps any `rel` of your own, such as `nofollow ugc` on links other people have p
 
 In a list of links such as a menu, put `aria-current="page"` on the link to the page people are on, or
 `aria-current="location"` for a section of the page. Screen readers announce it, and Link makes it
-semibold.
+semibold. With `variant="nav"` it also gets a petrol line under it.
 
 #### Accessibility
 
 - Links are always underlined. In the default theme they are nearly the colour of the text around
-  them, so the underline is what marks them (WCAG 1.4.1). Never remove it.
+  them, so the underline is what marks them (WCAG 1.4.1). Never remove it. The exception is `nav`, where the
+  row of links is what marks them.
 - `subtle` links still meet 4.5:1 contrast and keep their underline.
 - New-tab links say "(opens in new tab)" to screen reader users.
 - Enter follows a link. Space scrolls the page, as on any website.
@@ -1530,6 +1828,13 @@ semibold.
 <Link href="https://www.w3.org/WAI/" external>Web accessibility guidance</Link>
 <Link href="/privacy" variant="subtle">Privacy policy</Link>
 <Link href="/media-kit.pdf" download>Media kit (PDF, 2.4MB)</Link>
+
+<nav aria-label="Reports">
+  <Stack direction="row" gap={6}>
+    <Link href="/sales" variant="nav" aria-current="page">Sales</Link>
+    <Link href="/returns" variant="nav">Returns</Link>
+  </Stack>
+</nav>
 
 <nav aria-label="Account">
   <Stack gap={3}>

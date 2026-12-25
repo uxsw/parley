@@ -150,6 +150,8 @@ const CONTRAST_PAIRS = [
   ['card.footer-fg', 'card.bg-surface', 4.5, 'footer of a card with its own surface'],
   ['card.go-fg', 'card.bg', 3, 'linked card arrow (1.4.11)'],
   ['card.border-hover', 'card.bg', 3, 'linked card outline on hover'],
+  // Link
+  ['link.nav.marker', 'color.background.default', 3, 'line under the current page in navigation'],
   // Fields
   ['text-input.fg', 'text-input.bg', 4.5, 'text input value'],
   ['text-input.border', 'color.background.default', 3, 'text input boundary (1.4.11)'],

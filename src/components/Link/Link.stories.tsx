@@ -7,7 +7,7 @@ const meta = {
   title: 'Components/Link',
   component: Link,
   args: { href: '#guidance', children: 'Read the guidance', variant: 'default', external: false },
-  argTypes: { variant: { control: 'inline-radio', options: ['default', 'subtle'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['default', 'subtle', 'nav'] } },
 } satisfies Meta<typeof Link>;
 
 export default meta;
@@ -53,6 +53,24 @@ export const CurrentPage: Story = {
           Billing
         </Link>
         <Link href="#team">Team</Link>
+      </Stack>
+    </nav>
+  ),
+};
+
+export const Navigation: Story = {
+  render: () => (
+    <nav aria-label="Main">
+      <Stack direction="row" gap={6}>
+        <Link href="#projects" variant="nav" aria-current="page">
+          Projects
+        </Link>
+        <Link href="#usage" variant="nav">
+          Usage
+        </Link>
+        <Link href="#team" variant="nav">
+          Team
+        </Link>
       </Stack>
     </nav>
   ),
@@ -122,6 +140,11 @@ export const OnEverySurface: Story = {
             </Link>
             .
           </p>
+          <nav aria-label={`Example on ${s}`}>
+            <Link href="#c" variant="nav" aria-current="page">
+              Current navigation link
+            </Link>
+          </nav>
         </div>
       ))}
     </div>

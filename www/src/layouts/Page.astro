@@ -6,7 +6,7 @@ import favicon from '../../../brand/favicon.svg?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
-// The frame every page shares: the skip link, header, main area and footer.
+// The frame every page shares: the header, main area and footer.
 
 interface Props {
   title: string;
@@ -32,9 +32,6 @@ const unlisted = import.meta.env.BASE_URL !== '/';
     <link rel="icon" href={favicon} type="image/svg+xml" />
   </head>
   <body data-type-scale="content">
-    <a class="site-skip" href="#content" data-surface="inverse">
-      Skip to content
-    </a>
     <Header />
     <main id="content" class="site-main" tabindex="-1">
       {width === 'full' ? (

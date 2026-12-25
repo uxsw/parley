@@ -6,7 +6,9 @@ import config from '../parley.config.json' with { type: 'json' };
 import docs from '../src/generated/docs.json' with { type: 'json' };
 import tokenData from '../src/generated/tokens.json' with { type: 'json' };
 
-export const { components, guides } = docs;
+export const { components, guides, recipes } = docs;
+// Recipes are documented the same way as components, so they're found the same way.
+const building = [...recipes, ...components];
 const { tokens } = tokenData;
 
 /** "TextInput", "text-input" and "text input" all become "textinput". */
@@ -16,13 +18,14 @@ const kebab = (s) => s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 export const storybookUrl = (component) =>
   config.siteUrl && `${config.siteUrl}/?path=/docs/${component.storyId}--docs`;
 
+/** A component or a recipe, by name. */
 export function findComponent(name) {
   const wanted = squash(name).replace(/^pl/, '');
   if (!wanted) return undefined;
   return (
-    components.find((c) => squash(c.name) === wanted) ??
+    building.find((c) => squash(c.name) === wanted) ??
     // Plurals: "buttons", "checkboxes".
-    components.find((c) => [`${squash(c.name)}s`, `${squash(c.name)}es`].includes(wanted))
+    building.find((c) => [`${squash(c.name)}s`, `${squash(c.name)}es`].includes(wanted))
   );
 }
 
@@ -55,7 +58,9 @@ const SYNONYMS = {
   font: ['type', 'typography'],
   missing: ['proposal'],
   modal: ['dialog'],
+  navbar: ['header', 'navigation'],
   notification: ['alert'],
+  pattern: ['recipe'],
   popup: ['dialog'],
   property: ['props', 'variant'],
   properties: ['props', 'variant'],
@@ -102,7 +107,7 @@ function queryTerms(query) {
 
 /** Every section of every document, each carrying the name of the document it came from. */
 const entries = [
-  ...components.flatMap((c) => [
+  ...building.flatMap((c) => [
     { kind: 'component', name: c.name, heading: 'Summary', body: c.summary },
     { kind: 'component', name: c.name, heading: 'Props', body: c.props },
     ...c.sections.map((s) => ({ kind: 'component', name: c.name, ...s })),

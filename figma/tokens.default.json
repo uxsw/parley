@@ -688,6 +688,11 @@
         "value": "768px",
         "type": "dimension"
       },
+      "page": {
+        "value": "1440px",
+        "type": "dimension",
+        "description": "The widest a page's content gets, including the space at its edges."
+      },
       "list": {
         "value": "352px",
         "type": "dimension",
@@ -2397,6 +2402,17 @@
         "value": "{font-weight.semibold}",
         "type": "fontWeights",
         "description": "The link to the page people are on (aria-current)."
+      },
+      "nav": {
+        "min-height": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        },
+        "marker": {
+          "value": "{color.control.checked}",
+          "type": "color",
+          "description": "The line under the page people are on. Petrol marks what is chosen."
+        }
       },
       "underline-hover": {
         "value": "{border-width.thick}",

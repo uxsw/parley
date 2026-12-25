@@ -10,12 +10,15 @@ import {
   findGuide,
   findTokens,
   guides,
+  recipes,
   searchDocs,
   storybookUrl,
 } from './search.js';
 
 const INSTRUCTIONS = `Parley is a design system. Before building UI with it, read the guide "${guides[0].title}" \
-with get_guide, then call get_component for each component you use. Use only the components, props, \
+with get_guide, then call list_components. Look for a recipe first (${recipes.map((r) => r.name).join(', ')}): \
+recipes are components already arranged for part of a page. Call get_component for each recipe or component \
+you use. Use only the recipes, components, props, \
 classes and tokens these tools return: never invent any. If Parley has nothing suitable, say so.`;
 
 const text = (value) => ({ content: [{ type: 'text', text: value }] });
@@ -34,6 +37,8 @@ const tokenValue = (t) =>
       : JSON.stringify(t.value);
 const tokenLine = (t) =>
   `- \`${t.name}\`: ${tokenValue(t)}${t.description ? `. ${t.description}` : ''}`;
+
+const listing = (list) => list.map((c) => `- ${c.name} (${c.status}): ${c.summary}`).join('\n');
 
 function describeComponent(c) {
   const url = storybookUrl(c);
@@ -71,28 +76,29 @@ const handler = createMcpHandler(
     server.registerTool(
       'list_components',
       {
-        title: 'List components',
-        description: 'Lists every Parley component with what it is for.',
+        title: 'List recipes and components',
+        description:
+          'Lists every Parley recipe and component with what it is for. Recipes are components already arranged for part of a page, so look there first.',
         annotations: readOnly,
       },
-      () => text(components.map((c) => `- ${c.name} (${c.status}): ${c.summary}`).join('\n')),
+      () => text(`## Recipes\n\n${listing(recipes)}\n\n## Components\n\n${listing(components)}`),
     );
 
     server.registerTool(
       'get_component',
       {
-        title: 'Get a component',
+        title: 'Get a recipe or component',
         description:
-          'Everything about one Parley component: props, when to use it, accessibility, code examples and tokens.',
-        inputSchema: z.object({ name: query('The component name, such as Button or TextInput') }),
+          'Everything about one Parley recipe or component: props, when to use it, accessibility, code examples and tokens.',
+        inputSchema: z.object({ name: query('Its name, such as Header, Button or TextInput') }),
         annotations: readOnly,
       },
       ({ name }) => {
         const component = findComponent(name);
         if (component) return text(describeComponent(component));
-        const names = components.map((c) => c.name).join(', ');
+        const names = (list) => list.map((c) => c.name).join(', ');
         return error(
-          `Parley has no component called "${name}". Components: ${names}. Try search_docs if you're looking for something similar.`,
+          `Parley has no component called "${name}". Components: ${names(components)}. Recipes: ${names(recipes)}. Try search_docs if you're looking for something similar.`,
         );
       },
     );

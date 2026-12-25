@@ -21,8 +21,8 @@ If your tool doesn't support MCP, give it `parley.md` instead: it has the same b
 
 | Tool | What it returns |
 | --- | --- |
-| `list_components` | Every component and what it's for |
-| `get_component` | One component: props, guidance, accessibility, examples and tokens |
+| `list_components` | Every [recipe](recipes.md) and component, and what it's for |
+| `get_component` | One recipe or component: props, guidance, accessibility, examples and tokens |
 | `get_guide` | A whole guide, including the rules for building UI |
 | `find_tokens` | Tokens by purpose, such as "text colour", with their values |
 | `search_docs` | The best matching sections for a few keywords |

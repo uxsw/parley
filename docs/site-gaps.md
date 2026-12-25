@@ -10,14 +10,14 @@ get back into the system:
 
 | Gap | Where it came up | Times | What the site did instead | Outcome |
 | --- | --- | --- | --- | --- |
-| A page container: a readable width, centred, with space around it | The first plain page. The search page has its own too | 2 | `.site-width`, and `.site-page` for one readable column | Open |
+| A page container: a readable width, centred, with space around it | The first plain page. The search page has its own too | 3 | `.site-width`, and `.site-page` for one readable column | Partly: Header and Footer share a width (`src/recipes/_page.scss`). A container for the rest is on the [roadmap](roadmap.md) |
 | Long-form text: spacing between paragraphs, headings, lists, quotations and pictures. Parley's text has no margins | The article layout. Storybook's article specimen has its own too | 2 | `.site-text` | Open |
 | "On this page": a list of links to a page's sections | The article layout, and the same specimen | 2 | `.site-article__contents` | Open |
 | A plain table, with a scrolling box around it for small screens | The article layout | 1 | `.site-text__table` | Open |
-| A site header: logo, links in a row, and a menu on small screens | Every page | 1 | `.site-header` | Open |
-| A link without an underline, for rows of navigation, and a way to mark the current page | The header | 1 | `.site-header__link` | Open |
-| A site footer | Every page. The article specimen has a simple one too | 2 | `.site-footer` | Open |
-| A "Skip to content" link | Every page | 1 | `.site-skip` | Open |
+| A site header: logo, links in a row, and a menu on small screens | Every page, and the Dashboard example | 2 | `.site-header`, now deleted | Parley has a Header [recipe](recipes.md) |
+| A link without an underline, for rows of navigation, and a way to mark the current page | The header, and the Dashboard example | 2 | `.site-header__link`, now deleted | Link has `variant="nav"` |
+| A site footer | Every page, and the Article example | 2 | `.site-footer`, now deleted | Parley has a Footer [recipe](recipes.md) |
+| A "Skip to content" link | Every page | 1 | `.site-skip`, now deleted | Part of Header |
 | Display headings: larger and tighter than the content scale's biggest size, for the top of a page | The home page | 1 | `.site-hero`, `.site-band` | Open |
 | A split layout: headings on the left, words or results on the right, one column on small screens | The home page and the article layout | 2 | `halves` in `_home.scss`, `.site-article` | Open |
 | Colour swatches to choose from | The home page's colour picker | 1 | `.site-feathers` | Open |

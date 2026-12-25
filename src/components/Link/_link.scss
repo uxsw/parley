@@ -25,6 +25,27 @@
     --_link-fg: #{tokens.$link-fg-subtle};
   }
 
+  // For a nav, where a row of words can only be links, so it doesn't need the underline to say so.
+  .pl-link--nav {
+    --_link-fg: #{tokens.$link-fg-subtle};
+
+    display: inline-flex;
+    align-items: center;
+    min-block-size: tokens.$link-nav-min-height;
+    text-decoration-line: none;
+    text-underline-offset: 0.35em;
+
+    &:hover,
+    &[aria-current]:not([aria-current='false']) {
+      text-decoration-line: underline;
+    }
+
+    &[aria-current]:not([aria-current='false']) {
+      text-decoration-color: tokens.$link-nav-marker;
+      text-decoration-thickness: tokens.$link-underline-hover;
+    }
+  }
+
   // Stays inline, so it can't wrap onto a line without the last word: the word joiner holds it
   // there. The drawing inside takes the size and moves.
   .pl-link__icon {

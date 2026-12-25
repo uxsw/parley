@@ -31,5 +31,9 @@
 @use '../components/Tabs/tabs';
 @use '../components/Dialog/dialog';
 
+// Recipes: components arranged together. See docs/recipes.md.
+@use '../recipes/Header/header';
+@use '../recipes/Footer/footer';
+
 // Utilities (last, so they win)
 @use 'base/utilities';

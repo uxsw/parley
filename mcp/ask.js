@@ -15,7 +15,7 @@
 
 import { createHash, timingSafeEqual } from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
-import { components, searchDocs, sourceUrl } from './search.js';
+import { components, recipes, searchDocs, sourceUrl } from './search.js';
 
 export const MODEL = 'claude-opus-5-5';
 export const MAX_QUESTION_LENGTH = 200;
@@ -25,8 +25,9 @@ const SECTIONS = 6;
 // whether Parley has something, which the matching sections alone can't show.
 const SYSTEM = `You answer questions about Parley, a design system, on its public search page.
 
-These are all of Parley's components. Nothing else exists:
-${components.map((c) => `- ${c.name}: ${c.summary}`).join('\n')}
+These are all of Parley's recipes (components already arranged for part of a page) and components. Nothing \
+else exists:
+${[...recipes, ...components].map((c) => `- ${c.name}: ${c.summary}`).join('\n')}
 
 Each question comes with the sections of Parley's documentation that match it best, numbered. For \
 anything about Parley itself (its components, props, classes, tokens, rules and how it changes), \

@@ -1,0 +1,13 @@
+{
+  "id": "site-frame",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React SiteFrame component for a website called Acme. The top has the name, links to Projects (the page people are on), Usage and Team, and a link to an outside help centre kept apart from them. Then the page's content. Add a footer that repeats what's in the main navigation, and says it's made by Acme Ltd.",
+  "expect": [
+    { "pattern": "from ['\"](parley|[./]+src)['\"]", "description": "imports from Parley" },
+    { "pattern": "<HeaderATTRSskipTo=\"#", "description": "uses Header, with a skip link" },
+    { "pattern": "<HeaderATTRSendLinks=", "description": "keeps the help centre in its own group" },
+    { "pattern": "<main[^>]*id=", "description": "gives the skip link somewhere to go" },
+    { "pattern": "current: 'page'", "description": "marks the current page" },
+    { "pattern": "</main>.*<FooterATTRSlinks=", "description": "uses Footer, after main" }
+  ]
+}

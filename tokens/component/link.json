@@ -16,6 +16,18 @@
       "$value": "{font-weight.semibold}",
       "$description": "The link to the page people are on (aria-current)."
     },
+    "nav": {
+      "$description": "Links in a row or list of navigation, such as a header's.",
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{touch-size.lg}"
+      },
+      "marker": {
+        "$type": "color",
+        "$value": "{color.control.checked}",
+        "$description": "The line under the page people are on. Petrol marks what is chosen."
+      }
+    },
     "underline-hover": {
       "$type": "dimension",
       "$value": "{border-width.thick}",

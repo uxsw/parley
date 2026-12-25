@@ -184,8 +184,8 @@ describe('the frame', () => {
     const page = await open(390, 844);
     await page.getByRole('button', { name: 'Menu' }).click();
     await page.setViewportSize({ width: 844, height: 390 });
-    const header = await page.locator('.site-header').boundingBox();
-    const list = await page.locator('#site-menu').boundingBox();
+    const header = await page.locator('.pl-header').boundingBox();
+    const list = await page.locator('.pl-header__list').boundingBox();
     expect(list!.y).toBeGreaterThanOrEqual(header!.y + header!.height - 1);
     await page.close();
   });

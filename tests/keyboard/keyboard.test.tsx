@@ -16,6 +16,8 @@ import {
   CheckboxGroup,
   Combobox,
   Dialog,
+  Footer,
+  Header,
   Link,
   Menu,
   RadioGroup,
@@ -1059,4 +1061,72 @@ test('Button: while loading it keeps focus, and neither it nor Enter in a field 
   render(ui(false));
   await userEvent.keyboard('{Enter}');
   expect(onSubmit).toHaveBeenCalledTimes(2);
+});
+
+describe('Header', () => {
+  const links = [
+    { label: 'Projects', href: '#projects', current: 'page' as const },
+    { label: 'Usage', href: '#usage' },
+  ];
+  const link = (name: string) => page.getByRole('link', { name, exact: true });
+  const show = (width: string) =>
+    render(
+      <div style={{ width }}>
+        <Header
+          logo="Acme"
+          homeLabel="Acme, home"
+          skipTo="#main"
+          collapseBelow="sm"
+          links={links}
+        />
+        <main id="main">
+          <Button>After</Button>
+        </main>
+        <Footer links={[{ label: 'Privacy', href: '#privacy' }]} />
+      </div>,
+    );
+
+  test('skips to the content, then moves through the links in order', async () => {
+    show('60rem');
+    await userEvent.tab();
+    await expect.element(link('Skip to content')).toHaveFocus();
+    for (const name of ['Acme, home', 'Projects', 'Usage']) {
+      await userEvent.tab();
+      await expect.element(link(name)).toHaveFocus();
+    }
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+    await userEvent.tab();
+    await expect.element(link('Privacy')).toHaveFocus();
+  });
+
+  test('Enter on "Skip to content" goes past the links', async () => {
+    show('60rem');
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+  });
+
+  test('when narrow, Enter opens the menu, Tab reaches its links and Escape closes it', async () => {
+    show('20rem');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect.element(link('Projects')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    await expect.element(button('Menu')).toHaveFocus();
+  });
+
+  test('when narrow, following a link closes the menu', async () => {
+    show('20rem');
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    history.replaceState(null, '', location.pathname + location.search);
+  });
 });

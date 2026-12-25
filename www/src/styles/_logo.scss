@@ -1,11 +1,9 @@
-// The logo and the footer.
+// The logo, inside the header's link home.
 @layer site {
   .site-logo {
     display: inline-flex;
     align-items: center;
     gap: var(--pl-space-2);
-    min-block-size: var(--pl-touch-size-lg);
-    color: inherit;
   }
 
   .site-logo__mark {
@@ -16,7 +14,7 @@
 
     // The parrot blinks when you point at it.
     @media (prefers-reduced-motion: no-preference) {
-      .site-logo:hover & path:nth-of-type(2) {
+      a:hover & path:nth-of-type(2) {
         animation: site-logo-blink var(--pl-duration-blink) var(--pl-easing-standard);
         transform-box: fill-box;
         transform-origin: center;
@@ -37,29 +35,5 @@
     path {
       fill: currentcolor;
     }
-  }
-
-  .site-footer {
-    border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-  }
-
-  .site-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--pl-space-6) var(--pl-space-12);
-    justify-content: space-between;
-    padding-block: var(--pl-space-10);
-  }
-
-  .site-footer__made {
-    font-weight: var(--pl-font-weight-semibold);
-  }
-
-  .site-footer__list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--pl-space-3) var(--pl-space-6);
-    padding: 0;
-    list-style: none;
   }
 }

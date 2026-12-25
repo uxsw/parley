@@ -39,3 +39,9 @@ export { Textarea } from './components/Textarea/Textarea';
 export type { TextareaProps } from './components/Textarea/Textarea';
 export { TextInput } from './components/TextInput/TextInput';
 export type { TextInputProps } from './components/TextInput/TextInput';
+
+// Recipes: components arranged together. See docs/recipes.md.
+export { Footer } from './recipes/Footer/Footer';
+export type { FooterLink, FooterProps } from './recipes/Footer/Footer';
+export { Header } from './recipes/Header/Header';
+export type { HeaderLink, HeaderProps } from './recipes/Header/Header';

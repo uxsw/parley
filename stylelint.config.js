@@ -82,7 +82,12 @@ export default {
       },
     },
     {
-      files: ['src/components/**/*.scss', 'src/styles/base/**/*.scss', 'proposals/**/*.scss'],
+      files: [
+        'src/components/**/*.scss',
+        'src/recipes/**/*.scss',
+        'src/styles/base/**/*.scss',
+        'proposals/**/*.scss',
+      ],
       rules: {
         'declaration-property-value-disallowed-list': [
           {

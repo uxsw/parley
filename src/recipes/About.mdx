@@ -1,0 +1,8 @@
+import { Markdown, Meta } from '@storybook/addon-docs/blocks';
+import raw from '../../docs/recipes.md?raw';
+
+<Meta title="Recipes/About recipes" />
+
+{/* The content lives in docs/recipes.md so people, Storybook and AI tools read one source. Edit it there. */}
+
+<Markdown>{raw}</Markdown>

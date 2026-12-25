@@ -1,26 +1,13 @@
 ---
-import { Link } from '../../../src';
+import { Footer } from '../../../src';
 import { licence, places, sections } from '../site';
 ---
 
-<footer class="site-footer">
-  <div class="site-footer__inner site-width">
-    <div>
-      <p class="site-footer__made">Parley is made by John Cowen.</p>
-      <p>
-        It’s free to use, copy and change, under the <a href={licence}>MIT licence</a>.
-      </p>
-    </div>
-    <nav aria-label="Footer">
-      <ul class="site-footer__list" role="list">
-        {[...sections, ...places].map(({ label, href }) => (
-          <li>
-            <Link href={href} variant="subtle">
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
-</footer>
+<Footer links={[...sections, ...places]}>
+  <p>
+    <strong>Parley is made by John Cowen.</strong>
+  </p>
+  <p>
+    It’s free to use, copy and change, under the <a href={licence}>MIT licence</a>.
+  </p>
+</Footer>

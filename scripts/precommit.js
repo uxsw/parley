@@ -21,6 +21,8 @@ const SOURCES = [
   'scripts',
   'src/components/*/*.guidance.md',
   'src/components/*/*.tsx',
+  'src/recipes/*/*.guidance.md',
+  'src/recipes/*/*.tsx',
   'proposals/*/tokens.json',
 ];
 
