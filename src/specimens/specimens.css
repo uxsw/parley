@@ -108,24 +108,6 @@
   min-height: 100vh;
 }
 
-.specimen-app__header {
-  display: flex;
-  align-items: center;
-  gap: var(--pl-space-8);
-  padding: var(--pl-space-2) var(--pl-space-6);
-  border-bottom: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-}
-
-.specimen-app__brand {
-  color: inherit;
-  font-weight: var(--pl-font-weight-semibold);
-  text-decoration: none;
-}
-
-.specimen-app__header-end {
-  margin-inline-start: auto;
-}
-
 .specimen-app__body {
   display: grid;
   grid-template-columns: 15rem 1fr;
@@ -152,7 +134,7 @@
   gap: var(--pl-space-4);
 }
 
-/* Navigation lists, used in the header and the sidebar */
+/* Navigation lists, used in the sidebar */
 
 .specimen-nav {
   display: flex;
@@ -488,6 +470,9 @@
 /* Article page */
 
 .specimen-article {
+  /* A page narrower than most: its footer lines up with it. */
+  --pl-size-page: 64rem;
+
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -500,9 +485,10 @@
   gap: var(--pl-space-12);
   align-items: start;
   width: 100%;
-  max-width: 64rem;
+  max-width: var(--pl-size-page);
   margin-inline: auto;
-  padding: var(--pl-space-12) var(--pl-space-6);
+  padding-block: var(--pl-space-12);
+  padding-inline: clamp(var(--pl-space-5), 3.4%, var(--pl-space-12));
 }
 
 @container (min-width: 52rem) {
@@ -645,18 +631,6 @@
 /* A light footer with a hairline above, aligned to the main column. */
 .specimen-article__footer {
   margin-top: auto;
-  padding-block: var(--pl-space-8);
-  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-}
-
-.specimen-article__footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--pl-space-6);
-  max-width: 64rem;
-  margin-inline: auto;
-  padding-inline: var(--pl-space-6);
-  font-size: var(--pl-font-size-sm);
 }
 
 /* Type samples in the overview: heading sizes without heading elements, to keep the outline clean */

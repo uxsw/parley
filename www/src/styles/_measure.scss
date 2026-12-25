@@ -1,8 +1,2 @@
-// How wide the site is, and the space at its edges.
-$width: 90rem;
-$gutter: clamp(var(--pl-space-5), 3.4vw, var(--pl-space-12));
-
-// Lines content up with the header, on something whose background or border reaches the screen's edges.
-@mixin site-width {
-  padding-inline: max(#{$gutter}, calc((100% - #{$width}) / 2 + #{$gutter}));
-}
+// The site lines up with Parley's Header and Footer.
+@forward '../../../src/recipes/page';

@@ -1,10 +1,6 @@
 import config from '../../parley.config.json';
+import type { HeaderLink } from '../../src';
 import docs from '../../src/generated/docs.json';
-
-export interface SiteLink {
-  label: string;
-  href: string;
-}
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // Storybook and the search page share the live address but aren't part of this site, so while it runs
@@ -18,7 +14,7 @@ export const page = (path = '') => base + path;
  * The website's sections, in order. For now they're parts of the home page. Give one its own address
  * when its first page is built.
  */
-export const sections: SiteLink[] = [
+export const sections: HeaderLink[] = [
   { label: 'Components', href: page('#components') },
   { label: 'How it’s made', href: page('#made') },
   { label: 'Get started', href: page('#start') },
@@ -27,7 +23,7 @@ export const sections: SiteLink[] = [
 export const search = `${elsewhere}/search`;
 
 /** Places outside the website. */
-export const places: SiteLink[] = [
+export const places: HeaderLink[] = [
   { label: 'Storybook', href: `${elsewhere}/` },
   { label: 'Search the docs', href: search },
   { label: 'GitHub', href: config.repoUrl },
@@ -35,12 +31,10 @@ export const places: SiteLink[] = [
 
 export const licence = `${config.repoUrl}/blob/main/LICENSE`;
 
-/** What to put in a link's aria-current: the page itself, or the section it's in. */
-export const current = (href: string, pathname: string) => {
-  if (href === pathname) return 'page' as const;
-  return href.startsWith(base) && href !== base && pathname.startsWith(href)
-    ? ('true' as const)
-    : undefined;
+/** Whether a link is the page itself, or the section it's in. */
+export const current = (href: string, pathname: string): HeaderLink['current'] => {
+  if (href === pathname) return 'page';
+  return href.startsWith(base) && href !== base && pathname.startsWith(href) ? true : undefined;
 };
 
 /** Every component. Their pages are Storybook's until the website has its own. */

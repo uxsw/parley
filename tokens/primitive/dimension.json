@@ -190,6 +190,10 @@
     "lg": {
       "$value": { "value": 48, "unit": "rem" }
     },
+    "page": {
+      "$value": { "value": 90, "unit": "rem" },
+      "$description": "The widest a page's content gets, including the space at its edges."
+    },
     "list": {
       "$value": { "value": 22, "unit": "rem" },
       "$description": "The tallest a floating list of options gets, about eight options. Longer lists scroll."

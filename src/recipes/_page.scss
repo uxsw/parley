@@ -1,0 +1,10 @@
+// How wide a page is, and the space at its edges. Shared, so a header, a footer and whatever is
+// between them line up.
+@use '../styles/abstracts/foundation' as fd;
+
+$gutter: clamp(#{fd.$space-5}, 3.4%, #{fd.$space-12});
+
+// For something whose background or border reaches the edges, while what's in it lines up.
+@mixin page-width {
+  padding-inline: max(#{$gutter}, calc((100% - #{fd.$size-page}) / 2 + #{$gutter}));
+}

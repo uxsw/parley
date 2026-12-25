@@ -4,8 +4,11 @@ import { Icon } from '../Icon/Icon';
 
 interface LinkOwnProps {
   href: string;
-  /** default: link colour. subtle: text colour, for low-emphasis links such as footers. */
-  variant?: 'default' | 'subtle';
+  /**
+   * default: link colour. subtle: text colour, for low-emphasis links such as footers.
+   * nav: no underline until it's pointed at or current. Only for a row or list of links in a nav.
+   */
+  variant?: 'default' | 'subtle' | 'nav';
   /** Opens in a new tab, shows an icon and tells screen reader users. Use sparingly. */
   external?: boolean;
   /** The link itself, e.g. to move focus to it. */
@@ -28,7 +31,7 @@ export function Link({
   return (
     <a
       href={href}
-      className={cx('pl-link', variant === 'subtle' && 'pl-link--subtle', className)}
+      className={cx('pl-link', variant !== 'default' && `pl-link--${variant}`, className)}
       {...rest}
       // Added to any rel of your own, such as nofollow, rather than replaced by it.
       rel={cx(external && 'noopener noreferrer', rel) || undefined}

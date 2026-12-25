@@ -1,7 +1,7 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { handleRequest } from '../../mcp/server.js';
-import { components, findTokens, searchDocs } from '../../mcp/search.js';
+import { components, recipes, findTokens, searchDocs } from '../../mcp/search.js';
 
 // Uses the official MCP client, as Claude or Cursor would, with requests going straight to the
 // server's code instead of over the network.
@@ -36,9 +36,23 @@ describe('the MCP server', () => {
     expect(client.getInstructions()).toContain('get_component');
   });
 
-  it('lists every component', async () => {
+  it('lists every recipe, then every component', async () => {
     const { text } = await call('list_components');
-    for (const c of components) expect(text).toContain(`- ${c.name} (`);
+    for (const c of [...recipes, ...components]) expect(text).toContain(`- ${c.name} (`);
+    expect(text.indexOf('- Header (')).toBeLessThan(text.indexOf('- Button ('));
+  });
+
+  it('says to look for a recipe first', async () => {
+    expect(client.getInstructions()).toContain('Look for a recipe first');
+    const { text } = await call('get_guide', { title: 'Parley: guidelines for building UI' });
+    expect(text).toContain('Look for a recipe first');
+  });
+
+  it('returns what each recipe is made of', async () => {
+    for (const r of recipes) {
+      const { text } = await call('get_component', { name: r.name });
+      expect(text, r.name).toContain("## What it's made of");
+    }
   });
 
   it('returns props, guidance and tokens for every component', async () => {
@@ -88,6 +102,8 @@ describe('search', () => {
     ['what properties does a button have', 'Button', 'Props'],
     ['confirm delete', 'Button', 'Destructive actions'],
     ['dropdown', 'Select'],
+    ['navbar', 'Header'],
+    ['site footer links', 'Footer'],
     ['typeahead', 'Combobox'],
     ['modal', 'Dialog'],
     ['spacing between things', 'Stack'],

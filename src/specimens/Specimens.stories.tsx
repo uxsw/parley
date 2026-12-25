@@ -19,6 +19,8 @@ import {
   Card,
   CheckboxGroup,
   Dialog,
+  Footer,
+  Header,
   Icon,
   Link,
   Menu,
@@ -471,30 +473,19 @@ function DeploymentsTable() {
 export const Dashboard: Story = {
   render: () => (
     <div className="specimen-app">
-      <header className="specimen-app__header">
-        <a className="specimen-app__brand" href="#home">
-          acme
-        </a>
-        <nav aria-label="Main">
-          <ul className="specimen-nav">
-            <li>
-              <a className="specimen-nav__link" href="#deployments" aria-current="page">
-                Deployments
-              </a>
-            </li>
-            <li>
-              <a className="specimen-nav__link" href="#projects">
-                Projects
-              </a>
-            </li>
-            <li>
-              <a className="specimen-nav__link" href="#usage">
-                Usage
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div className="specimen-app__header-end">
+      <Header
+        logo="acme"
+        homeLabel="acme, home"
+        homeHref="#home"
+        skipTo="#deployments-main"
+        width="full"
+        collapseBelow="sm"
+        links={[
+          { label: 'Deployments', href: '#deployments', current: 'page' },
+          { label: 'Projects', href: '#projects' },
+          { label: 'Usage', href: '#usage' },
+        ]}
+        actions={
           <Menu
             size="sm"
             align="end"
@@ -518,8 +509,8 @@ export const Dashboard: Story = {
               { items: [{ label: 'Sign out' }] },
             ]}
           />
-        </div>
-      </header>
+        }
+      />
 
       <div className="specimen-app__body">
         <nav aria-label="Deployments" className="specimen-app__sidebar" data-surface="subtle">
@@ -550,7 +541,7 @@ export const Dashboard: Story = {
           </ul>
         </nav>
 
-        <main className="specimen-app__main">
+        <main id="deployments-main" className="specimen-app__main">
           <div className="specimen-app__title-row">
             <Stack gap={1}>
               <p className="specimen-kicker">Workspace · acme-prod</p>
@@ -854,19 +845,15 @@ export const Article: Story = {
         </nav>
       </main>
 
-      <footer className="specimen-article__footer" data-surface="subtle">
-        <div className="specimen-article__footer-inner">
-          <Link href="#status" variant="subtle">
-            Status
-          </Link>
-          <Link href="#changelog" variant="subtle">
-            Changelog
-          </Link>
-          <Link href="#privacy" variant="subtle">
-            Privacy
-          </Link>
-        </div>
-      </footer>
+      <Footer
+        className="specimen-article__footer"
+        data-surface="subtle"
+        links={[
+          { label: 'Status', href: '#status' },
+          { label: 'Changelog', href: '#changelog' },
+          { label: 'Privacy', href: '#privacy' },
+        ]}
+      />
     </div>
   ),
 };

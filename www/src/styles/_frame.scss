@@ -1,4 +1,4 @@
-// The page itself: its width, the skip link and the main area.
+// The page itself: its width and the main area.
 @use 'measure';
 
 @layer site {
@@ -22,7 +22,7 @@
   .site-width {
     inline-size: 100%;
 
-    @include measure.site-width;
+    @include measure.page-width;
   }
 
   .site-main {
@@ -39,19 +39,6 @@
 
     > * {
       max-inline-size: var(--pl-size-lg);
-    }
-  }
-
-  .site-skip {
-    position: fixed;
-    inset-block-start: var(--pl-space-2);
-    inset-inline-start: var(--pl-space-2);
-    z-index: 2;
-    padding: var(--pl-space-3) var(--pl-space-4);
-    border-radius: var(--pl-radius-md);
-
-    &:not(:focus) {
-      translate: 0 -200%;
     }
   }
 }

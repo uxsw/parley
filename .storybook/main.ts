@@ -62,6 +62,8 @@ const config: StorybookConfig = {
         'Guides',
         'Components',
         'Layout',
+        'Recipes',
+        ['About recipes', '*'],
         'Specimens',
         ['About specimens', '*'],
         'Proposals',

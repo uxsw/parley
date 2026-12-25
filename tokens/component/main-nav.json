@@ -1,0 +1,74 @@
+{
+  "main-nav": {
+    "$description": "A site's main links: a row when there's room, and a menu that fills the screen when there isn't.",
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.default}",
+      "$description": "The open menu. The same as the header, so the two are one sheet."
+    },
+    "fg": { "$type": "color", "$value": "{color.text.default}" },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.8}",
+      "$description": "Between links in a row."
+    },
+    "bar-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.lg}",
+      "$description": "With bar-padding, where the menu starts in browsers that can't measure the header."
+    },
+    "bar-padding": { "$type": "dimension", "$value": "{space.sm}" },
+    "padding": {
+      "$type": "dimension",
+      "block": { "$value": "{space.lg}" },
+      "inline-min": {
+        "$value": "{space.5}",
+        "$description": "The menu's side padding grows with its width, between these two, to line up with the page."
+      },
+      "inline-max": { "$value": "{space.12}" },
+      "inline-full": {
+        "$value": "{space.lg}",
+        "$description": "In a header that runs to the edges."
+      }
+    },
+    "link": {
+      "$description": "The main links, in the menu. The second group stays at the text size around it.",
+      "padding": { "$type": "dimension", "$value": "{space.3}" },
+      "font-family": { "$type": "fontFamily", "$value": "{font-family.heading}" },
+      "font-size": { "$type": "dimension", "$value": "{font-size.4xl}" },
+      "font-weight": { "$type": "fontWeight", "$value": "{font-weight.semibold}" },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": "{letter-spacing.tight}",
+        "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } }
+      },
+      "line-height": { "$type": "number", "$value": "{line-height.tight}" }
+    },
+    "art-gap": { "$type": "dimension", "$value": "{space.lg}" },
+    "button": {
+      "$description": "The menu button has no outline, so it moves over until its icon lines up with the page's edge.",
+      "size": { "$type": "dimension", "$value": "{touch-size.lg}" },
+      "icon-size": { "$type": "dimension", "$value": "{icon-size.md}" }
+    },
+    "icon-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "The button's lines turning into a cross."
+    },
+    "icon-easing": { "$type": "cubicBezier", "$value": "{easing.standard}" },
+    "enter-duration": { "$type": "duration", "$value": "{duration.unfold}" },
+    "enter-easing": { "$type": "cubicBezier", "$value": "{easing.unfold}" },
+    "enter-stagger": {
+      "$type": "duration",
+      "$value": "{duration.beat}",
+      "$description": "The links arrive one after another, half of this apart."
+    },
+    "enter-offset": { "$type": "dimension", "$value": "{space.md}" },
+    "exit-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}",
+      "$description": "Quicker than arriving: people have already moved on."
+    },
+    "exit-easing": { "$type": "cubicBezier", "$value": "{easing.standard}" }
+  }
+}

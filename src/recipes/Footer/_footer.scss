@@ -1,0 +1,39 @@
+// Footer recipe. See Footer.guidance.md.
+@use '../../styles/abstracts/foundation' as fd;
+@use '../../styles/abstracts/semantic' as sem;
+@use '../page';
+
+@layer pl.recipes {
+  .pl-footer {
+    border-block-start: fd.$border-width-thin solid sem.$color-border-default;
+    font-size: fd.$font-size-sm;
+  }
+
+  // Side by side when there's room, and stacked when there isn't.
+  .pl-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fd.$space-6 fd.$space-12;
+    justify-content: space-between;
+    padding-block: fd.$space-8;
+
+    @include page.page-width;
+
+    .pl-footer--full > & {
+      padding-inline: fd.$space-6;
+    }
+  }
+
+  .pl-footer__about {
+    max-inline-size: fd.$size-prose;
+  }
+
+  .pl-footer__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fd.$space-3 fd.$space-6;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

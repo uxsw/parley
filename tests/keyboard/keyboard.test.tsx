@@ -16,6 +16,8 @@ import {
   CheckboxGroup,
   Combobox,
   Dialog,
+  Footer,
+  Header,
   Link,
   Menu,
   RadioGroup,
@@ -1059,4 +1061,104 @@ test('Button: while loading it keeps focus, and neither it nor Enter in a field 
   render(ui(false));
   await userEvent.keyboard('{Enter}');
   expect(onSubmit).toHaveBeenCalledTimes(2);
+});
+
+describe('Header', () => {
+  const links = [
+    { label: 'Projects', href: '#projects', current: 'page' as const },
+    { label: 'Usage', href: '#usage' },
+  ];
+  const link = (name: string) => page.getByRole('link', { name, exact: true });
+  const show = (width: string) =>
+    render(
+      <div style={{ width }}>
+        <Header
+          logo="Acme"
+          homeLabel="Acme, home"
+          skipTo="#main"
+          collapseBelow="sm"
+          links={links}
+        />
+        <main id="main">
+          <Button>After</Button>
+        </main>
+        <Footer links={[{ label: 'Privacy', href: '#privacy' }]} />
+      </div>,
+    );
+
+  test('skips to the content, then moves through the links in order', async () => {
+    show('60rem');
+    await userEvent.tab();
+    await expect.element(link('Skip to content')).toHaveFocus();
+    for (const name of ['Acme, home', 'Projects', 'Usage']) {
+      await userEvent.tab();
+      await expect.element(link(name)).toHaveFocus();
+    }
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+    await userEvent.tab();
+    await expect.element(link('Privacy')).toHaveFocus();
+  });
+
+  test('Enter on "Skip to content" goes past the links', async () => {
+    show('60rem');
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+  });
+
+  test('when narrow, Enter opens the menu, Tab reaches its links and Escape closes it', async () => {
+    show('20rem');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect.element(link('Projects')).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    await expect.element(button('Menu')).toHaveFocus();
+  });
+
+  test('when narrow, following a link closes the menu', async () => {
+    show('20rem');
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard(' ');
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  test('when narrow, tabbing past the last link closes the menu', async () => {
+    show('20rem');
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    for (const name of ['Projects', 'Usage']) {
+      await userEvent.tab();
+      await expect.element(link(name)).toHaveFocus();
+    }
+    await userEvent.tab();
+    await expect.element(button('After')).toHaveFocus();
+    await expect.element(link('Projects')).not.toBeInTheDocument();
+  });
+
+  test('when narrow, the menu never covers the header as it closes', async () => {
+    show('20rem');
+    const header = container.querySelector('.pl-header')!;
+    const panel = container.querySelector<HTMLElement>('.pl-main-nav__panel')!;
+    (button('Menu').element() as HTMLElement).focus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(link('Projects')).toBeVisible();
+    await Promise.all(panel.getAnimations({ subtree: true }).map(({ finished }) => finished));
+
+    panel.hidePopover();
+    const gaps: number[] = [];
+    while (panel.checkVisibility()) {
+      gaps.push(panel.getBoundingClientRect().top - header.getBoundingClientRect().bottom);
+      await new Promise(requestAnimationFrame);
+    }
+    expect(gaps.length).toBeGreaterThan(0);
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(-1);
+  });
 });

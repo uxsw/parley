@@ -22,14 +22,18 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=36-132
 
 ## Variants
 
-| Variant   | Use for                                                        |
-| --------- | -------------------------------------------------------------- |
-| `default` | Almost everything.                                             |
-| `subtle`  | Low-emphasis links that use the text colour, such as a footer. |
+| Variant   | Use for                                                                                                   |
+| --------- | --------------------------------------------------------------------------------------------------------- |
+| `default` | Almost everything.                                                                                        |
+| `subtle`  | Low-emphasis links that use the text colour, such as a footer.                                            |
+| `nav`     | A row or list of links inside a `nav`, such as a header's. No underline until it's pointed at or current. |
 
 Use `subtle` wherever a link should be low-emphasis, even though it looks almost the same
 as `default` in the default theme, where links are near-black. In a project that gives links a
 colour, `subtle` keeps the text colour.
+
+Only use `nav` inside a `nav` element, where every item is a link. Anywhere else, people couldn't tell it
+from ordinary text. For a site's or app's main navigation, use the Header recipe, which has it already.
 
 ## Links that open a new tab
 
@@ -54,12 +58,13 @@ keeps any `rel` of your own, such as `nofollow ugc` on links other people have p
 
 In a list of links such as a menu, put `aria-current="page"` on the link to the page people are on, or
 `aria-current="location"` for a section of the page. Screen readers announce it, and Link makes it
-semibold.
+semibold. With `variant="nav"` it also gets a petrol line under it.
 
 ## Accessibility
 
 - Links are always underlined. In the default theme they are nearly the colour of the text around
-  them, so the underline is what marks them (WCAG 1.4.1). Never remove it.
+  them, so the underline is what marks them (WCAG 1.4.1). Never remove it. The exception is `nav`, where the
+  row of links is what marks them.
 - `subtle` links still meet 4.5:1 contrast and keep their underline.
 - New-tab links say "(opens in new tab)" to screen reader users.
 - Enter follows a link. Space scrolls the page, as on any website.
@@ -75,6 +80,13 @@ semibold.
 <Link href="https://www.w3.org/WAI/" external>Web accessibility guidance</Link>
 <Link href="/privacy" variant="subtle">Privacy policy</Link>
 <Link href="/media-kit.pdf" download>Media kit (PDF, 2.4MB)</Link>
+
+<nav aria-label="Reports">
+  <Stack direction="row" gap={6}>
+    <Link href="/sales" variant="nav" aria-current="page">Sales</Link>
+    <Link href="/returns" variant="nav">Returns</Link>
+  </Stack>
+</nav>
 
 <nav aria-label="Account">
   <Stack gap={3}>

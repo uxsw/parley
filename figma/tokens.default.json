@@ -688,6 +688,11 @@
         "value": "768px",
         "type": "dimension"
       },
+      "page": {
+        "value": "1440px",
+        "type": "dimension",
+        "description": "The widest a page's content gets, including the space at its edges."
+      },
       "list": {
         "value": "352px",
         "type": "dimension",
@@ -2398,6 +2403,17 @@
         "type": "fontWeights",
         "description": "The link to the page people are on (aria-current)."
       },
+      "nav": {
+        "min-height": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        },
+        "marker": {
+          "value": "{color.control.checked}",
+          "type": "color",
+          "description": "The line under the page people are on. Petrol marks what is chosen."
+        }
+      },
       "underline-hover": {
         "value": "{border-width.thick}",
         "type": "dimension",
@@ -2418,6 +2434,126 @@
       },
       "icon-easing": {
         "value": "{easing.enter}",
+        "type": "other"
+      }
+    },
+    "main-nav": {
+      "bg": {
+        "value": "{color.background.default}",
+        "type": "color",
+        "description": "The open menu. The same as the header, so the two are one sheet."
+      },
+      "fg": {
+        "value": "{color.text.default}",
+        "type": "color"
+      },
+      "row-gap": {
+        "value": "{space.8}",
+        "type": "dimension",
+        "description": "Between links in a row."
+      },
+      "bar-height": {
+        "value": "{touch-size.lg}",
+        "type": "dimension",
+        "description": "With bar-padding, where the menu starts in browsers that can't measure the header."
+      },
+      "bar-padding": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "padding": {
+        "block": {
+          "value": "{space.lg}",
+          "type": "dimension"
+        },
+        "inline-min": {
+          "value": "{space.5}",
+          "type": "dimension",
+          "description": "The menu's side padding grows with its width, between these two, to line up with the page."
+        },
+        "inline-max": {
+          "value": "{space.12}",
+          "type": "dimension"
+        },
+        "inline-full": {
+          "value": "{space.lg}",
+          "type": "dimension",
+          "description": "In a header that runs to the edges."
+        }
+      },
+      "link": {
+        "padding": {
+          "value": "{space.3}",
+          "type": "dimension"
+        },
+        "font-family": {
+          "value": "{font-family.heading}",
+          "type": "fontFamilies"
+        },
+        "font-size": {
+          "value": "{font-size.4xl}",
+          "type": "dimension"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        },
+        "letter-spacing": {
+          "value": "{letter-spacing.tight}",
+          "type": "letterSpacing"
+        },
+        "line-height": {
+          "value": "{line-height.tight}",
+          "type": "number"
+        }
+      },
+      "art-gap": {
+        "value": "{space.lg}",
+        "type": "dimension"
+      },
+      "button": {
+        "size": {
+          "value": "{touch-size.lg}",
+          "type": "dimension"
+        },
+        "icon-size": {
+          "value": "{icon-size.md}",
+          "type": "dimension"
+        }
+      },
+      "icon-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "The button's lines turning into a cross."
+      },
+      "icon-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "enter-duration": {
+        "value": "{duration.unfold}",
+        "type": "other"
+      },
+      "enter-easing": {
+        "value": "{easing.unfold}",
+        "type": "other"
+      },
+      "enter-stagger": {
+        "value": "{duration.beat}",
+        "type": "other",
+        "description": "The links arrive one after another, half of this apart."
+      },
+      "enter-offset": {
+        "value": "{space.md}",
+        "type": "dimension"
+      },
+      "exit-duration": {
+        "value": "{duration.fast}",
+        "type": "other",
+        "description": "Quicker than arriving: people have already moved on."
+      },
+      "exit-easing": {
+        "value": "{easing.standard}",
         "type": "other"
       }
     },

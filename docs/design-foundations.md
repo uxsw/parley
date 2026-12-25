@@ -113,7 +113,8 @@ people notice is how orderly it is; the warmth is in the details.
   and each has one job. *Ember* (the beak) is the primary action, the signature mark and the brand
   surface. *Petrol* (the plumage) is what is chosen, and the quiet actions: checked controls, the
   selected tab, the current page, focus, tertiary buttons, and the value that matters in a chart.
-  Links aren't petrol: they are near-black and underlined, because coloured links made pages look
+  Links aren't petrol: they are near-black and underlined (except in a row of navigation, where the
+  current one gets a petrol line), because coloured links made pages look
   like a government service. *Links changed on 20 Dec 2026.* Selected is never ember: beside red errors, an ember "on" state
   reads as a problem. The chrome around them stays warm-neutral, and status, tags and data are
   generous with colour. This is how principle 2 applies to the default theme. *Replaced "ink

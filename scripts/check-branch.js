@@ -38,7 +38,7 @@ const rest = branch.slice(type ? type.length + 1 : 0);
 const isFirstCommit = git('rev-list', '--count', 'main..HEAD') === '0';
 
 const newComponent = files('--diff-filter=A')
-  .map((file) => file.match(/^src\/components\/([^/]+)\/\1\.tsx$/)?.[1])
+  .map((file) => file.match(/^src\/(?:components|recipes)\/([^/]+)\/\1\.tsx$/)?.[1])
   .find(Boolean);
 const productFile = files().find(
   (file) => /^(src|tokens|icons)\//.test(file) && !/\.(mdx?|stories\.tsx)$/.test(file),

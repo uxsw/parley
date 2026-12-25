@@ -1,0 +1,83 @@
+// Header recipe. See Header.guidance.md. How its parts look is up to the components: this only
+// arranges them.
+@use '../../styles/abstracts/foundation' as fd;
+@use '../../styles/abstracts/semantic' as sem;
+@use '../../components/MainNav/collapse';
+@use '../page';
+
+@layer pl.recipes {
+  .pl-header {
+    // What MainNav goes by: this header's width and bottom edge, even with several on a page.
+    anchor-name: --pl-header;
+    anchor-scope: --pl-header;
+    container: pl-header / inline-size;
+    position: relative;
+    border-block-end: fd.$border-width-thin solid sem.$color-border-default;
+    background-color: sem.$color-background-default;
+  }
+
+  // Not on short screens, such as a phone on its side or a page zoomed in, where it would take too
+  // much of the view.
+  .pl-header--sticky {
+    @media (height >= 30rem) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+  }
+
+  // Over the logo, and only there when the keyboard reaches it.
+  .pl-header__skip {
+    position: absolute;
+    inset-block-start: fd.$space-2;
+    inset-inline-start: fd.$space-2;
+    z-index: 1;
+    padding: fd.$space-3 fd.$space-4;
+    border-radius: fd.$radius-md;
+
+    &:not(:focus) {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .pl-header__inner {
+    display: flex;
+    gap: fd.$space-3;
+    align-items: center;
+    padding-block: fd.$space-2;
+
+    @include page.page-width;
+
+    .pl-header--full > & {
+      padding-inline: fd.$space-6;
+    }
+  }
+
+  .pl-header__home {
+    display: inline-flex;
+    flex: none;
+    gap: fd.$space-2;
+    align-items: center;
+    min-block-size: fd.$touch-size-lg;
+    color: inherit;
+    font-weight: fd.$font-weight-semibold;
+    text-decoration: none;
+  }
+
+  .pl-header__actions {
+    display: flex;
+    flex: none;
+    gap: fd.$space-2;
+    align-items: center;
+  }
+
+  // The links are in a row now, so they need more room around them.
+  @each $name, $width in collapse.$widths {
+    .pl-header--collapse-#{$name} > .pl-header__inner {
+      @container pl-header (width >= #{$width}) {
+        gap: fd.$space-10;
+      }
+    }
+  }
+}
