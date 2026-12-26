@@ -198,6 +198,16 @@ describe('the wall of components', () => {
     return page;
   };
 
+  it('sits beside the title on an upright tablet, and leaves room for what comes next', async () => {
+    const page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
+    await page.goto(`${origin}${BASE}/`);
+    const title = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
+    const wall = (await page.locator('.site-wall').boundingBox())!;
+    expect(wall.x).toBeGreaterThanOrEqual(title.x + title.width);
+    expect(wall.y + wall.height).toBeLessThan(1024 * 0.75);
+    await page.close();
+  });
+
   it('can be paused, and stays still', async () => {
     const page = await open('no-preference');
     await page.getByRole('button', { name: 'Pause animation' }).click();

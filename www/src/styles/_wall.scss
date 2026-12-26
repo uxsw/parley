@@ -1,11 +1,16 @@
 // The wall of components at the top of the home page.
+
+// Where it moves beside the words.
+$beside: 45rem;
+
 @layer site {
   .site-wall {
     inline-size: 100%;
-    margin-inline-start: auto;
+    max-inline-size: 32rem;
 
     // As tall as fits on the screen, but never too small to read.
-    @media (width >= 60rem) {
+    @media (width >= #{$beside}) {
+      margin-inline-start: auto;
       min-inline-size: min(100%, 34rem);
       max-inline-size: calc(100svh - 9rem);
     }
