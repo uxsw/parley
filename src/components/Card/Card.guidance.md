@@ -54,7 +54,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
 
 ## Layout
 
-- Put cards in a CSS grid. Cards in a row are the same height, and their footers line up at the bottom.
+- Put cards in a Grid. Cards in a row are the same height, and their footers line up at the bottom.
 - Use `as="li"` inside a `<ul>` for a list of cards. Otherwise a card is an `article`.
 - Keep titles and text to similar lengths across a set. Card doesn't cut long text short, because people
   couldn't read the rest.
@@ -84,7 +84,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
 ## Examples
 
 ```tsx
-<ul className="my-card-grid">
+<Grid as="ul">
   <Card
     as="li"
     title="Monthly revenue"
@@ -101,7 +101,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
   >
     <p>Income by product and region.</p>
   </Card>
-</ul>
+</Grid>
 ```
 
 ```html

@@ -1,0 +1,32 @@
+// Showcase recipe. See Showcase.guidance.md. How its parts look is up to the components: this only
+// arranges them.
+@use '../../styles/abstracts/foundation' as fd;
+@use '../../styles/abstracts/semantic' as sem;
+
+@layer pl.recipes {
+  // More space between rows than Grid gives, so each caption stays with its own example.
+  .pl-showcase {
+    row-gap: fd.$space-10;
+  }
+
+  .pl-showcase__item {
+    display: grid;
+    gap: fd.$space-3;
+    align-content: start;
+  }
+
+  .pl-showcase__caption {
+    display: grid;
+    gap: fd.$space-1;
+    max-inline-size: fd.$size-prose;
+  }
+
+  .pl-showcase__text {
+    color: sem.$color-text-subtle;
+    font-size: fd.$font-size-sm;
+
+    .pl-showcase--lg & {
+      font-size: fd.$font-size-md;
+    }
+  }
+}

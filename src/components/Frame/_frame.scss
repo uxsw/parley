@@ -1,0 +1,30 @@
+@use 'frame-tokens' as tokens;
+
+// Frame holds something to look at or try. See Frame.guidance.md.
+@layer pl.components {
+  .pl-frame {
+    --_frame-height: #{tokens.$frame-height-sm};
+    --_frame-content: 1fr;
+
+    display: grid;
+
+    // One column: as wide as the frame, up to a limit in a large one.
+    grid-template-columns: minmax(0, var(--_frame-content));
+    place-content: center;
+    min-block-size: var(--_frame-height);
+    padding: tokens.$frame-padding;
+
+    // Square corners, so the line runs straight to both edges.
+    border-block-start: tokens.$frame-rule-width solid tokens.$frame-rule;
+    background-color: tokens.$frame-bg;
+  }
+
+  .pl-frame--lg {
+    --_frame-height: #{tokens.$frame-height-lg};
+    --_frame-content: #{tokens.$frame-content-width-lg};
+  }
+
+  .pl-frame--center {
+    --_frame-content: max-content;
+  }
+}

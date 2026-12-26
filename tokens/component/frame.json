@@ -1,0 +1,36 @@
+{
+  "frame": {
+    "$description": "An area that holds something to look at or try.",
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "{frame-height.sm}"
+    },
+    "height-lg": {
+      "$type": "dimension",
+      "$value": "{frame-height.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "content-width-lg": {
+      "$type": "dimension",
+      "$value": "{size.xs}",
+      "$description": "The widest something gets in a large frame, so a field doesn't stretch across it."
+    },
+    "rule-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "rule": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "The hairline along the top. The only edge that's drawn."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.raised}",
+      "$description": "White on the paper, close to the page's own colour, so the hairline does most of the work."
+    }
+  }
+}

@@ -9,6 +9,7 @@
 
 // Layout
 @use '../components/Stack/stack';
+@use '../components/Grid/grid';
 
 // Icon comes before the components, so they can resize the icons they hold.
 @use '../components/Icon/icon';
@@ -20,6 +21,7 @@
 @use '../components/TextInput/text-input';
 @use '../components/Textarea/textarea';
 @use '../components/Card/card';
+@use '../components/Frame/frame';
 @use '../components/Alert/alert';
 @use '../components/Fieldset/fieldset';
 @use '../components/Checkbox/checkbox';
@@ -35,6 +37,7 @@
 // Recipes: components arranged together. See docs/recipes.md.
 @use '../recipes/Header/header';
 @use '../recipes/Footer/footer';
+@use '../recipes/Showcase/showcase';
 
 // Utilities (last, so they win)
 @use 'base/utilities';

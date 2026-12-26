@@ -50,3 +50,4 @@ Guidance.
 
 - **Header:** a logo, the main links and a few controls.
 - **Footer:** who it belongs to, and the links people look for last.
+- **Showcase:** things to look at or try, each with a heading and a few words below.

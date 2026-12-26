@@ -83,6 +83,7 @@ const CONTRAST_PAIRS = [
   ['color.text.link', 'color.background.raised', 4.5, 'link text in cards and panels'],
   ['color.text.link', 'color.background.default', 4.5, 'link text'],
   ['color.border.strong', 'color.background.default', 3, 'form field boundaries (1.4.11)'],
+  ['frame.rule', 'color.background.default', 3, 'hairline along the top of a frame'],
   ['color.border.hover', 'color.background.default', 3, 'field boundaries on hover'],
   ['color.focus', 'color.background.default', 3, 'focus indicator (2.4.13)'],
   ['color.signature', 'color.background.default', 3, 'signature mark (1.4.11)'],
@@ -585,14 +586,15 @@ const semantic = `${HEADER}// Semantic colours. Use as sem.$color-text-default.
 
 ${semanticTokens.map(alias).join('\n')}
 `;
-const mapOf = (group) =>
-  base
-    .filter((t) => tierOf(t) === 'primitive' && t.path[0] === group)
-    .map((t) => `  '${t.path.slice(1).join('-')}': var(--${t.name}),`)
-    .join('\n');
+// Space is in both tiers, so a map is of one or the other. An empty one would quietly drop classes.
+const mapOf = (group, tier = 'primitive') => {
+  const tokens = base.filter((t) => tierOf(t) === tier && t.path[0] === group);
+  if (!tokens.length) throw new Error(`No ${tier} tokens in "${group}" to make a Sass map from.`);
+  return tokens.map((t) => `  '${t.path.slice(1).join('-')}': var(--${t.name}),`).join('\n');
+};
 const scales = `${HEADER}// Scales as Sass maps, for generating modifiers in loops.
 
-$space: (\n${mapOf('space')}\n);\n\n$radius: (\n${mapOf('radius')}\n);\n`;
+$space: (\n${mapOf('space')}\n);\n\n$radius: (\n${mapOf('radius')}\n);\n\n$column-size: (\n${mapOf('column-size')}\n);\n\n$column-gap: (\n${mapOf('column-gap', 'foundation')}\n);\n`;
 
 // One module per component file: tokens/component/button.json → src/components/Button/_button-tokens.scss
 const componentFiles = (await readdir('tokens/component')).filter((f) => f.endsWith('.json'));

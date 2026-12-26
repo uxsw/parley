@@ -52,6 +52,7 @@ const SYNONYMS = {
   checkmark: ['checkbox'],
   corner: ['radius', 'beak'],
   create: ['proposal'],
+  columns: ['grid'],
   cta: ['button', 'action'],
   delete: ['destructive', 'danger'],
   dropdown: ['select'],

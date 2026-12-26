@@ -16,6 +16,48 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Showcase, and the frame around its examples (2026-12-26)
+
+- **Question:** How should Parley show things to look at or try, each with a heading and a few words below?
+- **Outcome:** New recipe, Showcase, and a new component, Frame. John compared five looks for the frame and chose a white area
+  with a hairline above and no other border, for both sizes.
+- **Why a recipe:** the home page did this twice, each with its own CSS and look, and the Button page needs it too. It
+  also lets Grid stay simple: Showcase sets its own space between rows, so each caption stays with its example.
+- **Why Frame is a component:** a recipe can't have a look of its own, and none of its parts had this one.
+- **The looks that weren't chosen:** a full outline, which made a lot of boxes and looked like a Card. Warm grey, which was
+  heavy as a set. A hairline with no fill, where examples floated. Pale amber, which was warm but had no job, as our
+  principles ask of a colour.
+- **Square corners,** so the line runs straight to both edges.
+- **Changed:** [Frame](../src/components/Frame/Frame.guidance.md), [Showcase](../src/recipes/Showcase/Showcase.guidance.md),
+  a `frame-height` token scale and `size.xs`. The home page's library and "Small things, done properly" use Showcase.
+  The second lost its amber and pale blue, and its switch is now normal size.
+- **Where it differs from the guides:** the Modern Web Guidance can line up the parts of neighbouring items when one example is
+  taller. Frames have a smallest height instead, so nothing needs it yet. 02UI has no page like this.
+- **Figma:** not drawn yet, and its variables aren't there either.
+
+## Grid, for equal columns (2026-12-26)
+
+- **Question:** How general should Parley's multi-column layouts be, and should they use media queries?
+- **Outcome:** New layout piece, Grid, beside Stack. It lays out any content in equal columns, as many as fit. John chose to
+  build it first. A layout with two unequal columns, and a section recipe that uses both, can come after.
+- **Why general:** the same grid had been written eight times across the website, playground and Storybook, with
+  seven different smallest widths. What goes in it differs each time, so Grid doesn't care.
+- **Why a smallest width, not a number of columns:** Grid can then work from the space it's in, so it needs no media or
+  container queries and works in a sidebar or Dialog too. There are three sizes, 12, 16 and 24rem.
+- **Why only three gaps:** the first version took any step of the space scale, and a separate one for rows: 432 combinations
+  with the widths. John worried that grids would end up inconsistent. Now there are nine. The gaps are called small, medium
+  and large, like the widths, so their sizes can change in one place. Anything more particular belongs in a recipe.
+- **When to use which query:** none if the layout can work without, a container query when it changes with the space it's in,
+  and a media query only for the screen or device itself.
+- **What we took from the Guardian:** their [design guide](https://design.theguardian.com/#cards-containers) sizes cards by
+  importance, in containers that adapt to how many stories they hold. Parley has nothing yet where some items matter
+  more than others, so that waits for a recipe. Their fixed columns and page widths, from 2018, were left out.
+- **Changed:** [Grid](../src/components/Grid/Grid.guidance.md), and two sets of tokens, `column-size` and `column-gap`. The home page's four grids
+  use it, and their own CSS is deleted. The library now fits four across on a laptop, where it had three.
+- **Where it differs from the guides:** the Modern Web Guidance can also line up the parts inside neighbouring items, such as
+  their titles. Nothing needs that yet, so Grid only makes the items the same height. 02UI has no page on grids.
+- **Figma:** no component, like Stack. The `column-size` and `column-gap` variables aren't there yet.
+
 ## MainNav, a menu that fills the screen (2026-12-25)
 
 - **Question:** On a phone, what should a site's main menu look like, and what should open it?

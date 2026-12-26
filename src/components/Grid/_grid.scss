@@ -1,0 +1,33 @@
+@use '../../styles/abstracts/foundation' as fd;
+@use '../../styles/abstracts/scales';
+
+// Grid lays out children in equal columns, as many as fit the space it's in. That makes it
+// responsive without media or container queries. Defaults: min-md and gap-md.
+@layer pl.layout {
+  .pl-grid {
+    --_grid-min: #{fd.$column-size-md};
+    --_grid-gap: #{fd.$column-gap-md};
+
+    display: grid;
+
+    // 100%: in a space narrower than one column, the column shrinks instead of overflowing.
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_grid-min)), 1fr));
+    gap: var(--_grid-gap);
+
+    // For when it's a list.
+    padding: 0;
+    list-style: none;
+  }
+
+  @each $key, $value in scales.$column-size {
+    .pl-grid--min-#{$key} {
+      --_grid-min: #{$value};
+    }
+  }
+
+  @each $key, $value in scales.$column-gap {
+    .pl-grid--gap-#{$key} {
+      --_grid-gap: #{$value};
+    }
+  }
+}

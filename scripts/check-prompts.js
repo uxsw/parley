@@ -85,7 +85,7 @@ function checkGeneral(src, isTsx) {
   }
   errors.push(...iconOnlyWithoutLabel(src));
   if (isTsx && /<button\b/.test(src)) warnings.push('raw <button> in React: prefer <Button>');
-  if (isTsx && /className="[^"]*pl-(button|stack)\b/.test(src))
+  if (isTsx && /className="[^"]*pl-(button|stack|grid)\b/.test(src))
     warnings.push('pl- component class in React: prefer the component');
   return { errors, warnings };
 }
