@@ -202,6 +202,9 @@ const CONTRAST_PAIRS = [
     ['select.fg', bg, 4.5, 'select value'],
     ['select.placeholder', bg, 4.5, 'select placeholder'],
   ]),
+  // Not an accessibility target: the label, value and arrow say what it is. It only stops the fill
+  // matching the card or frame it's in, as it once did on inverse and brand.
+  ['select.bg', 'color.background.raised', 1.1, 'select fill on a raised panel'],
   ['select.fg', 'select.eye.bg', 3, 'select arrow'],
   ['select.eye.fg-open', 'select.eye.bg-open', 3, 'select arrow when open'],
   ['select.border-error', 'color.background.default', 3, 'select boundary with an error'],

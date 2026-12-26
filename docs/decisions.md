@@ -16,6 +16,21 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Select on dark and brand surfaces (2026-12-26)
+
+- **Question:** Select's fill vanished inside a Card or Frame on the inverse and brand surfaces, because it was the same colour as
+  theirs. What should it be? Combobox shares the fill, so it had the same fault.
+- **Outcome:** dark petrol on inverse, and a deeper ember on brand. Suggested by Claude and agreed by John.
+- **Why petrol:** Select is already a petrol tint on the light surfaces. The next grey up would have shown too, but it's the
+  colour of a disabled field.
+- **Why not the darkest petrol:** it's as dark as a card there, so only its hue would set it apart.
+- **Changed:** `color.field.choice` and `choice-hover` on both surfaces, so Select looks different there even outside a card. New
+  primitives: `color.petrol.750`, a half step that keeps placeholder text at 4.5:1 on hover, and
+  `color.emphasis.on-dark.tint`, so a theme can change the fill.
+- **So it can't come back:** the token build now fails if the fill matches a raised area, on any surface. A new story shows Select
+  in a card on all four.
+- **Figma:** the drawings don't change, as they only have the default surface. The two new primitives aren't there yet.
+
 ## Showcase, and the frame around its examples (2026-12-26)
 
 - **Question:** How should Parley show things to look at or try, each with a heading and a few words below?

@@ -45,6 +45,7 @@
     --pl-color-petrol-500: #3797ba;
     --pl-color-petrol-600: #097ea2;
     --pl-color-petrol-700: #056787;
+    --pl-color-petrol-750: #045874;
     --pl-color-petrol-800: #034f69;
     --pl-color-petrol-900: #023549;
     --pl-color-petrol-950: #001d2a;
@@ -108,6 +109,7 @@
     --pl-color-emphasis-on-dark-selected: var(--pl-color-petrol-400);
     --pl-color-emphasis-on-dark-text: var(--pl-color-neutral-50);
     --pl-color-emphasis-on-dark-text-quiet: var(--pl-color-petrol-300);
+    --pl-color-emphasis-on-dark-tint: var(--pl-color-petrol-800);
     --pl-color-emphasis-on-dark-border: var(--pl-color-neutral-400);
     --pl-color-emphasis-on-dark-focus: var(--pl-color-petrol-300);
     --pl-color-page-default: var(--pl-color-neutral-25);
@@ -415,8 +417,8 @@
     --pl-color-field-text: var(--pl-color-neutral-50);
     --pl-color-field-placeholder: var(--pl-color-neutral-400);
     --pl-color-field-highlight: var(--pl-color-neutral-800);
-    --pl-color-field-choice: var(--pl-color-neutral-900);
-    --pl-color-field-choice-hover: var(--pl-color-neutral-800);
+    --pl-color-field-choice: var(--pl-color-emphasis-on-dark-tint);
+    --pl-color-field-choice-hover: var(--pl-color-petrol-750);
     --pl-color-field-text-subtle: var(--pl-color-neutral-300);
     --pl-color-field-check: var(--pl-color-emphasis-on-dark-selected);
     --pl-color-field-text-danger: var(--pl-color-red-300);
@@ -468,8 +470,8 @@
     --pl-color-field-text: var(--pl-color-neutral-950);
     --pl-color-field-placeholder: var(--pl-color-neutral-600);
     --pl-color-field-highlight: var(--pl-color-petrol-100);
-    --pl-color-field-choice: var(--pl-color-brand-700);
-    --pl-color-field-choice-hover: var(--pl-color-brand-750);
+    --pl-color-field-choice: var(--pl-color-brand-800);
+    --pl-color-field-choice-hover: var(--pl-color-brand-900);
     --pl-color-field-text-subtle: var(--pl-color-neutral-700);
     --pl-color-field-check: var(--pl-color-emphasis-on-light-selected);
     --pl-color-field-text-danger: var(--pl-color-red-700);

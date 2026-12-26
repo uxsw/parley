@@ -9,6 +9,8 @@ import {
   UserMultiple,
   Wallet,
 } from '@carbon/icons-react';
+import { Card } from '../Card/Card';
+import { Grid } from '../Grid/Grid';
 import { Icon } from '../Icon/Icon';
 import { Stack } from '../Stack/Stack';
 import { Select } from './Select';
@@ -301,6 +303,26 @@ export const OnEverySurface: Story = {
             <Select {...args} label="Chosen" defaultValue="wales" />
             <NativeSelect id={`surface-${s}`} label="Plain HTML" html={nativeCountries} />
           </div>
+        </div>
+      ))}
+    </Stack>
+  ),
+};
+
+export const InACard: Story = {
+  name: 'In a card, on every surface',
+  render: (args) => (
+    <Stack gap={4}>
+      {(['default', 'subtle', 'inverse', 'brand'] as const).map((s) => (
+        <div key={s} data-surface={s} className="sb-surface">
+          <Grid>
+            <Card title="Ready to choose">
+              <Select {...args} label="Country" />
+            </Card>
+            <Card title="Not available yet">
+              <Select {...args} label="Country" disabled />
+            </Card>
+          </Grid>
         </div>
       ))}
     </Stack>

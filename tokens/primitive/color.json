@@ -149,6 +149,14 @@
       "700": {
         "$value": { "colorSpace": "srgb", "components": [0.0196, 0.4039, 0.5294], "hex": "#056787" }
       },
+      "750": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0.0157, 0.3451, 0.4549],
+          "hex": "#045874"
+        },
+        "$description": "A half step, for hovering something already on 800 on a dark surface, where 700 is too light for secondary text."
+      },
       "800": {
         "$value": { "colorSpace": "srgb", "components": [0.0118, 0.3098, 0.4118], "hex": "#034f69" }
       },
@@ -375,6 +383,10 @@
         "text-quiet": {
           "$value": "{color.petrol.300}",
           "$description": "Labels of tertiary actions."
+        },
+        "tint": {
+          "$value": "{color.petrol.800}",
+          "$description": "Fill of a field you choose from, such as a select, on the inverse surface."
         },
         "border": {
           "$value": "{color.neutral.400}",
