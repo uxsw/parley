@@ -105,6 +105,7 @@
       "component/dialog": "enabled",
       "component/field": "enabled",
       "component/fieldset": "enabled",
+      "component/frame": "enabled",
       "component/icon": "enabled",
       "component/link": "enabled",
       "component/main-nav": "enabled",

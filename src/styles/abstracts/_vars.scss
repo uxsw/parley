@@ -129,6 +129,11 @@
     --pl-touch-size-md: 2.25rem;
     --pl-touch-size-lg: 2.75rem;
     --pl-touch-size-xl: 3.25rem;
+    --pl-column-size-sm: 12rem;
+    --pl-column-size-md: 16rem;
+    --pl-column-size-lg: 24rem;
+    --pl-frame-height-sm: 13rem;
+    --pl-frame-height-lg: 17rem;
     --pl-selection-control-size: 1.125rem;
     --pl-selection-control-dot: 0.5rem;
     --pl-selection-control-pupil: 0.375rem;
@@ -152,6 +157,7 @@
     --pl-border-width-thick: 2px;
     --pl-focus-width: 2px;
     --pl-focus-offset: 2px;
+    --pl-size-xs: 20rem;
     --pl-size-sm: 24rem;
     --pl-size-md: 32rem;
     --pl-size-prose: 36rem;
@@ -246,6 +252,9 @@
     --pl-space-md: var(--pl-space-4);
     --pl-space-lg: var(--pl-space-6);
     --pl-space-xl: var(--pl-space-8);
+    --pl-column-gap-sm: var(--pl-space-4);
+    --pl-column-gap-md: var(--pl-space-6);
+    --pl-column-gap-lg: var(--pl-space-8);
     --pl-font-size-xs: var(--pl-font-size-ui-xs);
     --pl-font-size-sm: var(--pl-font-size-ui-sm);
     --pl-font-size-md: var(--pl-font-size-ui-md);

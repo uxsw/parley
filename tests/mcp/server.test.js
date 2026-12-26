@@ -61,8 +61,8 @@ describe('the MCP server', () => {
       expect(isError).toBe(false);
       for (const part of ['## Props', '## When to use', '## Accessibility', '## Examples'])
         expect(text, c.name).toContain(part);
-      // Stack is a layout primitive, with no tokens of its own.
-      if (c.name !== 'Stack') expect(text, c.name).toContain('## Tokens');
+      // Layout primitives have no tokens of their own.
+      if (!['Stack', 'Grid'].includes(c.name)) expect(text, c.name).toContain('## Tokens');
     }
   });
 
@@ -107,6 +107,8 @@ describe('search', () => {
     ['typeahead', 'Combobox'],
     ['modal', 'Dialog'],
     ['spacing between things', 'Stack'],
+    ['multi-column layout', 'Grid'],
+    ['responsive grid of cards', 'Grid'],
     ['how do I rebrand', 'Make Parley your own'],
     ['Does Parley have a carousel? How do I create one?', 'Design proposals'],
     ['dark background section', 'Parley: guidelines for building UI', 'Surfaces'],

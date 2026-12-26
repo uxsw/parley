@@ -63,6 +63,32 @@
       "$description": "52px. Not used by components yet; themes with roomier controls use it."
     }
   },
+  "column-size": {
+    "$type": "dimension",
+    "$description": "The narrowest a column in a Grid gets before the grid drops to fewer columns.",
+    "sm": {
+      "$value": { "value": 12, "unit": "rem" },
+      "$description": "For short items, such as a number with its label."
+    },
+    "md": {
+      "$value": { "value": 16, "unit": "rem" },
+      "$description": "For cards, and a heading with a sentence or two."
+    },
+    "lg": {
+      "$value": { "value": 24, "unit": "rem" },
+      "$description": "For items that need room, such as a form or a large picture."
+    }
+  },
+  "frame-height": {
+    "$type": "dimension",
+    "$description": "The smallest height of a Frame, so frames in a row line up. It grows if what's in it is taller.",
+    "sm": {
+      "$value": { "value": 13, "unit": "rem" }
+    },
+    "lg": {
+      "$value": { "value": 17, "unit": "rem" }
+    }
+  },
   "selection-control": {
     "$type": "dimension",
     "$description": "Checkbox and radio boxes. Drawn smaller than the 24px target (touch-size.xs) so they sit with 14px text; the target stays 24px. Even sizes, so the radio dot centres exactly.",
@@ -177,6 +203,9 @@
   "size": {
     "$type": "dimension",
     "$description": "Sizes for containers such as dialogs, readable text columns and floating lists.",
+    "xs": {
+      "$value": { "value": 20, "unit": "rem" }
+    },
     "sm": {
       "$value": { "value": 24, "unit": "rem" }
     },

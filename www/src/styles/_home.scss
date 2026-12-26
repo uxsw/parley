@@ -86,41 +86,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     }
   }
 
-  // Working components
-  .site-library {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-    gap: var(--pl-space-10) var(--pl-space-6);
-    padding: 0;
-    list-style: none;
-  }
-
-  .site-library__item {
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    gap: var(--pl-space-1);
-
-    > p {
-      color: var(--pl-color-text-subtle);
-      font-size: var(--pl-font-size-sm);
-    }
-
-    > h3 a {
-      color: inherit;
-    }
-  }
-
-  .site-library__live {
-    display: grid;
-    align-content: center;
-    min-block-size: 13rem;
-    margin-block-end: var(--pl-space-3);
-    padding: var(--pl-space-6);
-    border: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-    border-radius: var(--pl-radius-lg);
-    background: var(--pl-color-background-raised);
-  }
-
+  // Under the working components: every component, to search
   .site-library__index {
     margin-block-start: clamp(var(--pl-space-12), 5vw, var(--pl-space-20));
 
@@ -257,54 +223,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     }
   }
 
-  // The beak and the blink
-  .site-details {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-    gap: clamp(var(--pl-space-6), 3vw, var(--pl-space-12));
-
-    article {
-      display: grid;
-      gap: var(--pl-space-2);
-      align-content: start;
-    }
-
-    p {
-      max-inline-size: 34rem;
-    }
-  }
-
-  .site-details__try {
-    display: grid;
-    place-items: center;
-    min-block-size: 17rem;
-    margin-block-end: var(--pl-space-4);
-    padding: var(--pl-space-6);
-    border-radius: var(--pl-radius-lg);
-    background: var(--pl-color-amber-100);
-
-    article:nth-child(2) > & {
-      background: var(--pl-color-petrol-100);
-    }
-  }
-
-  .site-details__live {
-    inline-size: min(100%, 20rem);
-
-    // The switch is small, so it's shown larger.
-    article:nth-child(2) & {
-      inline-size: auto;
-      scale: 1.6;
-    }
-  }
-
   .site-made {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--pl-space-8);
-    padding: 0;
-    list-style: none;
-
     > li {
       display: grid;
       gap: var(--pl-space-2);
@@ -350,12 +269,8 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
   }
 
   .site-start__steps {
-    display: grid;
     grid-column: 1 / -1;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: var(--pl-space-8);
-    padding: var(--pl-space-8) 0 0;
-    list-style: none;
+    padding-block-start: var(--pl-space-8);
     counter-reset: step;
 
     > li {

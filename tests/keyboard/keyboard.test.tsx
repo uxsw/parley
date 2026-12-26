@@ -22,6 +22,7 @@ import {
   Menu,
   RadioGroup,
   Select,
+  Showcase,
   Switch,
   Tabs,
   Textarea,
@@ -1160,5 +1161,28 @@ describe('Header', () => {
     }
     expect(gaps.length).toBeGreaterThan(0);
     expect(Math.min(...gaps)).toBeGreaterThanOrEqual(-1);
+  });
+});
+
+describe('Showcase', () => {
+  test('Tab reaches each example, then the link under it', async () => {
+    render(
+      <Showcase
+        items={[
+          { title: 'Button', href: '#b', example: <Button>Publish</Button>, text: 'Acts.' },
+          { title: 'Input', href: '#i', example: <TextInput label="Name" />, text: 'Types.' },
+        ]}
+      />,
+    );
+    const inOrder = [
+      page.getByRole('button', { name: 'Publish' }),
+      page.getByRole('link', { name: 'Button' }),
+      page.getByRole('textbox', { name: 'Name' }),
+      page.getByRole('link', { name: 'Input' }),
+    ];
+    for (const element of inOrder) {
+      await userEvent.tab();
+      await expect.element(element).toHaveFocus();
+    }
   });
 });

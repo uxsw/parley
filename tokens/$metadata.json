@@ -18,6 +18,7 @@
     "component/dialog",
     "component/field",
     "component/fieldset",
+    "component/frame",
     "component/icon",
     "component/link",
     "component/main-nav",

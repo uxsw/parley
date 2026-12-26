@@ -20,4 +20,6 @@ get back into the system:
 | A "Skip to content" link | Every page | 1 | `.site-skip`, now deleted | Part of Header |
 | Display headings: larger and tighter than the content scale's biggest size, for the top of a page | The home page | 1 | `.site-hero`, `.site-band` | Open |
 | A split layout: headings on the left, words or results on the right, one column on small screens | The home page and the article layout | 2 | `halves` in `_home.scss`, `.site-article` | Open |
+| Equal columns, as many as fit | The home page, and in the playground and Storybook examples | 4 | Four sets of rules, now deleted | Parley has [Grid](../src/components/Grid/Grid.guidance.md) |
+| An example with a caption below, in a grid with more space between its rows | The home page, twice | 2 | `.site-library`, `.site-details`, now deleted | Parley has a Showcase [recipe](recipes.md) |
 | Colour swatches to choose from | The home page's colour picker | 1 | `.site-feathers` | Open |

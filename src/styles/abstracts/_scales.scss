@@ -24,3 +24,15 @@ $radius: (
   'xl': var(--pl-radius-xl),
   'full': var(--pl-radius-full),
 );
+
+$column-size: (
+  'sm': var(--pl-column-size-sm),
+  'md': var(--pl-column-size-md),
+  'lg': var(--pl-column-size-lg),
+);
+
+$column-gap: (
+  'sm': var(--pl-column-gap-sm),
+  'md': var(--pl-column-gap-md),
+  'lg': var(--pl-column-gap-lg),
+);

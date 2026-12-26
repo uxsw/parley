@@ -43,8 +43,8 @@ custom classes only get a warning. Stylelint doesn't cover the playground's CSS 
 
 ### 3. Add recipes
 
-**Status:** started 25 December 2026. [What a recipe is](recipes.md) is settled as a first version, and Header and
-Footer are built in code. Both still need drawing in Figma. AI tools are told to look for a recipe first.
+**Status:** started 25 December 2026. [What a recipe is](recipes.md) is settled as a first version, and Header,
+Footer and Showcase are built in code. They still need drawing in Figma. AI tools are told to look for a recipe first.
 
 A recipe is an approved way of combining components, such as a page header, footer or settings section.
 Without them, AI tools and people work out the layout each time.
@@ -53,10 +53,11 @@ Next, from the website's home page, one at a time with John:
 
 - The opening section: headline, introduction, buttons and a picture.
 - A section with its heading on the left and words on the right, used five times on that page.
-- A live example with a caption, which the Button page needs too.
 - A row of links with short descriptions, and numbered steps.
 - **A page container.** Header and Footer share one page width and edge spacing (`src/recipes/_page.scss`), but a
   page's own content has no class or component for it yet.
+- **Two unequal columns that become one**, such as the home page's headings beside words. Grid only does equal ones. It
+  would use a container query, so it's best built with the page container.
 
 **Header's menu on small screens** is now a component, MainNav (25 December 2026, see the [decisions log](decisions.md)). It
 needs drawing in Figma. Its large links suit two to seven places, so a site with more will need another answer.
@@ -163,6 +164,10 @@ the component being worked on are noted here, and picked up when each one's turn
   there. Found while drawing Menu.
 - **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
   ring too.
+- **Four items in a Grid** can fall as three and one. It could go from four to two instead, if it looks wrong often enough.
+- **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
+- **Select disappears on raised areas**, such as a Card, on the inverse and brand surfaces: its fill matches theirs. Found
+  while building Frame, which has the same fill. Combobox shares its look, so check that too.
 - **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page. A panel from the side
   was also tried for the main menu, and would suit an app's long navigation on a phone.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
@@ -175,7 +180,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Header and Footer in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

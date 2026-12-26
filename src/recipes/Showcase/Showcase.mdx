@@ -1,0 +1,21 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as ShowcaseStories from './Showcase.stories';
+import raw from './Showcase.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={ShowcaseStories} />
+
+# Showcase
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={ShowcaseStories.Default} />
+<Controls of={ShowcaseStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## All examples
+
+<Stories includePrimary={false} title="" />

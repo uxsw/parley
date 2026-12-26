@@ -1,0 +1,11 @@
+{
+  "id": "report-grid",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section headed 'Reports' with six linked cards side by side, each with a title and one sentence. Show as many across as fit, from a phone to a wide screen.",
+  "expect": [
+    { "pattern": "<GridATTRSas=\"ul\"", "description": "cards sit in a Grid that is a list" },
+    { "pattern": "<CardATTRSas=\"li\"", "description": "each card is a list item" },
+    { "pattern": "<CardATTRShref=", "description": "whole cards are links" },
+    { "pattern": "<h2[\\s>]", "description": "the section has a heading" }
+  ]
+}

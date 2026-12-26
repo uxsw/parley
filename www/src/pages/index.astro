@@ -1,8 +1,9 @@
 ---
-import { Button, Switch, TextInput } from '../../../src';
+import { Button } from '../../../src';
 import config from '../../../parley.config.json';
 import color from '../../../tokens/primitive/color.json';
 import { body, head, tail, wing } from '../home/bird';
+import { Details } from '../home/Details';
 import { Library } from '../home/Library';
 import Wall from '../home/Wall.astro';
 import Page from '../layouts/Page.astro';
@@ -120,32 +121,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       <h2>Small things, done properly</h2>
       <p>Parley’s character is in how it behaves.</p>
     </div>
-    <div class="site-details">
-      <article>
-        <div class="site-details__try">
-          <div class="site-details__live">
-            <TextInput client:load label="Your name" autoComplete="off" />
-          </div>
-        </div>
-        <h3>A corner that says it’s your turn</h3>
-        <p>
-          Click into the field and one corner opens. The same corner marks a button, or a dialog
-          asking you something.
-        </p>
-      </article>
-      <article>
-        <div class="site-details__try">
-          <div class="site-details__live">
-            <Switch client:load label="Try me" />
-          </div>
-        </div>
-        <h3>An eye that blinks when you choose</h3>
-        <p>
-          Switches, radios and selects look the way they’re set. They only blink when you change
-          them, and never if you’ve asked for less motion.
-        </p>
-      </article>
-    </div>
+    <Details client:load />
   </section>
 
   <section id="made" class="site-band">
@@ -153,7 +129,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       <h2>How it’s made</h2>
       <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
     </div>
-    <ul class="site-made">
+    <ul class="site-made pl-grid" role="list">
       <li>
         <h3>
           <a href={guide('design-foundations.md')}>Principles</a>
@@ -207,7 +183,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         </Button>
       </div>
     </div>
-    <ol class="site-start__steps">
+    <ol class="site-start__steps pl-grid pl-grid--gap-lg" role="list">
       <li>
         <h3>Take a copy</h3>
         <p>Make your own project from Parley’s on GitHub, then open it on your computer.</p>

@@ -1,0 +1,11 @@
+{
+  "id": "feature-showcase",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section headed 'Try it' for a product's website. Show two large live examples side by side: a text field labelled 'Workspace name', and a switch labelled 'Weekly summary'. Each has a title and a sentence below it.",
+  "expect": [
+    { "pattern": "<ShowcaseATTRSsize=\"lg\"", "description": "uses the Showcase recipe, large" },
+    { "pattern": "example: <TextInput", "description": "the field is a live example" },
+    { "pattern": "align: 'center'", "description": "centres the narrow switch" },
+    { "pattern": "<h2[\\s>]", "description": "the section has a heading" }
+  ]
+}

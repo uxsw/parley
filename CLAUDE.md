@@ -94,6 +94,10 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 
 - Text elements have no margins. Space things with `Stack` (`.pl-stack`, `.pl-stack--gap-{n}`,
   `.pl-stack--row`) or the component's own padding, never margins on children.
+- Put equal items side by side with `Grid` (`.pl-grid`, `.pl-grid--min-{sm|md|lg}`,
+  `.pl-grid--gap-{sm|md|lg}`). It fits as many columns as its own space allows, so it needs no
+  queries. Elsewhere, use a container query when a layout depends on the space it's in, and media
+  queries only for the screen or device itself, such as touch or reduced motion.
 - Focus styles are global (`:focus-visible` in `base/_base.scss`). Do not remove outlines.
 
 ## Component pattern (set by Button, followed by every component)
@@ -127,7 +131,7 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
    by putting its URL in the guidance `figma` field.
 8. At least one prompt test in `tests/prompts/` that exercises the component.
 
-Layout primitives (Stack) may skip the tokens file and use `fd.` and `scales.` directly.
+Layout primitives (Stack, Grid) may skip the tokens file and use `fd.` and `scales.` directly.
 
 ## Recipes
 

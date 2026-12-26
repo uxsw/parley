@@ -8,9 +8,9 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 ## Rules
 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
-   parts of a page: Footer, Header. If one fits, use it, and don't build your own.
+   parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -21,7 +21,8 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    Never use derived colours such as `color-mix()` or `oklch(from …)`.
 4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens
    (`--pl-color-brand-600`).
-5. **Space things with Stack.** Parley elements have no margins.
+5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no
+   margins. Never write your own grid of equal columns, or media queries for one.
 6. **Use surfaces for coloured sections.** Put `data-surface="subtle | inverse | brand"` on a
    container and everything inside adapts. Do not set background or text colours yourself.
 7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are
@@ -30,7 +31,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
    `aria-label`, and keep visible focus styles.
-9. If Parley has no component for something, build it from semantic HTML, Stack and tokens,
+9. If Parley has no component for something, build it from semantic HTML, Stack, Grid and tokens,
    and say that a component is missing.
 
 ## Setup
@@ -429,6 +430,118 @@ and Footer both follow it.
     </nav>
   </div>
 </header>
+```
+
+### Showcase
+
+Things to look at or try, each with a heading and a few words below.
+
+- React: `<Showcase>` · CSS: `.pl-showcase` · Status: alpha
+
+```ts
+interface ShowcaseItem {
+  title: string;
+  /** Makes the title a link to more about it. */
+  href?: string;
+  /** The thing to look at or try. */
+  example: ReactNode;
+  /** center is for an example narrower than its frame, such as a switch. */
+  align?: FrameProps['align'];
+  /** A sentence or two. */
+  text: ReactNode;
+}
+
+interface ShowcaseOwnProps {
+  items: ShowcaseItem[];
+  /** sm (default) for several small examples, lg for two or three large ones. */
+  size?: 'sm' | 'lg';
+  /** Level of each title. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- To show several examples side by side, such as live components, small demonstrations or pictures of features.
+- When seeing or trying the thing matters more than reading about it.
+
+#### When not to use
+
+- For content people scan and open, such as reports or articles. Use a Grid of Cards.
+- For headings with a sentence and nothing to look at. Use Grid.
+- For one example on its own. Use Frame, with words beside or below it.
+
+#### What it's made of
+
+| Part    | What it is                  | Rules                                             |
+| ------- | --------------------------- | ------------------------------------------------- |
+| Layout  | Grid                        | Sets its own widths and gaps. Don't override them |
+| Example | Frame                       | One thing to look at or try                       |
+| Title   | A heading, or a Link in one | A few words                                       |
+| Text    | A sentence or two           | Always there                                      |
+
+It has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale.
+
+#### Content
+
+- Name the thing in the title: "Select", or "An eye that blinks when you choose". Not "Example 1".
+- In the text, say what it does or what to try. Keep texts to a similar length, two or three lines at most.
+- Give every title a link, or none of them.
+- Up to about eight small examples. If there are more, show the best and link to the rest.
+
+#### Sizes
+
+- `size="sm"`, the default, is for several examples. It fits up to four across a full page.
+- `size="lg"` is for two or three that deserve more attention, with taller frames and larger text.
+- Set `align="center"` on an item whose example is narrower than its frame, such as a switch.
+
+#### Small screens
+
+It fits as many across as there's space for, down to one. Each caption stays under its own example, and there's more
+space between rows than inside them.
+
+#### Accessibility
+
+- It's a list, so screen readers say how many examples there are, and each has a heading to jump to.
+- Set `headingLevel` to fit the page. It's 3 by default, for a Showcase under a section's h2.
+- The keyboard reaches what's in the example first, then the title's link, in the order they're shown.
+- A live example is a real control, so give it a label of its own. The title below doesn't name it.
+
+#### Examples
+
+```tsx
+<Showcase
+  items={[
+    {
+      title: 'TextInput',
+      href: '/components/text-input',
+      example: <TextInput label="Project name" />,
+      text: 'Lets people enter a single line of text.',
+    },
+    {
+      title: 'Switch',
+      href: '/components/switch',
+      example: <Switch label="Email me updates" />,
+      text: 'Turns a single setting on or off.',
+    },
+  ]}
+/>
+
+<Showcase size="lg" items={items} />
+```
+
+```html
+<ul class="pl-grid pl-grid--min-md pl-grid--gap-md pl-showcase" role="list">
+  <li class="pl-showcase__item">
+    <div class="pl-frame">…</div>
+    <div class="pl-showcase__caption">
+      <h3><a class="pl-link" href="/components/switch">Switch</a></h3>
+      <div class="pl-showcase__text">Turns a single setting on or off.</div>
+    </div>
+  </li>
+</ul>
 ```
 
 ## Components
@@ -852,7 +965,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
 
 #### Layout
 
-- Put cards in a CSS grid. Cards in a row are the same height, and their footers line up at the bottom.
+- Put cards in a Grid. Cards in a row are the same height, and their footers line up at the bottom.
 - Use `as="li"` inside a `<ul>` for a list of cards. Otherwise a card is an `article`.
 - Keep titles and text to similar lengths across a set. Card doesn't cut long text short, because people
   couldn't read the rest.
@@ -882,7 +995,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
 #### Examples
 
 ```tsx
-<ul className="my-card-grid">
+<Grid as="ul">
   <Card
     as="li"
     title="Monthly revenue"
@@ -899,7 +1012,7 @@ With no picture to show, leave `media` out. A placeholder looks like a broken im
   >
     <p>Income by product and region.</p>
   </Card>
-</ul>
+</Grid>
 ```
 
 ```html
@@ -1631,6 +1744,164 @@ Fieldset shows an `error` but doesn't decide when. In the form:
 ```
 
 Without an error, leave its id out of `aria-describedby` and keep the `pl-fieldset__live` element, empty.
+
+### Frame
+
+An area that holds something to look at or try, such as a live component or a small picture.
+
+- React: `<Frame>` · CSS: `.pl-frame` · Status: alpha
+
+```ts
+interface FrameProps extends HTMLAttributes<HTMLDivElement> {
+  /** One thing to look at or try. Put several in a Stack. */
+  children: ReactNode;
+  /** The smallest height: sm (13rem, the default) or lg (17rem). */
+  size?: 'sm' | 'lg';
+  /** stretch (default) fills the width. center is for something narrow, such as a switch. */
+  align?: 'stretch' | 'center';
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- Around an example, to set it apart from the words that explain it.
+- For several examples with captions, use the Showcase recipe, which arranges frames for you.
+
+#### When not to use
+
+- For content people read, choose or click as a whole. Use Card.
+- To put a box around a section of a page. Use a heading and space, or a surface (`data-surface`).
+- Inside a Card or another Frame.
+
+#### Sizes
+
+- `size="sm"`, the default, is at least 13rem tall. Use it for several side by side.
+- `size="lg"` is at least 17rem tall, for one or two that deserve more attention. What's inside gets no wider than
+  20rem, so a field doesn't stretch right across.
+- A frame grows if what's in it is taller.
+
+#### Alignment
+
+- What's inside fills the width by default, which suits fields, tabs and alerts.
+- `align="center"` centres something narrower than the frame, such as a switch or one button.
+- Put one thing in a frame. If there are several, put them in a Stack.
+
+#### Accessibility
+
+- A frame is only a background and a line. It says nothing to screen readers, so name what's in it: a field still needs its label.
+- Everything inside works as normal. If an example is only a picture of something, give it alternative text.
+
+#### Examples
+
+```tsx
+<Frame>
+  <TextInput label="Project name" />
+</Frame>
+
+<Frame size="lg" align="center">
+  <Switch label="Email me updates" />
+</Frame>
+```
+
+```html
+<div class="pl-frame">…</div>
+<div class="pl-frame pl-frame--lg pl-frame--center">…</div>
+```
+
+### Grid
+
+Lays out items of equal importance in equal columns, as many as fit the space it's in.
+
+- React: `<Grid>` · CSS: `.pl-grid` · Status: alpha
+
+```ts
+interface GridProps extends HTMLAttributes<HTMLElement> {
+  /** The narrowest a column gets: sm (12rem), md (16rem, the default) or lg (24rem). */
+  min?: 'sm' | 'md' | 'lg';
+  /** Space between items, across and down: sm (16px), md (24px, the default) or lg (32px). */
+  gap?: 'sm' | 'md' | 'lg';
+  /** Element to render. Defaults to div. */
+  as?: ElementType;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- For a set of similar things side by side: cards, live examples, short links with a description, numbered steps.
+- When each item matters as much as the next. Every column is the same width.
+
+#### When not to use
+
+- When a recipe already arranges what you're showing. Look for one first.
+- For items in one column, or a row of buttons. Use Stack.
+- For two columns of different widths, such as a heading with words beside it. Parley has no layout for that yet.
+- For rows of the same details that people compare down a column. Use a table.
+- For the fields of a form. One column is easier to follow.
+
+#### Columns
+
+- Choose how narrow a column may get with `min`, not how many columns there are. Grid fits as many as it can, and
+  they share the width equally.
+- `min="sm"` is 12rem, for short items such as a number with its label. `min="md"` is 16rem, for cards and most other
+  things, and is the default. `min="lg"` is 24rem, for items that need room, such as a form or a large picture.
+- It goes by the space it's in, not the screen. The same Grid works across a page, in a sidebar and in a Dialog, so
+  never add media queries to it.
+- With fewer items than would fill one row, they widen to fill it. One item alone takes the full width.
+- The last row can be short: four items in a space for three leave one on its own.
+
+#### Spacing
+
+- `gap="sm"` is 16px, for small items that belong closely together. `gap="md"` is 24px, for cards and most other things,
+  and is the default. `gap="lg"` is 32px, for large items, or text with no border around it.
+- The gap is the same across and down. There are only three so that grids look alike. If one really needs something
+  else, it probably needs a recipe: say so, and don't override the gap.
+
+#### Accessibility
+
+- Use `as="ul"` with `li` children for a set of things, so screen readers say how many there are. Use `as="ol"` when
+  the order matters, such as steps. Grid removes the bullets and numbers.
+- In plain HTML, add `role="list"` to the `ul` or `ol`. Without it, Safari stops treating a list with no bullets as a
+  list. In React, Grid adds it.
+- Items read across each row, in the order they're written. Never reorder them with CSS: keyboard and screen reader
+  users would get a different order from the one people see.
+
+#### Examples
+
+With the usual width and gap:
+
+```tsx
+<Grid as="ul">
+  <Card as="li" title="Monthly revenue" href="/reports/revenue">
+    <p>Income by product and region.</p>
+  </Card>
+  <Card as="li" title="Team activity" href="/reports/activity">
+    <p>Who has been working on what.</p>
+  </Card>
+</Grid>
+```
+
+```html
+<ul class="pl-grid" role="list">
+  <li>…</li>
+  <li>…</li>
+</ul>
+```
+
+With large items:
+
+```tsx
+<Grid min="lg" gap="lg">
+  …
+</Grid>
+```
+
+```html
+<div class="pl-grid pl-grid--min-lg pl-grid--gap-lg">…</div>
+```
 
 ### Icon
 
@@ -2489,7 +2760,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 #### When not to use
 
-- For page-level grids or multi-column layouts. A grid layout primitive will come later.
+- For things side by side in equal columns, such as a set of cards. Use Grid.
 - For space inside a component. Components set their own padding.
 
 #### Usage

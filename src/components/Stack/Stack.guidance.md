@@ -14,7 +14,7 @@ figma: Stack
 
 ## When not to use
 
-- For page-level grids or multi-column layouts. A grid layout primitive will come later.
+- For things side by side in equal columns, such as a set of cards. Use Grid.
 - For space inside a component. Components set their own padding.
 
 ## Usage

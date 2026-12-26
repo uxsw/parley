@@ -1,0 +1,17 @@
+import { Canvas, Controls, Markdown, Meta } from '@storybook/addon-docs/blocks';
+import * as GridStories from './Grid.stories';
+import raw from './Grid.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={GridStories} />
+
+# Grid
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={GridStories.Default} />
+<Controls of={GridStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>

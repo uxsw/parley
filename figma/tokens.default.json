@@ -550,6 +550,33 @@
         "description": "52px. Not used by components yet; themes with roomier controls use it."
       }
     },
+    "column-size": {
+      "sm": {
+        "value": "192px",
+        "type": "dimension",
+        "description": "For short items, such as a number with its label."
+      },
+      "md": {
+        "value": "256px",
+        "type": "dimension",
+        "description": "For cards, and a heading with a sentence or two."
+      },
+      "lg": {
+        "value": "384px",
+        "type": "dimension",
+        "description": "For items that need room, such as a form or a large picture."
+      }
+    },
+    "frame-height": {
+      "sm": {
+        "value": "208px",
+        "type": "dimension"
+      },
+      "lg": {
+        "value": "272px",
+        "type": "dimension"
+      }
+    },
     "selection-control": {
       "size": {
         "value": "18px",
@@ -671,6 +698,10 @@
       }
     },
     "size": {
+      "xs": {
+        "value": "320px",
+        "type": "dimension"
+      },
       "sm": {
         "value": "384px",
         "type": "dimension"
@@ -1014,6 +1045,23 @@
         "value": "{space.8}",
         "type": "dimension",
         "description": "32px. Between sections."
+      }
+    },
+    "column-gap": {
+      "sm": {
+        "value": "{space.4}",
+        "type": "dimension",
+        "description": "16px. Small items that belong closely together."
+      },
+      "md": {
+        "value": "{space.6}",
+        "type": "dimension",
+        "description": "24px. Cards and most other things."
+      },
+      "lg": {
+        "value": "{space.8}",
+        "type": "dimension",
+        "description": "32px. Large items, or text with no border around it."
       }
     },
     "font-size": {
@@ -2360,6 +2408,39 @@
         "value": "{space.1}",
         "type": "dimension",
         "description": "Space between the error icon and its message."
+      }
+    },
+    "frame": {
+      "height-sm": {
+        "value": "{frame-height.sm}",
+        "type": "dimension"
+      },
+      "height-lg": {
+        "value": "{frame-height.lg}",
+        "type": "dimension"
+      },
+      "padding": {
+        "value": "{space.lg}",
+        "type": "dimension"
+      },
+      "content-width-lg": {
+        "value": "{size.xs}",
+        "type": "dimension",
+        "description": "The widest something gets in a large frame, so a field doesn't stretch across it."
+      },
+      "rule-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "rule": {
+        "value": "{color.border.strong}",
+        "type": "color",
+        "description": "The hairline along the top. The only edge that's drawn."
+      },
+      "bg": {
+        "value": "{color.background.raised}",
+        "type": "color",
+        "description": "White on the paper, close to the page's own colour, so the hairline does most of the work."
       }
     },
     "icon": {

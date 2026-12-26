@@ -135,7 +135,8 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    Never use derived colours such as \`color-mix()\` or \`oklch(from …)\`.
 4. **Use semantic colour tokens only** (\`--pl-color-text-default\`), never palette tokens
    (\`--pl-color-brand-600\`).
-5. **Space things with Stack.** Parley elements have no margins.
+5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no
+   margins. Never write your own grid of equal columns, or media queries for one.
 6. **Use surfaces for coloured sections.** Put \`data-surface="subtle | inverse | brand"\` on a
    container and everything inside adapts. Do not set background or text colours yourself.
 7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are
@@ -144,7 +145,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
    \`aria-label\`, and keep visible focus styles.
-9. If Parley has no component for something, build it from semantic HTML, Stack and tokens,
+9. If Parley has no component for something, build it from semantic HTML, Stack, Grid and tokens,
    and say that a component is missing.
 
 ## Setup

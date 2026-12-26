@@ -93,6 +93,51 @@
           "body": "```tsx\n<Header\n  logo=\"Acme\"\n  homeLabel=\"Acme, home\"\n  skipTo=\"#main\"\n  collapseBelow=\"sm\"\n  links={[\n    { label: 'Projects', href: '/projects', current: 'page' },\n    { label: 'Usage', href: '/usage' },\n    { label: 'Team', href: '/team' },\n  ]}\n/>\n<main id=\"main\">…</main>\n\n// An app, with an account menu\n<Header\n  logo={<AcmeLogo />}\n  homeLabel=\"Acme, home\"\n  skipTo=\"#main\"\n  width=\"full\"\n  links={links}\n  endLinks={[{ label: 'Support', href: 'https://support.example.com' }]}\n  actions={\n    <Menu\n      align=\"end\"\n      trigger={<Button variant=\"tertiary\" iconEnd={<Icon name=\"chevron-down\" />}>Jo Bloggs</Button>}\n      items={[{ label: 'Your profile', href: '/profile' }, { label: 'Sign out', onSelect: signOut }]}\n    />\n  }\n/>\n```\n\n```html\n<header class=\"pl-header pl-header--collapse-sm\">\n  <a class=\"pl-link pl-link--subtle pl-header__skip\" href=\"#main\" data-surface=\"inverse\"\n    >Skip to content</a\n  >\n  <div class=\"pl-header__inner\">\n    <a class=\"pl-header__home\" href=\"/\" aria-label=\"Acme, home\">Acme</a>\n    <nav class=\"pl-main-nav pl-main-nav--collapse-sm\" aria-label=\"Main\">\n      <button\n        type=\"button\"\n        class=\"pl-button pl-button--tertiary pl-button--lg pl-button--icon-only pl-main-nav__button\"\n        aria-label=\"Menu\"\n        popovertarget=\"main-menu\"\n      >\n        <span class=\"pl-button__icon\" aria-hidden=\"true\">\n          <span class=\"pl-main-nav__icons\">\n            <span class=\"pl-icon pl-icon--md pl-main-nav__lines\"\n              ><svg><use href=\"/icons.svg#pl-icon-menu\" /></svg\n            ></span>\n            <span class=\"pl-icon pl-icon--md pl-main-nav__cross\"\n              ><svg><use href=\"/icons.svg#pl-icon-close\" /></svg\n            ></span>\n          </span>\n        </span>\n      </button>\n      <div class=\"pl-main-nav__panel\" id=\"main-menu\" popover>\n        <ul class=\"pl-main-nav__links\" role=\"list\">\n          <li>\n            <a class=\"pl-link pl-link--nav pl-main-nav__link\" href=\"/projects\" aria-current=\"page\"\n              >Projects</a\n            >\n          </li>\n          <li><a class=\"pl-link pl-link--nav pl-main-nav__link\" href=\"/usage\">Usage</a></li>\n        </ul>\n        <ul class=\"pl-main-nav__end\" role=\"list\">\n          <li>\n            <a class=\"pl-link pl-link--nav pl-main-nav__link\" href=\"https://support.example.com\"\n              >Support</a\n            >\n          </li>\n        </ul>\n      </div>\n    </nav>\n  </div>\n</header>\n```"
         }
       ]
+    },
+    {
+      "name": "Showcase",
+      "storyId": "recipes-showcase",
+      "status": "alpha",
+      "summary": "Things to look at or try, each with a heading and a few words below.",
+      "css": "pl-showcase",
+      "react": "Showcase",
+      "figma": "Showcase",
+      "native": true,
+      "props": "interface ShowcaseItem {\n  title: string;\n  /** Makes the title a link to more about it. */\n  href?: string;\n  /** The thing to look at or try. */\n  example: ReactNode;\n  /** center is for an example narrower than its frame, such as a switch. */\n  align?: FrameProps['align'];\n  /** A sentence or two. */\n  text: ReactNode;\n}\n\ninterface ShowcaseOwnProps {\n  items: ShowcaseItem[];\n  /** sm (default) for several small examples, lg for two or three large ones. */\n  size?: 'sm' | 'lg';\n  /** Level of each title. Defaults to 3. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- To show several examples side by side, such as live components, small demonstrations or pictures of features.\n- When seeing or trying the thing matters more than reading about it."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For content people scan and open, such as reports or articles. Use a Grid of Cards.\n- For headings with a sentence and nothing to look at. Use Grid.\n- For one example on its own. Use Frame, with words beside or below it."
+        },
+        {
+          "heading": "What it's made of",
+          "body": "| Part    | What it is                  | Rules                                             |\n| ------- | --------------------------- | ------------------------------------------------- |\n| Layout  | Grid                        | Sets its own widths and gaps. Don't override them |\n| Example | Frame                       | One thing to look at or try                       |\n| Title   | A heading, or a Link in one | A few words                                       |\n| Text    | A sentence or two           | Always there                                      |\n\nIt has no tokens of its own. Its parts bring theirs, and the spacing comes from the shared scale."
+        },
+        {
+          "heading": "Content",
+          "body": "- Name the thing in the title: \"Select\", or \"An eye that blinks when you choose\". Not \"Example 1\".\n- In the text, say what it does or what to try. Keep texts to a similar length, two or three lines at most.\n- Give every title a link, or none of them.\n- Up to about eight small examples. If there are more, show the best and link to the rest."
+        },
+        {
+          "heading": "Sizes",
+          "body": "- `size=\"sm\"`, the default, is for several examples. It fits up to four across a full page.\n- `size=\"lg\"` is for two or three that deserve more attention, with taller frames and larger text.\n- Set `align=\"center\"` on an item whose example is narrower than its frame, such as a switch."
+        },
+        {
+          "heading": "Small screens",
+          "body": "It fits as many across as there's space for, down to one. Each caption stays under its own example, and there's more\nspace between rows than inside them."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- It's a list, so screen readers say how many examples there are, and each has a heading to jump to.\n- Set `headingLevel` to fit the page. It's 3 by default, for a Showcase under a section's h2.\n- The keyboard reaches what's in the example first, then the title's link, in the order they're shown.\n- A live example is a real control, so give it a label of its own. The title below doesn't name it."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Showcase\n  items={[\n    {\n      title: 'TextInput',\n      href: '/components/text-input',\n      example: <TextInput label=\"Project name\" />,\n      text: 'Lets people enter a single line of text.',\n    },\n    {\n      title: 'Switch',\n      href: '/components/switch',\n      example: <Switch label=\"Email me updates\" />,\n      text: 'Turns a single setting on or off.',\n    },\n  ]}\n/>\n\n<Showcase size=\"lg\" items={items} />\n```\n\n```html\n<ul class=\"pl-grid pl-grid--min-md pl-grid--gap-md pl-showcase\" role=\"list\">\n  <li class=\"pl-showcase__item\">\n    <div class=\"pl-frame\">…</div>\n    <div class=\"pl-showcase__caption\">\n      <h3><a class=\"pl-link\" href=\"/components/switch\">Switch</a></h3>\n      <div class=\"pl-showcase__text\">Turns a single setting on or off.</div>\n    </div>\n  </li>\n</ul>\n```"
+        }
+      ]
     }
   ],
   "components": [
@@ -227,7 +272,7 @@
         },
         {
           "heading": "Layout",
-          "body": "- Put cards in a CSS grid. Cards in a row are the same height, and their footers line up at the bottom.\n- Use `as=\"li\"` inside a `<ul>` for a list of cards. Otherwise a card is an `article`.\n- Keep titles and text to similar lengths across a set. Card doesn't cut long text short, because people\n  couldn't read the rest.\n- After a few dozen cards, split them into pages or add a button that loads more."
+          "body": "- Put cards in a Grid. Cards in a row are the same height, and their footers line up at the bottom.\n- Use `as=\"li\"` inside a `<ul>` for a list of cards. Otherwise a card is an `article`.\n- Keep titles and text to similar lengths across a set. Card doesn't cut long text short, because people\n  couldn't read the rest.\n- After a few dozen cards, split them into pages or add a button that loads more."
         },
         {
           "heading": "Content",
@@ -239,7 +284,7 @@
         },
         {
           "heading": "Examples",
-          "body": "```tsx\n<ul className=\"my-card-grid\">\n  <Card\n    as=\"li\"\n    title=\"Monthly revenue\"\n    href=\"/reports/revenue\"\n    media={<img src=\"/revenue.png\" alt=\"\" />}\n    footer={\n      <>\n        <span>Updated today</span>\n        <Button size=\"sm\" variant=\"secondary\" aria-label=\"Save Monthly revenue\">\n          Save\n        </Button>\n      </>\n    }\n  >\n    <p>Income by product and region.</p>\n  </Card>\n</ul>\n```\n\n```html\n<article class=\"pl-card\">\n  <div class=\"pl-card__media\"><img src=\"/revenue.png\" alt=\"\" /></div>\n  <h3 class=\"pl-card__title\">\n    <a class=\"pl-card__link\" href=\"/reports/revenue\">Monthly revenue</a>\n    <span class=\"pl-icon pl-card__go\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-go\" /></svg\n    ></span>\n  </h3>\n  <div class=\"pl-card__body\"><p>Income by product and region.</p></div>\n  <div class=\"pl-card__footer\"><span>Updated today</span></div>\n</article>\n```"
+          "body": "```tsx\n<Grid as=\"ul\">\n  <Card\n    as=\"li\"\n    title=\"Monthly revenue\"\n    href=\"/reports/revenue\"\n    media={<img src=\"/revenue.png\" alt=\"\" />}\n    footer={\n      <>\n        <span>Updated today</span>\n        <Button size=\"sm\" variant=\"secondary\" aria-label=\"Save Monthly revenue\">\n          Save\n        </Button>\n      </>\n    }\n  >\n    <p>Income by product and region.</p>\n  </Card>\n</Grid>\n```\n\n```html\n<article class=\"pl-card\">\n  <div class=\"pl-card__media\"><img src=\"/revenue.png\" alt=\"\" /></div>\n  <h3 class=\"pl-card__title\">\n    <a class=\"pl-card__link\" href=\"/reports/revenue\">Monthly revenue</a>\n    <span class=\"pl-icon pl-card__go\" aria-hidden=\"true\"\n      ><svg><use href=\"/icons.svg#pl-icon-go\" /></svg\n    ></span>\n  </h3>\n  <div class=\"pl-card__body\"><p>Income by product and region.</p></div>\n  <div class=\"pl-card__footer\"><span>Updated today</span></div>\n</article>\n```"
         }
       ]
     },
@@ -461,6 +506,80 @@
         {
           "heading": "Examples",
           "body": "```tsx\n<Fieldset legend=\"What is your address?\">\n  <TextInput label=\"Address line 1\" autoComplete=\"address-line1\" />\n  <TextInput label=\"Postcode\" autoComplete=\"postal-code\" error={postcodeError} />\n</Fieldset>\n\n<Fieldset legend=\"How can we contact you?\" hint=\"Fill in at least one\" error={error}>\n  <TextInput label=\"Email address\" type=\"email\" autoComplete=\"email\" />\n  <TextInput label=\"Phone number\" type=\"tel\" autoComplete=\"tel\" />\n</Fieldset>\n```\n\n```html\n<fieldset class=\"pl-fieldset\" aria-describedby=\"contact-hint contact-error\">\n  <legend class=\"pl-fieldset__legend\">How can we contact you?</legend>\n  <p class=\"pl-fieldset__hint\" id=\"contact-hint\">Fill in at least one</p>\n  <div class=\"pl-fieldset__content\">…</div>\n  <div class=\"pl-fieldset__live\" aria-live=\"polite\">\n    <p class=\"pl-fieldset__error\" id=\"contact-error\">\n      <span class=\"pl-icon pl-fieldset__error-icon\" aria-hidden=\"true\"\n        ><svg><use href=\"/icons.svg#pl-icon-status-danger\" /></svg\n      ></span>\n      <span\n        ><span class=\"pl-visually-hidden\">Error: </span>Enter an email address or a phone\n        number</span\n      >\n    </p>\n  </div>\n</fieldset>\n```\n\nWithout an error, leave its id out of `aria-describedby` and keep the `pl-fieldset__live` element, empty."
+        }
+      ]
+    },
+    {
+      "name": "Frame",
+      "storyId": "components-frame",
+      "status": "alpha",
+      "summary": "An area that holds something to look at or try, such as a live component or a small picture.",
+      "css": "pl-frame",
+      "react": "Frame",
+      "figma": "Frame",
+      "native": true,
+      "props": "interface FrameProps extends HTMLAttributes<HTMLDivElement> {\n  /** One thing to look at or try. Put several in a Stack. */\n  children: ReactNode;\n  /** The smallest height: sm (13rem, the default) or lg (17rem). */\n  size?: 'sm' | 'lg';\n  /** stretch (default) fills the width. center is for something narrow, such as a switch. */\n  align?: 'stretch' | 'center';\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- Around an example, to set it apart from the words that explain it.\n- For several examples with captions, use the Showcase recipe, which arranges frames for you."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- For content people read, choose or click as a whole. Use Card.\n- To put a box around a section of a page. Use a heading and space, or a surface (`data-surface`).\n- Inside a Card or another Frame."
+        },
+        {
+          "heading": "Sizes",
+          "body": "- `size=\"sm\"`, the default, is at least 13rem tall. Use it for several side by side.\n- `size=\"lg\"` is at least 17rem tall, for one or two that deserve more attention. What's inside gets no wider than\n  20rem, so a field doesn't stretch right across.\n- A frame grows if what's in it is taller."
+        },
+        {
+          "heading": "Alignment",
+          "body": "- What's inside fills the width by default, which suits fields, tabs and alerts.\n- `align=\"center\"` centres something narrower than the frame, such as a switch or one button.\n- Put one thing in a frame. If there are several, put them in a Stack."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- A frame is only a background and a line. It says nothing to screen readers, so name what's in it: a field still needs its label.\n- Everything inside works as normal. If an example is only a picture of something, give it alternative text."
+        },
+        {
+          "heading": "Examples",
+          "body": "```tsx\n<Frame>\n  <TextInput label=\"Project name\" />\n</Frame>\n\n<Frame size=\"lg\" align=\"center\">\n  <Switch label=\"Email me updates\" />\n</Frame>\n```\n\n```html\n<div class=\"pl-frame\">…</div>\n<div class=\"pl-frame pl-frame--lg pl-frame--center\">…</div>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Grid",
+      "storyId": "layout-grid",
+      "status": "alpha",
+      "summary": "Lays out items of equal importance in equal columns, as many as fit the space it's in.",
+      "css": "pl-grid",
+      "react": "Grid",
+      "figma": "Grid",
+      "native": true,
+      "props": "interface GridProps extends HTMLAttributes<HTMLElement> {\n  /** The narrowest a column gets: sm (12rem), md (16rem, the default) or lg (24rem). */\n  min?: 'sm' | 'md' | 'lg';\n  /** Space between items, across and down: sm (16px), md (24px, the default) or lg (32px). */\n  gap?: 'sm' | 'md' | 'lg';\n  /** Element to render. Defaults to div. */\n  as?: ElementType;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- For a set of similar things side by side: cards, live examples, short links with a description, numbered steps.\n- When each item matters as much as the next. Every column is the same width."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- When a recipe already arranges what you're showing. Look for one first.\n- For items in one column, or a row of buttons. Use Stack.\n- For two columns of different widths, such as a heading with words beside it. Parley has no layout for that yet.\n- For rows of the same details that people compare down a column. Use a table.\n- For the fields of a form. One column is easier to follow."
+        },
+        {
+          "heading": "Columns",
+          "body": "- Choose how narrow a column may get with `min`, not how many columns there are. Grid fits as many as it can, and\n  they share the width equally.\n- `min=\"sm\"` is 12rem, for short items such as a number with its label. `min=\"md\"` is 16rem, for cards and most other\n  things, and is the default. `min=\"lg\"` is 24rem, for items that need room, such as a form or a large picture.\n- It goes by the space it's in, not the screen. The same Grid works across a page, in a sidebar and in a Dialog, so\n  never add media queries to it.\n- With fewer items than would fill one row, they widen to fill it. One item alone takes the full width.\n- The last row can be short: four items in a space for three leave one on its own."
+        },
+        {
+          "heading": "Spacing",
+          "body": "- `gap=\"sm\"` is 16px, for small items that belong closely together. `gap=\"md\"` is 24px, for cards and most other things,\n  and is the default. `gap=\"lg\"` is 32px, for large items, or text with no border around it.\n- The gap is the same across and down. There are only three so that grids look alike. If one really needs something\n  else, it probably needs a recipe: say so, and don't override the gap."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- Use `as=\"ul\"` with `li` children for a set of things, so screen readers say how many there are. Use `as=\"ol\"` when\n  the order matters, such as steps. Grid removes the bullets and numbers.\n- In plain HTML, add `role=\"list\"` to the `ul` or `ol`. Without it, Safari stops treating a list with no bullets as a\n  list. In React, Grid adds it.\n- Items read across each row, in the order they're written. Never reorder them with CSS: keyboard and screen reader\n  users would get a different order from the one people see."
+        },
+        {
+          "heading": "Examples",
+          "body": "With the usual width and gap:\n\n```tsx\n<Grid as=\"ul\">\n  <Card as=\"li\" title=\"Monthly revenue\" href=\"/reports/revenue\">\n    <p>Income by product and region.</p>\n  </Card>\n  <Card as=\"li\" title=\"Team activity\" href=\"/reports/activity\">\n    <p>Who has been working on what.</p>\n  </Card>\n</Grid>\n```\n\n```html\n<ul class=\"pl-grid\" role=\"list\">\n  <li>…</li>\n  <li>…</li>\n</ul>\n```\n\nWith large items:\n\n```tsx\n<Grid min=\"lg\" gap=\"lg\">\n  …\n</Grid>\n```\n\n```html\n<div class=\"pl-grid pl-grid--min-lg pl-grid--gap-lg\">…</div>\n```"
         }
       ]
     },
@@ -743,7 +862,7 @@
         },
         {
           "heading": "When not to use",
-          "body": "- For page-level grids or multi-column layouts. A grid layout primitive will come later.\n- For space inside a component. Components set their own padding."
+          "body": "- For things side by side in equal columns, such as a set of cards. Use Grid.\n- For space inside a component. Components set their own padding."
         },
         {
           "heading": "Usage",
@@ -960,7 +1079,7 @@
         },
         {
           "heading": "Rules",
-          "body": "1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for\n   parts of a page: Footer, Header. If one fits, use it, and don't build your own.\n   Otherwise build from components. In React, import both from Parley:\n   `import { Footer, Header, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the\n   `pl-` classes listed for each component.\n2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,\n   or new CSS for buttons, spacing or colours.\n3. **Never hard-code colours, spacing, radius or font sizes.** If you must write styles for\n   page-specific layout, use the tokens below: in Sass, `@use` Parley's\n   `styles/abstracts/foundation` as `fd` and `semantic` as `sem` (`fd.$space-lg`,\n   `sem.$color-text-subtle`); in plain CSS, `var(--pl-space-lg)`.\n   Never use derived colours such as `color-mix()` or `oklch(from …)`.\n4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens\n   (`--pl-color-brand-600`).\n5. **Space things with Stack.** Parley elements have no margins.\n6. **Use surfaces for coloured sections.** Put `data-surface=\"subtle | inverse | brand\"` on a\n   container and everything inside adapts. Do not set background or text colours yourself.\n7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are\n   44px: put `size=\"lg\"` on a Button beside one. For long-form reading pages\n   (articles, guides, policies), put `data-type-scale=\"content\"` on the page or section: text\n   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.\n8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an\n   `aria-label`, and keep visible focus styles.\n9. If Parley has no component for something, build it from semantic HTML, Stack and tokens,\n   and say that a component is missing."
+          "body": "1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for\n   parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.\n   Otherwise build from components. In React, import both from Parley:\n   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the\n   `pl-` classes listed for each component.\n2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,\n   or new CSS for buttons, spacing or colours.\n3. **Never hard-code colours, spacing, radius or font sizes.** If you must write styles for\n   page-specific layout, use the tokens below: in Sass, `@use` Parley's\n   `styles/abstracts/foundation` as `fd` and `semantic` as `sem` (`fd.$space-lg`,\n   `sem.$color-text-subtle`); in plain CSS, `var(--pl-space-lg)`.\n   Never use derived colours such as `color-mix()` or `oklch(from …)`.\n4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens\n   (`--pl-color-brand-600`).\n5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no\n   margins. Never write your own grid of equal columns, or media queries for one.\n6. **Use surfaces for coloured sections.** Put `data-surface=\"subtle | inverse | brand\"` on a\n   container and everything inside adapts. Do not set background or text colours yourself.\n7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are\n   44px: put `size=\"lg\"` on a Button beside one. For long-form reading pages\n   (articles, guides, policies), put `data-type-scale=\"content\"` on the page or section: text\n   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.\n8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an\n   `aria-label`, and keep visible focus styles.\n9. If Parley has no component for something, build it from semantic HTML, Stack, Grid and tokens,\n   and say that a component is missing."
         },
         {
           "heading": "Setup",
@@ -1179,7 +1298,7 @@
         },
         {
           "heading": "Recipes so far",
-          "body": "- **Header:** a logo, the main links and a few controls.\n- **Footer:** who it belongs to, and the links people look for last."
+          "body": "- **Header:** a logo, the main links and a few controls.\n- **Footer:** who it belongs to, and the links people look for last.\n- **Showcase:** things to look at or try, each with a heading and a few words below."
         }
       ]
     }
