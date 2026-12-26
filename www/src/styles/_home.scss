@@ -1,16 +1,17 @@
 // The home page. Its headings are larger than Parley's type scales go: see docs/site-gaps.md.
 @use 'measure';
+@use 'wall';
 
 $wide: 60rem;
 $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
 // Headings and controls on the left, words and results on the right.
-@mixin halves {
+@mixin halves($from: $wide) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: $gap;
 
-  @media (width >= #{$wide}) {
+  @media (width >= #{$from}) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 }
@@ -26,7 +27,8 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
   .site-hero {
     padding-block: var(--pl-space-10) var(--pl-space-12);
 
-    @include halves;
+    // Side by side on an upright tablet too. One above the other, the picture fills the screen.
+    @include halves(wall.$beside);
     @include measure.page-width;
 
     @media (width >= #{$wide}) {
