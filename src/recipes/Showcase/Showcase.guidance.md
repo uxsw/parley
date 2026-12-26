@@ -4,7 +4,7 @@ status: alpha
 summary: Things to look at or try, each with a heading and a few words below.
 css: pl-showcase
 react: Showcase
-figma: Showcase
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-255
 ---
 
 ## When to use

@@ -67,11 +67,11 @@
         "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
       },
       "choice": {
-        "$value": "{color.neutral.900}",
+        "$value": "{color.emphasis.on-dark.tint}",
         "$description": "Fill of a field you choose from, such as a select. It has no outline, so the fill and its arrow mark it out."
       },
       "choice-hover": {
-        "$value": "{color.neutral.800}",
+        "$value": "{color.petrol.750}",
         "$description": "The same field under the pointer, or with its list open."
       },
       "text-subtle": {

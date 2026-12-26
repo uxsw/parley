@@ -165,6 +165,11 @@
           "value": "#056787",
           "type": "color"
         },
+        "750": {
+          "value": "#045874",
+          "type": "color",
+          "description": "A half step, for hovering something already on 800 on a dark surface, where 700 is too light for secondary text."
+        },
         "800": {
           "value": "#034f69",
           "type": "color"
@@ -447,6 +452,11 @@
             "value": "{color.petrol.300}",
             "type": "color",
             "description": "Labels of tertiary actions."
+          },
+          "tint": {
+            "value": "{color.petrol.800}",
+            "type": "color",
+            "description": "Fill of a field you choose from, such as a select, on the inverse surface."
           },
           "border": {
             "value": "{color.neutral.400}",

@@ -4,7 +4,7 @@ status: alpha
 summary: The top of a site or app. A logo that goes home, the main links, and a few controls.
 css: pl-header
 react: Header
-figma: Header
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-250
 ---
 
 ## When to use
