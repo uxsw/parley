@@ -44,7 +44,7 @@ custom classes only get a warning. Stylelint doesn't cover the playground's CSS 
 ### 3. Add recipes
 
 **Status:** started 25 December 2026. [What a recipe is](recipes.md) is settled as a first version, and Header,
-Footer and Showcase are built in code. They still need drawing in Figma. AI tools are told to look for a recipe first.
+Footer and Showcase are built in code and drawn in Figma. AI tools are told to look for a recipe first.
 
 A recipe is an approved way of combining components, such as a page header, footer or settings section.
 Without them, AI tools and people work out the layout each time.
@@ -59,8 +59,7 @@ Next, from the website's home page, one at a time with John:
 - **Two unequal columns that become one**, such as the home page's headings beside words. Grid only does equal ones. It
   would use a container query, so it's best built with the page container.
 
-**Header's menu on small screens** is now a component, MainNav (25 December 2026, see the [decisions log](decisions.md)). It
-needs drawing in Figma. Its large links suit two to seven places, so a site with more will need another answer.
+**Header's menu on small screens** is now a component, MainNav (25 December 2026, see the [decisions log](decisions.md)). Its large links suit two to seven places, so a site with more will need another answer.
 
 Also waiting: side navigation for apps, which the Dashboard example still makes by hand, and groups of links in Footer.
 

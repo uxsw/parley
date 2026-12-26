@@ -4,7 +4,7 @@ status: alpha
 summary: A site's main links. A row when there's room, and a menu that fills the screen below the header when there isn't.
 css: pl-main-nav
 react: MainNav
-figma: MainNav
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-546
 ---
 
 ## When to use

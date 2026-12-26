@@ -33,7 +33,8 @@ Newest first. One entry per proposal:
   The second lost its amber and pale blue, and its switch is now normal size.
 - **Where it differs from the guides:** the Modern Web Guidance can line up the parts of neighbouring items when one example is
   taller. Frames have a smallest height instead, so nothing needs it yet. 02UI has no page like this.
-- **Figma:** not drawn yet, and its variables aren't there either.
+- **Figma:** drawn (2026-12-26): Frame, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-145, and Showcase, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-255, with a `Showcase item` part. Their
+  variables are there too.
 
 ## Grid, for equal columns (2026-12-26)
 
@@ -56,7 +57,7 @@ Newest first. One entry per proposal:
   use it, and their own CSS is deleted. The library now fits four across on a laptop, where it had three.
 - **Where it differs from the guides:** the Modern Web Guidance can also line up the parts inside neighbouring items, such as
   their titles. Nothing needs that yet, so Grid only makes the items the same height. 02UI has no page on grids.
-- **Figma:** no component, like Stack. The `column-size` and `column-gap` variables aren't there yet.
+- **Figma:** no component, like Stack. The `column-size` and `column-gap` variables were added on 2026-12-26.
 
 ## MainNav, a menu that fills the screen (2026-12-25)
 
@@ -81,7 +82,8 @@ Newest first. One entry per proposal:
   link now closes the menu.
 - **Where it differs from the guides:** the Modern Web Guidance suggests loading extra code for browsers without
   popovers. Every current browser has them, so it's left out. 02UI has no page on site navigation.
-- **Figma:** not drawn yet. Its variables aren't there either.
+- **Figma:** drawn (2026-12-26), https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-546, with its open menu as a `Main nav menu` part, an `Icon/menu`, and
+  its variables.
 
 ## Recipes, starting with Header and Footer (2026-12-25)
 
@@ -100,7 +102,8 @@ Newest first. One entry per proposal:
 - **Where it differs from the guides:** the Modern Web Guidance measures the links with JavaScript to decide when they
   become a menu. Header asks for a width (`collapseBelow`), so it works before any JavaScript loads. The cost is
   that someone has to choose it, so links that still don't fit wrap rather than being cut off. 02UI has no page on headers or footers.
-- **Figma:** not drawn yet, and waiting for John to agree the look. The new Link and size variables aren't there yet either.
+- **Figma:** drawn (2026-12-26): Header, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-250, and Footer, https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-393. Link has `variant=nav`, and
+  the Link and size variables are there.
 
 ## The website leads with components, not the parrot (2026-12-24)
 

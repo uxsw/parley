@@ -4,7 +4,7 @@ status: alpha
 summary: An area that holds something to look at or try, such as a live component or a small picture.
 css: pl-frame
 react: Frame
-figma: Frame
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-145
 ---
 
 ## When to use

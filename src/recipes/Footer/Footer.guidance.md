@@ -4,7 +4,7 @@ status: alpha
 summary: The bottom of a site or app. Who it belongs to, and the links people look for last.
 css: pl-footer
 react: Footer
-figma: Footer
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-393
 ---
 
 ## When to use

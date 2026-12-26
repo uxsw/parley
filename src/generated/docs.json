@@ -7,7 +7,7 @@
       "summary": "The bottom of a site or app. Who it belongs to, and the links people look for last.",
       "css": "pl-footer",
       "react": "Footer",
-      "figma": "Footer",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-393",
       "native": true,
       "props": "interface FooterLink {\n  label: string;\n  href: string;\n  /** 'page' if it's the page people are on, true if they're somewhere inside it. */\n  current?: 'page' | true;\n}\n\ninterface FooterOwnProps {\n  /** Who made it, the copyright or the licence, in a sentence or two. */\n  children?: ReactNode;\n  links: FooterLink[];\n  /** page: lines up with a page's content. full: runs to the edges, for apps. */\n  width?: 'page' | 'full';\n  /** Names the links for screen readers. */\n  navLabel?: string;\n}",
       "sections": [
@@ -52,7 +52,7 @@
       "summary": "The top of a site or app. A logo that goes home, the main links, and a few controls.",
       "css": "pl-header",
       "react": "Header",
-      "figma": "Header",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=142-250",
       "native": true,
       "props": "interface HeaderOwnProps {\n  /** Your logo or name. The header makes it a link home. */\n  logo: ReactNode;\n  /** What screen readers call the logo's link, such as \"Acme, home\". */\n  homeLabel: string;\n  homeHref?: string;\n  /** Where the \"Skip to content\" link goes: the id of your main element, such as '#content'. */\n  skipTo: string;\n  /** The main places people go, most important first. */\n  links: HeaderLink[];\n  /** A second group at the far end, such as links to other sites. */\n  endLinks?: HeaderLink[];\n  /** One or two small controls that stay in view at every size, such as an account Menu. */\n  actions?: ReactNode;\n  /**\n   * How narrow the header gets before its links move into a menu: 40, 60 or 80rem. Use the smallest\n   * that fits every link in one row.\n   */\n  collapseBelow?: 'sm' | 'md' | 'lg';\n  /** Stays in view as the page scrolls, except on very short screens. */\n  sticky?: boolean;\n  /** page: lines up with a page's content. full: runs to the edges, for apps. */\n  width?: 'page' | 'full';\n  /** Names the navigation for screen readers. */\n  navLabel?: string;\n  /** Names the menu button, which shows only an icon. */\n  menuLabel?: string;\n  /** A drawing for the bottom corner of the open menu. Decorative: hidden from assistive tech. */\n  menuArt?: ReactNode;\n  skipLabel?: string;\n}",
       "sections": [
@@ -101,7 +101,7 @@
       "summary": "Things to look at or try, each with a heading and a few words below.",
       "css": "pl-showcase",
       "react": "Showcase",
-      "figma": "Showcase",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-255",
       "native": true,
       "props": "interface ShowcaseItem {\n  title: string;\n  /** Makes the title a link to more about it. */\n  href?: string;\n  /** The thing to look at or try. */\n  example: ReactNode;\n  /** center is for an example narrower than its frame, such as a switch. */\n  align?: FrameProps['align'];\n  /** A sentence or two. */\n  text: ReactNode;\n}\n\ninterface ShowcaseOwnProps {\n  items: ShowcaseItem[];\n  /** sm (default) for several small examples, lg for two or three large ones. */\n  size?: 'sm' | 'lg';\n  /** Level of each title. Defaults to 3. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6;\n}",
       "sections": [
@@ -516,7 +516,7 @@
       "summary": "An area that holds something to look at or try, such as a live component or a small picture.",
       "css": "pl-frame",
       "react": "Frame",
-      "figma": "Frame",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-145",
       "native": true,
       "props": "interface FrameProps extends HTMLAttributes<HTMLDivElement> {\n  /** One thing to look at or try. Put several in a Stack. */\n  children: ReactNode;\n  /** The smallest height: sm (13rem, the default) or lg (17rem). */\n  size?: 'sm' | 'lg';\n  /** stretch (default) fills the width. center is for something narrow, such as a switch. */\n  align?: 'stretch' | 'center';\n}",
       "sections": [
@@ -676,7 +676,7 @@
       "summary": "A site's main links. A row when there's room, and a menu that fills the screen below the header when there isn't.",
       "css": "pl-main-nav",
       "react": "MainNav",
-      "figma": "MainNav",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=141-546",
       "native": true,
       "props": "interface MainNavLink {\n  label: string;\n  href: string;\n  /** 'page' if it's the page people are on, true if they're somewhere inside it. */\n  current?: 'page' | true;\n}\n\ninterface MainNavOwnProps {\n  /** The main places people go, most important first. */\n  links: MainNavLink[];\n  /** A second, quieter group, such as links to other sites. */\n  endLinks?: MainNavLink[];\n  /**\n   * How narrow the header gets before its links move into a menu: 40, 60 or 80rem. Use the smallest\n   * that fits every link in one row.\n   */\n  collapseBelow?: 'sm' | 'md' | 'lg';\n  /** Match the header's: page lines up with a page's content, full runs to the edges. */\n  width?: 'page' | 'full';\n  /** Names the navigation for screen readers. */\n  label?: string;\n  /** Names the menu button, which shows only an icon. */\n  menuLabel?: string;\n  /** A drawing for the bottom corner of the open menu. Decorative: hidden from assistive tech. */\n  art?: ReactNode;\n}",
       "sections": [
