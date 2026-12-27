@@ -16,6 +16,17 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## The home page's main headline (2026-12-27)
+
+- **Question:** Does the home page need a headline larger than Parley's type scales go? It grew from 48 to 96px, with its own line
+  height and letter spacing.
+- **Outcome:** No. It uses `font-size.5xl` on the content scale, 40 to 67px, with its introduction 12px below, the same as an
+  article's title. Chosen by John, who compared it with the old size and `4xl` on the real page.
+- **Why:** the wall of components leads the page, and a 96px name competed with it.
+- **The case against:** Carbon's headline is about 95px on the same screen. Look again if a page has no picture to lead it.
+- **Changed:** the home page. Parley doesn't need a display size, so that gap is closed.
+- **Figma:** nothing to change.
+
 ## How a section opens (2026-12-27)
 
 - **Question:** Should the home page's section openings, a large heading on the left and its introduction on the right, become

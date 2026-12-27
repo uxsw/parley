@@ -32,11 +32,13 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 >
   <section class="site-hero">
     <div class="site-hero__words">
-      <h1>Parley design system</h1>
-      <p>
-        Components, tokens and guidance for data-led software, kept in step between Figma and code.
-        Take a free copy and make it your own.
-      </p>
+      <Stack gap={3}>
+        <h1>Parley design system</h1>
+        <p>
+          Components, tokens and guidance for data-led software, kept in step between Figma and
+          code. Take a free copy and make it your own.
+        </p>
+      </Stack>
       <Stack direction="row" gap={3}>
         <Button size="lg" href="#components">
           Browse components

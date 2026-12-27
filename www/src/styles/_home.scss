@@ -1,4 +1,4 @@
-// The home page. Its main heading is larger than Parley's type scales go: see docs/site-gaps.md.
+// The home page.
 @use 'measure';
 @use 'wall';
 
@@ -36,10 +36,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     }
 
     h1 {
-      font-size: clamp(var(--pl-space-12), 6.6vw, calc(var(--pl-space-20) * 1.2));
-      // stylelint-disable-next-line declaration-property-value-disallowed-list -- tighter than Parley goes: see docs/site-gaps.md
-      line-height: 0.95;
-      letter-spacing: -0.045em;
+      font-size: var(--pl-font-size-5xl);
     }
   }
 
@@ -48,7 +45,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     gap: var(--pl-space-6);
     align-content: center;
 
-    > p {
+    p {
       max-inline-size: 30rem;
       font-size: var(--pl-font-size-xl);
     }

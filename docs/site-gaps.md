@@ -18,7 +18,7 @@ get back into the system:
 | A link without an underline, for rows of navigation, and a way to mark the current page | The header, and the Dashboard example | 2 | `.site-header__link`, now deleted | Link has `variant="nav"` |
 | A site footer | Every page, and the Article example | 2 | `.site-footer`, now deleted | Parley has a Footer [recipe](recipes.md) |
 | A "Skip to content" link | Every page | 1 | `.site-skip`, now deleted | Part of Header |
-| Display headings: larger and tighter than the content scale's biggest size, for the top of a page | The home page | 1 | `.site-hero` | Open. Section headings now use the content scale |
+| Display headings: larger and tighter than the content scale's biggest size, for the top of a page | The home page | 1 | Its own sizes in `.site-hero` and `.site-band`, now deleted | Not needed. The content scale's `5xl` and `3xl` were enough |
 | A split layout: two unequal columns, one on small screens | The home page and the article layout | 2 | `halves` in `_home.scss`, `.site-article` | Open |
 | Equal columns, as many as fit | The home page, and in the playground and Storybook examples | 4 | Four sets of rules, now deleted | Parley has [Grid](../src/components/Grid/Grid.guidance.md) |
 | An example with a caption below, in a grid with more space between its rows | The home page, twice | 2 | `.site-library`, `.site-details`, now deleted | Parley has a Showcase [recipe](recipes.md) |
