@@ -181,7 +181,7 @@ export const Sizes: Story = {
 export const WithButton: Story = {
   name: 'Next to a button',
   render: () => (
-    <Stack direction="row" gap={3} style={{ alignItems: 'end' }}>
+    <Stack direction="row" gap={3} align="end">
       <div style={{ flex: 1 }}>
         <TextInput label="Postcode" autoComplete="postal-code" />
       </div>

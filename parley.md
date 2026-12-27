@@ -811,7 +811,10 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 #### Layout
 
-- Put related buttons in a row with `Stack direction="row" gap={3}`.
+- Always put buttons in a row with `Stack direction="row" gap={3}`, wherever they are on a page. Don't
+  write a class of your own for it. They wrap when there isn't room.
+- Do the same for a button on its own at the end of a form. Placed straight in a column `Stack`, it
+  stretches to the full width.
 - On a page, such as at the end of a form, put the primary first, then secondary, then tertiary.
 - In a dialog, the order is the other way round: the way out first and the main action last, such as
   "Cancel", then "Save changes". Pass the buttons to the dialog's `footer` without a `Stack`. See Dialog.
@@ -2746,6 +2749,11 @@ interface StackProps extends HTMLAttributes<HTMLElement> {
   gap?: Space;
   /** Column (default) or a wrapping row. */
   direction?: 'column' | 'row';
+  /**
+   * Where children sit across the stack: top to bottom in a row, side to side in a column.
+   * Without it, a row centres them and a column stretches them to its full width.
+   */
+  align?: 'start' | 'center' | 'end';
   /** Element to render. Defaults to div. */
   as?: ElementType;
 }
@@ -2768,6 +2776,11 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 - `gap` takes a step from the space scale: 0, 1, 2, 3, 4 (default), 5, 6, 8, 10, 12, 16, 20.
   Multiply by 4 for pixels.
 - `direction="row"` lays children out in a wrapping row with items centred vertically.
+- `align` changes where children sit across the stack: `start`, `center` or `end`. In a row that's
+  top to bottom, so `align="end"` lines a button up with the field beside it. In a column it's side to
+  side, and children keep their own width instead of stretching. Use it in place of a custom class or
+  an inline style.
+- For a row of buttons, use `direction="row" gap={3}`. See Layout in Button's guidance.
 - Use `as` to render a semantic element, such as `as="ul"`, `as="section"` or `as="form"`.
 - Nest stacks for different spacing at different levels.
 
@@ -2791,6 +2804,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 ```html
 <div class="pl-stack pl-stack--gap-6">…</div>
 <div class="pl-stack pl-stack--row pl-stack--gap-3">…</div>
+<div class="pl-stack pl-stack--row pl-stack--align-end pl-stack--gap-3">…</div>
 ```
 
 ### Switch
@@ -3241,7 +3255,7 @@ TextInput shows an `error` but doesn't decide when. In the form:
 ```tsx
 <search>
   <form action="/orders" method="get">
-    <Stack direction="row" gap={3} style={{ alignItems: 'end' }}>
+    <Stack direction="row" gap={3} align="end">
       <TextInput label="Search orders" type="search" name="q" />
       <Button type="submit" variant="secondary" size="lg">
         Search

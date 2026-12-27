@@ -16,6 +16,18 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Rows of buttons, and `align` on Stack (2026-12-27)
+
+- **Question:** Should Parley have a recipe or component for laying out buttons? The home page had its own class for it.
+- **Outcome:** Neither. A row of buttons is always `Stack direction="row" gap={3}`. Suggested by Claude and agreed by John.
+- **Why not a recipe:** recipes arrange part of a page. This is one Stack, and what matters, order and emphasis, is in
+  Button's guidance.
+- **Why not a component:** it would be Stack under another name. Look again if two real places need more than spacing, such
+  as buttons that stack at full width on small screens.
+- **Changed:** Button's Layout guidance is firmer, and the home page's `.site-acts` is gone. Stack gained `align`, which
+  replaces the inline style that lined a button up with a field.
+- **Figma:** nothing. Stack is auto layout there.
+
 ## Select on dark and brand surfaces (2026-12-26)
 
 - **Question:** Select's fill vanished inside a Card or Frame on the inverse and brand surfaces, because it was the same colour as

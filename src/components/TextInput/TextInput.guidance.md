@@ -107,7 +107,7 @@ TextInput shows an `error` but doesn't decide when. In the form:
 ```tsx
 <search>
   <form action="/orders" method="get">
-    <Stack direction="row" gap={3} style={{ alignItems: 'end' }}>
+    <Stack direction="row" gap={3} align="end">
       <TextInput label="Search orders" type="search" name="q" />
       <Button type="submit" variant="secondary" size="lg">
         Search

@@ -54,12 +54,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     }
   }
 
-  .site-acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--pl-space-3);
-  }
-
   .site-band {
     padding-block: clamp(var(--pl-space-12), 7vw, calc(var(--pl-space-20) * 1.3));
     border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);

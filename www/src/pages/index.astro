@@ -1,5 +1,5 @@
 ---
-import { Button } from '../../../src';
+import { Button, Stack } from '../../../src';
 import config from '../../../parley.config.json';
 import color from '../../../tokens/primitive/color.json';
 import { body, head, tail, wing } from '../home/bird';
@@ -37,14 +37,14 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         Components, tokens and guidance for data-led software, kept in step between Figma and code.
         Take a free copy and make it your own.
       </p>
-      <div class="site-acts">
+      <Stack direction="row" gap={3}>
         <Button size="lg" href="#components">
           Browse components
         </Button>
         <Button size="lg" variant="secondary" href="#start">
           Get started
         </Button>
-      </div>
+      </Stack>
     </div>
     <Wall />
   </section>
@@ -174,14 +174,14 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         Parley isn’t a package you install. You take your own copy, so you can change anything in
         it.
       </p>
-      <div class="site-acts">
+      <Stack direction="row" gap={3}>
         <Button size="lg" href={guide('rebranding.md')}>
           Read the guide
         </Button>
         <Button size="lg" variant="secondary" href={config.repoUrl}>
           View on GitHub
         </Button>
-      </div>
+      </Stack>
     </div>
     <ol class="site-start__steps pl-grid pl-grid--gap-lg" role="list">
       <li>
