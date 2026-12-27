@@ -37,8 +37,8 @@ If you need more than ten links, they need groups with headings, which Footer do
 
 ## Lining up with the page
 
-Use the same `width` as the Header: `page`, the default, or `full` for an app. Both follow
-`--pl-size-page` if you set a narrower page.
+Use the same `width` as the Header: `page`, the default, or `full` for an app. Put the page's own content in Container,
+so it lines up too. All three follow `--pl-size-page` if you set a narrower page.
 
 For a footer that stands apart from the page, add `data-surface`, such as `subtle` or `inverse`.
 

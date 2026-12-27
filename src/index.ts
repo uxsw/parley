@@ -13,6 +13,8 @@ export type {
 } from './components/Checkbox/Checkbox';
 export { Combobox } from './components/Combobox/Combobox';
 export type { ComboboxGroup, ComboboxOption, ComboboxProps } from './components/Combobox/Combobox';
+export { Container } from './components/Container/Container';
+export type { ContainerProps } from './components/Container/Container';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Frame } from './components/Frame/Frame';

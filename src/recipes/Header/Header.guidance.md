@@ -63,10 +63,11 @@ element `scroll-padding-top`, a little taller than the header, so it doesn't cov
 ## Lining up with the page
 
 `width="page"`, the default, keeps the logo and links within 90rem. `width="full"` runs to the
-edges, for an app with a side panel. Use the same `width` on Footer.
+edges, for an app with a side panel. Use the same `width` on Footer. Put the page's own content in Container, so it
+lines up too.
 
 If your pages are narrower than 90rem, set `--pl-size-page` on `body`, such as `--pl-size-page: 64rem`. Header
-and Footer both follow it.
+Footer and Container all follow it.
 
 ## Accessibility
 

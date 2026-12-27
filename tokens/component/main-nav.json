@@ -22,7 +22,7 @@
       "$type": "dimension",
       "block": { "$value": "{space.lg}" },
       "inline-min": {
-        "$value": "{space.5}",
+        "$value": "{space.4}",
         "$description": "The menu's side padding grows with its width, between these two, to line up with the page."
       },
       "inline-max": { "$value": "{space.12}" },

@@ -1,5 +1,4 @@
-// The page itself: its width and the main area.
-@use 'measure';
+// The page itself.
 
 @layer site {
   html {
@@ -18,27 +17,12 @@
     min-block-size: 100dvh;
   }
 
-  // Every part of the site lines up on this width.
-  .site-width {
-    inline-size: 100%;
-
-    @include measure.page-width;
-  }
-
   .site-main {
     flex: 1;
 
     // It takes focus from the skip link, but isn't a control.
     &:focus {
       outline: none;
-    }
-  }
-
-  .site-page {
-    padding-block: var(--pl-space-12) var(--pl-space-20);
-
-    > * {
-      max-inline-size: var(--pl-size-lg);
     }
   }
 }

@@ -10,7 +10,7 @@ get back into the system:
 
 | Gap | Where it came up | Times | What the site did instead | Outcome |
 | --- | --- | --- | --- | --- |
-| A page container: a readable width, centred, with space around it | The first plain page. The search page has its own too | 3 | `.site-width`, and `.site-page` for one readable column | Partly: Header and Footer share a width (`src/recipes/_page.scss`). A container for the rest is on the [roadmap](roadmap.md) |
+| A page container: a readable width, centred, with space around it | The first plain page. The search page has its own too | 3 | `.site-width`, and `.site-page` for one readable column, now deleted | Parley has [Container](../src/components/Container/Container.guidance.md) |
 | Long-form text: spacing between paragraphs, headings, lists, quotations and pictures. Parley's text has no margins | The article layout. Storybook's article specimen has its own too | 2 | `.site-text` | Open |
 | "On this page": a list of links to a page's sections | The article layout, and the same specimen | 2 | `.site-article__contents` | Open |
 | A plain table, with a scrolling box around it for small screens | The article layout | 1 | `.site-text__table` | Open |

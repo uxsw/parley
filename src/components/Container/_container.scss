@@ -1,0 +1,11 @@
+@use 'page-width' as page;
+
+// Container centres what's in it at the page's width, with space at the edges. It lines up with
+// Header and Footer.
+@layer pl.layout {
+  .pl-container {
+    inline-size: 100%;
+
+    @include page.page-width;
+  }
+}

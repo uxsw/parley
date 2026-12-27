@@ -3,7 +3,7 @@
 @use 'main-nav-tokens' as tokens;
 @use 'collapse';
 
-// The same as a page's edges in recipes/_page.scss, so the links line up with the logo.
+// The same as a page's edges in Container/_page-width.scss, so the links line up with the logo.
 $gutter: clamp(
   #{tokens.$main-nav-padding-inline-min},
   3.4%,

@@ -484,11 +484,7 @@
   display: grid;
   gap: var(--pl-space-12);
   align-items: start;
-  width: 100%;
-  max-width: var(--pl-size-page);
-  margin-inline: auto;
   padding-block: var(--pl-space-12);
-  padding-inline: clamp(var(--pl-space-5), 3.4%, var(--pl-space-12));
 }
 
 @container (min-width: 52rem) {

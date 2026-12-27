@@ -1,5 +1,5 @@
 ---
-import { Button, Stack } from '../../../src';
+import { Button, Container, Stack } from '../../../src';
 import config from '../../../parley.config.json';
 import color from '../../../tokens/primitive/color.json';
 import { body, head, tail, wing } from '../home/bird';
@@ -28,9 +28,8 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 <Page
   title="Parley design system"
   description="Components, tokens and guidance for data-led software, kept in step between Figma and code."
-  width="full"
 >
-  <section class="site-hero">
+  <Container as="section" className="site-hero">
     <div class="site-hero__words">
       <Stack gap={3}>
         <h1>Parley design system</h1>
@@ -49,9 +48,9 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       </Stack>
     </div>
     <Wall />
-  </section>
+  </Container>
 
-  <section id="components" class="site-band">
+  <Container as="section" id="components" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>Components you can try</h2>
       <p>
@@ -60,9 +59,9 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       </p>
     </Stack>
     <Library client:load components={components} />
-  </section>
+  </Container>
 
-  <section id="colour" class="site-band">
+  <Container as="section" id="colour" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>Change a colour once</h2>
       <p>
@@ -116,17 +115,17 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         </li>
       </ol>
     </div>
-  </section>
+  </Container>
 
-  <section class="site-band">
+  <Container as="section" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>Small things, done properly</h2>
       <p>Parley’s character is in how it behaves.</p>
     </Stack>
     <Details client:load />
-  </section>
+  </Container>
 
-  <section id="made" class="site-band">
+  <Container as="section" id="made" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>How it’s made</h2>
       <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
@@ -157,9 +156,9 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         <p>What was tried, what was dropped, and why.</p>
       </li>
     </ul>
-  </section>
+  </Container>
 
-  <section id="start" class="site-start" data-surface="inverse">
+  <Container as="section" id="start" className="site-start" data-surface="inverse">
     <svg class="site-perched" id="perched" viewBox="-60 0 260 545" aria-hidden="true">
       <g set:html={tail} />
       <g set:html={body} />
@@ -203,7 +202,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         </p>
       </li>
     </ol>
-  </section>
+  </Container>
 </Page>
 
 <script>
