@@ -32,11 +32,13 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 >
   <section class="site-hero">
     <div class="site-hero__words">
-      <h1>Parley design system</h1>
-      <p>
-        Components, tokens and guidance for data-led software, kept in step between Figma and code.
-        Take a free copy and make it your own.
-      </p>
+      <Stack gap={3}>
+        <h1>Parley design system</h1>
+        <p>
+          Components, tokens and guidance for data-led software, kept in step between Figma and
+          code. Take a free copy and make it your own.
+        </p>
+      </Stack>
       <Stack direction="row" gap={3}>
         <Button size="lg" href="#components">
           Browse components
@@ -50,24 +52,24 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
   </section>
 
   <section id="components" class="site-band">
-    <div class="site-band__lead">
+    <Stack gap={2} className="site-band__lead">
       <h2>Components you can try</h2>
       <p>
         These are the real ones, not pictures. Use them here, then open one in Storybook for its
         guidance, code and examples. Parley is in alpha, so some details will still change.
       </p>
-    </div>
+    </Stack>
     <Library client:load components={components} />
   </section>
 
   <section id="colour" class="site-band">
-    <div class="site-band__lead">
+    <Stack gap={2} className="site-band__lead">
       <h2>Change a colour once</h2>
       <p>
         Every colour has a name and one job. Pick a new colour for the main button and see where it
         goes.
       </p>
-    </div>
+    </Stack>
     <div class="site-change" id="change">
       <fieldset class="site-feathers">
         <legend>Main button colour</legend>
@@ -117,18 +119,18 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
   </section>
 
   <section class="site-band">
-    <div class="site-band__lead">
+    <Stack gap={2} className="site-band__lead">
       <h2>Small things, done properly</h2>
       <p>Parley’s character is in how it behaves.</p>
-    </div>
+    </Stack>
     <Details client:load />
   </section>
 
   <section id="made" class="site-band">
-    <div class="site-band__lead">
+    <Stack gap={2} className="site-band__lead">
       <h2>How it’s made</h2>
       <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
-    </div>
+    </Stack>
     <ul class="site-made pl-grid" role="list">
       <li>
         <h3>
@@ -169,11 +171,13 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       ></path>
     </svg>
     <div class="site-start__words">
-      <h2>Get started</h2>
-      <p>
-        Parley isn’t a package you install. You take your own copy, so you can change anything in
-        it.
-      </p>
+      <Stack gap={2}>
+        <h2>Get started</h2>
+        <p>
+          Parley isn’t a package you install. You take your own copy, so you can change anything in
+          it.
+        </p>
+      </Stack>
       <Stack direction="row" gap={3}>
         <Button size="lg" href={guide('rebranding.md')}>
           Read the guide
