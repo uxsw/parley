@@ -1,5 +1,5 @@
 ---
-import { Link } from '../../../src';
+import { Link, Stack } from '../../../src';
 import Page from './Page.astro';
 
 // A page for reading: a title, an introduction, a list of what's on the page and one column of text.
@@ -21,19 +21,19 @@ const written = date && new Date(`${date}T12:00:00Z`);
 
 <Page title={`${title} | Parley`} description={description} width="full">
   <article class="site-article site-width">
-    <header class="site-article__header">
-      <h1 class="site-article__title">{title}</h1>
-      <div class="site-article__intro">
+    <Stack as="header" gap={4} className="site-article__header">
+      <Stack gap={3}>
+        <h1 class="site-article__title">{title}</h1>
         <p class="site-article__lede">{lede}</p>
-        {written && (
-          <p class="site-article__date">
-            <time datetime={date}>
-              {written.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
-            </time>
-          </p>
-        )}
-      </div>
-    </header>
+      </Stack>
+      {written && (
+        <p class="site-article__date">
+          <time datetime={date}>
+            {written.toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' })}
+          </time>
+        </p>
+      )}
+    </Stack>
     {contents.length > 0 && (
       <nav class="site-article__contents" aria-labelledby="site-contents">
         <p id="site-contents" class="site-article__label">

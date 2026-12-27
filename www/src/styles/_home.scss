@@ -1,11 +1,11 @@
-// The home page. Its headings are larger than Parley's type scales go: see docs/site-gaps.md.
+// The home page. Its main heading is larger than Parley's type scales go: see docs/site-gaps.md.
 @use 'measure';
 @use 'wall';
 
 $wide: 60rem;
 $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
-// Headings and controls on the left, words and results on the right.
+// Two columns on a wide screen, such as words beside a picture. Not for a heading and its introduction.
 @mixin halves($from: $wide) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -16,11 +16,11 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
   }
 }
 
-@mixin display-heading {
-  font-size: clamp(var(--pl-space-8), 3.8vw, calc(var(--pl-space-20) * 0.75));
-  // stylelint-disable-next-line declaration-property-value-disallowed-list -- tighter than Parley goes: see docs/site-gaps.md
-  line-height: 1;
-  letter-spacing: -0.035em;
+// Opens a section, with its introduction straight underneath.
+@mixin section-heading {
+  font-size: var(--pl-font-size-3xl);
+  line-height: var(--pl-line-height-display);
+  letter-spacing: var(--pl-letter-spacing-tight);
 }
 
 @layer site {
@@ -61,7 +61,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     @include measure.page-width;
 
     h2 {
-      @include display-heading;
+      @include section-heading;
     }
 
     h3 {
@@ -71,8 +71,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
   .site-band__lead {
     padding-block-end: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
-
-    @include halves;
 
     > p {
       max-inline-size: var(--pl-size-prose);
@@ -240,7 +238,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     @include measure.page-width;
 
     h2 {
-      @include display-heading;
+      @include section-heading;
     }
 
     h3 {
@@ -256,7 +254,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
       grid-column: 2;
     }
 
-    > p {
+    p {
       max-inline-size: 34rem;
       font-size: var(--pl-font-size-lg);
     }

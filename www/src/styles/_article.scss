@@ -1,4 +1,4 @@
-// A page for reading. On a wide screen the title and contents sit left, and the words right.
+// A page for reading: the title and introduction, then the words. On a wide screen the contents sit beside the words.
 $wide: 60rem;
 
 @layer site {
@@ -14,12 +14,8 @@ $wide: 60rem;
   }
 
   .site-article__header {
-    display: grid;
-    gap: inherit;
-
     @media (width >= #{$wide}) {
       grid-column: 1 / -1;
-      grid-template-columns: subgrid;
     }
   }
 
@@ -28,14 +24,8 @@ $wide: 60rem;
     overflow-wrap: break-word;
   }
 
-  .site-article__intro {
-    display: grid;
-    gap: var(--pl-space-4);
-    align-content: start;
-    max-inline-size: var(--pl-size-prose);
-  }
-
   .site-article__lede {
+    max-inline-size: var(--pl-size-prose);
     font-size: var(--pl-font-size-xl);
     line-height: var(--pl-line-height-snug);
   }

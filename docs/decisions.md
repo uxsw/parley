@@ -16,6 +16,20 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## How a section opens (2026-12-27)
+
+- **Question:** Should the home page's section openings, a large heading on the left and its introduction on the right, become
+  part of Parley?
+- **Outcome:** Reject. The introduction goes straight under its heading, 8px below. Decided by John.
+- **Why:** John didn't recognise the pattern, and there was no reference for it: it came with the first version of the page.
+  Carbon, Cedar, Garden, Anthropic, Linear and Stripe don't open sections that way either. Our introductions are a
+  sentence or two, too short to hold a column of their own.
+- **The size:** `font-size.3xl` on the content scale, 28 to 38px. John compared it with 2xl and 4xl on the real page.
+  The headings had been up to 60px, with their own line height and letter spacing.
+- **Changed:** the home page, and the article page's title, introduction and date. The article keeps its contents list beside the
+  words, which is a familiar way to lay out a long page. Its title is larger, so its introduction sits 12px below.
+- **Figma:** nothing to change.
+
 ## Rows of buttons, and `align` on Stack (2026-12-27)
 
 - **Question:** Should Parley have a recipe or component for laying out buttons? The home page had its own class for it.
