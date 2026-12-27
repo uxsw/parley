@@ -80,7 +80,10 @@ figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=8-452
 
 ## Layout
 
-- Put related buttons in a row with `Stack direction="row" gap={3}`.
+- Always put buttons in a row with `Stack direction="row" gap={3}`, wherever they are on a page. Don't
+  write a class of your own for it. They wrap when there isn't room.
+- Do the same for a button on its own at the end of a form. Placed straight in a column `Stack`, it
+  stretches to the full width.
 - On a page, such as at the end of a form, put the primary first, then secondary, then tertiary.
 - In a dialog, the order is the other way round: the way out first and the main action last, such as
   "Cancel", then "Save changes". Pass the buttons to the dialog's `footer` without a `Stack`. See Dialog.

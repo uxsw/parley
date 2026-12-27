@@ -22,6 +22,11 @@ figma: Stack
 - `gap` takes a step from the space scale: 0, 1, 2, 3, 4 (default), 5, 6, 8, 10, 12, 16, 20.
   Multiply by 4 for pixels.
 - `direction="row"` lays children out in a wrapping row with items centred vertically.
+- `align` changes where children sit across the stack: `start`, `center` or `end`. In a row that's
+  top to bottom, so `align="end"` lines a button up with the field beside it. In a column it's side to
+  side, and children keep their own width instead of stretching. Use it in place of a custom class or
+  an inline style.
+- For a row of buttons, use `direction="row" gap={3}`. See Layout in Button's guidance.
 - Use `as` to render a semantic element, such as `as="ul"`, `as="section"` or `as="form"`.
 - Nest stacks for different spacing at different levels.
 
@@ -45,4 +50,5 @@ figma: Stack
 ```html
 <div class="pl-stack pl-stack--gap-6">…</div>
 <div class="pl-stack pl-stack--row pl-stack--gap-3">…</div>
+<div class="pl-stack pl-stack--row pl-stack--align-end pl-stack--gap-3">…</div>
 ```

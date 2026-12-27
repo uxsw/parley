@@ -9,6 +9,11 @@ export interface StackProps extends HTMLAttributes<HTMLElement> {
   gap?: Space;
   /** Column (default) or a wrapping row. */
   direction?: 'column' | 'row';
+  /**
+   * Where children sit across the stack: top to bottom in a row, side to side in a column.
+   * Without it, a row centres them and a column stretches them to its full width.
+   */
+  align?: 'start' | 'center' | 'end';
   /** Element to render. Defaults to div. */
   as?: ElementType;
 }
@@ -17,6 +22,7 @@ export interface StackProps extends HTMLAttributes<HTMLElement> {
 export function Stack({
   gap,
   direction = 'column',
+  align,
   as: Tag = 'div',
   className,
   ...rest
@@ -26,6 +32,7 @@ export function Stack({
       className={cx(
         'pl-stack',
         direction === 'row' && 'pl-stack--row',
+        align && `pl-stack--align-${align}`,
         gap !== undefined && `pl-stack--gap-${gap}`,
         className,
       )}

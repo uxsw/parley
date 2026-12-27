@@ -17,6 +17,19 @@
     align-items: center;
   }
 
+  // After --row, so they win over its centring.
+  .pl-stack--align-start {
+    align-items: start;
+  }
+
+  .pl-stack--align-center {
+    align-items: center;
+  }
+
+  .pl-stack--align-end {
+    align-items: end;
+  }
+
   @each $key, $value in scales.$space {
     .pl-stack--gap-#{$key} {
       --_stack-gap: #{$value};
