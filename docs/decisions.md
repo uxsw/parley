@@ -16,6 +16,18 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Tailwind is not used (2026-12-27)
+
+- **Question:** AI tools are brilliant at Tailwind, because they've seen so much of it. Why doesn't Parley use it?
+- **Outcome:** Stick with Parley's own SCSS and BEM class names. Agreed at the start (3 December 2026), and
+  written down now.
+- **Why:** It's easier to read when components, layouts and recipes have their own `pl-*` class names. You can
+  find the styles, understand what they do, and see the scope of impact if you change them. AI tools mostly use
+  Parley's components, so they rarely need to write CSS at all. Look at this again if people stop reading the
+  code and leave the CSS entirely to AI.
+- **Changed:** nothing
+- **Figma:** nothing
+
 ## The home page's main headline (2026-12-27)
 
 - **Question:** Does the home page need a headline larger than Parley's type scales go? It grew from 48 to 96px, with its own line
