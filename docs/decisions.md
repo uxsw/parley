@@ -28,8 +28,8 @@ Newest first. One entry per proposal:
   yet. The closest references are Chakra's Container and Braid's PageBlock.
 - **Changed:** Container, and `main-nav.padding.inline-min`, so the open menu keeps lining up with the logo. The website and
   the Article example use Container, and their own versions are deleted. So is the website's one-column page, which nothing used.
-- **Figma:** nothing for Container: use auto layout. The new `main-nav` padding still needs syncing, and any phone-sized
-  Header, Footer and menu drawings checked.
+- **Figma:** nothing for Container: use auto layout. The new `main-nav` padding is synced, and the phone-sized Header, Footer and
+  menu drawings have 16px edges (2026-12-27).
 
 ## Tailwind is not used (2026-12-27)
 
