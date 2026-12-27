@@ -2558,7 +2558,7 @@
           "type": "dimension"
         },
         "inline-min": {
-          "value": "{space.5}",
+          "value": "{space.4}",
           "type": "dimension",
           "description": "The menu's side padding grows with its width, between these two, to line up with the page."
         },

@@ -55,10 +55,10 @@ Next, from the website's home page, one at a time with John:
 - How a section opens: a heading with its introduction straight underneath, used five times on that page. It's a
   `Stack` and an existing size, so it may only need guidance.
 - A row of links with short descriptions, and numbered steps.
-- **A page container.** Header and Footer share one page width and edge spacing (`src/recipes/_page.scss`), but a
-  page's own content has no class or component for it yet.
 - **Two unequal columns that become one**, such as the home page's words beside a picture. Grid only does equal ones. It
-  would use a container query, so it's best built with the page container.
+  would use a container query.
+
+**The page container** is now a component, Container (27 December 2026, see the [decisions log](decisions.md)).
 
 **Header's menu on small screens** is now a component, MainNav (25 December 2026, see the [decisions log](decisions.md)). Its large links suit two to seven places, so a site with more will need another answer.
 

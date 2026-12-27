@@ -1,5 +1,5 @@
 ---
-import { Link, Stack } from '../../../src';
+import { Container, Link, Stack } from '../../../src';
 import Page from './Page.astro';
 
 // A page for reading: a title, an introduction, a list of what's on the page and one column of text.
@@ -19,8 +19,8 @@ const { title, description, lede, date, contents = [] } = Astro.props;
 const written = date && new Date(`${date}T12:00:00Z`);
 ---
 
-<Page title={`${title} | Parley`} description={description} width="full">
-  <article class="site-article site-width">
+<Page title={`${title} | Parley`} description={description}>
+  <Container as="article" className="site-article">
     <Stack as="header" gap={4} className="site-article__header">
       <Stack gap={3}>
         <h1 class="site-article__title">{title}</h1>
@@ -53,5 +53,5 @@ const written = date && new Date(`${date}T12:00:00Z`);
     <div class="site-text">
       <slot />
     </div>
-  </article>
+  </Container>
 </Page>

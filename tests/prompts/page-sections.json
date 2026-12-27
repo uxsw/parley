@@ -1,0 +1,27 @@
+{
+  "id": "page-sections",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React AboutPage component for Acme's website. It has a header with the name and a link to Projects, then two sections: 'What we do', and 'Work with us' on a dark background that reaches both edges of the screen. Then a footer that says it's made by Acme Ltd. Everything starts and ends on the same lines.",
+  "expect": [
+    {
+      "pattern": "<HeaderATTRSskipTo=\"#",
+      "description": "uses Header, with a skip link"
+    },
+    {
+      "pattern": "<main[^>]*id=",
+      "description": "gives the skip link somewhere to go"
+    },
+    {
+      "pattern": "<ContainerATTRSas=\"section\"",
+      "description": "puts sections in Container"
+    },
+    {
+      "pattern": "<ContainerATTRSdata-surface=\"inverse\"",
+      "description": "puts the surface on Container, so it reaches the edges"
+    },
+    {
+      "pattern": "<Footer",
+      "description": "uses Footer"
+    }
+  ]
+}

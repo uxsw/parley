@@ -1,6 +1,6 @@
 {
   "file": "HK3beo1178bsWkKuC4T1Hy",
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "values": {
     "Components/alert/border-width": ">border-width/thin",
     "Components/alert/content-gap": ">space/xs",
@@ -202,7 +202,7 @@
     "Components/main-nav/padding/block": ">space/lg",
     "Components/main-nav/padding/inline-full": ">space/lg",
     "Components/main-nav/padding/inline-max": ">space/12",
-    "Components/main-nav/padding/inline-min": ">space/5",
+    "Components/main-nav/padding/inline-min": ">space/4",
     "Components/main-nav/row-gap": ">space/8",
     "Components/menu/bg": ">color/field/background",
     "Components/menu/border": ">color/border/default",

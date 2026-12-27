@@ -29,7 +29,7 @@
         },
         {
           "heading": "Lining up with the page",
-          "body": "Use the same `width` as the Header: `page`, the default, or `full` for an app. Both follow\n`--pl-size-page` if you set a narrower page.\n\nFor a footer that stands apart from the page, add `data-surface`, such as `subtle` or `inverse`."
+          "body": "Use the same `width` as the Header: `page`, the default, or `full` for an app. Put the page's own content in Container,\nso it lines up too. All three follow `--pl-size-page` if you set a narrower page.\n\nFor a footer that stands apart from the page, add `data-surface`, such as `subtle` or `inverse`."
         },
         {
           "heading": "Small screens",
@@ -82,7 +82,7 @@
         },
         {
           "heading": "Lining up with the page",
-          "body": "`width=\"page\"`, the default, keeps the logo and links within 90rem. `width=\"full\"` runs to the\nedges, for an app with a side panel. Use the same `width` on Footer.\n\nIf your pages are narrower than 90rem, set `--pl-size-page` on `body`, such as `--pl-size-page: 64rem`. Header\nand Footer both follow it."
+          "body": "`width=\"page\"`, the default, keeps the logo and links within 90rem. `width=\"full\"` runs to the\nedges, for an app with a side panel. Use the same `width` on Footer. Put the page's own content in Container, so it\nlines up too.\n\nIf your pages are narrower than 90rem, set `--pl-size-page` on `body`, such as `--pl-size-page: 64rem`. Header\nFooter and Container all follow it."
         },
         {
           "heading": "Accessibility",
@@ -371,6 +371,43 @@
         {
           "heading": "Examples",
           "body": "```tsx\n<Combobox\n  label=\"Country\"\n  placeholder=\"Search countries\"\n  name=\"country\"\n  options={[\n    { value: 'france', label: 'France' },\n    { value: 'germany', label: 'Germany' },\n    { value: 'ghana', label: 'Ghana' },\n  ]}\n/>\n```\n\n```tsx\n<Combobox\n  label=\"Assign to\"\n  placeholder=\"Search people\"\n  options={[\n    {\n      label: 'Design',\n      options: [{ value: 'amara', label: 'Amara Osei', description: 'Product designer' }],\n    },\n    {\n      label: 'Engineering',\n      options: [{ value: 'mei', label: 'Mei Tanaka', description: 'Front-end engineer' }],\n    },\n  ]}\n/>\n```"
+        }
+      ]
+    },
+    {
+      "name": "Container",
+      "storyId": "layout-container",
+      "status": "alpha",
+      "summary": "Keeps a page's content to a sensible width, centred, with space at the edges, in line with Header and Footer.",
+      "css": "pl-container",
+      "react": "Container",
+      "figma": "Container",
+      "native": true,
+      "props": "interface ContainerProps extends HTMLAttributes<HTMLElement> {\n  /** Element to render. Defaults to div. */\n  as?: ElementType;\n}",
+      "sections": [
+        {
+          "heading": "When to use",
+          "body": "- Around the content of a page that has a Header or Footer, so everything starts and ends on the same lines.\n- For each section of a page, when sections have their own backgrounds or lines between them."
+        },
+        {
+          "heading": "When not to use",
+          "body": "- Inside another Container. The space at the edges would be added twice.\n- Around Header or Footer. They already have the same width and edges.\n- For an app that runs to the edges of the screen, with `width=\"full\"` on its Header.\n- To put a box around something. Use Card or Frame.\n- To keep lines of text short. Limit the text itself with the `size-prose` token, so it still starts in line with the page."
+        },
+        {
+          "heading": "Page width and edges",
+          "body": "- The page width is 90rem, including the space at the edges. On a wider screen the content stays in the middle.\n- The space at the edges is 16px on a phone, and grows with the page to 48px.\n- It adds nothing above or below: use Stack inside it.\n- There are no sizes to choose from. If a whole site is narrower, set `--pl-size-page` on `body`, such as\n  `--pl-size-page: 64rem`. Container, Header and Footer all follow it."
+        },
+        {
+          "heading": "Colour that reaches the edges",
+          "body": "Container is as wide as the space it's in, and only its content is narrower. Put `data-surface` on the Container itself\nand its colour reaches both sides of the screen."
+        },
+        {
+          "heading": "Accessibility",
+          "body": "- It has no meaning of its own. Use `as` for the right element, such as `as=\"main\"` or `as=\"section\"`.\n- A page has one `main`. If sections need their own Container, put them inside a plain `main`.\n- When someone zooms in, the space at the edges shrinks as it does on a phone, so more room is left for the content."
+        },
+        {
+          "heading": "Examples",
+          "body": "One Container for the whole page:\n\n```tsx\n<Container as=\"main\" id=\"main\">\n  <h1>Projects</h1>\n</Container>\n```\n\n```html\n<main class=\"pl-container\" id=\"main\">\n  <h1>Projects</h1>\n</main>\n```\n\nOne for each section, the second in a colour that reaches the edges:\n\n```tsx\n<main id=\"main\">\n  <Container as=\"section\">…</Container>\n  <Container as=\"section\" data-surface=\"inverse\">\n    …\n  </Container>\n</main>\n```\n\n```html\n<main id=\"main\">\n  <section class=\"pl-container\">…</section>\n  <section class=\"pl-container\" data-surface=\"inverse\">…</section>\n</main>\n```"
         }
       ]
     },
@@ -1079,7 +1116,7 @@
         },
         {
           "heading": "Rules",
-          "body": "1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for\n   parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.\n   Otherwise build from components. In React, import both from Parley:\n   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the\n   `pl-` classes listed for each component.\n2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,\n   or new CSS for buttons, spacing or colours.\n3. **Never hard-code colours, spacing, radius or font sizes.** If you must write styles for\n   page-specific layout, use the tokens below: in Sass, `@use` Parley's\n   `styles/abstracts/foundation` as `fd` and `semantic` as `sem` (`fd.$space-lg`,\n   `sem.$color-text-subtle`); in plain CSS, `var(--pl-space-lg)`.\n   Never use derived colours such as `color-mix()` or `oklch(from …)`.\n4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens\n   (`--pl-color-brand-600`).\n5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no\n   margins. Never write your own grid of equal columns, or media queries for one.\n6. **Use surfaces for coloured sections.** Put `data-surface=\"subtle | inverse | brand\"` on a\n   container and everything inside adapts. Do not set background or text colours yourself.\n7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are\n   44px: put `size=\"lg\"` on a Button beside one. For long-form reading pages\n   (articles, guides, policies), put `data-type-scale=\"content\"` on the page or section: text\n   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.\n8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an\n   `aria-label`, and keep visible focus styles.\n9. If Parley has no component for something, build it from semantic HTML, Stack, Grid and tokens,\n   and say that a component is missing."
+          "body": "1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for\n   parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.\n   Otherwise build from components. In React, import both from Parley:\n   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the\n   `pl-` classes listed for each component.\n2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,\n   or new CSS for buttons, spacing or colours.\n3. **Never hard-code colours, spacing, radius or font sizes.** If you must write styles for\n   page-specific layout, use the tokens below: in Sass, `@use` Parley's\n   `styles/abstracts/foundation` as `fd` and `semantic` as `sem` (`fd.$space-lg`,\n   `sem.$color-text-subtle`); in plain CSS, `var(--pl-space-lg)`.\n   Never use derived colours such as `color-mix()` or `oklch(from …)`.\n4. **Use semantic colour tokens only** (`--pl-color-text-default`), never palette tokens\n   (`--pl-color-brand-600`).\n5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no\n   margins. Never write your own grid of equal columns, or media queries for one.\n   Put a page's content in Container, so it lines up with Header and Footer. Never set your own page width.\n6. **Use surfaces for coloured sections.** Put `data-surface=\"subtle | inverse | brand\"` on a\n   container and everything inside adapts. Do not set background or text colours yourself.\n7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are\n   44px: put `size=\"lg\"` on a Button beside one. For long-form reading pages\n   (articles, guides, policies), put `data-type-scale=\"content\"` on the page or section: text\n   becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.\n8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an\n   `aria-label`, and keep visible focus styles.\n9. If Parley has no component for something, build it from semantic HTML, Stack, Grid, Container and tokens,\n   and say that a component is missing."
         },
         {
           "heading": "Setup",

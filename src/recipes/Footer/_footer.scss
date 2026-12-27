@@ -1,7 +1,7 @@
 // Footer recipe. See Footer.guidance.md.
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
-@use '../page';
+@use '../../components/Container/page-width' as page;
 
 @layer pl.recipes {
   .pl-footer {

@@ -98,6 +98,8 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   `.pl-grid--gap-{sm|md|lg}`). It fits as many columns as its own space allows, so it needs no
   queries. Elsewhere, use a container query when a layout depends on the space it's in, and media
   queries only for the screen or device itself, such as touch or reduced motion.
+- Put a page's content in `Container` (`.pl-container`), which has the same width and edges as Header and
+  Footer: up to 90rem, with 16px at the edges on a phone. Never set a page width by hand.
 - Focus styles are global (`:focus-visible` in `base/_base.scss`). Do not remove outlines.
 
 ## Component pattern (set by Button, followed by every component)
@@ -131,7 +133,7 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
    by putting its URL in the guidance `figma` field.
 8. At least one prompt test in `tests/prompts/` that exercises the component.
 
-Layout primitives (Stack, Grid) may skip the tokens file and use `fd.` and `scales.` directly.
+Layout primitives (Stack, Grid, Container) may skip the tokens file and use `fd.` and `scales.` directly.
 
 ## Recipes
 

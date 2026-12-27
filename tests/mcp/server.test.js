@@ -62,7 +62,8 @@ describe('the MCP server', () => {
       for (const part of ['## Props', '## When to use', '## Accessibility', '## Examples'])
         expect(text, c.name).toContain(part);
       // Layout primitives have no tokens of their own.
-      if (!['Stack', 'Grid'].includes(c.name)) expect(text, c.name).toContain('## Tokens');
+      if (!['Stack', 'Grid', 'Container'].includes(c.name))
+        expect(text, c.name).toContain('## Tokens');
     }
   });
 
@@ -109,6 +110,7 @@ describe('search', () => {
     ['spacing between things', 'Stack'],
     ['multi-column layout', 'Grid'],
     ['responsive grid of cards', 'Grid'],
+    ['page width', 'Container'],
     ['how do I rebrand', 'Make Parley your own'],
     ['Does Parley have a carousel? How do I create one?', 'Design proposals'],
     ['dark background section', 'Parley: guidelines for building UI', 'Surfaces'],

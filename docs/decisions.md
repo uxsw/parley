@@ -16,6 +16,21 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## A page's content goes in Container (2026-12-27)
+
+- **Question:** Header and Footer share a page width and edge spacing. How should what's between them line up, without
+  each site writing its own CSS? And is 20px at the edges right on a phone?
+- **Outcome:** New component, a layout primitive called Container. The edges are 16px on a phone, down from 20px. The
+  widest is still 90rem, with up to 48px at the edges.
+- **Why:** The width was already right: 1344px of content, against 1232 to 1408px on Stripe, Linear and Garden. Only
+  Parley's own CSS could use it, though. 16px gives phones a little more room for content, and it's what Garden, Stripe
+  and Chakra use. John would consider 8px, so look at it again on real pages. There are no width options, because nothing needs one
+  yet. The closest references are Chakra's Container and Braid's PageBlock.
+- **Changed:** Container, and `main-nav.padding.inline-min`, so the open menu keeps lining up with the logo. The website and
+  the Article example use Container, and their own versions are deleted. So is the website's one-column page, which nothing used.
+- **Figma:** nothing for Container: use auto layout. The new `main-nav` padding is synced, and the phone-sized Header, Footer and
+  menu drawings have 16px edges (2026-12-27).
+
 ## Tailwind is not used (2026-12-27)
 
 - **Question:** AI tools are brilliant at Tailwind, because they've seen so much of it. Why doesn't Parley use it?

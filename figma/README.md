@@ -82,7 +82,7 @@ Sizes are already in pixels, so the plugin's base font size setting doesn't matt
 
 Each component has its own page, named as in its guidance, with the component in a section and
 examples below it. Recipes have pages of their own, such as `Recipe: Header`. Each component's guidance links to its Figma
-component (the `figma` field). Stack and Grid have no Figma component: use auto layout. Some pages also
+component (the `figma` field). Stack, Grid and Container have no Figma component: use auto layout. Some pages also
 hold parts that only exist in Figma, to build the component from: `Radio` (Radio group), `Tab`
 (Tabs), `Alert dismiss` (Alert), `Select option`, `Select group label` and `Select menu` (Select),
 `Combobox menu` (Combobox), `Menu item` (Menu), `Main nav menu` (Main nav), `Showcase item` (Showcase), `_Frame content` (what a Frame starts with, to swap for something real), `Text input action` (Text input), and `_Field control` (Field's placeholder

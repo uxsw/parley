@@ -10,7 +10,7 @@ $main-nav-row-gap: fd.$space-8; // Between links in a row.
 $main-nav-bar-height: fd.$touch-size-lg; // With bar-padding, where the menu starts in browsers that can't measure the header.
 $main-nav-bar-padding: fd.$space-sm;
 $main-nav-padding-block: fd.$space-lg;
-$main-nav-padding-inline-min: fd.$space-5; // The menu's side padding grows with its width, between these two, to line up with the page.
+$main-nav-padding-inline-min: fd.$space-4; // The menu's side padding grows with its width, between these two, to line up with the page.
 $main-nav-padding-inline-max: fd.$space-12;
 $main-nav-padding-inline-full: fd.$space-lg; // In a header that runs to the edges.
 $main-nav-link-padding: fd.$space-3;

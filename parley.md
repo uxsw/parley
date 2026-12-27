@@ -10,7 +10,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
    parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -23,6 +23,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    (`--pl-color-brand-600`).
 5. **Space things with Stack, and put sets of things side by side with Grid.** Parley elements have no
    margins. Never write your own grid of equal columns, or media queries for one.
+   Put a page's content in Container, so it lines up with Header and Footer. Never set your own page width.
 6. **Use surfaces for coloured sections.** Put `data-surface="subtle | inverse | brand"` on a
    container and everything inside adapts. Do not set background or text colours yourself.
 7. **Dense by default.** Text is 14px and controls 36px tall. TextInput, Select and Combobox are
@@ -31,7 +32,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
    becomes 16px with larger, fluid headings. Don't use it on app screens, forms or dashboards.
 8. **Accessibility is required (WCAG 2.2 AA).** Use semantic HTML, give icon-only controls an
    `aria-label`, and keep visible focus styles.
-9. If Parley has no component for something, build it from semantic HTML, Stack, Grid and tokens,
+9. If Parley has no component for something, build it from semantic HTML, Stack, Grid, Container and tokens,
    and say that a component is missing.
 
 ## Setup
@@ -187,8 +188,8 @@ If you need more than ten links, they need groups with headings, which Footer do
 
 #### Lining up with the page
 
-Use the same `width` as the Header: `page`, the default, or `full` for an app. Both follow
-`--pl-size-page` if you set a narrower page.
+Use the same `width` as the Header: `page`, the default, or `full` for an app. Put the page's own content in Container,
+so it lines up too. All three follow `--pl-size-page` if you set a narrower page.
 
 For a footer that stands apart from the page, add `data-surface`, such as `subtle` or `inverse`.
 
@@ -335,10 +336,11 @@ element `scroll-padding-top`, a little taller than the header, so it doesn't cov
 #### Lining up with the page
 
 `width="page"`, the default, keeps the logo and links within 90rem. `width="full"` runs to the
-edges, for an app with a side panel. Use the same `width` on Footer.
+edges, for an app with a side panel. Use the same `width` on Footer. Put the page's own content in Container, so it
+lines up too.
 
 If your pages are narrower than 90rem, set `--pl-size-page` on `body`, such as `--pl-size-page: 64rem`. Header
-and Footer both follow it.
+Footer and Container all follow it.
 
 #### Accessibility
 
@@ -1319,6 +1321,87 @@ React only. HTML has no equivalent that can be styled, so use a native select th
     },
   ]}
 />
+```
+
+### Container
+
+Keeps a page's content to a sensible width, centred, with space at the edges, in line with Header and Footer.
+
+- React: `<Container>` · CSS: `.pl-container` · Status: alpha
+
+```ts
+interface ContainerProps extends HTMLAttributes<HTMLElement> {
+  /** Element to render. Defaults to div. */
+  as?: ElementType;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- Around the content of a page that has a Header or Footer, so everything starts and ends on the same lines.
+- For each section of a page, when sections have their own backgrounds or lines between them.
+
+#### When not to use
+
+- Inside another Container. The space at the edges would be added twice.
+- Around Header or Footer. They already have the same width and edges.
+- For an app that runs to the edges of the screen, with `width="full"` on its Header.
+- To put a box around something. Use Card or Frame.
+- To keep lines of text short. Limit the text itself with the `size-prose` token, so it still starts in line with the page.
+
+#### Page width and edges
+
+- The page width is 90rem, including the space at the edges. On a wider screen the content stays in the middle.
+- The space at the edges is 16px on a phone, and grows with the page to 48px.
+- It adds nothing above or below: use Stack inside it.
+- There are no sizes to choose from. If a whole site is narrower, set `--pl-size-page` on `body`, such as
+  `--pl-size-page: 64rem`. Container, Header and Footer all follow it.
+
+#### Colour that reaches the edges
+
+Container is as wide as the space it's in, and only its content is narrower. Put `data-surface` on the Container itself
+and its colour reaches both sides of the screen.
+
+#### Accessibility
+
+- It has no meaning of its own. Use `as` for the right element, such as `as="main"` or `as="section"`.
+- A page has one `main`. If sections need their own Container, put them inside a plain `main`.
+- When someone zooms in, the space at the edges shrinks as it does on a phone, so more room is left for the content.
+
+#### Examples
+
+One Container for the whole page:
+
+```tsx
+<Container as="main" id="main">
+  <h1>Projects</h1>
+</Container>
+```
+
+```html
+<main class="pl-container" id="main">
+  <h1>Projects</h1>
+</main>
+```
+
+One for each section, the second in a colour that reaches the edges:
+
+```tsx
+<main id="main">
+  <Container as="section">…</Container>
+  <Container as="section" data-surface="inverse">
+    …
+  </Container>
+</main>
+```
+
+```html
+<main id="main">
+  <section class="pl-container">…</section>
+  <section class="pl-container" data-surface="inverse">…</section>
+</main>
 ```
 
 ### Dialog

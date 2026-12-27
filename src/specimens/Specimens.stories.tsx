@@ -18,6 +18,7 @@ import {
   Button,
   Card,
   CheckboxGroup,
+  Container,
   Dialog,
   Footer,
   Header,
@@ -736,7 +737,7 @@ export const Form: Story = {
 export const Article: Story = {
   render: () => (
     <div className="specimen-article" data-type-scale="content">
-      <main className="specimen-article__main">
+      <Container as="main" className="specimen-article__main">
         <div className="specimen-article__body">
           <nav aria-label="Breadcrumbs">
             <ol className="specimen-article__breadcrumbs">
@@ -843,7 +844,7 @@ export const Article: Story = {
             </li>
           </ul>
         </nav>
-      </main>
+      </Container>
 
       <Footer
         className="specimen-article__footer"

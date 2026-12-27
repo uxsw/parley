@@ -1,0 +1,11 @@
+// How wide a page is, and the space at its edges. Shared, so Container, Header and Footer line up.
+// MainNav has the same edges, from its own tokens.
+@use '../../styles/abstracts/foundation' as fd;
+
+// 16px on a phone, growing with the space to 48px.
+$gutter: clamp(#{fd.$space-4}, 3.4%, #{fd.$space-12});
+
+// Padding, not a width: a background or border still reaches the edges, while what's inside lines up.
+@mixin page-width {
+  padding-inline: max(#{$gutter}, calc((100% - #{fd.$size-page}) / 2 + #{$gutter}));
+}
