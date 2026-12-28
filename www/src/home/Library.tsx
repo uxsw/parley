@@ -3,6 +3,7 @@ import {
   Alert,
   Button,
   Checkbox,
+  Link,
   RadioGroup,
   Select,
   Showcase,
@@ -115,7 +116,9 @@ export function Library({ components }: { components: Entry[] }) {
           <ul>
             {found.map((c) => (
               <li key={c.name}>
-                <a href={c.href}>{c.name}</a>
+                <Link href={c.href} variant="subtle">
+                  {c.name}
+                </Link>
               </li>
             ))}
           </ul>

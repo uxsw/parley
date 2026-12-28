@@ -39,9 +39,7 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
   }
 
   .site-hero__words {
-    display: grid;
-    gap: var(--pl-space-6);
-    align-content: center;
+    align-self: center;
 
     p {
       max-inline-size: 30rem;
@@ -86,10 +84,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     li {
       padding-block: var(--pl-space-2);
       break-inside: avoid;
-    }
-
-    a {
-      color: inherit;
     }
   }
 
@@ -208,18 +202,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     }
   }
 
-  .site-made {
-    > li {
-      display: grid;
-      gap: var(--pl-space-2);
-      align-content: start;
-    }
-
-    a {
-      color: inherit;
-    }
-  }
-
   // Get started, with the parrot perched on its edge
   .site-start {
     position: relative;
@@ -239,9 +221,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
   }
 
   .site-start__words {
-    display: grid;
-    gap: var(--pl-space-5);
-
     @media (width >= #{$wide}) {
       grid-column: 2;
     }
@@ -258,9 +237,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     counter-reset: step;
 
     > li {
-      display: grid;
-      gap: var(--pl-space-2);
-      align-content: start;
       padding-block-start: var(--pl-space-4);
       border-block-start: var(--pl-border-width-thin) solid var(--pl-color-petrol-600);
       counter-increment: step;
