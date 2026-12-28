@@ -35,7 +35,8 @@ Newest first. One entry per proposal:
 - **Changed:** [PromptField](../src/components/PromptField/PromptField.guidance.md), `color.ai.edge`, `halo`, `field` and `send` on
   every surface, `duration.sweep` and `duration.flow`, and the icon roles `send` and `stop`. A contrast check can now be limited to
   some surfaces. The [AI look proposal](../proposals/ai-look/proposal.md) uses the real field.
-- **Figma:** not drawn yet, and its variables aren't synced.
+- **Figma:** its 38 variables are synced, and it has its own page, checked against Storybook. `Icon/send` and `Icon/stop` are
+  on the Icons page. The plain AiLabel's hidden outline showed in copies of it, so it now uses `color/transparent`.
 
 ## AiLabel, the letters that mean AI (2026-12-28)
 

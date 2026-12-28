@@ -4,7 +4,7 @@ status: alpha
 summary: Where people ask AI something. A round field with a gradient edge, the letters AI and a send button that becomes Stop.
 css: pl-prompt-field
 react: PromptField
-figma: PromptField
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy?node-id=161-202
 ---
 
 ## When to use

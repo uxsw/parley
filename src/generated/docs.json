@@ -844,7 +844,7 @@
       "summary": "Where people ask AI something. A round field with a gradient edge, the letters AI and a send button that becomes Stop.",
       "css": "pl-prompt-field",
       "react": "PromptField",
-      "figma": "PromptField",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy?node-id=161-202",
       "native": false,
       "props": "interface PromptFieldProps {\n  /** Visible label. Required. */\n  label: ReactNode;\n  /** Says in words that AI answers. Always shown: the gradient and the letters AI aren't enough. */\n  hint?: ReactNode;\n  /** Error message. Takes the place of the gradient. */\n  error?: ReactNode;\n  /** The question. */\n  value: string;\n  onValueChange: (value: string) => void;\n  /** Called with the question, from Enter or the send button. Called when it's empty too. */\n  onSend: (value: string) => void;\n  /** AI is working on an answer. The edge moves, and the send button becomes Stop. */\n  working?: boolean;\n  /** Called by the stop button. Required, because people must always be able to stop AI. */\n  onStop: () => void;\n  placeholder?: string;\n  /** What screen readers hear for the send button. */\n  sendLabel?: string;\n  /** What screen readers hear for the same button while AI is working. */\n  stopLabel?: string;\n  name?: string;\n  id?: string;\n  className?: string;\n  /** The text box itself, e.g. to move focus to it when there's an error. */\n  ref?: Ref<HTMLTextAreaElement>;\n}",
       "sections": [
