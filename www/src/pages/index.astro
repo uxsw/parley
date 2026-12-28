@@ -1,5 +1,5 @@
 ---
-import { Button, Container, Stack } from '../../../src';
+import { Button, Container, Link, Stack } from '../../../src';
 import config from '../../../parley.config.json';
 import color from '../../../tokens/primitive/color.json';
 import { body, head, tail, wing } from '../home/bird';
@@ -30,7 +30,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
   description="Components, tokens and guidance for data-led software, kept in step between Figma and code."
 >
   <Container as="section" className="site-hero">
-    <div class="site-hero__words">
+    <Stack gap={6} className="site-hero__words">
       <Stack gap={3}>
         <h1>Parley design system</h1>
         <p>
@@ -46,7 +46,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
           Get started
         </Button>
       </Stack>
-    </div>
+    </Stack>
     <Wall />
   </Container>
 
@@ -130,31 +130,39 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       <h2>How it’s made</h2>
       <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
     </Stack>
-    <ul class="site-made pl-grid" role="list">
-      <li>
+    <ul class="pl-grid" role="list">
+      <Stack as="li" gap={2}>
         <h3>
-          <a href={guide('design-foundations.md')}>Principles</a>
+          <Link href={guide('design-foundations.md')} variant="subtle">
+            Principles
+          </Link>
         </h3>
         <p>What Parley is trying to be, with questions to test your own work against.</p>
-      </li>
-      <li>
+      </Stack>
+      <Stack as="li" gap={2}>
         <h3>
-          <a href={guide('token-architecture.md')}>Tokens</a>
+          <Link href={guide('token-architecture.md')} variant="subtle">
+            Tokens
+          </Link>
         </h3>
         <p>How one colour or size reaches every component, in Figma and in code.</p>
-      </li>
-      <li>
+      </Stack>
+      <Stack as="li" gap={2}>
         <h3>
-          <a href={guide('mcp.md')}>Working with AI</a>
+          <Link href={guide('mcp.md')} variant="subtle">
+            Working with AI
+          </Link>
         </h3>
         <p>Let AI tools look up the real components, so they don’t invent their own.</p>
-      </li>
-      <li>
+      </Stack>
+      <Stack as="li" gap={2}>
         <h3>
-          <a href={guide('decisions.md')}>Decisions</a>
+          <Link href={guide('decisions.md')} variant="subtle">
+            Decisions
+          </Link>
         </h3>
         <p>What was tried, what was dropped, and why.</p>
-      </li>
+      </Stack>
     </ul>
   </Container>
 
@@ -169,7 +177,7 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
         d="M52,340V362M66,342V364M80,340V362M100,340V362M114,338V360"
       ></path>
     </svg>
-    <div class="site-start__words">
+    <Stack gap={5} className="site-start__words">
       <Stack gap={2}>
         <h2>Get started</h2>
         <p>
@@ -185,22 +193,22 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
           View on GitHub
         </Button>
       </Stack>
-    </div>
+    </Stack>
     <ol class="site-start__steps pl-grid pl-grid--gap-lg" role="list">
-      <li>
+      <Stack as="li" gap={2}>
         <h3>Take a copy</h3>
         <p>Make your own project from Parley’s on GitHub, then open it on your computer.</p>
-      </li>
-      <li>
+      </Stack>
+      <Stack as="li" gap={2}>
         <h3>Change the look</h3>
         <p>Set your colours, typeface and corners. Most of the look is in four files.</p>
-      </li>
-      <li>
+      </Stack>
+      <Stack as="li" gap={2}>
         <h3>Build a page</h3>
         <p>
           Use the components yourself, or give Parley to your AI tool and ask for what you want.
         </p>
-      </li>
+      </Stack>
     </ol>
   </Container>
 </Page>
