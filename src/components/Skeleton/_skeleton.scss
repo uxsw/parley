@@ -29,6 +29,10 @@
 
     // Lets the light measure the whole skeleton, and not only the line it's in.
     container-type: inline-size;
+
+    // That also means the lines can't give it a width, so without this it would vanish in a Stack that
+    // doesn't stretch its items.
+    inline-size: 100%;
     display: grid;
     gap: var(--_skeleton-gap);
 

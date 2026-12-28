@@ -50,18 +50,20 @@ export const Arriving: Story = {
       setTimeout(() => setLoading(false), 3000);
     };
     return (
-      <Stack gap={4} align="start">
+      <Stack gap={4}>
         <Card title="Recent activity" aria-busy={loading}>
           {loading ? <Skeleton lines={1} /> : <p>Priya published the pricing page.</p>}
         </Card>
-        <Button
-          variant="secondary"
-          onClick={load}
-          loading={loading}
-          loadingLabel="Loading activity"
-        >
-          Load again
-        </Button>
+        <Stack direction="row">
+          <Button
+            variant="secondary"
+            onClick={load}
+            loading={loading}
+            loadingLabel="Loading activity"
+          >
+            Load again
+          </Button>
+        </Stack>
       </Stack>
     );
   },
@@ -87,13 +89,13 @@ export const OnEverySurface: Story = {
 
 const hidden = ['!dev', '!autodocs'];
 
-/** Nothing below it moves when the text arrives. */
+/** The card stays the same size, so nothing moves when the text arrives. */
 export const TestArriving: Story = {
   ...Arriving,
   tags: hidden,
   play: async ({ canvas, canvasElement }) => {
     const card = canvasElement.querySelector('.pl-card')!;
-    const before = card.getBoundingClientRect().height;
+    const before = card.getBoundingClientRect();
     await userEvent.click(canvas.getByRole('button', { name: 'Load again' }));
     const skeleton = await waitFor(() => {
       const found = canvasElement.querySelector('.pl-skeleton');
@@ -101,7 +103,9 @@ export const TestArriving: Story = {
       return found!;
     });
     await expect(skeleton).toHaveAttribute('aria-hidden', 'true');
-    await expect(card.getBoundingClientRect().height).toBeCloseTo(before, 0);
+    const after = card.getBoundingClientRect();
+    await expect(after.height).toBeCloseTo(before.height, 0);
+    await expect(after.width).toBeCloseTo(before.width, 0);
   },
 };
 
@@ -162,6 +166,35 @@ export const TestBesideSomethingTall: Story = {
     );
     const lineHeight = parseFloat(getComputedStyle(canvasElement.querySelector('p')!).lineHeight);
     await expect(tops[1] - tops[0]).toBeCloseTo(lineHeight, 0);
+  },
+};
+
+/** It fills the width in every Stack, including those that don't stretch what's in them. */
+export const TestInEveryStack: Story = {
+  tags: hidden,
+  render: () => (
+    <Stack>
+      <Stack>
+        <Skeleton />
+      </Stack>
+      {(['start', 'center', 'end'] as const).map((align) => (
+        <Stack key={align} align={align}>
+          <Skeleton />
+        </Stack>
+      ))}
+      <Stack direction="row">
+        <Skeleton />
+      </Stack>
+    </Stack>
+  ),
+  play: async ({ canvasElement }) => {
+    const skeletons = [...canvasElement.querySelectorAll('.pl-skeleton')];
+    await expect(skeletons).toHaveLength(5);
+    for (const skeleton of skeletons) {
+      const { width } = skeleton.getBoundingClientRect();
+      await expect(width).toBeGreaterThan(0);
+      await expect(width).toBeCloseTo(skeleton.parentElement!.getBoundingClientRect().width, 0);
+    }
   },
 };
 
