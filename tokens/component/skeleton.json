@@ -1,0 +1,35 @@
+{
+  "skeleton": {
+    "$description": "Lines standing in for text that is on its way.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.loading.background}"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.loading.highlight}",
+      "$description": "The band of light that passes over the lines."
+    },
+    "delay": {
+      "$type": "duration",
+      "$value": "{duration.hold}",
+      "$description": "The space is held at once, but the lines wait this long to appear."
+    },
+    "appear-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "appear-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "shimmer-duration": {
+      "$type": "duration",
+      "$value": "{duration.shimmer}"
+    }
+  }
+}

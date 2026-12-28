@@ -8,7 +8,6 @@ import { AiLabel } from './AiLabel';
 import { AskPage } from './AskPage';
 import { PromptField, type PromptFieldProps } from './PromptField';
 import { ABOUT, SAMPLES } from './samples';
-import { Skeleton } from './Skeleton';
 import './_ai-look.scss';
 
 const meta = {
@@ -164,18 +163,6 @@ export const AnswerStates: Story = {
 export const Label: Story = {
   name: 'AI label',
   render: () => <AiLabel>{ABOUT}</AiLabel>,
-};
-
-/** Neutral, because it can stand in for any text and not only AI's. */
-export const SkeletonLines: Story = {
-  name: 'Skeleton',
-  render: () => (
-    <Stack gap={6}>
-      <Skeleton lines={1} />
-      <Skeleton />
-      <Skeleton lines={5} />
-    </Stack>
-  ),
 };
 
 /** Every surface, to check the gradient and the label on each. */

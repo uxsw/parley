@@ -218,8 +218,8 @@ Directions for components that don't exist yet, not designs. Test each against t
 
 - **Toast:** an alert that arrives, so it opens from its icon in the same way.
 - **Tooltip and popover:** they speak, so they have the beak, but quickly and without the long moment.
-- **Loading a page or a section:** the eye, half closed, rather than another spinner. It needs a still
-  version. Buttons use a spinner, because it is understood at a glance at 16px.
+- **Loading a page or a section:** Skeleton, when the shape of what's coming is known. When it isn't, the
+  eye, half closed, rather than another spinner. It needs a still version. Buttons use a spinner, because it is understood at a glance at 16px.
 - **Empty states:** nothing has been said yet. Square, quiet, with one button to start.
 - **Avatars and presence:** round, because they are people: an open eye for present, shut for away.
 - **Comments and chat:** the beak points towards whoever is speaking. This is the one place it
@@ -231,7 +231,7 @@ Directions for components that don't exist yet, not designs. Test each against t
 
 People should always know when they're asking AI something, and when they're reading something it wrote. So AI
 has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from the
-[AI look proposal](../proposals/ai-look/proposal.md). The components aren't built yet.*
+[AI look proposal](../proposals/ai-look/proposal.md). Skeleton is built. The others aren't yet.*
 
 - **One gradient, and it means AI.** Ember, damson and petrol, only on the edge of a prompt field (2px) and of an
   answer from AI (1px). Never on a button, never as a fill, never as decoration.
@@ -245,6 +245,8 @@ has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from
 - **It moves while AI is working.** The field's edge sweeps once on focus, then keeps moving only while an answer
   is on its way. The answer's edge never moves. With reduced motion, neither does.
 - **It says "AI", never a model's name.** A product can name its own feature, as Parley does with Polly.
+- **Judge a gradient by what people see, not how it's made.** The light passing over a Skeleton is drawn with one, but
+  people see light, so it's fine. It stays neutral, and never takes these colours.
 - **What isn't AI stays plain**, even beside something that is.
 
 ### Button order
@@ -313,7 +315,7 @@ test questions above, in every theme.
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | The parrot's role   | A supporting motif, never the idea Parley is built around. Keep it to the mark, the blink, the beak, feathers as colour swatches, and small moments. Don't name or explain parts of the system through it. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
-| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving, `wait` (800ms) for one turn of a spinner; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
+| Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving, `hold` (300ms) before showing that something is on its way, `shimmer` (1800ms) for light passing over a skeleton, `wait` (800ms) for one turn of a spinner; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
 | Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
 
 ## Open decisions

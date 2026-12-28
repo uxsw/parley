@@ -142,6 +142,11 @@ const CONTRAST_PAIRS = [
     [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
     [`color.feedback.${v}.icon`, 'color.white', 3, `${v} icon on its own (1.4.11)`],
   ]),
+  // Skeleton. Not an accessibility target: words beside it say what is happening. It only stops the
+  // lines fading into the page or a card, and makes sure the light can be seen passing over them.
+  ['skeleton.bg', 'color.background.default', 1.5, 'skeleton lines on the page'],
+  ['skeleton.bg', 'color.background.raised', 1.5, 'skeleton lines on a raised panel'],
+  ['skeleton.highlight', 'skeleton.bg', 1.3, 'light passing over a skeleton'],
   // Card
   ['card.title-fg', 'card.bg', 4.5, 'card title'],
   ['card.title-fg', 'card.bg-surface', 4.5, 'title of a card with its own surface'],

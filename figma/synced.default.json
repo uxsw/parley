@@ -1,6 +1,6 @@
 {
   "file": "HK3beo1178bsWkKuC4T1Hy",
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "values": {
     "Components/alert/border-width": ">border-width/thin",
     "Components/alert/content-gap": ">space/xs",
@@ -287,6 +287,9 @@
     "Components/select/padding-inline/sm": ">space/sm",
     "Components/select/placeholder": ">color/text/subtle",
     "Components/select/radius": ">radius/lg",
+    "Components/skeleton/bg": ">color/loading/background",
+    "Components/skeleton/highlight": ">color/loading/highlight",
+    "Components/skeleton/radius": ">radius/md",
     "Components/switch/bg-disabled": ">color/action/disabled/background",
     "Components/switch/border-width": ">border-width/thin",
     "Components/switch/error-fg": ">color/text/error",
@@ -676,6 +679,8 @@
     "Semantic/color/field/text-disabled": ">color/neutral/500",
     "Semantic/color/field/text-subtle": ">color/neutral/700",
     "Semantic/color/focus": ">color/emphasis/on-light/focus",
+    "Semantic/color/loading/background": ">color/neutral/300",
+    "Semantic/color/loading/highlight": ">color/neutral/100",
     "Semantic/color/overlay/backdrop": ">color/scrim",
     "Semantic/color/signature": ">color/brand/600",
     "Semantic/color/text-selection/background": ">color/petrol/200",

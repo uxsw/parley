@@ -113,6 +113,7 @@
       "component/radio-group": "enabled",
       "component/select": "enabled",
       "component/combobox": "enabled",
+      "component/skeleton": "enabled",
       "component/switch": "enabled",
       "component/tabs": "enabled",
       "component/text-input": "enabled",

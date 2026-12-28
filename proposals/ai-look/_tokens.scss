@@ -81,7 +81,3 @@ $ai-answer-padding: fd.$space-lg; // As on Card.
 $ai-answer-radius: fd.$radius-lg; // As on Card.
 $ai-answer-edge-width: fd.$border-width-thin; // Thinner than the field’s, so the field is still what you see first.
 $ai-answer-bg: sem.$color-background-raised; // As on Card.
-$skeleton-radius: fd.$radius-md;
-$skeleton-bg: sem.$color-border-default; // Decorative: the words beside it say what is happening.
-$skeleton-duration: fd.$duration-wait;
-$skeleton-easing: fd.$easing-standard;

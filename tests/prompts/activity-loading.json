@@ -1,0 +1,21 @@
+{
+  "id": "activity-loading",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React card called RecentActivity. Its title is 'Recent activity' and its text is a two-line summary that takes a few seconds to arrive from an async loadSummary prop. Show that it is on its way without the page jumping, and handle it failing.",
+  "expect": [
+    {
+      "pattern": "<CardATTRStitle=\"Recent activity\"",
+      "description": "the title shows from the start"
+    },
+    {
+      "pattern": "<SkeletonATTRSlines=\\{2\\}",
+      "description": "a skeleton holds space for two lines"
+    },
+    { "pattern": "role=\"status\"", "description": "the wait is announced in words" },
+    { "pattern": "aria-busy=\\{", "description": "the waiting area is marked as busy" },
+    {
+      "pattern": "<AlertATTRSvariant=\"danger\"",
+      "description": "a failure replaces the skeleton with a message"
+    }
+  ]
+}

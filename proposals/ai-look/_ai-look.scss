@@ -15,12 +15,6 @@
     }
   }
 
-  @keyframes pl-skeleton-pulse {
-    to {
-      opacity: 0.5;
-    }
-  }
-
   @scope ([data-proposal='ai-look']) {
     // Stands in for the surface files. If this is promoted, color.ai.* is defined on every surface
     // and these selectors go: component CSS never names a surface.
@@ -355,42 +349,6 @@
     .pl-ai-answer__note {
       color: proposed.$ai-answer-note-fg;
       font-size: proposed.$ai-answer-note-font-size;
-    }
-
-    // Skeleton. As tall as the lines of text it stands in for, so nothing jumps when they arrive.
-    .pl-skeleton {
-      display: grid;
-
-      @media (prefers-reduced-motion: no-preference) {
-        animation: pl-skeleton-pulse proposed.$skeleton-duration proposed.$skeleton-easing infinite
-          alternate;
-      }
-    }
-
-    .pl-skeleton__line {
-      display: flex;
-      align-items: center;
-      height: 1lh;
-
-      &::before {
-        content: '';
-        width: 100%;
-        height: 1cap;
-        border-radius: proposed.$skeleton-radius;
-        background-color: proposed.$skeleton-bg;
-      }
-
-      // Paragraphs rarely end at the edge.
-      &:last-child:not(:first-child)::before {
-        width: 60%;
-      }
-
-      @media (forced-colors: active) {
-        &::before {
-          background-color: GrayText;
-          forced-color-adjust: none;
-        }
-      }
     }
   }
 }

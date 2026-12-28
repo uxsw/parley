@@ -173,6 +173,17 @@
       "$value": "{color.brand.600}",
       "$description": "The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status."
     },
+    "loading": {
+      "$description": "Shapes standing in for something on its way, such as a skeleton. Words say what is happening, so these have no contrast requirement.",
+      "background": {
+        "$value": "{color.neutral.300}",
+        "$description": "Fill of the shape. Can be seen on the surface and in cards."
+      },
+      "highlight": {
+        "$value": "{color.neutral.100}",
+        "$description": "The light that passes over it. Always neutral: the gradient that means AI is never used here."
+      }
+    },
     "data": {
       "$description": "Marks in a single-series chart: past or ordinary values recede, the one that matters is emphasised. Text and labels never take these colours.",
       "rest": {

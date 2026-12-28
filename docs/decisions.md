@@ -16,6 +16,26 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Skeleton, for text on its way (2026-12-28)
+
+- **Question:** What should people see while text is on its way, such as an answer from AI?
+- **Outcome:** New component, Skeleton. Lines of text only, with a `lines` setting. It holds its space at once, and the lines
+  appear after 0.3 seconds, so quick answers don't flash.
+- **The movement:** a band of light passes over the lines, chosen by John. Claude had suggested a fade, because the light
+  is drawn with a gradient and a gradient means AI. John's answer was that people see a band of light, not a gradient. So the
+  rule is about what people see, and the light is always neutral.
+- **Why not Button's spinner:** it's for something a person started, and it doesn't hold any space.
+- **Where it differs from the guides:** Modern Web Guidance turns the real content into grey shapes, which can't be done
+  with an answer that isn't written yet. It draws the light with a background fixed to the window. Ours moves a layer instead,
+  which is less work for the browser and suits a small area. 02UI builds in a hidden "Loading" label. Ours leaves the words
+  to the page, because screen readers often miss a message that arrives with its element.
+- **Contrast:** the lines are 1.5:1 or more against the page and cards. 02UI asks for 3:1, but these are decoration, and
+  words say what is happening.
+- **Changed:** [Skeleton](../src/components/Skeleton/Skeleton.guidance.md), `color.loading.*` on every surface,
+  `duration.hold` and `duration.shimmer`. The [AI look proposal](../proposals/ai-look/proposal.md) uses it.
+- **Figma:** drawn, and its variables are synced (2026-12-28): https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=152-151. The light is drawn halfway across. A Card in
+  Figma only takes text, so a loading card can't be made from the two yet.
+
 ## AI has a look of its own (2026-12-28)
 
 - **Question:** Should Parley have its own look for asking AI something, and for what AI writes?

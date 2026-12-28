@@ -37,6 +37,8 @@ export { RadioGroup } from './components/RadioGroup/RadioGroup';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup/RadioGroup';
 export { Select } from './components/Select/Select';
 export type { SelectOption, SelectOptionGroup, SelectProps } from './components/Select/Select';
+export { Skeleton } from './components/Skeleton/Skeleton';
+export type { SkeletonProps } from './components/Skeleton/Skeleton';
 export { Stack } from './components/Stack/Stack';
 export type { Space, StackProps } from './components/Stack/Stack';
 export { Switch } from './components/Switch/Switch';
