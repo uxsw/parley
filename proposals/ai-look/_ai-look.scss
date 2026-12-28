@@ -1,0 +1,396 @@
+// PROPOSAL: The AI look. See proposal.md.
+// Scoped to [data-proposal='ai-look'] so it never styles anything outside the proposal's stories.
+@use 'tokens' as proposed;
+
+@layer pl.proposals {
+  // The colours repeat twice in a strip twice as wide as they are seen, so moving it by half its
+  // width ends where it began.
+  @keyframes pl-prompt-field-flow {
+    from {
+      translate: -50% 0;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes pl-skeleton-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+
+  @scope ([data-proposal='ai-look']) {
+    // Stands in for the surface files. If this is promoted, color.ai.* is defined on every surface
+    // and these selectors go: component CSS never names a surface.
+    // Storybook's own surface sits outside the proposal, so :scope looks up as well.
+    :scope,
+    [data-surface='default'],
+    [data-surface='subtle'] {
+      --_ai-edge-start: #{proposed.$color-ai-on-light-edge-start};
+      --_ai-edge-middle: #{proposed.$color-ai-on-light-edge-middle};
+      --_ai-edge-end: #{proposed.$color-ai-on-light-edge-end};
+      --_ai-text: #{proposed.$color-ai-on-light-text};
+      --_ai-tint: #{proposed.$color-ai-on-light-tint};
+      --_ai-halo: #{proposed.$color-ai-on-light-halo};
+      --_ai-field-text: var(--_ai-text);
+      --_ai-field-tint: var(--_ai-tint);
+      --_ai-send-bg: #{proposed.$prompt-field-send-bg};
+      --_ai-send-bg-hover: #{proposed.$prompt-field-send-bg-hover};
+      --_ai-send-fg: #{proposed.$prompt-field-send-fg};
+      --_ai-send-focus: #{proposed.$prompt-field-send-focus};
+    }
+
+    :scope:is([data-surface='inverse'] *),
+    [data-surface='inverse'] {
+      --_ai-edge-start: #{proposed.$color-ai-on-inverse-edge-start};
+      --_ai-edge-middle: #{proposed.$color-ai-on-inverse-edge-middle};
+      --_ai-edge-end: #{proposed.$color-ai-on-inverse-edge-end};
+      --_ai-text: #{proposed.$color-ai-on-inverse-text};
+      --_ai-tint: #{proposed.$color-ai-on-inverse-tint};
+      --_ai-halo: #{proposed.$color-ai-on-inverse-halo};
+      --_ai-field-text: var(--_ai-text);
+      --_ai-field-tint: var(--_ai-tint);
+      --_ai-send-bg: #{proposed.$prompt-field-send-bg};
+      --_ai-send-bg-hover: #{proposed.$prompt-field-send-bg-hover};
+      --_ai-send-fg: #{proposed.$prompt-field-send-fg};
+      --_ai-send-focus: #{proposed.$prompt-field-send-focus};
+    }
+
+    :scope:is([data-surface='brand'] *),
+    [data-surface='brand'] {
+      --_ai-edge-start: #{proposed.$color-ai-on-brand-edge-start};
+      --_ai-edge-middle: #{proposed.$color-ai-on-brand-edge-middle};
+      --_ai-edge-end: #{proposed.$color-ai-on-brand-edge-end};
+      --_ai-text: #{proposed.$color-ai-on-brand-text};
+      --_ai-tint: #{proposed.$color-ai-on-brand-tint};
+      --_ai-halo: #{proposed.$color-ai-on-brand-halo};
+
+      // Fields are white here, so what's inside one takes the light surface's colours.
+      --_ai-field-text: #{proposed.$color-ai-on-light-text};
+      --_ai-field-tint: #{proposed.$color-ai-on-light-tint};
+      --_ai-send-bg: #{proposed.$color-ai-on-brand-send-bg};
+      --_ai-send-bg-hover: #{proposed.$color-ai-on-brand-send-bg-hover};
+      --_ai-send-fg: #{proposed.$color-ai-on-brand-send-fg};
+      --_ai-send-focus: #{proposed.$color-ai-on-brand-send-focus};
+    }
+
+    // Prompt field. The gradient is a strip behind the input that shows only around its edge. Its ends
+    // are round and it has no beak: talking to AI is a different kind of conversation. The radius is half
+    // of one line's height, so a longer question keeps the same corners and never becomes an oval.
+    .pl-prompt-field {
+      --_prompt-field-edge: #{proposed.$prompt-field-edge-width};
+      --_prompt-field-font-size: #{proposed.$prompt-field-font-size};
+      --_prompt-field-gap: #{proposed.$prompt-field-gap};
+      --_prompt-field-padding: #{proposed.$prompt-field-padding-inline};
+      --_prompt-field-mark: #{proposed.$prompt-field-mark-width};
+      --_prompt-field-action: #{proposed.$prompt-field-action-size};
+      --_prompt-field-height: #{proposed.$prompt-field-height};
+      --_prompt-field-action-inset: calc(
+        (var(--_prompt-field-height) - var(--_prompt-field-action)) / 2
+      );
+      --_prompt-field-inner-radius: calc(var(--_prompt-field-height) / 2);
+
+      position: relative;
+      overflow: clip;
+      padding: var(--_prompt-field-edge);
+      border-radius: calc(var(--_prompt-field-inner-radius) + var(--_prompt-field-edge));
+      isolation: isolate;
+      transition: box-shadow proposed.$prompt-field-transition-duration
+        proposed.$prompt-field-transition-easing;
+
+      @media (pointer: coarse) {
+        --_prompt-field-font-size: #{proposed.$prompt-field-font-size-touch};
+      }
+
+      // Physical, not inline-start: the strip always moves the same way, and the order of the
+      // colours means nothing.
+      &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset-block: 0;
+        left: 0;
+        width: 400%;
+        background-image: linear-gradient(
+          to right,
+          var(--_ai-edge-start),
+          var(--_ai-edge-middle),
+          var(--_ai-edge-end),
+          var(--_ai-edge-middle),
+          var(--_ai-edge-start)
+        );
+        background-size: 50% 100%;
+        translate: -50% 0;
+      }
+
+      // Focus: a soft ring that touches the edge, in place of the input's outline. The edge gets
+      // thicker too (see the input), because the ring is too pale to be the only sign.
+      &:has(.pl-prompt-field__input:focus-visible) {
+        box-shadow: 0 0 0 proposed.$prompt-field-halo-width var(--_ai-halo);
+      }
+
+      // Once, as the field takes focus.
+      @media (prefers-reduced-motion: no-preference) {
+        &:has(.pl-prompt-field__input:focus-visible)::before {
+          animation: pl-prompt-field-flow proposed.$duration-sweep
+            proposed.$prompt-field-sweep-easing;
+        }
+      }
+
+      // High contrast modes drop the gradient, so the field gets a plain border.
+      @media (forced-colors: active) {
+        --_prompt-field-edge: 0rem;
+
+        border: proposed.$prompt-field-edge-width solid FieldText;
+
+        // They drop shadows as well.
+        &:has(.pl-prompt-field__input:focus-visible) {
+          outline: proposed.$prompt-field-halo-width solid Highlight;
+        }
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    // Only while AI is working. Stop ends it, and so does the answer.
+    .pl-prompt-field--working {
+      @media (prefers-reduced-motion: no-preference) {
+        &::before,
+        &:has(.pl-prompt-field__input:focus-visible)::before {
+          animation: pl-prompt-field-flow proposed.$duration-flow linear infinite;
+        }
+      }
+    }
+
+    // Something is wrong with the question, and that matters more than who answers it.
+    .pl-prompt-field--error::before {
+      background-color: proposed.$prompt-field-error;
+      background-image: none;
+    }
+
+    // Draws the whole field, so a press anywhere in it lands in the text.
+    .pl-prompt-field__input {
+      --_prompt-field-padding-block: calc((var(--_prompt-field-height) - 1lh) / 2);
+      --_prompt-field-text-start: calc(
+        var(--_prompt-field-padding) + var(--_prompt-field-mark) + var(--_prompt-field-gap)
+      );
+      --_prompt-field-text-end: calc(
+        var(--_prompt-field-action) + var(--_prompt-field-action-inset) + var(--_prompt-field-gap)
+      );
+
+      display: block;
+      width: 100%;
+      height: var(--_prompt-field-height);
+      padding-block: var(--_prompt-field-padding-block);
+      padding-inline: var(--_prompt-field-text-start) var(--_prompt-field-text-end);
+      border: 0;
+      border-radius: var(--_prompt-field-inner-radius);
+      background-color: proposed.$prompt-field-bg;
+      color: proposed.$prompt-field-fg;
+      font-size: var(--_prompt-field-font-size);
+      line-height: proposed.$prompt-field-line-height;
+      resize: none;
+      clip-path: inset(0 round var(--_prompt-field-inner-radius));
+      transition: clip-path proposed.$prompt-field-transition-duration
+        proposed.$prompt-field-transition-easing;
+
+      // Grows with the question. Browsers that can't do this keep one line, which scrolls.
+      @supports (field-sizing: content) {
+        field-sizing: content;
+        height: auto;
+        min-height: var(--_prompt-field-height);
+        max-height: calc(
+          #{proposed.$prompt-field-rows-max} * 1lh + 2 * var(--_prompt-field-padding-block)
+        );
+      }
+
+      &::placeholder {
+        color: proposed.$prompt-field-placeholder;
+        opacity: 1;
+      }
+
+      // Trims the white, so more of the gradient behind it shows and no text moves.
+      &:focus-visible {
+        outline: none;
+        clip-path: inset(
+          #{proposed.$prompt-field-focus-edge-growth} round var(--_prompt-field-inner-radius)
+        );
+      }
+    }
+
+    // On top of the input, on its first line. Presses go through it.
+    .pl-prompt-field__mark {
+      position: absolute;
+      inset-block-start: var(--_prompt-field-edge);
+      inset-inline-start: calc(
+        #{proposed.$prompt-field-padding-inline} + var(--_prompt-field-edge)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--_prompt-field-mark);
+      height: var(--_prompt-field-height);
+      pointer-events: none;
+
+      > .pl-ai-label {
+        background-color: var(--_ai-field-tint);
+        color: var(--_ai-field-text);
+      }
+    }
+
+    // On the last line, where the question ends.
+    .pl-prompt-field__action {
+      position: absolute;
+      inset-block-end: calc(var(--_prompt-field-edge) + var(--_prompt-field-action-inset));
+      inset-inline-end: calc(var(--_prompt-field-edge) + var(--_prompt-field-action-inset));
+      display: flex;
+
+      > .pl-button {
+        --_button-bg: var(--_ai-send-bg);
+        --_button-bg-hover: var(--_ai-send-bg-hover);
+        --_button-fg: var(--_ai-send-fg);
+        --_button-border: var(--_ai-send-bg);
+        --_button-border-hover: var(--_ai-send-bg-hover);
+
+        outline-color: var(--_ai-send-focus);
+      }
+    }
+
+    // The letters AI. A button on an answer, where it opens an explanation.
+    .pl-ai-label {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      min-width: proposed.$prompt-field-mark-width;
+      height: proposed.$ai-label-height;
+      padding-block: 0;
+      padding-inline: proposed.$ai-label-padding-inline;
+      border: proposed.$ai-label-border-width solid transparent;
+      border-radius: proposed.$ai-label-radius;
+      background-color: var(--_ai-tint);
+      color: var(--_ai-text);
+      font-family: proposed.$ai-label-font-family;
+      font-size: proposed.$ai-label-font-size;
+      font-weight: proposed.$ai-label-font-weight;
+    }
+
+    .pl-ai-label--button {
+      cursor: pointer;
+      transition: border-color proposed.$ai-label-transition-duration
+        proposed.$ai-label-transition-easing;
+
+      &:hover,
+      &[aria-expanded='true'] {
+        border-color: currentcolor;
+      }
+    }
+
+    .pl-ai-label__panel {
+      z-index: 1;
+      display: grid;
+      gap: proposed.$ai-label-panel-gap;
+      max-width: min(
+        #{proposed.$ai-label-panel-width},
+        var(--radix-popover-content-available-width)
+      );
+      padding: proposed.$ai-label-panel-padding;
+      border: proposed.$ai-label-panel-border-width solid proposed.$ai-label-panel-border;
+      border-radius: proposed.$ai-label-panel-radius;
+      background-color: proposed.$ai-label-panel-bg;
+      box-shadow: proposed.$ai-label-panel-shadow;
+      color: proposed.$ai-label-panel-fg;
+      font-size: proposed.$ai-label-panel-font-size;
+    }
+
+    // Answer. Card's shape, with the gradient for an edge. It never moves: the field shows AI is working.
+    // Two backgrounds, because a border can't be a gradient and have round corners: the fill as far as
+    // the padding, and the gradient under the border.
+    .pl-ai-answer {
+      display: grid;
+      padding: proposed.$ai-answer-padding;
+      border: proposed.$ai-answer-edge-width solid transparent;
+      border-radius: proposed.$ai-answer-radius;
+      background:
+        linear-gradient(proposed.$ai-answer-bg, proposed.$ai-answer-bg) padding-box,
+        linear-gradient(
+            to right,
+            var(--_ai-edge-start),
+            var(--_ai-edge-middle),
+            var(--_ai-edge-end)
+          )
+          border-box;
+      gap: proposed.$ai-answer-gap;
+      color: proposed.$ai-answer-fg;
+
+      ul {
+        display: grid;
+        gap: proposed.$ai-answer-list-gap;
+        padding-inline-start: proposed.$ai-answer-list-indent;
+      }
+    }
+
+    .pl-ai-answer__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: proposed.$ai-answer-gap;
+    }
+
+    .pl-ai-answer__content:empty {
+      display: none;
+    }
+
+    // Room for the skeleton's three lines until the answer is done, so what's below doesn't move up as
+    // the first words arrive.
+    .pl-ai-answer[aria-busy='true'] > .pl-ai-answer__content {
+      display: block;
+      min-height: calc(3 * 1lh);
+    }
+
+    .pl-ai-answer__note {
+      color: proposed.$ai-answer-note-fg;
+      font-size: proposed.$ai-answer-note-font-size;
+    }
+
+    // Skeleton. As tall as the lines of text it stands in for, so nothing jumps when they arrive.
+    .pl-skeleton {
+      display: grid;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: pl-skeleton-pulse proposed.$skeleton-duration proposed.$skeleton-easing infinite
+          alternate;
+      }
+    }
+
+    .pl-skeleton__line {
+      display: flex;
+      align-items: center;
+      height: 1lh;
+
+      &::before {
+        content: '';
+        width: 100%;
+        height: 1cap;
+        border-radius: proposed.$skeleton-radius;
+        background-color: proposed.$skeleton-bg;
+      }
+
+      // Paragraphs rarely end at the edge.
+      &:last-child:not(:first-child)::before {
+        width: 60%;
+      }
+
+      @media (forced-colors: active) {
+        &::before {
+          background-color: GrayText;
+          forced-color-adjust: none;
+        }
+      }
+    }
+  }
+}

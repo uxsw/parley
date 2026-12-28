@@ -177,3 +177,8 @@
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1.5rem;
 }
+
+/* As wide as the Ask page (site/search.css), so its proposal can be judged at the right size. */
+.sb-ask {
+  max-width: 43rem;
+}

@@ -240,7 +240,7 @@ lightness and contrast. Ramp names in the tokens are roles; the default theme fi
 | `amber` | Gold (light steps) to ochre (dark) | Warnings, warm highlights |
 | `green` | Leaf | Success |
 | `red` | Red, cooler than ember | Danger and errors only |
-| `damson` | Plum | Editorial or feature moments (no semantic role yet) |
+| `damson` | Plum | AI, and nothing else (agreed 28 December 2026; its semantic tokens come with the prompt field) |
 
 A few small primitive groups are switches, so a theme can change a choice that semantic tokens make
 on every surface without editing them (theme files may only override primitives):

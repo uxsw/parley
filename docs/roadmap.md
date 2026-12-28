@@ -151,6 +151,9 @@ the component being worked on are noted here, and picked up when each one's turn
   Button now has `loading`, with a spinner they could share. A Switch that is slow to save needs one too.
 - **Dialog's saving example** still changes its button to "Publishing…". It should use Button's `loading`
   beside `busy`.
+- **A softer focus ring on every field.** John prefers a pale ring that touches the edge to an outline (28 December
+  2026). The [AI look proposal](../proposals/ai-look/proposal.md) tries it on the prompt field. Decide for the
+  other fields together, and check the contrast: a ring that pale can't be the only sign of focus.
 - **Button order in page forms.** Dialogs have the main action last, at the end of the row (John, 23 December
   2026). Forms on a page still have it first, at the start. Decide whether they should match when Button's
   turn comes.
@@ -172,7 +175,7 @@ the component being worked on are noted here, and picked up when each one's turn
   after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
-- **A loading card** needs a skeleton, which Parley doesn't have.
+- **A loading card** needs a skeleton. It's the first component to be built from the AI look.
 - **A segmented control**, for choosing between views or a few values, isn't built. It looks like tabs but
   acts like radios, so it would be a component of its own.
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.

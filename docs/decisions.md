@@ -16,6 +16,25 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## AI has a look of its own (2026-12-28)
+
+- **Question:** Should Parley have its own look for asking AI something, and for what AI writes?
+- **Outcome:** New components: Skeleton, AiLabel, PromptField and AiAnswer. Accepted by John after two rounds.
+- **Why:** More products will have AI in them, and people should always know when they're using it. The Ask page
+  looked like any other search, and only mentioned AI once an answer had finished.
+- **What was settled:** a gradient that means AI and nothing else, on the edge of the prompt field and of an answer.
+  A field with round ends and no beak. A soft focus ring in place of an outline with a gap. The letters "AI", with no
+  sparkle icon, because research disagrees on whether people link one to AI. Never a model's name. One question at
+  a time, not a conversation.
+- **Polly stays** as the name for asking Parley's own knowledge base. The components only say "AI", so any product
+  can use them.
+- **The case against:** the foundations ruled out gradients, and rightly: they date quickly and most mean nothing.
+  This one is only allowed because it has a single job. If it spreads, it stops working.
+- **Changed:** "Talking to AI" in the [design foundations](design-foundations.md), and damson's job in the
+  [token architecture](token-architecture.md). No component yet. They're built one at a time, so the
+  [proposal](../proposals/ai-look/proposal.md) stays as the reference until the last one is done, then it's deleted.
+- **Figma:** nothing yet. Each component is drawn as it's built.
+
 ## A page's content goes in Container (2026-12-27)
 
 - **Question:** Header and Footer share a page width and edge spacing. How should what's between them line up, without

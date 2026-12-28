@@ -104,7 +104,8 @@ people notice is how orderly it is; the warmth is in the details.
 - **Closest to:** Linear and Vercel for density, type and restraint; Stripe and Mercury for
   polish and one confident accent.
 - **Not:** generic Bootstrap or Material; enterprise grey (heavy chrome, boxes in boxes, washed-out
-  greys); trendy startup (gradients, glass, big pills, purple); over-styled (decoration competing
+  greys); trendy startup (gradients, glass, big pills, purple), except the one gradient that means AI (see
+  "Talking to AI"); over-styled (decoration competing
   with the data).
 
 ### Visual direction
@@ -193,8 +194,9 @@ Rules that keep it a language rather than a decoration:
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*
 - **Motion explains the turn changing.** The beak opens, closes, or the thing opens out from its
-  seam. Nothing loops, bounces, or moves before it is asked to. The one exception is the spinner in a
-  loading button, which turns only while something is in progress. *Added 23 Dec 2026.*
+  seam. Nothing loops, bounces, or moves before it is asked to. The exceptions
+  are things in progress: the spinner in a loading button, a skeleton, and the edge of a prompt field while AI is
+  working. *Added 23 Dec 2026. Skeleton and prompt field added 28 Dec.*
 - **The blink is for eyes only.** Only a round thing or a status icon blinks, and only for two
   reasons: you changed it (switch, radio, a select's list opening or closing), or it has just arrived to tell you something (a live
   alert, once, after it opens). Never on hover, never on keyboard focus, never repeating. The one
@@ -224,6 +226,26 @@ Directions for components that don't exist yet, not designs. Test each against t
   may need a second corner.
 - **Charts:** the bar that matters is petrol; bars have one curved corner.
 - **Success after a long task:** the mark itself may blink. Once, and only there.
+
+### Talking to AI
+
+People should always know when they're asking AI something, and when they're reading something it wrote. So AI
+has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from the
+[AI look proposal](../proposals/ai-look/proposal.md). The components aren't built yet.*
+
+- **One gradient, and it means AI.** Ember, damson and petrol, only on the edge of a prompt field (2px) and of an
+  answer from AI (1px). Never on a button, never as a fill, never as decoration.
+- **Always with words.** The letters "AI" go with it, and plain text says that AI can be wrong. There is no
+  sparkle icon.
+- **Damson means AI.** So it isn't free for tags, categories or charts.
+- **A shape of its own.** A prompt field has fully round ends and never a beak, because this is a different kind of
+  conversation. Nor does an answer.
+- **Its own focus.** A soft ring touches the gradient, which gets thicker. The usual outline made a second line
+  around it.
+- **It moves while AI is working.** The field's edge sweeps once on focus, then keeps moving only while an answer
+  is on its way. The answer's edge never moves. With reduced motion, neither does.
+- **It says "AI", never a model's name.** A product can name its own feature, as Parley does with Polly.
+- **What isn't AI stays plain**, even beside something that is.
 
 ### Button order
 
