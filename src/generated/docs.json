@@ -148,7 +148,7 @@
       "summary": "Something AI wrote, with a gradient edge, the letters AI and a reminder that it can be wrong. Shows it arriving, stopped or failed too.",
       "css": "pl-ai-answer",
       "react": "AiAnswer",
-      "figma": "AiAnswer",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy?node-id=163-77",
       "native": true,
       "props": "interface AiAnswerOwnProps {\n  /**\n   * waiting: no words yet. writing: words are arriving. done: finished. stopped: the person stopped it.\n   * failed: something went wrong. What was already written stays in the last two.\n   */\n  status: AiAnswerStatus;\n  /** What pressing the AI label explains: what AI did, and from what. A sentence or two. */\n  about: ReactNode;\n  /** What AI wrote so far, as paragraphs, lists and inline code. */\n  children?: ReactNode;\n  /** Heading. */\n  title?: ReactNode;\n  /** Heading level for the title, to fit the page outline. Defaults to 3. */\n  headingLevel?: 2 | 3 | 4 | 5 | 6;\n  /** What screen readers hear for the AI label. Start with \"AI\", because that's what people see. */\n  aboutLabel?: string;\n  /** The reminder under the answer, from its first word. Say what to check it against, if you can. */\n  note?: ReactNode;\n  /** Shown while waiting. */\n  waitingText?: ReactNode;\n  /** Shown when the person stopped it. */\n  stoppedText?: ReactNode;\n  /** Shown when something went wrong. */\n  failedText?: ReactNode;\n}",
       "sections": [

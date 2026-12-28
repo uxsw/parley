@@ -33,7 +33,8 @@ Newest first. One entry per proposal:
 - **Left out:** buttons to copy, rate or try again, sources, headings, tables and blocks of code. Nothing needs them yet.
 - **Changed:** [AiAnswer](../src/components/AiAnswer/AiAnswer.guidance.md). The [AI look proposal](../proposals/ai-look/proposal.md) uses
   it, and has no styles or tokens of its own left.
-- **Figma:** not drawn yet, and its variables aren't synced.
+- **Figma:** its 21 variables are synced, and it has its own page, checked against Storybook. The answer is one text layer there, so
+  code in it has no tint.
 
 ## PromptField, where people ask AI (2026-12-28)
 

@@ -4,7 +4,7 @@ status: alpha
 summary: Something AI wrote, with a gradient edge, the letters AI and a reminder that it can be wrong. Shows it arriving, stopped or failed too.
 css: pl-ai-answer
 react: AiAnswer
-figma: AiAnswer
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy?node-id=163-77
 ---
 
 ## When to use

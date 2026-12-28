@@ -98,6 +98,7 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - `linked` on Card and Showcase item: whether there's an `href`.
 - `explanation` on AiLabel: whether it has content, which in code is what makes it a button. It also has `open`, while its
   panel is showing.
+- `status` on AiAnswer is the React prop. `answer` and `answer so far` are its content, finished and unfinished.
 - `state=hover` on PromptField is a pointer over its send button. The field itself has no hover.
 - `filled` on Text input, Textarea, Prompt field, Select and Combobox: whether it has a value, which switches between
   the placeholder and value text.
