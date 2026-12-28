@@ -142,6 +142,13 @@ const CONTRAST_PAIRS = [
     [`alert.${v}.icon`, `alert.${v}.bg`, 3, `${v} alert icon (1.4.11)`],
     [`color.feedback.${v}.icon`, 'color.white', 3, `${v} icon on its own (1.4.11)`],
   ]),
+  // AiLabel
+  ['ai-label.fg', 'ai-label.bg', 4.5, 'the letters AI'],
+  ['ai-label.fg', 'ai-label.bg-hover', 4.5, 'the letters AI under the pointer'],
+  ['ai-label.fg-open', 'ai-label.bg-open', 4.5, 'the letters AI while open'],
+  ['ai-label.border', 'color.background.default', 3, 'AI label outline (1.4.11)'],
+  ['ai-label.border', 'color.background.raised', 3, 'AI label outline in cards (1.4.11)'],
+  ['ai-label.panel.fg', 'ai-label.panel.bg', 4.5, 'explanation in an AI label'],
   // Skeleton. Not an accessibility target: words beside it say what is happening. It only stops the
   // lines fading into the page or a card, and makes sure the light can be seen passing over them.
   ['skeleton.bg', 'color.background.default', 1.5, 'skeleton lines on the page'],

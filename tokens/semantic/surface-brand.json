@@ -171,6 +171,21 @@
     "signature": {
       "$value": "{color.white}"
     },
+    "ai": {
+      "$description": "Marks something that is AI, and nothing else. See Talking to AI in the design foundations.",
+      "background": {
+        "$value": "{color.brand.800}",
+        "$description": "Behind the letters AI."
+      },
+      "background-hover": {
+        "$value": "{color.brand.900}",
+        "$description": "The same under the pointer: one step stronger."
+      },
+      "text": {
+        "$value": "{color.white}",
+        "$description": "The letters AI, and their outline. Meets 4.5:1 on ai.background, and 3:1 on the surface and in cards."
+      }
+    },
     "loading": {
       "$description": "Shapes standing in for something on its way, such as a skeleton. Words say what is happening, so these have no contrast requirement.",
       "background": {

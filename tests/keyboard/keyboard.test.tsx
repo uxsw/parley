@@ -9,6 +9,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/styles/parley.scss';
 import {
+  AiLabel,
   Alert,
   Button,
   Card,
@@ -1183,6 +1184,74 @@ describe('Showcase', () => {
     for (const element of inOrder) {
       await userEvent.tab();
       await expect.element(element).toHaveFocus();
+    }
+  });
+});
+
+describe('AiLabel', () => {
+  const panel = () => container.querySelector('.pl-ai-label__panel')!;
+  const isOpen = () => panel().matches(':popover-open');
+  const answer = (
+    <>
+      <AiLabel label="AI: about this answer">
+        <p>
+          AI wrote this. <a href="#ai">How we use AI</a>
+        </p>
+      </AiLabel>
+      <button type="button">Next</button>
+    </>
+  );
+
+  test('Enter and Space open and close it, and focus stays on the button', async () => {
+    render(answer);
+    await userEvent.tab();
+    for (const key of ['{Enter}', ' ']) {
+      await userEvent.keyboard(key);
+      expect(isOpen()).toBe(true);
+      await expect.element(button('AI: about this answer')).toHaveFocus();
+      await userEvent.keyboard(key);
+      expect(isOpen()).toBe(false);
+    }
+  });
+
+  test('Escape closes it, and focus returns from a link inside', async () => {
+    render(answer);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await expect.element(page.getByRole('link', { name: 'How we use AI' })).toHaveFocus();
+    expect(isOpen()).toBe(true);
+    await userEvent.keyboard('{Escape}');
+    expect(isOpen()).toBe(false);
+    await expect.element(button('AI: about this answer')).toHaveFocus();
+  });
+
+  test('Tab goes through the links, then on to the page, which closes it', async () => {
+    render(answer);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect.element(button('Next')).toHaveFocus();
+    expect(isOpen()).toBe(false);
+  });
+
+  test('on a phone, the explanation keeps off the edges of the screen', async () => {
+    const { innerWidth, innerHeight } = window;
+    await page.viewport(375, 600);
+    try {
+      render(<div style={{ paddingInlineStart: 57 }}>{answer}</div>);
+      const text = panel().querySelector('p')!;
+      text.append(
+        ' It worked from the last 30 days of support messages, and no one has checked it.',
+      );
+      await userEvent.tab();
+      await userEvent.keyboard('{Enter}');
+      const { left, right } = panel().getBoundingClientRect();
+      expect(left).toBeGreaterThanOrEqual(8);
+      expect(right).toBeLessThanOrEqual(375 - 8);
+    } finally {
+      await page.viewport(innerWidth, innerHeight);
     }
   });
 });

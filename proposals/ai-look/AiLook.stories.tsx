@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { Button, Card, Stack, TextInput } from '../../src';
 import { proposalDecorator } from '../../src/stories/proposal';
 import { AiAnswer } from './AiAnswer';
-import { AiLabel } from './AiLabel';
 import { AskPage } from './AskPage';
 import { PromptField, type PromptFieldProps } from './PromptField';
 import { ABOUT, SAMPLES } from './samples';
@@ -159,12 +158,6 @@ export const AnswerStates: Story = {
   ),
 };
 
-/** Press it for a short explanation. */
-export const Label: Story = {
-  name: 'AI label',
-  render: () => <AiLabel>{ABOUT}</AiLabel>,
-};
-
 /** Every surface, to check the gradient and the label on each. */
 export const OnEverySurface: Story = {
   name: 'On every surface',
@@ -216,19 +209,5 @@ export const TestStop: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Stop writing' }));
     await expect(canvas.getByRole('status')).toHaveTextContent('Stopped');
     await expect(canvas.getByRole('button', { name: 'Send question' })).toHaveFocus();
-  },
-};
-
-export const TestLabel: Story = {
-  tags: ['!dev', '!autodocs'],
-  render: () => <AiLabel>{ABOUT}</AiLabel>,
-  play: async ({ canvasElement }) => {
-    const page = within(canvasElement.ownerDocument.body);
-    const button = page.getByRole('button', { name: 'AI: about this answer' });
-    await userEvent.click(button);
-    await expect(await page.findByRole('dialog')).toHaveTextContent('An AI model wrote this');
-    await userEvent.keyboard('{Escape}');
-    await waitFor(() => expect(page.queryByRole('dialog')).toBeNull());
-    await waitFor(() => expect(button).toHaveFocus());
   },
 };

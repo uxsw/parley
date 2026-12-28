@@ -1,9 +1,8 @@
 import { type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { ArrowUp, StopFilledAlt } from '@carbon/icons-react';
-import { Button } from '../../src';
+import { AiLabel, Button } from '../../src';
 import { Field } from '../../src/components/Field/Field';
 import { cx } from '../../src/utils/cx';
-import { AiMark } from './AiLabel';
 
 export interface PromptFieldProps {
   /** Visible label. Required. */
@@ -85,8 +84,8 @@ export function PromptField({
             onChange={(event) => onValueChange(event.target.value)}
             onKeyDown={onKeyDown}
           />
-          <span className="pl-prompt-field__mark">
-            <AiMark />
+          <span className="pl-prompt-field__mark" aria-hidden="true">
+            <AiLabel />
           </span>
           <span className="pl-prompt-field__action">
             <Button
