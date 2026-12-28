@@ -15,6 +15,8 @@
     "conceal": "EyeOff",
     "go": "ArrowRight",
     "external-link": "ExternalLink",
+    "send": "ArrowUp",
+    "stop": "Square",
     "status-info": "Info",
     "status-success": "CircleCheck",
     "status-warning": "TriangleAlert",

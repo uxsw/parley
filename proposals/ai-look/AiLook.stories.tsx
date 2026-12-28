@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { Button, Card, Stack, TextInput } from '../../src';
+import { Button, Card, PromptField, Stack, TextInput, type PromptFieldProps } from '../../src';
 import { proposalDecorator } from '../../src/stories/proposal';
 import { AiAnswer } from './AiAnswer';
 import { AskPage } from './AskPage';
-import { PromptField, type PromptFieldProps } from './PromptField';
 import { ABOUT, SAMPLES } from './samples';
 import './_ai-look.scss';
 
@@ -34,7 +33,8 @@ function Prompt(props: Partial<PromptFieldProps>) {
   return (
     <PromptField
       label="Your question"
-      onSubmit={() => {}}
+      onSend={() => {}}
+      onStop={() => {}}
       {...props}
       value={value}
       onValueChange={setValue}
@@ -99,43 +99,6 @@ export const AskPageLocked: Story = {
     <div className="sb-ask">
       <AskPage locked />
     </div>
-  ),
-};
-
-/** Still at rest. Click into it to see the edge sweep once. */
-export const PromptFieldDefault: Story = {
-  name: 'Prompt field',
-  render: () => <Prompt />,
-};
-
-/** AI is working: the edge moves, and the send button is now Stop. */
-export const PromptFieldWorking: Story = {
-  name: 'Prompt field: working',
-  render: () => <Prompt value={sample.question} working />,
-};
-
-/** An error replaces the gradient, so there is never any doubt which one it is. */
-export const PromptFieldError: Story = {
-  name: 'Prompt field: error',
-  render: () => <Prompt error="Enter a question." />,
-};
-
-/** Grows with a longer question, up to six lines. */
-export const PromptFieldLong: Story = {
-  name: 'Prompt field: long question',
-  render: () => (
-    <Prompt value="We have a settings page where people can turn on email notifications, choose how often they arrive and pick which projects they cover. Some of those should save straight away and some only when the form is saved. Which components should each of them use, and how do I make it clear which is which?" />
-  ),
-};
-
-/** In another product, with nothing in it about Parley or Polly. */
-export const AnotherProduct: Story = {
-  name: 'Prompt field: another product',
-  render: () => (
-    <Prompt
-      label="Ask about this report"
-      hint="AI answers from the figures in this report. Check them before you share them."
-    />
   ),
 };
 

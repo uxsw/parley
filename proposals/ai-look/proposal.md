@@ -25,11 +25,11 @@ One rule: **the gradient edge and the letters "AI" mean AI, whether you're askin
 it wrote.** Neither is ever decoration.
 
 - **Prompt field.** A text box with a 2px gradient edge, the letters "AI" at the start and a round send button
-  inside. It grows up to six lines. Enter sends, and Shift and Enter starts a new line.
+  inside. It grows up to six lines. Enter sends, and Shift and Enter starts a new line. _Built on 28 December 2026, so this proposal now uses the real one._
 - **Round ends and no beak.** Every other field has 8px corners, and a beak while you type. This one is a
   different kind of conversation, so it has a shape of its own that also fits the round button. A longer
   question keeps the same corners.
-- **A soft focus ring.** A pale ring touches the edge, and the edge gets 1px thicker. Parley's usual outline,
+- **A soft focus ring.** A pale ring touches the edge, and the edge gets 2px thicker. Parley's usual outline,
   with its gap, made a second line around the gradient.
 - **The movement has a meaning.** The edge is still at rest, sweeps once when the field takes focus, and
   keeps moving only while AI is working. With reduced motion it never moves.
@@ -65,20 +65,8 @@ These go against rules in `docs/design-foundations.md`, which would have to chan
 
 ## Proposed tokens
 
-From `tokens.json`. Sizes, type and spacing all point at existing tokens. The new values are:
-
-| Token                                     | Light surfaces               | Inverse    | Brand     |
-| ----------------------------------------- | ---------------------------- | ---------- | --------- |
-| `color.ai.edge.start`, `middle` and `end` | ember, damson and petrol 600 | the 400s   | the 200s  |
-| `color.ai.text`                           | damson 700                   | damson 200 | white     |
-| `color.ai.halo`                           | petrol 200                   | petrol 600 | ember 900 |
-| `color.ai.tint`                           | damson 100                   | damson 800 | ember 800 |
-
-Fields are white on the brand surface, so the send button there also needs its own colours
-(`color.ai.on-brand.send.*`). The usual primary button would be white on white.
-
-Every colour in the edge has at least 3:1 contrast with the surface around it. Also new: `duration.sweep`
-(1200ms), `duration.flow` (4000ms) and `prompt-field.rows-max` (6).
+None left. The colours and timings are now `color.ai.*`, `duration.sweep` and `duration.flow`. What's in `tokens.json` points
+at existing tokens, for the answer only.
 
 ## Decided already
 
@@ -94,10 +82,6 @@ Agreed with John on 28 December 2026:
 
 ## Open questions
 
-- **Is the focus ring clear enough on light surfaces?** The ring itself has less than 3:1 contrast there, so
-  people rely on the thicker edge and the text cursor too. On the inverse and brand surfaces it has 3:1. Test it
-  with people who use a keyboard. The evaluation rubric asks for 3:1 on every surface, so settle this before
-  PromptField is built.
 - **Should every field have this ring?** Theirs sits on the border, so it has no double line, and this
   proposal leaves them alone. It's on the roadmap.
 - **Will people press the AI label?** It now has an outline all the time. Watch whether that's enough.
@@ -112,9 +96,9 @@ If this is accepted, one component at a time with `/parley-component`, starting 
 1. Add the exceptions above to `docs/design-foundations.md`. _Done._
 2. Add `color.ai.*` to every file in `tokens/semantic/surface-*.json`, `duration.sweep` and `duration.flow` to
    `tokens/primitive/motion.json`, and contrast pairs to `scripts/build-tokens.js`.
-3. Build **Skeleton** (_done_), **AiLabel** (_done_), then **PromptField** and **AiAnswer**, each through the full component
+3. Build **Skeleton** (_done_), **AiLabel** (_done_), **PromptField** (_done_), then **AiAnswer**, each through the full component
    pattern.
-4. Add the icon roles `send` and `stop` to `icons/contract.json` and both sets.
+4. Add the icon roles `send` and `stop` to `icons/contract.json` and both sets. _Done._
 5. Use them on the Ask page, and change "Written by Claude" to "Written by AI".
 6. Write an article for the website on how Parley presents AI, and why.
 7. Delete this folder, run `npm run ai-docs`, and record the decision in `docs/decisions.md`.

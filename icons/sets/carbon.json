@@ -14,6 +14,8 @@
     "conceal": "view--off",
     "go": "arrow--right",
     "external-link": "launch",
+    "send": "arrow--up",
+    "stop": "stop--filled--alt",
     "status-info": "information",
     "status-success": "checkmark--outline",
     "status-warning": "warning--alt",

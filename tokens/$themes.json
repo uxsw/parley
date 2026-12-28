@@ -111,6 +111,7 @@
       "component/link": "enabled",
       "component/main-nav": "enabled",
       "component/menu": "enabled",
+      "component/prompt-field": "enabled",
       "component/radio-group": "enabled",
       "component/select": "enabled",
       "component/combobox": "enabled",

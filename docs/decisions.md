@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## PromptField, where people ask AI (2026-12-28)
+
+- **Question:** What does the field for asking AI something look like, and how does it work?
+- **Outcome:** New component, PromptField: round ends, a gradient edge, the letters "AI", and a round send button that becomes
+  Stop. It grows to six lines. Scope agreed by John.
+- **Focus:** the pale ring John chose has only 1.3:1 contrast on light surfaces, so the gradient edge now gets 2px thicker, not 1px.
+  The edge has at least 4.5:1 on the field and does the work, and the ring stays soft. John chose this over a darker ring. On the
+  brand surface the field and its edge are both pale, so the ring does the work there. It's white, not the proposal's dark
+  ember, which had 2.3:1 in a card.
+- **Names:** `onSend`, not the proposal's `onSubmit`, because names like that are kept for the browser's own events. `onStop` is
+  required, so nobody can build one that can't be stopped.
+- **Its own send button:** not a Button, as with the buttons in TextInput. On the brand surface it sits on a white field, where
+  Button is white.
+- **Left out:** disabled, a character limit, attachments and conversations. Nothing needs them yet.
+- **From the guides:** Modern Web Guidance has a way to grow the field in older browsers. Ours keeps one line there, which
+  scrolls. Its check for Enter in Japanese and Chinese typing is in.
+- **Changed:** [PromptField](../src/components/PromptField/PromptField.guidance.md), `color.ai.edge`, `halo`, `field` and `send` on
+  every surface, `duration.sweep` and `duration.flow`, and the icon roles `send` and `stop`. A contrast check can now be limited to
+  some surfaces. The [AI look proposal](../proposals/ai-look/proposal.md) uses the real field.
+- **Figma:** its 38 variables are synced, and it has its own page, checked against Storybook. `Icon/send` and `Icon/stop` are
+  on the Icons page. The plain AiLabel's hidden outline showed in copies of it, so it now uses `color/transparent`.
+
 ## AiLabel, the letters that mean AI (2026-12-28)
 
 - **Question:** How do we mark something as AI, and let people find out how it was made?

@@ -1,8 +1,8 @@
 import { type KeyboardEvent, type MouseEvent, type ReactNode, type Ref } from 'react';
-import { ArrowUp, StopFilledAlt } from '@carbon/icons-react';
-import { AiLabel, Button } from '../../src';
-import { Field } from '../../src/components/Field/Field';
-import { cx } from '../../src/utils/cx';
+import { cx } from '../../utils/cx';
+import { AiLabel } from '../AiLabel/AiLabel';
+import { Field } from '../Field/Field';
+import { Icon } from '../Icon/Icon';
 
 export interface PromptFieldProps {
   /** Visible label. Required. */
@@ -11,18 +11,23 @@ export interface PromptFieldProps {
   hint?: ReactNode;
   /** Error message. Takes the place of the gradient. */
   error?: ReactNode;
+  /** The question. */
   value: string;
   onValueChange: (value: string) => void;
   /** Called with the question, from Enter or the send button. Called when it's empty too. */
-  onSubmit: (value: string) => void;
+  onSend: (value: string) => void;
   /** AI is working on an answer. The edge moves, and the send button becomes Stop. */
   working?: boolean;
-  /** Called by the stop button. */
-  onStop?: () => void;
+  /** Called by the stop button. Required, because people must always be able to stop AI. */
+  onStop: () => void;
   placeholder?: string;
   /** What screen readers hear for the send button. */
   sendLabel?: string;
+  /** What screen readers hear for the same button while AI is working. */
   stopLabel?: string;
+  name?: string;
+  id?: string;
+  className?: string;
   /** The text box itself, e.g. to move focus to it when there's an error. */
   ref?: Ref<HTMLTextAreaElement>;
 }
@@ -34,16 +39,19 @@ export function PromptField({
   error,
   value,
   onValueChange,
-  onSubmit,
+  onSend,
   working = false,
   onStop,
   placeholder,
   sendLabel = 'Send question',
   stopLabel = 'Stop writing',
+  name,
+  id,
+  className,
   ref,
 }: PromptFieldProps) {
   const send = () => {
-    if (!working) onSubmit(value);
+    if (!working) onSend(value);
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -58,12 +66,12 @@ export function PromptField({
   // or it would stop the answer it had just asked for.
   const onPress = (event: MouseEvent) => {
     if (event.detail > 1) return;
-    if (working) onStop?.();
+    if (working) onStop();
     else send();
   };
 
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} id={id} className={className}>
       {(control) => (
         <div
           className={cx(
@@ -76,6 +84,7 @@ export function PromptField({
             {...control}
             ref={ref}
             className="pl-prompt-field__input"
+            name={name}
             rows={1}
             value={value}
             placeholder={placeholder}
@@ -85,16 +94,16 @@ export function PromptField({
             onKeyDown={onKeyDown}
           />
           <span className="pl-prompt-field__mark" aria-hidden="true">
-            <AiLabel />
+            <AiLabel className="pl-prompt-field__letters" />
           </span>
-          <span className="pl-prompt-field__action">
-            <Button
-              shape="round"
-              iconStart={working ? <StopFilledAlt /> : <ArrowUp />}
-              aria-label={working ? stopLabel : sendLabel}
-              onClick={onPress}
-            />
-          </span>
+          <button
+            type="button"
+            className="pl-prompt-field__send"
+            aria-label={working ? stopLabel : sendLabel}
+            onClick={onPress}
+          >
+            <Icon name={working ? 'stop' : 'send'} size="md" />
+          </button>
         </div>
       )}
     </Field>

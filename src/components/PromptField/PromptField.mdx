@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as PromptFieldStories from './PromptField.stories';
+import raw from './PromptField.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={PromptFieldStories} />
+
+# PromptField
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={PromptFieldStories.Default} />
+<Controls of={PromptFieldStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value PromptField uses. Edit them in `tokens/component/prompt-field.json`, or in Figma and then run
+`/parley-figma-sync`. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="prompt-field" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

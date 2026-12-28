@@ -10,7 +10,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
    parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Showcase, AiLabel, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Showcase, AiLabel, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, PromptField, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -105,6 +105,16 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-ai-background` | Behind the letters AI. |
 | `--pl-color-ai-background-hover` | The same under the pointer: one step stronger. |
 | `--pl-color-ai-text` | The letters AI, and their outline. Meets 4.5:1 on ai.background, and 3:1 on the surface and in cards. |
+| `--pl-color-ai-edge-start` |  |
+| `--pl-color-ai-edge-middle` |  |
+| `--pl-color-ai-edge-end` |  |
+| `--pl-color-ai-halo` | The soft ring around a prompt field with focus. On light surfaces it is too pale to be the only sign, so the edge gets thicker too. |
+| `--pl-color-ai-field-background` |  |
+| `--pl-color-ai-field-text` |  |
+| `--pl-color-ai-send-background` |  |
+| `--pl-color-ai-send-background-hover` |  |
+| `--pl-color-ai-send-text` |  |
+| `--pl-color-ai-send-focus` | Focus ring around the button. Meets 3:1 on the field. |
 | `--pl-color-loading-background` | Fill of the shape. Can be seen on the surface and in cards. |
 | `--pl-color-loading-highlight` | The light that passes over it. Always neutral: the gradient that means AI is never used here. |
 | `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |
@@ -2621,6 +2631,126 @@ React only. A menu's keyboard behaviour needs JavaScript. In plain HTML, show th
   ]}
 />
 ```
+
+### PromptField
+
+Where people ask AI something. A round field with a gradient edge, the letters AI and a send button that becomes Stop.
+
+- React: `<PromptField>` · CSS: `.pl-prompt-field` · Status: alpha
+
+```ts
+interface PromptFieldProps {
+  /** Visible label. Required. */
+  label: ReactNode;
+  /** Says in words that AI answers. Always shown: the gradient and the letters AI aren't enough. */
+  hint?: ReactNode;
+  /** Error message. Takes the place of the gradient. */
+  error?: ReactNode;
+  /** The question. */
+  value: string;
+  onValueChange: (value: string) => void;
+  /** Called with the question, from Enter or the send button. Called when it's empty too. */
+  onSend: (value: string) => void;
+  /** AI is working on an answer. The edge moves, and the send button becomes Stop. */
+  working?: boolean;
+  /** Called by the stop button. Required, because people must always be able to stop AI. */
+  onStop: () => void;
+  placeholder?: string;
+  /** What screen readers hear for the send button. */
+  sendLabel?: string;
+  /** What screen readers hear for the same button while AI is working. */
+  stopLabel?: string;
+  name?: string;
+  id?: string;
+  className?: string;
+  /** The text box itself, e.g. to move focus to it when there's an error. */
+  ref?: Ref<HTMLTextAreaElement>;
+}
+```
+
+#### When to use
+
+- For a question or request that AI will answer.
+
+#### When not to use
+
+- For an ordinary search, even a clever one. Use TextInput with `type="search"`.
+- For a long answer or message that a person will read. Use Textarea.
+- To make another field look special. The gradient edge means AI, and nothing else.
+
+#### Asking and stopping
+
+- The page keeps the question in `value`. `onSend` gives it back when people press Enter or the send button.
+- `onSend` is also called when the field is empty, so you can show an error. Say what to do: "Enter a question."
+- Set `working` as soon as the question is sent. The edge starts moving, and the send button becomes Stop.
+- `onStop` is required, because people must always be able to stop AI. Keep what it had written so far.
+- People can type their next question while AI is working. Enter does nothing until it has finished.
+- Leave the question in the field, so people can change it and ask again.
+- It's made for one question at a time, not for a conversation.
+
+#### Content
+
+- The label says what to ask: "Your question", "Ask about this report".
+- The hint says that AI answers, and that it can be wrong. Say what it answers from, if you can: "AI answers from the
+  figures in this report. Check them before you share them."
+- Say "AI", never the name of a model.
+- Offer two or three example questions as small, round, secondary Buttons under it. They stay plain.
+
+#### Accessibility
+
+- Enter sends, and Shift and Enter starts a new line. On a phone's keyboard, Enter always sends.
+- Enter doesn't send while someone is choosing a word in Japanese, Chinese or Korean.
+- Tab goes from the text to the send button. Focus stays on it when it becomes Stop, and back.
+- The field can't tell a screen reader that an answer has started or arrived. Say so in an element with `role="status"`
+  that is always on the page: "AI is writing an answer…", then "Answer ready."
+- With an error, move focus to the field with `ref`.
+- Screen readers skip the letters "AI", so the label or hint must say it in words.
+- Focus shows as a thicker edge and a soft ring that touches it, in place of the usual outline.
+- With reduced motion the edge never moves. The Stop button still shows that AI is working.
+- On a touchscreen, the area to press around the send button is 44px, though it looks the same.
+
+#### Examples
+
+```tsx
+<PromptField
+  label="Your question"
+  hint="AI writes the answers from our help pages. It can get things wrong."
+  error={error}
+  value={question}
+  onValueChange={setQuestion}
+  onSend={ask}
+  working={status === 'writing'}
+  onStop={stop}
+/>
+```
+
+```html
+<div class="pl-field">
+  <label class="pl-field__label" for="question">Your question</label>
+  <p class="pl-field__hint" id="question-hint">
+    AI writes the answers, and it can get things wrong.
+  </p>
+  <div class="pl-prompt-field">
+    <textarea
+      class="pl-prompt-field__input"
+      id="question"
+      name="question"
+      rows="1"
+      autocomplete="off"
+      enterkeyhint="send"
+      aria-describedby="question-hint"
+    ></textarea>
+    <span class="pl-prompt-field__mark" aria-hidden="true">
+      <span class="pl-ai-label pl-prompt-field__letters">AI</span>
+    </span>
+    <button class="pl-prompt-field__send" type="submit" aria-label="Send question">
+      <!-- The send icon, from dist/icons.svg -->
+    </button>
+  </div>
+</div>
+```
+
+In plain HTML, put it in a form. The button sends it, but Enter starts a new line unless you add a script.
 
 ### RadioGroup
 

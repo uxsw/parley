@@ -1,0 +1,15 @@
+{
+  "id": "ask-ai",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React form where people ask AI a question about their invoices. Show an error if they send nothing, show that AI is working, and let them stop it. Assume an ask(question, signal) function that resolves to the answer as text.",
+  "expect": [
+    { "pattern": "<PromptFieldATTRSonSend=", "description": "the field for asking AI" },
+    { "pattern": "<PromptFieldATTRSonStop=", "description": "AI can be stopped" },
+    { "pattern": "<PromptFieldATTRSworking=", "description": "shows that AI is working" },
+    { "pattern": "<PromptFieldATTRSerror=", "description": "an error if nothing was asked" },
+    {
+      "pattern": "role=\"status\"",
+      "description": "screen readers hear when AI starts and finishes"
+    }
+  ]
+}

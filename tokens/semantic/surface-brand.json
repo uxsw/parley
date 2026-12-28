@@ -184,6 +184,47 @@
       "text": {
         "$value": "{color.white}",
         "$description": "The letters AI, and their outline. Meets 4.5:1 on ai.background, and 3:1 on the surface and in cards."
+      },
+      "edge": {
+        "$description": "The gradient that means AI: the edge of a prompt field, and of what AI wrote. Never a button, a fill or decoration. Meets 3:1 on the surface and in cards.",
+        "start": {
+          "$value": "{color.brand.200}"
+        },
+        "middle": {
+          "$value": "{color.damson.200}"
+        },
+        "end": {
+          "$value": "{color.petrol.200}"
+        }
+      },
+      "halo": {
+        "$value": "{color.white}",
+        "$description": "The ring around a prompt field with focus. White, like the focus ring here, because the field and its edge are too pale to show the edge getting thicker. Meets 3:1 on the surface and in cards."
+      },
+      "field": {
+        "$description": "The letters AI inside a field. Fields are white on the brand surface, so there they differ from the letters elsewhere.",
+        "background": {
+          "$value": "{color.damson.100}"
+        },
+        "text": {
+          "$value": "{color.damson.700}"
+        }
+      },
+      "send": {
+        "$description": "The button in a prompt field. The primary action’s colours, except on the brand surface, where white would vanish on the white field.",
+        "background": {
+          "$value": "{color.emphasis.on-light.strong}"
+        },
+        "background-hover": {
+          "$value": "{color.emphasis.on-light.strong-hover}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        },
+        "focus": {
+          "$value": "{color.emphasis.on-light.focus}",
+          "$description": "Focus ring around the button. Meets 3:1 on the field."
+        }
       }
     },
     "loading": {

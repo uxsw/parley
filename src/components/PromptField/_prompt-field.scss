@@ -1,0 +1,217 @@
+// PromptField. See PromptField.guidance.md. Use inside a Field for its label, hint and error.
+@use 'prompt-field-tokens' as tokens;
+
+// The most lines it grows to. Longer questions scroll.
+$most-rows: 6;
+
+@layer pl.components {
+  // The colours repeat twice in a strip that moves by half its width, so it ends where it began.
+  @keyframes pl-prompt-field-flow {
+    from {
+      translate: -50% 0;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+
+  // The gradient is a strip behind the input that shows only around its edge. The ends are round, with
+  // no beak: talking to AI is a different kind of conversation. The radius is half of one line's
+  // height, so a longer question keeps the same corners and never becomes an oval.
+  .pl-prompt-field {
+    --_prompt-field-edge: #{tokens.$prompt-field-edge-width};
+    --_prompt-field-font-size: #{tokens.$prompt-field-font-size};
+    --_prompt-field-radius: calc(#{tokens.$prompt-field-height} / 2);
+    --_prompt-field-start: #{tokens.$prompt-field-padding-inline};
+    --_prompt-field-gap: #{tokens.$prompt-field-gap};
+    --_prompt-field-mark: #{tokens.$prompt-field-mark-width};
+    --_prompt-field-send: #{tokens.$prompt-field-send-size};
+    --_prompt-field-send-inset: calc(
+      (#{tokens.$prompt-field-height} - #{tokens.$prompt-field-send-size}) / 2
+    );
+
+    position: relative;
+    overflow: clip;
+    padding: var(--_prompt-field-edge);
+    border-radius: calc(var(--_prompt-field-radius) + var(--_prompt-field-edge));
+    isolation: isolate;
+    transition: box-shadow tokens.$prompt-field-transition-duration
+      tokens.$prompt-field-transition-easing;
+
+    // Safari on iPhone zooms the page in when a field's text is under 16px, and doesn't zoom back.
+    @media (pointer: coarse) {
+      --_prompt-field-font-size: #{tokens.$prompt-field-font-size-touch};
+    }
+
+    // Physical, not inline-start: the strip always moves the same way, and the order of the colours
+    // means nothing.
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      inset-block: 0;
+      left: 0;
+      width: 400%;
+      background-image: linear-gradient(
+        to right,
+        tokens.$prompt-field-edge-start,
+        tokens.$prompt-field-edge-middle,
+        tokens.$prompt-field-edge-end,
+        tokens.$prompt-field-edge-middle,
+        tokens.$prompt-field-edge-start
+      );
+      background-size: 50% 100%;
+      translate: -50% 0;
+    }
+
+    // Focus: a soft ring that touches the edge, in place of the input's outline. The edge gets thicker
+    // too (see the input), because the ring is too pale on light surfaces to be the only sign.
+    &:has(.pl-prompt-field__input:focus-visible) {
+      box-shadow: 0 0 0 tokens.$prompt-field-halo-width tokens.$prompt-field-halo;
+    }
+
+    // Once, as the field takes focus.
+    @media (prefers-reduced-motion: no-preference) {
+      &:has(.pl-prompt-field__input:focus-visible)::before {
+        animation: pl-prompt-field-flow tokens.$prompt-field-sweep-duration
+          tokens.$prompt-field-sweep-easing;
+      }
+    }
+
+    // High contrast mode drops the gradient and the ring, so the field gets a plain border and outline.
+    @media (forced-colors: active) {
+      --_prompt-field-edge: 0rem;
+
+      border: tokens.$prompt-field-edge-width solid FieldText;
+
+      &:has(.pl-prompt-field__input:focus-visible) {
+        outline: tokens.$prompt-field-halo-width solid Highlight;
+      }
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  // Only while AI is working. Stop ends it, and so does the answer.
+  .pl-prompt-field--working {
+    @media (prefers-reduced-motion: no-preference) {
+      &::before,
+      &:has(.pl-prompt-field__input:focus-visible)::before {
+        animation: pl-prompt-field-flow tokens.$prompt-field-flow-duration linear infinite;
+      }
+    }
+  }
+
+  // Something is wrong with the question, and that matters more than who answers it.
+  .pl-prompt-field--error::before {
+    background-color: tokens.$prompt-field-edge-error;
+    background-image: none;
+  }
+
+  // Draws the whole field, so a press anywhere in it lands in the text.
+  .pl-prompt-field__input {
+    --_prompt-field-padding-block: calc((#{tokens.$prompt-field-height} - 1lh) / 2);
+    --_prompt-field-text-start: calc(
+      var(--_prompt-field-start) + var(--_prompt-field-mark) + var(--_prompt-field-gap)
+    );
+    --_prompt-field-text-end: calc(
+      var(--_prompt-field-send) + var(--_prompt-field-send-inset) + var(--_prompt-field-gap)
+    );
+
+    display: block;
+    width: 100%;
+    height: tokens.$prompt-field-height;
+    padding-block: var(--_prompt-field-padding-block);
+    padding-inline: var(--_prompt-field-text-start) var(--_prompt-field-text-end);
+    border: 0;
+    border-radius: var(--_prompt-field-radius);
+    background-color: tokens.$prompt-field-bg;
+    color: tokens.$prompt-field-fg;
+    font-size: var(--_prompt-field-font-size);
+    line-height: tokens.$prompt-field-line-height;
+    resize: none;
+    clip-path: inset(0 round var(--_prompt-field-radius));
+    transition: clip-path tokens.$prompt-field-transition-duration
+      tokens.$prompt-field-transition-easing;
+
+    // Grows with the question. Browsers that can't do this keep one line, which scrolls.
+    @supports (field-sizing: content) {
+      field-sizing: content;
+      height: auto;
+      min-height: tokens.$prompt-field-height;
+      max-height: calc(#{$most-rows} * 1lh + 2 * var(--_prompt-field-padding-block));
+    }
+
+    &::placeholder {
+      color: tokens.$prompt-field-placeholder;
+      opacity: 1;
+    }
+
+    // Trims the field's fill, so more of the gradient behind it shows and no text moves.
+    &:focus-visible {
+      outline: none;
+      clip-path: inset(#{tokens.$prompt-field-edge-growth} round var(--_prompt-field-radius));
+    }
+  }
+
+  // On top of the input, beside its first line. Presses go through it.
+  .pl-prompt-field__mark {
+    position: absolute;
+    inset-block-start: var(--_prompt-field-edge);
+    inset-inline-start: calc(#{tokens.$prompt-field-padding-inline} + var(--_prompt-field-edge));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: tokens.$prompt-field-mark-width;
+    height: tokens.$prompt-field-height;
+    pointer-events: none;
+  }
+
+  // On the AiLabel, whose own colours are for the surface, not for a field.
+  .pl-prompt-field__letters {
+    background-color: tokens.$prompt-field-mark-bg;
+    color: tokens.$prompt-field-mark-fg;
+  }
+
+  // Beside the last line, where the question ends.
+  .pl-prompt-field__send {
+    position: absolute;
+    inset-block-end: calc(var(--_prompt-field-edge) + var(--_prompt-field-send-inset));
+    inset-inline-end: calc(var(--_prompt-field-edge) + var(--_prompt-field-send-inset));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: tokens.$prompt-field-send-size;
+    height: tokens.$prompt-field-send-size;
+    padding: 0;
+    border: tokens.$prompt-field-send-border-width solid transparent;
+    border-radius: tokens.$prompt-field-send-radius;
+    background-color: tokens.$prompt-field-send-bg;
+    color: tokens.$prompt-field-send-fg;
+    cursor: pointer;
+    transition: background-color tokens.$prompt-field-transition-duration
+      tokens.$prompt-field-transition-easing;
+
+    &:hover {
+      background-color: tokens.$prompt-field-send-bg-hover;
+    }
+
+    &:focus-visible {
+      outline-color: tokens.$prompt-field-send-focus;
+    }
+
+    // Room for a finger, without looking any bigger.
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc(
+          (#{tokens.$prompt-field-send-size} - #{tokens.$prompt-field-send-touch-size}) / 2
+        );
+      }
+    }
+  }
+}

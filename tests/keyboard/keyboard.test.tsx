@@ -21,6 +21,7 @@ import {
   Header,
   Link,
   Menu,
+  PromptField,
   RadioGroup,
   Select,
   Showcase,
@@ -1253,5 +1254,88 @@ describe('AiLabel', () => {
     } finally {
       await page.viewport(innerWidth, innerHeight);
     }
+  });
+});
+
+describe('PromptField', () => {
+  const onSend = vi.fn();
+  const onStop = vi.fn();
+  function Ask() {
+    const [value, setValue] = useState('');
+    const [working, setWorking] = useState(false);
+    return (
+      <PromptField
+        label="Your question"
+        value={value}
+        onValueChange={setValue}
+        working={working}
+        onSend={(question) => {
+          onSend(question);
+          setWorking(true);
+        }}
+        onStop={() => {
+          onStop();
+          setWorking(false);
+        }}
+      />
+    );
+  }
+  const input = () => container.querySelector('textarea')!;
+
+  beforeEach(() => {
+    onSend.mockClear();
+    onStop.mockClear();
+    render(<Ask />);
+  });
+
+  test('Enter sends, and Shift and Enter starts a new line', async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('One{Shift>}{Enter}{/Shift}two');
+    expect(input().value).toBe('One\ntwo');
+    expect(onSend).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Enter}');
+    expect(onSend).toHaveBeenCalledExactlyOnceWith('One\ntwo');
+    expect(input().value).toBe('One\ntwo');
+  });
+
+  test('Enter does not send while a word is being chosen in Japanese or Chinese', async () => {
+    const enter = (init: KeyboardEventInit) =>
+      input().dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...init }),
+      );
+    enter({ isComposing: true });
+    enter({ keyCode: 229 } as KeyboardEventInit);
+    expect(onSend).not.toHaveBeenCalled();
+    enter({ keyCode: 13 } as KeyboardEventInit);
+    expect(onSend).toHaveBeenCalledOnce();
+  });
+
+  test('Tab reaches the button, and focus stays on it as it becomes Stop and back', async () => {
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect.element(button('Send question')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect.element(button('Stop writing')).toHaveFocus();
+    await userEvent.keyboard(' ');
+    expect(onStop).toHaveBeenCalledOnce();
+    await expect.element(button('Send question')).toHaveFocus();
+  });
+
+  test('typing carries on while AI is working, and Enter waits', async () => {
+    await userEvent.tab();
+    await userEvent.keyboard('One{Enter} two{Enter}');
+    expect(onSend).toHaveBeenCalledOnce();
+    expect(input().value).toBe('One two');
+  });
+
+  test('a long question stops growing at six lines', async () => {
+    await userEvent.tab();
+    const one = input().offsetHeight;
+    await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}');
+    expect(input().offsetHeight).toBeGreaterThan(one);
+    await userEvent.keyboard('{Shift>}{Enter}{Enter}{Enter}{/Shift}');
+    const six = input().offsetHeight;
+    await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}');
+    expect(input().offsetHeight).toBe(six);
   });
 });
