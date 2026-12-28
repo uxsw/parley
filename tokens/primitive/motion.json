@@ -30,9 +30,17 @@
       "$value": { "value": 480, "unit": "ms" },
       "$description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
     },
+    "hold": {
+      "$value": { "value": 300, "unit": "ms" },
+      "$description": "How long to wait before showing that something is on its way, so a quick answer never flashes."
+    },
+    "shimmer": {
+      "$value": { "value": 1800, "unit": "ms" },
+      "$description": "Light passing once over a skeleton. Slow, because people may watch it for a while. Repeats only while something is in progress."
+    },
     "wait": {
       "$value": { "value": 800, "unit": "ms" },
-      "$description": "One turn of a spinner, or one fade of it with reduced motion. The only motion that repeats, and only while something is in progress."
+      "$description": "One turn of a spinner, or one fade of it with reduced motion. Repeats, but only while something is in progress."
     }
   },
   "easing": {

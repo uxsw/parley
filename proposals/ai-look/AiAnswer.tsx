@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
+import { Skeleton } from '../../src';
 import { AiLabel } from './AiLabel';
-import { Skeleton } from './Skeleton';
 
 export interface AiAnswerProps {
   title?: ReactNode;

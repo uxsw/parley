@@ -1,0 +1,86 @@
+@use 'skeleton-tokens' as tokens;
+
+// Skeleton: lines that stand in for text on its way. See Skeleton.guidance.md.
+@layer pl.components {
+  @keyframes pl-skeleton-appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pl-skeleton-shimmer {
+    from {
+      translate: var(--_skeleton-start) 0;
+    }
+
+    to {
+      translate: var(--_skeleton-end) 0;
+    }
+  }
+
+  // Each line takes the height of a line of text (lh) and each bar the height of a capital (cap). So it
+  // is exactly as tall as the text it stands in for, at any size, and nothing jumps when that arrives.
+  .pl-skeleton {
+    --_skeleton-bg: #{tokens.$skeleton-bg};
+    --_skeleton-highlight: #{tokens.$skeleton-highlight};
+    --_skeleton-gap: calc(1lh - 1cap);
+    --_skeleton-start: -100%;
+    --_skeleton-end: 100%;
+
+    // Lets the light measure the whole skeleton, and not only the line it's in.
+    container-type: inline-size;
+    display: grid;
+    gap: var(--_skeleton-gap);
+
+    // Beside something taller, the lines stay together at the top.
+    align-content: start;
+    padding-block: calc(var(--_skeleton-gap) / 2);
+
+    // Holds its space at once, but waits to be seen, so a quick answer doesn't flash.
+    animation: pl-skeleton-appear tokens.$skeleton-appear-duration tokens.$skeleton-appear-easing
+      tokens.$skeleton-delay backwards;
+
+    // The light travels the way people read.
+    &:dir(rtl) {
+      --_skeleton-start: 100%;
+      --_skeleton-end: -100%;
+    }
+
+    // High contrast mode removes backgrounds. The light goes, and the lines take the system's grey.
+    @media (forced-colors: active) {
+      --_skeleton-bg: GrayText;
+      --_skeleton-highlight: GrayText;
+    }
+  }
+
+  .pl-skeleton__line {
+    block-size: 1cap;
+    overflow: clip;
+    border-radius: tokens.$skeleton-radius;
+    background-color: var(--_skeleton-bg);
+    forced-color-adjust: none;
+
+    // Paragraphs rarely end at the edge.
+    &:last-child:not(:first-child) {
+      inline-size: 60%;
+    }
+
+    // One band of light over every line: each line has its own piece, as wide as the whole skeleton, so
+    // they move as one. It only moves by translate, which browsers can do without redrawing the page.
+    @media (prefers-reduced-motion: no-preference) {
+      &::after {
+        content: '';
+        display: block;
+        inline-size: 100cqi;
+        block-size: 100%;
+        background-image: linear-gradient(
+          to right,
+          var(--_skeleton-bg) 20%,
+          var(--_skeleton-highlight),
+          var(--_skeleton-bg) 80%
+        );
+        animation: pl-skeleton-shimmer tokens.$skeleton-shimmer-duration linear infinite;
+      }
+    }
+  }
+}

@@ -800,10 +800,20 @@
         "type": "other",
         "description": "A select's eye shutting and opening again. Longer than the rest so the blink can be seen. Nothing waits for it: the list is open at once."
       },
+      "hold": {
+        "value": "300ms",
+        "type": "other",
+        "description": "How long to wait before showing that something is on its way, so a quick answer never flashes."
+      },
+      "shimmer": {
+        "value": "1800ms",
+        "type": "other",
+        "description": "Light passing once over a skeleton. Slow, because people may watch it for a while. Repeats only while something is in progress."
+      },
       "wait": {
         "value": "800ms",
         "type": "other",
-        "description": "One turn of a spinner, or one fade of it with reduced motion. The only motion that repeats, and only while something is in progress."
+        "description": "One turn of a spinner, or one fade of it with reduced motion. Repeats, but only while something is in progress."
       }
     },
     "easing": {
@@ -1459,6 +1469,18 @@
         "value": "{color.brand.600}",
         "type": "color",
         "description": "The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status."
+      },
+      "loading": {
+        "background": {
+          "value": "{color.neutral.300}",
+          "type": "color",
+          "description": "Fill of the shape. Can be seen on the surface and in cards."
+        },
+        "highlight": {
+          "value": "{color.neutral.100}",
+          "type": "color",
+          "description": "The light that passes over it. Always neutral: the gradient that means AI is never used here."
+        }
       },
       "data": {
         "rest": {
@@ -3098,6 +3120,38 @@
       "group-font-size": {
         "value": "{font-size.xs}",
         "type": "dimension"
+      }
+    },
+    "skeleton": {
+      "radius": {
+        "value": "{radius.md}",
+        "type": "dimension"
+      },
+      "bg": {
+        "value": "{color.loading.background}",
+        "type": "color"
+      },
+      "highlight": {
+        "value": "{color.loading.highlight}",
+        "type": "color",
+        "description": "The band of light that passes over the lines."
+      },
+      "delay": {
+        "value": "{duration.hold}",
+        "type": "other",
+        "description": "The space is held at once, but the lines wait this long to appear."
+      },
+      "appear-duration": {
+        "value": "{duration.base}",
+        "type": "other"
+      },
+      "appear-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "shimmer-duration": {
+        "value": "{duration.shimmer}",
+        "type": "other"
       }
     },
     "switch": {
