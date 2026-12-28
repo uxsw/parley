@@ -254,53 +254,6 @@
       }
     }
 
-    // The letters AI. A button on an answer, where it opens an explanation.
-    .pl-ai-label {
-      display: inline-flex;
-      flex-shrink: 0;
-      align-items: center;
-      justify-content: center;
-      min-width: proposed.$prompt-field-mark-width;
-      height: proposed.$ai-label-height;
-      padding-block: 0;
-      padding-inline: proposed.$ai-label-padding-inline;
-      border: proposed.$ai-label-border-width solid transparent;
-      border-radius: proposed.$ai-label-radius;
-      background-color: var(--_ai-tint);
-      color: var(--_ai-text);
-      font-family: proposed.$ai-label-font-family;
-      font-size: proposed.$ai-label-font-size;
-      font-weight: proposed.$ai-label-font-weight;
-    }
-
-    .pl-ai-label--button {
-      cursor: pointer;
-      transition: border-color proposed.$ai-label-transition-duration
-        proposed.$ai-label-transition-easing;
-
-      &:hover,
-      &[aria-expanded='true'] {
-        border-color: currentcolor;
-      }
-    }
-
-    .pl-ai-label__panel {
-      z-index: 1;
-      display: grid;
-      gap: proposed.$ai-label-panel-gap;
-      max-width: min(
-        #{proposed.$ai-label-panel-width},
-        var(--radix-popover-content-available-width)
-      );
-      padding: proposed.$ai-label-panel-padding;
-      border: proposed.$ai-label-panel-border-width solid proposed.$ai-label-panel-border;
-      border-radius: proposed.$ai-label-panel-radius;
-      background-color: proposed.$ai-label-panel-bg;
-      box-shadow: proposed.$ai-label-panel-shadow;
-      color: proposed.$ai-label-panel-fg;
-      font-size: proposed.$ai-label-panel-font-size;
-    }
-
     // Answer. Card's shape, with the gradient for an edge. It never moves: the field shows AI is working.
     // Two backgrounds, because a border can't be a gradient and have round corners: the fill as far as
     // the padding, and the gradient under the border.

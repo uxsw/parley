@@ -175,6 +175,8 @@ the component being worked on are noted here, and picked up when each one's turn
   after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
+- **A Popover component**, for a small panel that opens from a button, isn't built. Only AiLabel needs one, so its panel is
+  part of it. If something else does, take Popover out of AiLabel.
 - **Skeletons for more than text**, such as pictures, avatars and whole cards, aren't built. Nothing needs them yet. A card
   can load its text with Skeleton.
 - **A segmented control**, for choosing between views or a few values, isn't built. It looks like tabs but
@@ -182,7 +184,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

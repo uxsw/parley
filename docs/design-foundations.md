@@ -231,13 +231,14 @@ Directions for components that don't exist yet, not designs. Test each against t
 
 People should always know when they're asking AI something, and when they're reading something it wrote. So AI
 has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from the
-[AI look proposal](../proposals/ai-look/proposal.md). Skeleton is built. The others aren't yet.*
+[AI look proposal](../proposals/ai-look/proposal.md). Skeleton and AiLabel are built. The others aren't yet.*
 
 - **One gradient, and it means AI.** Ember, damson and petrol, only on the edge of a prompt field (2px) and of an
   answer from AI (1px). Never on a button, never as a fill, never as decoration.
 - **Always with words.** The letters "AI" go with it, and plain text says that AI can be wrong. There is no
   sparkle icon.
 - **Damson means AI.** So it isn't free for tags, categories or charts.
+- **An outline means you can press it.** AiLabel has one when it opens an explanation, and none when it's only a mark.
 - **A shape of its own.** A prompt field has fully round ends and never a beak, because this is a different kind of
   conversation. Nor does an answer.
 - **Its own focus.** A soft ring touches the gradient, which gets thicker. The usual outline made a second line

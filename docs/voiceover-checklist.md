@@ -79,6 +79,9 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
 | Tabs: With counts                      | Tab in, then press Right Arrow                           | Each tab's name, then its count                                                       |
+| AiLabel: With a link                   | Tab to it and press Space                                | "AI: how this was made", and that it's open                                            |
+|                                        | Press Tab, then Escape                                   | The link, then the button again, and that it's closed                                 |
+| AiLabel: Only a mark                   | Read past it                                             | "AI", and nothing about a button                                                      |
 | Link: External                         | Tab to it                                                | The link text, then "opens in new tab"                                                |
 | Link: Current page                     | Tab through the links                                    | Each link, and that Billing is the current page                                       |
 

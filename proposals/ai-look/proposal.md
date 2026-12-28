@@ -34,7 +34,8 @@ it wrote.** Neither is ever decoration.
 - **The movement has a meaning.** The edge is still at rest, sweeps once when the field takes focus, and
   keeps moving only while AI is working. With reduced motion it never moves.
 - **Stop.** The send button turns into Stop while AI is working.
-- **AI label.** The letters "AI" on an answer. Pressing them explains how it was made.
+- **AI label.** The letters "AI" on an answer. Pressing them explains how it was made. _Built on 28 December 2026, so
+  this proposal now uses the real one._
 - **Answer.** Card's shape with a 1px gradient edge, thinner than the field's so the field still comes first. It
   never moves. Labelled as soon as it's asked for, with a reminder under it from the first word. The reminder
   is plain text, because people may never press the label.
@@ -99,7 +100,7 @@ Agreed with John on 28 December 2026:
   PromptField is built.
 - **Should every field have this ring?** Theirs sits on the border, so it has no double line, and this
   proposal leaves them alone. It's on the roadmap.
-- **Will people press the AI label?** Nothing but its border on hover says they can.
+- **Will people press the AI label?** It now has an outline all the time. Watch whether that's enough.
 - **Long suggestions on a phone.** Button's round shape is tight around two lines of text. Keep suggestions
   short, or give Button more room when its label wraps.
 - **Should Stop stay ember?** Ember acts, and stopping is an action, but it's the quieter of the two.
@@ -111,8 +112,8 @@ If this is accepted, one component at a time with `/parley-component`, starting 
 1. Add the exceptions above to `docs/design-foundations.md`. _Done._
 2. Add `color.ai.*` to every file in `tokens/semantic/surface-*.json`, `duration.sweep` and `duration.flow` to
    `tokens/primitive/motion.json`, and contrast pairs to `scripts/build-tokens.js`.
-3. Build **Skeleton** (_done_), then **AiLabel**, **PromptField** and **AiAnswer**, each through the full component
-   pattern. Decide then whether the label needs a Popover component of its own.
+3. Build **Skeleton** (_done_), **AiLabel** (_done_), then **PromptField** and **AiAnswer**, each through the full component
+   pattern.
 4. Add the icon roles `send` and `stop` to `icons/contract.json` and both sets.
 5. Use them on the Ask page, and change "Written by Claude" to "Written by AI".
 6. Write an article for the website on how Parley presents AI, and why.

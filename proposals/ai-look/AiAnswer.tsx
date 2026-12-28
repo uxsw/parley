@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { Skeleton } from '../../src';
-import { AiLabel } from './AiLabel';
+import { AiLabel, Skeleton } from '../../src';
 
 export interface AiAnswerProps {
   title?: ReactNode;
@@ -36,7 +35,7 @@ export function AiAnswer({
     <div className="pl-ai-answer" aria-busy={status === 'waiting' || status === 'writing'}>
       <div className="pl-ai-answer__header">
         <Heading>{title}</Heading>
-        <AiLabel>{about}</AiLabel>
+        <AiLabel label="AI: about this answer">{about}</AiLabel>
       </div>
       <div className="pl-ai-answer__content">{status === 'waiting' ? <Skeleton /> : children}</div>
       {/* The words under the answer change, but there is always one line, so nothing jumps. */}

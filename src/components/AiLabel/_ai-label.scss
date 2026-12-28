@@ -1,0 +1,128 @@
+@use 'ai-label-tokens' as tokens;
+
+// AiLabel: the letters AI, which can open an explanation. See AiLabel.guidance.md.
+@layer pl.components {
+  @keyframes pl-ai-label-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pl-ai-label-open {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+
+  .pl-ai-label {
+    --_ai-label-bg: #{tokens.$ai-label-bg};
+    --_ai-label-fg: #{tokens.$ai-label-fg};
+    --_ai-label-border: transparent;
+
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    // Its own size, even in a layout that stretches what's in it.
+    inline-size: fit-content;
+    min-inline-size: tokens.$ai-label-min-width;
+    block-size: tokens.$ai-label-height;
+    padding-block: 0;
+    padding-inline: tokens.$ai-label-padding-inline;
+    border: tokens.$ai-label-border-width solid var(--_ai-label-border);
+    border-radius: tokens.$ai-label-radius;
+    background-color: var(--_ai-label-bg);
+    color: var(--_ai-label-fg);
+    font-family: tokens.$ai-label-font-family;
+    font-size: tokens.$ai-label-font-size;
+    font-weight: tokens.$ai-label-font-weight;
+
+    // High contrast mode draws transparent borders. Only the button should have one.
+    @media (forced-colors: active) {
+      --_ai-label-border: Canvas;
+    }
+  }
+
+  // Always outlined, so it doesn't look like a mark that does nothing.
+  .pl-ai-label--button {
+    --_ai-label-border: #{tokens.$ai-label-border};
+
+    position: relative;
+    cursor: pointer;
+    transition:
+      background-color tokens.$ai-label-transition-duration tokens.$ai-label-transition-easing,
+      color tokens.$ai-label-transition-duration tokens.$ai-label-transition-easing;
+
+    &:hover {
+      --_ai-label-bg: #{tokens.$ai-label-bg-hover};
+    }
+
+    // Only one can be open at a time, so the panel always finds the label that opened it.
+    &:has(+ :popover-open) {
+      --_ai-label-bg: #{tokens.$ai-label-bg-open};
+      --_ai-label-fg: #{tokens.$ai-label-fg-open};
+
+      anchor-name: --pl-ai-label;
+    }
+
+    // Room for a finger, without looking any bigger.
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: calc((#{tokens.$ai-label-height} - #{tokens.$ai-label-touch-height}) / 2);
+      }
+    }
+  }
+
+  // The browser puts it above the page and closes it. Browsers that can't place it by the label show
+  // it in the middle of the screen.
+  .pl-ai-label__panel {
+    gap: tokens.$ai-label-panel-gap;
+    inline-size: max-content;
+    max-inline-size: min(
+      #{tokens.$ai-label-panel-width},
+      100vw - 2 * #{tokens.$ai-label-panel-margin}
+    );
+    padding: tokens.$ai-label-panel-padding;
+    border: tokens.$ai-label-panel-border-width solid tokens.$ai-label-panel-border;
+    border-radius: tokens.$ai-label-panel-radius;
+    overflow-wrap: anywhere;
+    background-color: tokens.$ai-label-panel-bg;
+    box-shadow: tokens.$ai-label-panel-shadow;
+    color: tokens.$ai-label-panel-fg;
+    font-family: tokens.$ai-label-panel-font-family;
+    font-size: tokens.$ai-label-panel-font-size;
+    font-weight: tokens.$ai-label-panel-font-weight;
+    line-height: tokens.$ai-label-panel-line-height;
+    text-align: start;
+
+    // It closes at once, with no animation, like Menu.
+    &:popover-open {
+      display: grid;
+      animation: pl-ai-label-fade tokens.$ai-label-panel-open-duration
+        tokens.$ai-label-panel-open-easing;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation-name: pl-ai-label-open;
+      }
+    }
+
+    // Below the label with their ends in line, or whichever way has room.
+    @supports (position-area: block-end) {
+      position-anchor: --pl-ai-label;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks:
+        flip-inline,
+        flip-block,
+        flip-block flip-inline;
+      inset: auto;
+      margin-block: tokens.$ai-label-panel-offset;
+
+      // Keeps it off the edge of a small screen. Swaps sides when the panel does.
+      margin-inline: tokens.$ai-label-panel-margin 0;
+    }
+  }
+}

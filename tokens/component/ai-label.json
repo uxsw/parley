@@ -1,0 +1,154 @@
+{
+  "ai-label": {
+    "$description": "The letters AI. With an explanation, a button that opens it.",
+    "height": {
+      "$type": "dimension",
+      "$value": "{touch-size.xs}"
+    },
+    "touch-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.lg}",
+      "$description": "On a touchscreen, how far around the button a finger can press. It looks the same size."
+    },
+    "min-width": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$description": "Round, like other badges. Nothing for AI has a beak."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.mono}",
+      "$description": "Mono, as for other small labels."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.semibold}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.ai.background}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.ai.text}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.ai.text}",
+      "$description": "The outline that says the label can be pressed. A label with no explanation has none."
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "{color.ai.background-hover}"
+    },
+    "bg-open": {
+      "$type": "color",
+      "$value": "{color.ai.text}",
+      "$description": "While the explanation is open, the two colours swap."
+    },
+    "fg-open": {
+      "$type": "color",
+      "$value": "{color.ai.background}"
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.base}",
+      "$description": "A step slower than other hovers, because the whole label changes colour as it opens."
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "panel": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{size.xs}",
+        "$description": "The widest it gets. Longer explanations wrap."
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.md}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.sm}",
+        "$description": "Between paragraphs."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{space.xs}",
+        "$description": "Between the label and the panel."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{space.md}",
+        "$description": "The least space left at the sides of a small screen."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.thin}"
+      },
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{font-family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.sm}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{font-weight.regular}"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{line-height.normal}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.background.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.border.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.float}",
+        "$description": "The panel floats over the page."
+      },
+      "open-duration": {
+        "$type": "duration",
+        "$value": "{duration.base}"
+      },
+      "open-easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.enter}"
+      }
+    }
+  }
+}

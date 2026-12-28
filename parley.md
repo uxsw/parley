@@ -10,7 +10,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
    parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Showcase, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Showcase, AiLabel, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -102,6 +102,9 @@ Surfaces nest: `<section data-surface="inverse">…<div data-surface="default">�
 | `--pl-color-action-disabled-border` |  |
 | `--pl-color-focus` | Focus ring colour. Meets 3:1 against the surface. |
 | `--pl-color-signature` | The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status. |
+| `--pl-color-ai-background` | Behind the letters AI. |
+| `--pl-color-ai-background-hover` | The same under the pointer: one step stronger. |
+| `--pl-color-ai-text` | The letters AI, and their outline. Meets 4.5:1 on ai.background, and 3:1 on the surface and in cards. |
 | `--pl-color-loading-background` | Fill of the shape. Can be seen on the surface and in cards. |
 | `--pl-color-loading-highlight` | The light that passes over it. Always neutral: the gradient that means AI is never used here. |
 | `--pl-color-data-rest` | Bars, lines and dots that recede. Meets 3:1 on the surface and in cards. |
@@ -549,6 +552,95 @@ space between rows than inside them.
 ```
 
 ## Components
+
+### AiLabel
+
+The letters AI, to mark something AI made or a place to ask it. Can open a short explanation of how AI was used.
+
+- React: `<AiLabel>` · CSS: `.pl-ai-label` · Status: alpha
+
+```ts
+interface AiLabelProps {
+  /**
+   * What AI did, from what, and what to check, in a sentence or two. Makes the label a button that
+   * opens it. Without it, the label is only a mark.
+   */
+  children?: ReactNode;
+  /** What screen readers hear for the button. Start with "AI", because that's what people see. */
+  label?: string;
+  className?: string;
+}
+```
+
+#### When to use
+
+- On something AI wrote or made, such as an answer or a summary. Give it an explanation.
+- In a place where people ask AI something, as a plain mark.
+
+#### When not to use
+
+- As decoration, or to make a feature sound clever.
+- To start something, such as "Ask AI" or "Write it again". Use a Button.
+- For any other status or category. Damson and these letters only ever mean AI.
+- On text a person wrote, even if it sits beside something AI wrote.
+
+#### With and without an explanation
+
+- With content inside, it's a button with an outline. Pressing it opens the content in a small panel.
+- With nothing inside, it's a mark. It has no outline and can't be pressed.
+- Never rely on people opening the panel. If AI could be wrong, say so in plain text beside what it made too.
+
+#### Writing the explanation
+
+- Say what AI did, what it worked from, and whether a person checked it. One or two sentences is usually enough.
+- Say "AI", never the name of a model.
+- Add a Link if there's more to read. For anything longer, or anything people must answer, use a page or a Dialog.
+
+#### Placement
+
+- Put it at the end of the heading row, on the thing it describes. Label the whole answer once, not every paragraph.
+- Put it beside a heading or a paragraph, never inside one.
+- The panel opens below the label, or whichever way has room.
+
+#### Accessibility
+
+- Enter and Space open and close the explanation. Escape closes it, and so does a press outside.
+- Tab goes into any links in the panel, then on to the rest of the page, which closes it. Focus stays on the button when it opens.
+- Screen readers hear `label` and whether it's open. The default is "AI: how this was made". Name the thing if there
+  are several on a page, such as "AI: about this summary", and always start with "AI".
+- On a touchscreen, the area to press is 44px, though it looks the same. Leave room around it.
+- The outline, not only the colour, shows that it can be pressed.
+- With reduced motion the panel fades in and doesn't grow.
+
+#### Examples
+
+```tsx
+<Stack direction="row" gap={3} align="center">
+  <h3>Summary</h3>
+  <AiLabel label="AI: about this summary">
+    <p>AI wrote this from the last 30 days of support messages. No one has checked it.</p>
+  </AiLabel>
+</Stack>
+
+// Only a mark
+<AiLabel />
+```
+
+```html
+<button
+  class="pl-ai-label pl-ai-label--button"
+  type="button"
+  aria-label="AI: about this summary"
+  popovertarget="about-summary"
+>
+  AI
+</button>
+<div class="pl-ai-label__panel" id="about-summary" popover>
+  <p>AI wrote this from the last 30 days of support messages. No one has checked it.</p>
+</div>
+
+<span class="pl-ai-label">AI</span>
+```
 
 ### Alert
 

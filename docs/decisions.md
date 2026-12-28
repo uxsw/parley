@@ -16,6 +16,26 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## AiLabel, the letters that mean AI (2026-12-28)
+
+- **Question:** How do we mark something as AI, and let people find out how it was made?
+- **Outcome:** New component, AiLabel: the letters "AI" in a round damson badge. With an explanation it's a button that opens
+  a small panel. Without one it's only a mark. Scope agreed by John.
+- **Telling them apart:** the button always has an outline, and the mark never does. In the proposal the outline only showed
+  under the pointer, so nothing said it could be pressed. If people still miss it, try a small icon next.
+- **Hover:** a slightly deeper tint. Swapping the two colours felt abrupt to John, even slowed to 180ms, so the swap is kept for
+  when the explanation is open.
+- **How it opens:** with the browser's own popover, as MainNav does, so it works in plain HTML. The proposal used Radix, which kept
+  Tab inside the panel with nowhere to go.
+- **Where it differs from the guides:** 02UI says a badge should never be pressable. Carbon's AI label is, and we agree with
+  Carbon. Carbon has seven sizes, and ours has one. Modern Web Guidance opens small explanations on hover too. Ours only opens
+  when pressed, so nothing covers an answer by accident.
+- **Browsers:** one that can't place the panel beside the label shows it in the middle of the screen.
+- **Changed:** [AiLabel](../src/components/AiLabel/AiLabel.guidance.md), and `color.ai.background`, `background-hover` and `text` on every
+  surface. The [AI look proposal](../proposals/ai-look/proposal.md) uses it.
+- **Figma:** drawn on its own page, with `explanation` for whether it's a button, and its panel as a separate part. All 32
+  variables are synced.
+
 ## Skeleton, for text on its way (2026-12-28)
 
 - **Question:** What should people see while text is on its way, such as an answer from AI?

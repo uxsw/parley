@@ -1,0 +1,20 @@
+{
+  "id": "ai-summary",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section headed 'This month' that shows a summary AI wrote from this month's customer reviews. Make it clear that AI wrote it, and let people find out how.",
+  "expect": [
+    {
+      "pattern": "<AiLabelATTRSlabel=\"AI",
+      "description": "a label that starts with AI, for screen readers"
+    },
+    {
+      "pattern": "<AiLabelATTRS>[\\s\\S]+?</AiLabel>",
+      "description": "the label explains how it was made"
+    },
+    {
+      "pattern": "</AiLabel>[\\s\\S]*<p[^>]*>[^<]*(wrong|check|mistakes)",
+      "description": "plain text also says AI can be wrong"
+    },
+    { "pattern": "<h2[\\s>]", "description": "the section has a heading" }
+  ]
+}

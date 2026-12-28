@@ -1470,6 +1470,23 @@
         "type": "color",
         "description": "The brand mark in a layout, such as the short rule above a page kicker. Never for selection or status."
       },
+      "ai": {
+        "background": {
+          "value": "{color.damson.100}",
+          "type": "color",
+          "description": "Behind the letters AI."
+        },
+        "background-hover": {
+          "value": "{color.damson.200}",
+          "type": "color",
+          "description": "The same under the pointer: one step stronger."
+        },
+        "text": {
+          "value": "{color.damson.700}",
+          "type": "color",
+          "description": "The letters AI, and their outline. Meets 4.5:1 on ai.background, and 3:1 on the surface and in cards."
+        }
+      },
       "loading": {
         "background": {
           "value": "{color.neutral.300}",
@@ -1543,6 +1560,157 @@
     }
   },
   "Components": {
+    "ai-label": {
+      "height": {
+        "value": "{touch-size.xs}",
+        "type": "dimension"
+      },
+      "touch-height": {
+        "value": "{touch-size.lg}",
+        "type": "dimension",
+        "description": "On a touchscreen, how far around the button a finger can press. It looks the same size."
+      },
+      "min-width": {
+        "value": "{touch-size.sm}",
+        "type": "dimension"
+      },
+      "padding-inline": {
+        "value": "{space.sm}",
+        "type": "dimension"
+      },
+      "radius": {
+        "value": "{radius.full}",
+        "type": "dimension",
+        "description": "Round, like other badges. Nothing for AI has a beak."
+      },
+      "border-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension"
+      },
+      "font-family": {
+        "value": "{font-family.mono}",
+        "type": "fontFamilies",
+        "description": "Mono, as for other small labels."
+      },
+      "font-size": {
+        "value": "{font-size.xs}",
+        "type": "dimension"
+      },
+      "font-weight": {
+        "value": "{font-weight.semibold}",
+        "type": "fontWeights"
+      },
+      "bg": {
+        "value": "{color.ai.background}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.ai.text}",
+        "type": "color"
+      },
+      "border": {
+        "value": "{color.ai.text}",
+        "type": "color",
+        "description": "The outline that says the label can be pressed. A label with no explanation has none."
+      },
+      "bg-hover": {
+        "value": "{color.ai.background-hover}",
+        "type": "color"
+      },
+      "bg-open": {
+        "value": "{color.ai.text}",
+        "type": "color",
+        "description": "While the explanation is open, the two colours swap."
+      },
+      "fg-open": {
+        "value": "{color.ai.background}",
+        "type": "color"
+      },
+      "transition-duration": {
+        "value": "{duration.base}",
+        "type": "other",
+        "description": "A step slower than other hovers, because the whole label changes colour as it opens."
+      },
+      "transition-easing": {
+        "value": "{easing.standard}",
+        "type": "other"
+      },
+      "panel": {
+        "width": {
+          "value": "{size.xs}",
+          "type": "dimension",
+          "description": "The widest it gets. Longer explanations wrap."
+        },
+        "padding": {
+          "value": "{space.md}",
+          "type": "dimension"
+        },
+        "gap": {
+          "value": "{space.sm}",
+          "type": "dimension",
+          "description": "Between paragraphs."
+        },
+        "offset": {
+          "value": "{space.xs}",
+          "type": "dimension",
+          "description": "Between the label and the panel."
+        },
+        "margin": {
+          "value": "{space.md}",
+          "type": "dimension",
+          "description": "The least space left at the sides of a small screen."
+        },
+        "radius": {
+          "value": "{radius.lg}",
+          "type": "dimension"
+        },
+        "border-width": {
+          "value": "{border-width.thin}",
+          "type": "dimension"
+        },
+        "font-family": {
+          "value": "{font-family.sans}",
+          "type": "fontFamilies"
+        },
+        "font-size": {
+          "value": "{font-size.sm}",
+          "type": "dimension"
+        },
+        "font-weight": {
+          "value": "{font-weight.regular}",
+          "type": "fontWeights"
+        },
+        "line-height": {
+          "value": "{line-height.normal}",
+          "type": "number"
+        },
+        "bg": {
+          "value": "{color.background.raised}",
+          "type": "color"
+        },
+        "fg": {
+          "value": "{color.text.default}",
+          "type": "color"
+        },
+        "border": {
+          "value": "{color.border.default}",
+          "type": "color"
+        },
+        "shadow": {
+          "value": "{shadow.float}",
+          "type": "boxShadow",
+          "description": "The panel floats over the page."
+        },
+        "open-duration": {
+          "value": "{duration.base}",
+          "type": "other"
+        },
+        "open-easing": {
+          "value": "{easing.enter}",
+          "type": "other"
+        }
+      }
+    },
     "alert": {
       "padding-block": {
         "value": "{space.3}",

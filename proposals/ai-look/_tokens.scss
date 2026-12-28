@@ -51,26 +51,6 @@ $prompt-field-focus-edge-growth: fd.$border-width-thin; // The edge gets this mu
 $prompt-field-transition-duration: fd.$duration-fast;
 $prompt-field-transition-easing: fd.$easing-standard;
 $prompt-field-sweep-easing: fd.$easing-unfold;
-$ai-label-height: fd.$touch-size-xs;
-$ai-label-padding-inline: fd.$space-sm;
-$ai-label-radius: fd.$radius-full; // Round, like other badges.
-$ai-label-border-width: fd.$border-width-thin;
-$ai-label-font-family: fd.$font-family-mono; // Mono, as for other small labels.
-$ai-label-font-size: fd.$font-size-xs;
-$ai-label-font-weight: fd.$font-weight-semibold;
-$ai-label-transition-duration: fd.$duration-fast;
-$ai-label-transition-easing: fd.$easing-standard;
-$ai-label-panel-width: fd.$size-xs;
-$ai-label-panel-padding: fd.$space-md;
-$ai-label-panel-gap: fd.$space-sm;
-$ai-label-panel-radius: fd.$radius-lg;
-$ai-label-panel-border-width: fd.$border-width-thin;
-$ai-label-panel-offset: fd.$space-xs;
-$ai-label-panel-shadow: fd.$shadow-float;
-$ai-label-panel-font-size: fd.$font-size-sm;
-$ai-label-panel-bg: sem.$color-background-raised;
-$ai-label-panel-fg: sem.$color-text-default;
-$ai-label-panel-border: sem.$color-border-default;
 $ai-answer-gap: fd.$space-3;
 $ai-answer-list-gap: fd.$space-xs;
 $ai-answer-list-indent: fd.$space-5;
