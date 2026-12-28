@@ -82,6 +82,9 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | AiLabel: With a link                   | Tab to it and press Space                                | "AI: how this was made", and that it's open                                            |
 |                                        | Press Tab, then Escape                                   | The link, then the button again, and that it's closed                                 |
 | AiLabel: Only a mark                   | Read past it                                             | "AI", and nothing about a button                                                      |
+| PromptField: Default                   | Tab to it, type a question, then Tab                     | The label, the hint that AI answers, then "Send question"                             |
+| PromptField: Error                     | Tab to it                                                | The label, that it's invalid, the hint, then the error                                |
+| PromptField: Working                   | Tab to the button                                        | "Stop writing", and nothing about the moving edge                                     |
 | Link: External                         | Tab to it                                                | The link text, then "opens in new tab"                                                |
 | Link: Current page                     | Tab through the links                                    | Each link, and that Billing is the current page                                       |
 

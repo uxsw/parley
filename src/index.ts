@@ -35,6 +35,8 @@ export { MainNav } from './components/MainNav/MainNav';
 export type { MainNavLink, MainNavProps } from './components/MainNav/MainNav';
 export { Menu } from './components/Menu/Menu';
 export type { MenuItem, MenuItemGroup, MenuProps } from './components/Menu/Menu';
+export { PromptField } from './components/PromptField/PromptField';
+export type { PromptFieldProps } from './components/PromptField/PromptField';
 export { RadioGroup } from './components/RadioGroup/RadioGroup';
 export type { RadioGroupProps, RadioOption } from './components/RadioGroup/RadioGroup';
 export { Select } from './components/Select/Select';

@@ -38,6 +38,14 @@
       "$value": { "value": 1800, "unit": "ms" },
       "$description": "Light passing once over a skeleton. Slow, because people may watch it for a while. Repeats only while something is in progress."
     },
+    "sweep": {
+      "$value": { "value": 1200, "unit": "ms" },
+      "$description": "One pass of the colours along a prompt field's edge, when it takes focus. Nothing waits for it."
+    },
+    "flow": {
+      "$value": { "value": 4000, "unit": "ms" },
+      "$description": "One pass of the same colours while AI is working. Slow and even, and repeats only until the answer is done."
+    },
     "wait": {
       "$value": { "value": 800, "unit": "ms" },
       "$description": "One turn of a spinner, or one fade of it with reduced motion. Repeats, but only while something is in progress."

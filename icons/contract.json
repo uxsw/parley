@@ -5,24 +5,62 @@
       "description": "Closes or dismisses something.",
       "usedBy": ["Dialog", "Alert", "TextInput"]
     },
-    "chevron-down": { "description": "Opens a list below.", "usedBy": ["Select", "Combobox"] },
-    "menu": { "description": "Opens a site's main menu.", "usedBy": ["MainNav"] },
-    "more": { "description": "Opens a menu of more actions.", "usedBy": ["Menu"] },
-    "check": { "description": "The chosen option.", "usedBy": ["Select", "Combobox"] },
-    "search": { "description": "Something you can search.", "usedBy": ["Combobox", "TextInput"] },
+    "chevron-down": {
+      "description": "Opens a list below.",
+      "usedBy": ["Select", "Combobox"]
+    },
+    "menu": {
+      "description": "Opens a site's main menu.",
+      "usedBy": ["MainNav"]
+    },
+    "more": {
+      "description": "Opens a menu of more actions.",
+      "usedBy": ["Menu"]
+    },
+    "check": {
+      "description": "The chosen option.",
+      "usedBy": ["Select", "Combobox"]
+    },
+    "search": {
+      "description": "Something you can search.",
+      "usedBy": ["Combobox", "TextInput"]
+    },
     "reveal": {
       "description": "Shows something hidden, such as a password.",
       "usedBy": ["TextInput"]
     },
-    "conceal": { "description": "Hides it again.", "usedBy": ["TextInput"] },
+    "conceal": {
+      "description": "Hides it again.",
+      "usedBy": ["TextInput"]
+    },
     "go": {
       "description": "Leads to another page. Points the way the text runs.",
       "usedBy": ["Card"]
     },
-    "external-link": { "description": "Opens in a new tab or another site.", "usedBy": ["Link"] },
-    "status-info": { "description": "Information.", "usedBy": ["Alert"] },
-    "status-success": { "description": "Something worked.", "usedBy": ["Alert"] },
-    "status-warning": { "description": "Needs attention.", "usedBy": ["Alert"] },
+    "external-link": {
+      "description": "Opens in a new tab or another site.",
+      "usedBy": ["Link"]
+    },
+    "send": {
+      "description": "Sends what was typed.",
+      "usedBy": ["PromptField"]
+    },
+    "stop": {
+      "description": "Stops something in progress.",
+      "usedBy": ["PromptField"]
+    },
+    "status-info": {
+      "description": "Information.",
+      "usedBy": ["Alert"]
+    },
+    "status-success": {
+      "description": "Something worked.",
+      "usedBy": ["Alert"]
+    },
+    "status-warning": {
+      "description": "Needs attention.",
+      "usedBy": ["Alert"]
+    },
     "status-danger": {
       "description": "Something went wrong.",
       "usedBy": ["Alert", "Field", "Fieldset"]

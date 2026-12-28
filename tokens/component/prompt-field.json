@@ -1,0 +1,154 @@
+{
+  "prompt-field": {
+    "$description": "Where people ask AI something. A round field with the gradient edge that means AI.",
+    "height": {
+      "$type": "dimension",
+      "$value": "{touch-size.xl}",
+      "$description": "One line. It grows with the question."
+    },
+    "edge-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "The gradient edge."
+    },
+    "edge-growth": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "How much thicker the edge gets with focus. This is what makes focus clear on light surfaces."
+    },
+    "halo-width": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Touches the edge, with no gap, so the field still reads as one shape."
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Around the letters AI and the button."
+    },
+    "mark-width": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}",
+      "$description": "Room for the letters AI."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "font-size-touch": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}",
+      "$description": "On a touchscreen. Safari on iPhone zooms the page in when a field’s text is under 16px."
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.normal}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.field.background}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.field.text}"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.field.placeholder}"
+    },
+    "edge": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.ai.edge.start}"
+      },
+      "middle": {
+        "$type": "color",
+        "$value": "{color.ai.edge.middle}"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.ai.edge.end}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.border.error}",
+        "$description": "Replaces the gradient."
+      }
+    },
+    "halo": {
+      "$type": "color",
+      "$value": "{color.ai.halo}"
+    },
+    "mark": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.ai.field.background}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.ai.field.text}"
+      }
+    },
+    "send": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{touch-size.md}",
+        "$description": "Button’s medium size."
+      },
+      "touch-size": {
+        "$type": "dimension",
+        "$value": "{touch-size.lg}",
+        "$description": "On a touchscreen, how far around the button a finger can press. It looks the same size."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.full}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.thin}",
+        "$description": "Only seen in high contrast mode."
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{color.ai.send.background}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.ai.send.background-hover}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.ai.send.text}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{color.ai.send.focus}"
+      }
+    },
+    "transition-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "transition-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "sweep-duration": {
+      "$type": "duration",
+      "$value": "{duration.sweep}"
+    },
+    "sweep-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.unfold}"
+    },
+    "flow-duration": {
+      "$type": "duration",
+      "$value": "{duration.flow}"
+    }
+  }
+}

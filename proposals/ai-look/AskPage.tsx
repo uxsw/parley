@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Button, Card, Stack } from '../../src';
+import { Button, Card, Stack, PromptField } from '../../src';
 import { AiAnswer } from './AiAnswer';
-import { PromptField } from './PromptField';
 import { ABOUT, SAMPLES, sampleFor, type Source } from './samples';
 
 type Status = 'idle' | 'waiting' | 'writing' | 'done' | 'stopped' | 'locked';
@@ -104,7 +103,7 @@ export function AskPage({ wait = 2500, pace = 45, locked = false }: AskPageProps
             error={error || undefined}
             value={question}
             onValueChange={setQuestion}
-            onSubmit={ask}
+            onSend={ask}
             working={working}
             onStop={() => setStatus('stopped')}
           />

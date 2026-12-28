@@ -24,6 +24,7 @@
     "component/link",
     "component/main-nav",
     "component/menu",
+    "component/prompt-field",
     "component/radio-group",
     "component/select",
     "component/combobox",

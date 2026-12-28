@@ -152,7 +152,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Dialog's saving example** still changes its button to "Publishing…". It should use Button's `loading`
   beside `busy`.
 - **A softer focus ring on every field.** John prefers a pale ring that touches the edge to an outline (28 December
-  2026). The [AI look proposal](../proposals/ai-look/proposal.md) tries it on the prompt field. Decide for the
+  2026). PromptField has it. Decide for the
   other fields together, and check the contrast: a ring that pale can't be the only sign of focus.
 - **Button order in page forms.** Dialogs have the main action last, at the end of the row (John, 23 December
   2026). Forms on a page still have it first, at the start. Decide whether they should match when Button's
@@ -175,6 +175,8 @@ the component being worked on are noted here, and picked up when each one's turn
   after it, like Checkbox and RadioGroup.
 - **Cards you choose from**, such as plans or payment methods, aren't built. They are radios or
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
+- **Conversations with AI.** PromptField is for one question at a time. For more, decide how a phone's keyboard starts a
+  new line, because Enter sends there too, and whether the question clears when it's sent.
 - **A Popover component**, for a small panel that opens from a button, isn't built. Only AiLabel needs one, so its panel is
   part of it. If something else does, take Popover out of AiLabel.
 - **Skeletons for more than text**, such as pictures, avatars and whole cards, aren't built. Nothing needs them yet. A card
@@ -184,7 +186,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, PromptField, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working
