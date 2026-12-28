@@ -1618,6 +1618,110 @@
     }
   },
   "Components": {
+    "ai-answer": {
+      "padding": {
+        "value": "{space.lg}",
+        "type": "dimension",
+        "description": "As on Card."
+      },
+      "gap": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Between the heading, the answer and what is under it."
+      },
+      "radius": {
+        "value": "{radius.lg}",
+        "type": "dimension",
+        "description": "As on Card. Nothing for AI has a beak."
+      },
+      "edge-width": {
+        "value": "{border-width.thin}",
+        "type": "dimension",
+        "description": "Thinner than PromptField’s, so the field is still what you see first."
+      },
+      "title-font-family": {
+        "value": "{font-family.heading}",
+        "type": "fontFamilies",
+        "description": "The title is set as on Card."
+      },
+      "title-font-size": {
+        "value": "{font-size.lg}",
+        "type": "dimension"
+      },
+      "title-font-weight": {
+        "value": "{font-weight.heading}",
+        "type": "fontWeights"
+      },
+      "title-letter-spacing": {
+        "value": "{letter-spacing.snug}",
+        "type": "letterSpacing"
+      },
+      "title-line-height": {
+        "value": "{line-height.tight}",
+        "type": "number"
+      },
+      "content-gap": {
+        "value": "{space.3}",
+        "type": "dimension",
+        "description": "Between paragraphs and lists."
+      },
+      "list-gap": {
+        "value": "{space.xs}",
+        "type": "dimension",
+        "description": "Between the items in a list."
+      },
+      "list-indent": {
+        "value": "{space.5}",
+        "type": "dimension",
+        "description": "Room for bullets and numbers."
+      },
+      "note-font-size": {
+        "value": "{font-size.sm}",
+        "type": "dimension",
+        "description": "The lines under the answer."
+      },
+      "error-gap": {
+        "value": "{space.1}",
+        "type": "dimension",
+        "description": "Between the icon and the message when something went wrong, as on Field."
+      },
+      "bg": {
+        "value": "{color.background.raised}",
+        "type": "color",
+        "description": "As on Card."
+      },
+      "title-fg": {
+        "value": "{color.text.default}",
+        "type": "color"
+      },
+      "fg": {
+        "value": "{color.text.default}",
+        "type": "color",
+        "description": "What AI wrote is the thing to read, so it is darker than the reminder under it."
+      },
+      "note-fg": {
+        "value": "{color.text.subtle}",
+        "type": "color"
+      },
+      "error-fg": {
+        "value": "{color.text.error}",
+        "type": "color"
+      },
+      "edge": {
+        "start": {
+          "value": "{color.ai.edge.start}",
+          "type": "color"
+        },
+        "middle": {
+          "value": "{color.ai.edge.middle}",
+          "type": "color"
+        },
+        "end": {
+          "value": "{color.ai.edge.end}",
+          "type": "color"
+        }
+      }
+    },
     "ai-label": {
       "height": {
         "value": "{touch-size.xs}",

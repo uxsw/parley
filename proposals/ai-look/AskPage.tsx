@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Button, Card, Stack, PromptField } from '../../src';
-import { AiAnswer } from './AiAnswer';
+import { AiAnswer, Button, Card, Stack, PromptField } from '../../src';
 import { ABOUT, SAMPLES, sampleFor, type Source } from './samples';
 
 type Status = 'idle' | 'waiting' | 'writing' | 'done' | 'stopped' | 'locked';

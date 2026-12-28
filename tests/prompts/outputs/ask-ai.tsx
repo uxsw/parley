@@ -1,6 +1,6 @@
 // Baseline output for tests/prompts/ask-ai.json (written by Claude from parley.md).
 import { useRef, useState } from 'react';
-import { AiLabel, PromptField, Stack } from 'parley';
+import { AiAnswer, PromptField, Stack } from 'parley';
 
 type Ask = (question: string, signal: AbortSignal) => Promise<string>;
 
@@ -55,16 +55,14 @@ export function AskAboutInvoices({ ask }: { ask: Ask }) {
       />
       <p role="status">{status}</p>
       {answer && (
-        <Stack as="section" gap={3} aria-labelledby="answer-title">
-          <Stack direction="row" gap={3} align="center">
-            <h2 id="answer-title">Answer</h2>
-            <AiLabel label="AI: about this answer">
-              <p>AI wrote this from your invoices. No one has checked it.</p>
-            </AiLabel>
-          </Stack>
+        <AiAnswer
+          status="done"
+          headingLevel={2}
+          about={<p>AI wrote this from your invoices. No one has checked it.</p>}
+          note="Written by AI. It can be wrong, so check it against the invoice."
+        >
           <p>{answer}</p>
-          <p>Written by AI. It can be wrong, so check it against the invoice.</p>
-        </Stack>
+        </AiAnswer>
       )}
     </Stack>
   );

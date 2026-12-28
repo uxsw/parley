@@ -172,6 +172,17 @@ const CONTRAST_PAIRS = [
   ['prompt-field.send.fg', 'prompt-field.send.bg-hover', 3, 'send icon, hover'],
   ['prompt-field.send.bg', 'prompt-field.bg', 3, 'send button on the field'],
   ['prompt-field.send.focus', 'prompt-field.bg', 3, 'focus ring around the send button'],
+  // AiAnswer
+  ['ai-answer.title-fg', 'ai-answer.bg', 4.5, 'title of an answer from AI'],
+  ['ai-answer.fg', 'ai-answer.bg', 4.5, 'what AI wrote'],
+  ['ai-answer.note-fg', 'ai-answer.bg', 4.5, 'reminder under an answer'],
+  ['ai-answer.error-fg', 'ai-answer.bg', 4.5, 'message when an answer failed'],
+  ...['start', 'middle', 'end'].map((stop) => [
+    `ai-answer.edge.${stop}`,
+    'color.background.default',
+    3,
+    'edge of an answer from AI',
+  ]),
   // Skeleton. Not an accessibility target: words beside it say what is happening. It only stops the
   // lines fading into the page or a card, and makes sure the light can be seen passing over them.
   ['skeleton.bg', 'color.background.default', 1.5, 'skeleton lines on the page'],

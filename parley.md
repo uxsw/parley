@@ -10,7 +10,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
 1. **Look for a recipe first, then use components.** Recipes are approved arrangements of components for
    parts of a page: Footer, Header, Showcase. If one fits, use it, and don't build your own.
    Otherwise build from components. In React, import both from Parley:
-   `import { Footer, Header, Showcase, AiLabel, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, PromptField, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
+   `import { Footer, Header, Showcase, AiAnswer, AiLabel, Alert, Button, Card, Checkbox, Combobox, Container, Dialog, Field, Fieldset, Frame, Grid, Icon, Link, MainNav, Menu, PromptField, RadioGroup, Select, Skeleton, Stack, Switch, Tabs, TextInput, Textarea } from 'parley'`. In plain HTML, use the
    `pl-` classes listed for each component.
 2. **No custom styling for things Parley covers.** No inline styles, Tailwind, CSS Modules,
    or new CSS for buttons, spacing or colours.
@@ -562,6 +562,138 @@ space between rows than inside them.
 ```
 
 ## Components
+
+### AiAnswer
+
+Something AI wrote, with a gradient edge, the letters AI and a reminder that it can be wrong. Shows it arriving, stopped or failed too.
+
+- React: `<AiAnswer>` · CSS: `.pl-ai-answer` · Status: alpha
+
+```ts
+interface AiAnswerOwnProps {
+  /**
+   * waiting: no words yet. writing: words are arriving. done: finished. stopped: the person stopped it.
+   * failed: something went wrong. What was already written stays in the last two.
+   */
+  status: AiAnswerStatus;
+  /** What pressing the AI label explains: what AI did, and from what. A sentence or two. */
+  about: ReactNode;
+  /** What AI wrote so far, as paragraphs, lists and inline code. */
+  children?: ReactNode;
+  /** Heading. */
+  title?: ReactNode;
+  /** Heading level for the title, to fit the page outline. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** What screen readers hear for the AI label. Start with "AI", because that's what people see. */
+  aboutLabel?: string;
+  /** The reminder under the answer, from its first word. Say what to check it against, if you can. */
+  note?: ReactNode;
+  /** Shown while waiting. */
+  waitingText?: ReactNode;
+  /** Shown when the person stopped it. */
+  stoppedText?: ReactNode;
+  /** Shown when something went wrong. */
+  failedText?: ReactNode;
+}
+```
+
+Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria-*\` and so on).
+
+#### When to use
+
+- For an answer to a question someone asked AI, usually with PromptField.
+- For something AI wrote without being asked, such as a summary of a report.
+
+#### When not to use
+
+- For anything a person wrote, or that an ordinary search found. Use a Card or plain text, even right beside an answer.
+- For a sentence or two of AI's words inside something else. Put an AiLabel beside its heading.
+- To make a box stand out. The gradient edge means AI, and nothing else.
+- When there is no answer at all, such as a limit reached or an error before the first word. Use an Alert.
+- Inside a Card, or with a Card inside it.
+
+#### Stages
+
+Set `status` as the answer goes along:
+
+- `waiting`: as soon as the question is sent. Shows a Skeleton, and says that AI is writing.
+- `writing`: from the first word. The reminder is there from then on.
+- `done`: finished.
+- `stopped`: the person pressed Stop. What was written stays.
+- `failed`: it broke off part of the way through. What was written stays, with a message. Leave the question in the
+  field, so people can ask again.
+
+It keeps three lines of space until it ends, so the first words don't make the page jump.
+
+#### Content
+
+- `about` is required. Say what AI did, what it worked from, and whether a person checked it. It opens from the AI label.
+- Change `note` to say what to check the answer against: "Written by AI from this report. Check the figures before you
+  share them." Always say that AI wrote it and that it can be wrong.
+- Say "AI", never the name of a model.
+- If you know where an answer came from, list the sources under it, outside the box.
+- Set `title` to what it is: "Answer", "Summary". Not the question, which goes in a heading above.
+
+#### What goes inside
+
+- Paragraphs, bulleted and numbered lists, and short pieces of code. They are spaced for you.
+- Turn AI's text into elements yourself, and never put it on the page as HTML. It could contain anything.
+- Ask AI for short answers without headings, tables or blocks of code. They have no style here.
+
+#### Accessibility
+
+- It can't tell a screen reader that an answer has started or arrived. Say so in an element with `role="status"` that is
+  always on the page: "AI is writing an answer…", then "Answer ready.", "Stopped." or what went wrong.
+- Never make the answer itself a live region. Screen readers would read every word as it arrives, over and over.
+- Don't move focus to the answer. People may be typing their next question.
+- The title is a real heading, so people can jump to it. Set `headingLevel` to fit the page (default h3).
+- With several on a page, give each AI label its own name: `aboutLabel="AI: about this summary"`. Start with "AI".
+- The edge never moves. The Skeleton's light stops with reduced motion, and the words still say what is happening.
+- When it fails, an icon and words say so, not only the red.
+
+#### Examples
+
+```tsx
+<p className="pl-visually-hidden" role="status">
+  {announcement}
+</p>;
+{
+  status && (
+    <AiAnswer
+      status={status}
+      about={<p>AI wrote this from our help pages. No one has checked it.</p>}
+      note="Written by AI from our help pages. It can be wrong, so check the pages below."
+    >
+      {paragraphs.map((text, i) => (
+        <p key={i}>{text}</p>
+      ))}
+    </AiAnswer>
+  );
+}
+```
+
+```html
+<div class="pl-ai-answer">
+  <div class="pl-ai-answer__header">
+    <h3 class="pl-ai-answer__title">Answer</h3>
+    <button
+      class="pl-ai-label pl-ai-label--button"
+      type="button"
+      aria-label="AI: about this answer"
+      popovertarget="about-answer"
+    >
+      AI
+    </button>
+    <div class="pl-ai-label__panel" id="about-answer" popover>
+      <p>AI wrote this from our help pages. No one has checked it.</p>
+    </div>
+  </div>
+  <div class="pl-ai-answer__content" aria-busy="false">
+    <p>You can change the date until the day before delivery.</p>
+  </div>
+  <p class="pl-ai-answer__note">Written by AI. It can be wrong, so check anything important.</p>
+</div>
+```
 
 ### AiLabel
 

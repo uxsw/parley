@@ -16,6 +16,26 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## AiAnswer, what AI wrote (2026-12-28)
+
+- **Question:** How do people know they are reading something AI wrote, from the moment they ask until it ends?
+- **Outcome:** New component, AiAnswer: Card's shape with a thin gradient edge that never moves, an AI label, and a reminder in
+  plain text from the first word. Scope agreed by John.
+- **Failed is new.** The proposal had waiting, writing, done and stopped. An answer that breaks off part of the way through now keeps
+  what was written and says so. With no first word at all, the page shows an Alert.
+- **`about` is required,** so every answer says how it was made.
+- **Not a Card with an option.** It has stages, a label and a reminder that a Card never needs, and the gradient must not be
+  something any Card can turn on.
+- **Faults fixed from the proposal:** a long name in code pushed everything out of the box on a phone, and paragraphs and lists had
+  no space between them.
+- **The page announces it,** not the component. A live region has to be on the page before it changes, and reading out words as
+  they arrive would be overwhelming. Advice elsewhere varies, but short messages at the start and end are the usual choice.
+- **Left out:** buttons to copy, rate or try again, sources, headings, tables and blocks of code. Nothing needs them yet.
+- **Changed:** [AiAnswer](../src/components/AiAnswer/AiAnswer.guidance.md). The [AI look proposal](../proposals/ai-look/proposal.md) uses
+  it, and has no styles or tokens of its own left.
+- **Figma:** its 21 variables are synced, and it has its own page, checked against Storybook. The answer is one text layer there, so
+  code in it has no tint.
+
 ## PromptField, where people ask AI (2026-12-28)
 
 - **Question:** What does the field for asking AI something look like, and how does it work?

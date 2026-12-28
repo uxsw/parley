@@ -1,4 +1,6 @@
 // Parley public API. Import CSS once: dist/parley.css (or src/styles/parley.scss).
+export { AiAnswer } from './components/AiAnswer/AiAnswer';
+export type { AiAnswerProps, AiAnswerStatus } from './components/AiAnswer/AiAnswer';
 export { AiLabel } from './components/AiLabel/AiLabel';
 export type { AiLabelProps } from './components/AiLabel/AiLabel';
 export { Alert } from './components/Alert/Alert';
