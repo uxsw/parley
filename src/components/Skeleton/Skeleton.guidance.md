@@ -4,7 +4,7 @@ status: alpha
 summary: Lines that stand in for text on its way, and hold its space so nothing jumps when it arrives.
 css: pl-skeleton
 react: Skeleton
-figma: Skeleton
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=152-151
 ---
 
 ## When to use

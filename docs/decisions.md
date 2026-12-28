@@ -33,7 +33,8 @@ Newest first. One entry per proposal:
   words say what is happening.
 - **Changed:** [Skeleton](../src/components/Skeleton/Skeleton.guidance.md), `color.loading.*` on every surface,
   `duration.hold` and `duration.shimmer`. The [AI look proposal](../proposals/ai-look/proposal.md) uses it.
-- **Figma:** not drawn yet, and its variables aren't synced.
+- **Figma:** drawn, and its variables are synced (2026-12-28): https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=152-151. The light is drawn halfway across. A Card in
+  Figma only takes text, so a loading card can't be made from the two yet.
 
 ## AI has a look of its own (2026-12-28)
 

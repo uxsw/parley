@@ -889,7 +889,7 @@
       "summary": "Lines that stand in for text on its way, and hold its space so nothing jumps when it arrives.",
       "css": "pl-skeleton",
       "react": "Skeleton",
-      "figma": "Skeleton",
+      "figma": "https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=152-151",
       "native": true,
       "props": "interface SkeletonProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {\n  /** How many lines of text it stands in for. Match what usually arrives. */\n  lines?: number;\n}",
       "sections": [
