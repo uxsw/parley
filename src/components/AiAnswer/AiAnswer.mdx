@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as AiAnswerStories from './AiAnswer.stories';
+import raw from './AiAnswer.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={AiAnswerStories} />
+
+# AiAnswer
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={AiAnswerStories.Default} />
+<Controls of={AiAnswerStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value AiAnswer uses. Edit them in `tokens/component/ai-answer.json`, or in Figma and then run
+`/parley-figma-sync`. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="ai-answer" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

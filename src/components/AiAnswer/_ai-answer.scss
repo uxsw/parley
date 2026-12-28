@@ -1,0 +1,87 @@
+// AiAnswer. See AiAnswer.guidance.md. The AI label and the waiting lines are AiLabel and Skeleton.
+@use 'ai-answer-tokens' as tokens;
+
+// Skeleton's lines while waiting, and the least room the first words get. The same number is in AiAnswer.tsx.
+$waiting-lines: 3;
+
+@layer pl.components {
+  // Card's shape, with the gradient for an edge. It never moves: the prompt field shows AI is working.
+  // Two backgrounds, because a border can't be a gradient and have round corners: the fill as far as
+  // the padding, and the gradient under the border. High contrast mode drops both and shows the border.
+  .pl-ai-answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: tokens.$ai-answer-gap;
+    padding: tokens.$ai-answer-padding;
+    border: tokens.$ai-answer-edge-width solid transparent;
+    border-radius: tokens.$ai-answer-radius;
+    background:
+      linear-gradient(tokens.$ai-answer-bg, tokens.$ai-answer-bg) padding-box,
+      linear-gradient(
+          to right,
+          tokens.$ai-answer-edge-start,
+          tokens.$ai-answer-edge-middle,
+          tokens.$ai-answer-edge-end
+        )
+        border-box;
+    color: tokens.$ai-answer-fg;
+    overflow-wrap: break-word; // A long name in code wraps, rather than running off a phone.
+  }
+
+  .pl-ai-answer__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline; // The letters AI sit on the title's first line, even if it wraps.
+    gap: tokens.$ai-answer-gap;
+  }
+
+  .pl-ai-answer__title {
+    color: tokens.$ai-answer-title-fg;
+    font-family: tokens.$ai-answer-title-font-family;
+    font-size: tokens.$ai-answer-title-font-size;
+    font-weight: tokens.$ai-answer-title-font-weight;
+    letter-spacing: tokens.$ai-answer-title-letter-spacing;
+    line-height: tokens.$ai-answer-title-line-height;
+  }
+
+  // Text arrives as paragraphs and lists, so they are spaced here and not by the page.
+  .pl-ai-answer__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: tokens.$ai-answer-content-gap;
+
+    // Keeps the skeleton's room until the answer ends, so what's below doesn't jump up as the first
+    // words take its place.
+    &[aria-busy='true'] {
+      min-height: calc(#{$waiting-lines} * 1lh);
+    }
+
+    :is(ul, ol) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: tokens.$ai-answer-list-gap;
+      padding-inline-start: tokens.$ai-answer-list-indent;
+    }
+  }
+
+  .pl-ai-answer__note {
+    color: tokens.$ai-answer-note-fg;
+    font-size: tokens.$ai-answer-note-font-size;
+  }
+
+  // The icon means it's never shown by colour alone.
+  .pl-ai-answer__note--failed {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: tokens.$ai-answer-error-gap;
+    color: tokens.$ai-answer-error-fg;
+  }
+
+  // On the Icon: 1lh tall, so it centres on the first line.
+  .pl-ai-answer__failed-icon {
+    display: inline-flex;
+    align-items: center;
+    height: 1lh;
+  }
+}

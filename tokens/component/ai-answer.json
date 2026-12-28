@@ -1,0 +1,113 @@
+{
+  "ai-answer": {
+    "$description": "What AI wrote, with its label and a reminder that it can be wrong.",
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.lg}",
+      "$description": "As on Card."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Between the heading, the answer and what is under it."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "As on Card. Nothing for AI has a beak."
+    },
+    "edge-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}",
+      "$description": "Thinner than PromptField’s, so the field is still what you see first."
+    },
+    "title-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}",
+      "$description": "The title is set as on Card."
+    },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}"
+    },
+    "title-letter-spacing": {
+      "$type": "number",
+      "$value": "{letter-spacing.snug}",
+      "$extensions": {
+        "uk.co.parley": {
+          "type": "letterSpacing",
+          "unit": "em"
+        }
+      }
+    },
+    "title-line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Between paragraphs and lists."
+    },
+    "list-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the items in a list."
+    },
+    "list-indent": {
+      "$type": "dimension",
+      "$value": "{space.5}",
+      "$description": "Room for bullets and numbers."
+    },
+    "note-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}",
+      "$description": "The lines under the answer."
+    },
+    "error-gap": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Between the icon and the message when something went wrong, as on Field."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.background.raised}",
+      "$description": "As on Card."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.text.default}",
+      "$description": "What AI wrote is the thing to read, so it is darker than the reminder under it."
+    },
+    "note-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "error-fg": {
+      "$type": "color",
+      "$value": "{color.text.error}"
+    },
+    "edge": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.ai.edge.start}"
+      },
+      "middle": {
+        "$type": "color",
+        "$value": "{color.ai.edge.middle}"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.ai.edge.end}"
+      }
+    }
+  }
+}

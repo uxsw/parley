@@ -38,7 +38,8 @@ it wrote.** Neither is ever decoration.
   this proposal now uses the real one._
 - **Answer.** Card's shape with a 1px gradient edge, thinner than the field's so the field still comes first. It
   never moves. Labelled as soon as it's asked for, with a reminder under it from the first word. The reminder
-  is plain text, because people may never press the label.
+  is plain text, because people may never press the label. _Built on 28 December
+  2026, with a stage for an answer that breaks off, so this proposal now uses the real one._
 - **Skeleton.** Lines standing in for text on its way. It's neutral, so it can be used for anything. _Built on 28
   December 2026, so this proposal now uses the real one._
 - **Suggestions** need nothing new. They are Button's round shape, which has no beak, so a row of them is
@@ -65,8 +66,7 @@ These go against rules in `docs/design-foundations.md`, which would have to chan
 
 ## Proposed tokens
 
-None left. The colours and timings are now `color.ai.*`, `duration.sweep` and `duration.flow`. What's in `tokens.json` points
-at existing tokens, for the answer only.
+None left. The colours and timings are now `color.ai.*`, `duration.sweep` and `duration.flow`.
 
 ## Decided already
 
@@ -96,7 +96,7 @@ If this is accepted, one component at a time with `/parley-component`, starting 
 1. Add the exceptions above to `docs/design-foundations.md`. _Done._
 2. Add `color.ai.*` to every file in `tokens/semantic/surface-*.json`, `duration.sweep` and `duration.flow` to
    `tokens/primitive/motion.json`, and contrast pairs to `scripts/build-tokens.js`.
-3. Build **Skeleton** (_done_), **AiLabel** (_done_), **PromptField** (_done_), then **AiAnswer**, each through the full component
+3. Build **Skeleton** (_done_), **AiLabel** (_done_), **PromptField** (_done_) and **AiAnswer** (_done_), each through the full component
    pattern.
 4. Add the icon roles `send` and `stop` to `icons/contract.json` and both sets. _Done._
 5. Use them on the Ask page, and change "Written by Claude" to "Written by AI".

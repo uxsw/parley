@@ -98,6 +98,7 @@
       "foundation/aliases": "source",
       "semantic/feedback": "source",
       "semantic/surface-default": "source",
+      "component/ai-answer": "enabled",
       "component/ai-label": "enabled",
       "component/alert": "enabled",
       "component/button": "enabled",

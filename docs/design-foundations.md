@@ -231,7 +231,7 @@ Directions for components that don't exist yet, not designs. Test each against t
 
 People should always know when they're asking AI something, and when they're reading something it wrote. So AI
 has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from the
-[AI look proposal](../proposals/ai-look/proposal.md). Skeleton, AiLabel and PromptField are built. The answer isn't yet.*
+[AI look proposal](../proposals/ai-look/proposal.md). All four components are built: Skeleton, AiLabel, PromptField and AiAnswer.*
 
 - **One gradient, and it means AI.** Ember, damson and petrol, only on the edge of a prompt field (2px) and of an
   answer from AI (1px). Never on a button, never as a fill, never as decoration.

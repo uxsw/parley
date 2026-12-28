@@ -177,6 +177,8 @@ the component being worked on are noted here, and picked up when each one's turn
   checkboxes that look like cards, so they belong with RadioGroup and Checkbox.
 - **Conversations with AI.** PromptField is for one question at a time. For more, decide how a phone's keyboard starts a
   new line, because Enter sends there too, and whether the question clears when it's sent.
+- **More for AiAnswer.** Buttons to copy an answer or say if it helped, small links to numbered sources (the Ask page has its
+  own), and headings, tables or blocks of code inside one. Add each when something needs it.
 - **A Popover component**, for a small panel that opens from a button, isn't built. Only AiLabel needs one, so its panel is
   part of it. If something else does, take Popover out of AiLabel.
 - **Skeletons for more than text**, such as pictures, avatars and whole cards, aren't built. Nothing needs them yet. A card
@@ -186,7 +188,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, PromptField, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, PromptField, AiAnswer, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

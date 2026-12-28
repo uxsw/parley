@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor } from 'storybook/test';
-import { Button, Card, PromptField, Stack, TextInput, type PromptFieldProps } from '../../src';
+import {
+  AiAnswer,
+  Button,
+  Card,
+  PromptField,
+  Stack,
+  TextInput,
+  type PromptFieldProps,
+} from '../../src';
 import { proposalDecorator } from '../../src/stories/proposal';
-import { AiAnswer } from './AiAnswer';
 import { AskPage } from './AskPage';
 import { ABOUT, SAMPLES } from './samples';
-import './_ai-look.scss';
 
 const meta = {
   title: 'Proposals/AI look',
@@ -99,43 +105,6 @@ export const AskPageLocked: Story = {
     <div className="sb-ask">
       <AskPage locked />
     </div>
-  ),
-};
-
-/** Every stage of an answer. The label and the reminder are there from the first word. */
-export const AnswerStates: Story = {
-  name: 'Answer: every stage',
-  render: () => (
-    <Stack gap={4}>
-      <AiAnswer title="Waiting" status="waiting" about={ABOUT} />
-      <AiAnswer title="Writing" status="writing" about={ABOUT}>
-        <p>{sample.answer.slice(0, 96)}</p>
-      </AiAnswer>
-      <AiAnswer title="Done" status="done" about={ABOUT}>
-        <p>{sample.answer}</p>
-      </AiAnswer>
-      <AiAnswer title="Stopped" status="stopped" about={ABOUT}>
-        <p>{sample.answer.slice(0, 96)}</p>
-      </AiAnswer>
-    </Stack>
-  ),
-};
-
-/** Every surface, to check the gradient and the label on each. */
-export const OnEverySurface: Story = {
-  name: 'On every surface',
-  render: () => (
-    <Stack gap={3}>
-      {(['default', 'subtle', 'inverse', 'brand'] as const).map((surface) => (
-        <div key={surface} data-surface={surface} className="sb-surface">
-          <Prompt label={`Your question (${surface})`} />
-          <AiAnswer title={`Answer (${surface})`} status="done" about={ABOUT}>
-            <p>{SAMPLES[2].answer}</p>
-          </AiAnswer>
-          <AiAnswer title={`Waiting (${surface})`} status="waiting" about={ABOUT} />
-        </div>
-      ))}
-    </Stack>
   ),
 };
 

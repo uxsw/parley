@@ -1,0 +1,27 @@
+{
+  "id": "ai-answer-stages",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React component that shows AI's answer to a question about a contract as it arrives. It gets the answer so far as an array of paragraphs, whether it is still being written, whether it was stopped, and whether it broke off with an error.",
+  "expect": [
+    {
+      "pattern": "<AiAnswerATTRSstatus=",
+      "description": "the answer, with its stage"
+    },
+    {
+      "pattern": "<AiAnswerATTRSabout=",
+      "description": "says how AI was used"
+    },
+    {
+      "pattern": "failed",
+      "description": "handles an answer that broke off"
+    },
+    {
+      "pattern": "stopped",
+      "description": "handles an answer that was stopped"
+    },
+    {
+      "pattern": "role=\"status\"",
+      "description": "screen readers hear when it starts and finishes"
+    }
+  ]
+}

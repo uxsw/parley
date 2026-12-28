@@ -85,6 +85,9 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | PromptField: Default                   | Tab to it, type a question, then Tab                     | The label, the hint that AI answers, then "Send question"                             |
 | PromptField: Error                     | Tab to it                                                | The label, that it's invalid, the hint, then the error                                |
 | PromptField: Working                   | Tab to the button                                        | "Stop writing", and nothing about the moving edge                                     |
+| AiAnswer: Default                      | Move by heading, then read on                            | "Answer", the button "AI: about this answer", the answer, then the reminder           |
+| AiAnswer: With PromptField             | Send the question and wait                               | "AI is writing an answer…", then "Answer ready." once, and not every word              |
+| AiAnswer: Failed                       | Read through it                                          | What was written, that something went wrong, then the reminder                        |
 | Link: External                         | Tab to it                                                | The link text, then "opens in new tab"                                                |
 | Link: Current page                     | Tab through the links                                    | Each link, and that Billing is the current page                                       |
 
