@@ -4,7 +4,7 @@ status: alpha
 summary: The letters AI, to mark something AI made or a place to ask it. Can open a short explanation of how AI was used.
 css: pl-ai-label
 react: AiLabel
-figma: AiLabel
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy?node-id=158-102
 ---
 
 ## When to use

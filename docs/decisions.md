@@ -33,7 +33,8 @@ Newest first. One entry per proposal:
 - **Browsers:** one that can't place the panel beside the label shows it in the middle of the screen.
 - **Changed:** [AiLabel](../src/components/AiLabel/AiLabel.guidance.md), and `color.ai.background`, `background-hover` and `text` on every
   surface. The [AI look proposal](../proposals/ai-look/proposal.md) uses it.
-- **Figma:** not drawn yet, and its variables aren't synced.
+- **Figma:** drawn on its own page, with `explanation` for whether it's a button, and its panel as a separate part. All 32
+  variables are synced.
 
 ## Skeleton, for text on its way (2026-12-28)
 
