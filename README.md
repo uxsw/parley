@@ -3,7 +3,7 @@
 Parley is a design system for data-led software. Its Figma library, code and documentation are kept
 in step, and AI tools can read all of them.
 
-[See it in Storybook](https://parley.johncowen.co.uk)
+[See the website](https://parley.johncowen.co.uk) or [open Storybook](https://parley.johncowen.co.uk/storybook/)
 
 You don't install Parley as a package. Each project takes its own copy, rebrands it and changes what
 it needs. It's still early: there are 18 components and 2 recipes, all at alpha, in light mode only.
@@ -60,7 +60,7 @@ whether a component is ready. [Skills](docs/skills.md) lists them and what to ty
 | `icons/`          | Which icons the components use, and the sets to draw them from                   |
 | `playground/`     | An app for prototypes                                                            |
 | `site/`           | The live site's search page, and its 404 page. Bring a cracker for the parrot    |
-| `www/`            | Parley's website, being built at `/next/`. See `docs/site-first-slice.md`        |
+| `www/`            | Parley's website, at the main address. See `docs/site-first-slice.md`            |
 | `mcp/`            | The server that lets AI tools look things up in Parley                           |
 | `proposals/`      | Design ideas being tried out, not part of the system                             |
 | `tests/prompts/`  | Prompts that check AI tools use Parley correctly                                 |

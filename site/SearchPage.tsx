@@ -295,7 +295,7 @@ export function SearchPage() {
           <img className="ask__mark" src="/favicon.svg" alt="" />
           <img className="ask__wordmark" src="/parley-wordmark.svg" alt="Parley" />
         </a>
-        <Link href="/" variant="subtle">
+        <Link href="/storybook/" variant="subtle">
           Storybook
         </Link>
       </header>

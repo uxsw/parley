@@ -113,7 +113,8 @@ export function App() {
         <h1>Parley playground</h1>
         <p>
           Components tested together. See the{' '}
-          <Link href="https://parley.johncowen.co.uk">Storybook</Link> for each one on its own.
+          <Link href="https://parley.johncowen.co.uk/storybook/">Storybook</Link> for each one on
+          its own.
         </p>
       </Stack>
 

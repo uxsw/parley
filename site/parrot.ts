@@ -2,7 +2,7 @@
 
 /** Storybook's address for a component's docs page. */
 export const docsUrl = (component: string) =>
-  `/?path=/docs/${component === 'Stack' ? 'layout' : 'components'}-${component.toLowerCase()}--docs`;
+  `/storybook/?path=/docs/${component === 'Stack' ? 'layout' : 'components'}-${component.toLowerCase()}--docs`;
 
 const letters = (text: string) => text.toLowerCase().replace(/[^a-z]/g, '');
 

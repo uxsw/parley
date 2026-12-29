@@ -131,7 +131,7 @@ They need a site header, footer, side navigation, code block and long-form text 
 Parley has. Build them on the site first and log them as gaps. Storybook's specimen pages already have
 rough versions of some.
 
-Build the slice at a preview address, following the [plan](site-first-slice.md). Storybook keeps the main address until the slice is approved.
+Build the slice at a preview address, following the [plan](site-first-slice.md). John moved it to the main address on 29 December 2026, before the slice was finished.
 
 **Done when:** all three pages are live, work on a phone and by keyboard, and the log has its first
 entries.

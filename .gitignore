@@ -1,6 +1,7 @@
 node_modules/
 dist/
 storybook-static/
+live-site/
 .vitest/
 playground/dist/
 www/.astro/
