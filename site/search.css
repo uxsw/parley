@@ -46,44 +46,25 @@
   font-size: var(--pl-font-size-lg);
 }
 
-/* The question and its button side by side, the button level with the field. */
+/* The password and its button side by side, the button level with the field. On a phone the button
+   goes under the password, which would be too narrow beside it. */
 .ask__form {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   gap: var(--pl-space-3);
 }
 
 .ask__form > :first-child {
-  flex: 1;
+  flex: 1 15rem;
 }
 
 .ask__form:has([aria-invalid='true']) {
   align-items: center;
 }
 
-/* On a phone the button goes under the password, which would be too narrow beside it. */
-.ask__form--password {
-  flex-wrap: wrap;
-}
-
-.ask__form--password > :first-child {
-  flex-basis: 15rem;
-}
-
-.ask__hint,
-.ask__note,
-.ask__waiting {
+.ask__hint {
   color: var(--pl-color-text-subtle);
-}
-
-.ask__note {
-  font-size: var(--pl-font-size-sm);
-}
-
-.ask__answer ul {
-  display: grid;
-  gap: var(--pl-space-1);
-  padding-inline-start: var(--pl-space-5);
 }
 
 .ask__cite {

@@ -99,6 +99,6 @@ If this is accepted, one component at a time with `/parley-component`, starting 
 3. Build **Skeleton** (_done_), **AiLabel** (_done_), **PromptField** (_done_) and **AiAnswer** (_done_), each through the full component
    pattern.
 4. Add the icon roles `send` and `stop` to `icons/contract.json` and both sets. _Done._
-5. Use them on the Ask page, and change "Written by Claude" to "Written by AI".
+5. Use them on the Ask page, and change "Written by Claude" to "Written by AI". _Done on 29 December 2026._
 6. Write an article for the website on how Parley presents AI, and why.
 7. Delete this folder, run `npm run ai-docs`, and record the decision in `docs/decisions.md`.

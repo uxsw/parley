@@ -19,7 +19,11 @@ export async function respond(req, res, origin) {
     }),
   );
   res.writeHead(response.status, Object.fromEntries(response.headers));
-  if (response.body) Readable.fromWeb(response.body).pipe(res);
-  else res.end();
+  if (response.body) {
+    const body = Readable.fromWeb(response.body);
+    // Without this, a visitor who leaves or presses Stop doesn't stop what is writing the body.
+    res.on('close', () => body.destroy());
+    body.pipe(res);
+  } else res.end();
   return true;
 }

@@ -8,7 +8,7 @@ It's a showpiece for the live site, built with Parley's components. It isn't par
 
 ## How it works
 
-1. The page (`site/search.tsx`) sends the question to `/api/ask`.
+1. The page (`site/SearchPage.tsx`) sends the question to `/api/ask`.
 2. `mcp/ask.js` finds the six best sections with the same search as the MCP server (`mcp/search.js`)
    and sends them back straight away.
 3. It checks the shared password sent with the question (see below). Without the right one, it stops here.
@@ -16,6 +16,13 @@ It's a showpiece for the live site, built with Parley's components. It isn't par
    streams the answer back as it's written. Claude answers questions about Parley only from what it's
    sent, citing the sections. It may add widely accepted advice, in a paragraph starting "In general,"
    so readers can tell it isn't from Parley's docs.
+
+The page uses Parley's own AI components: PromptField for the question and AiAnswer for the answer. It says "AI",
+never the name of the model.
+
+**Stop** ends the request, and `mcp/ask.js` then stops Claude too, so nobody pays for words that no one will read. On Vercel
+this needs `supportsCancellation` for `api/ask.js` in `vercel.json`. An answer that breaks off part of the way through stays on the
+page, marked as unfinished.
 
 If the password is missing or wrong, Claude isn't set up, a visitor has asked too many questions, or Claude can't answer, the page shows the sections without a written answer.
 
@@ -75,5 +82,6 @@ Each question answered costs money.
 
 - **What Claude is told:** `SYSTEM` in `mcp/ask.js`.
 - **How many sections it gets, and the model:** `SECTIONS` and `MODEL` in `mcp/ask.js`.
-- **The example questions:** `EXAMPLES` in `site/search.tsx`.
-- **Tests:** `tests/mcp/ask.test.js` uses a stand-in for Claude, so tests never cost anything.
+- **The example questions:** `EXAMPLES` in `site/SearchPage.tsx`.
+- **Tests:** `tests/mcp/ask.test.js` uses a stand-in for Claude, and `tests/site/search.test.tsx` a
+  stand-in for the server, so tests never cost anything.

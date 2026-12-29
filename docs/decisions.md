@@ -16,6 +16,20 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## The Ask page uses the AI look (2026-12-29)
+
+- **Question:** Does the AI look work on a real page, with real errors, a password and answers that can be stopped?
+- **Outcome:** Yes. The page uses PromptField and AiAnswer, and needed no change to either.
+- **Stop reaches the AI.** Before, leaving the page didn't reliably stop the AI, so it could go on writing, and costing money. Now
+  ending the request stops it.
+- **An answer that breaks off is kept** and marked unfinished. A lost connection used to look like it was still writing, forever.
+  If AI declines part of the way through, its words are removed instead.
+- **People without the password** see the prompt field, but are never told that AI is writing, because it isn't.
+- **A suggestion moves focus to the question** above the answer, not to the field, which on a phone would open the keyboard over it.
+- **Three suggestions, not five,** as PromptField's guidance says, and short enough for one line on a phone.
+- **Not decided:** whether the page is called "Ask Polly". It's still "Ask Parley", which the website links to by name.
+- **Changed:** `site/SearchPage.tsx`, `mcp/ask.js`, `mcp/node.js`, `vercel.json` and [the search page guide](search.md).
+
 ## AiAnswer, what AI wrote (2026-12-28)
 
 - **Question:** How do people know they are reading something AI wrote, from the moment they ask until it ends?

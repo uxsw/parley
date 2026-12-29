@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { createServer } from 'node:http';
+import { describe, expect, it, vi } from 'vitest';
 import { createAskHandler as createHandler, createLimiter, excerpt, MODEL } from '../../mcp/ask.js';
+import { respond, ROUTES } from '../../mcp/node.js';
 
 // The search page's answers, with a stand-in for Claude so the tests cost nothing.
 
@@ -123,6 +125,81 @@ describe('asking a question', () => {
     expect((await ask(handler, 'a'.repeat(201))).status).toBe(400);
     expect((await ask(handler, 42)).status).toBe(400);
     expect((await handler(new Request('http://localhost/api/ask'))).status).toBe(405);
+  });
+});
+
+describe('pressing Stop', () => {
+  // Writes one word, then waits until it's told to stop, as Claude would between words.
+  const endlessClient = () => {
+    const client = { signal: null };
+    client.beta = {
+      messages: {
+        stream(params, { signal }) {
+          client.signal = signal;
+          return {
+            async *[Symbol.asyncIterator]() {
+              yield { type: 'content_block_delta', delta: { type: 'text_delta', text: 'One' } };
+              await new Promise((_, reject) => {
+                signal.addEventListener('abort', () => reject(new Error('aborted')));
+              });
+            },
+            finalMessage: async () => ({ stop_reason: 'end_turn' }),
+          };
+        },
+      },
+    };
+    return client;
+  };
+  const post = (signal) =>
+    new Request('http://localhost/api/ask', {
+      method: 'POST',
+      body: JSON.stringify({ question: 'modal', password: PASSWORD }),
+      signal,
+    });
+
+  it('stops Claude when the request is cancelled, without logging a fault', async () => {
+    const client = endlessClient();
+    const logged = [];
+    const visitor = new AbortController();
+    const handler = createAskHandler({ client, log: (...args) => logged.push(args) });
+    await handler(post(visitor.signal));
+    expect(client.signal.aborted).toBe(false);
+    visitor.abort();
+    expect(client.signal.aborted).toBe(true);
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(logged).toEqual([]);
+  });
+
+  it('stops Claude when nobody is reading the answer any more', async () => {
+    const client = endlessClient();
+    const response = await createAskHandler({ client })(post());
+    const reader = response.body.getReader();
+    await reader.read();
+    await reader.cancel();
+    expect(client.signal.aborted).toBe(true);
+  });
+
+  it('stops Claude when the browser closes a real connection', async () => {
+    const client = endlessClient();
+    const live = ROUTES['/api/ask'];
+    ROUTES['/api/ask'] = createAskHandler({ client });
+    const server = createServer((req, res) => respond(req, res, 'http://localhost'));
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const visitor = new AbortController();
+      const response = await fetch(`http://127.0.0.1:${server.address().port}/api/ask`, {
+        method: 'POST',
+        body: JSON.stringify({ question: 'modal', password: PASSWORD }),
+        signal: visitor.signal,
+      });
+      await response.body.getReader().read();
+      expect(client.signal.aborted).toBe(false);
+      visitor.abort();
+      await vi.waitFor(() => expect(client.signal.aborted).toBe(true));
+    } finally {
+      ROUTES['/api/ask'] = live;
+      server.close();
+    }
   });
 });
 

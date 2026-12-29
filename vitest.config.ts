@@ -43,6 +43,12 @@ const keyboard = {
 // The 404 page's parrot. Plain functions, so no browser is needed.
 const site = { test: { name: 'site', include: ['tests/site/**/*.test.ts'] } };
 
+// The search page, in a browser with a stand-in for the server, so no test asks the real AI.
+const sitePages = {
+  plugins: [react()],
+  test: { name: 'site-pages', include: ['tests/site/**/*.test.tsx'], browser: browser() },
+};
+
 // The MCP server and its search, tested through a real MCP client. No browser needed either.
 const mcp = { test: { name: 'mcp', include: ['tests/mcp/**/*.test.js'] } };
 
@@ -69,6 +75,7 @@ export default defineConfig({
     projects: [
       keyboard,
       site,
+      sitePages,
       mcp,
       ...RUNS.flatMap(({ theme, surface }) => [
         project('storybook', theme, surface),
