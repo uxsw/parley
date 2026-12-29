@@ -162,6 +162,13 @@ export function createAskHandler({
     // A question nothing matches still goes to Claude: the component list may answer it.
     const unavailable = refusal(visitor, given);
 
+    // Pressing Stop, or closing the page, ends the request. Claude has to stop too, or it would carry
+    // on writing, and costing money, for nobody.
+    const stopped = new AbortController();
+    const stop = () => stopped.abort();
+    if (request.signal.aborted) stop();
+    request.signal.addEventListener('abort', stop, { once: true });
+
     const encoder = new TextEncoder();
     const body = new ReadableStream({
       async start(controller) {
@@ -175,7 +182,7 @@ export function createAskHandler({
         try {
           // Fallbacks: if Opus 5.5's safety checks decline a question by mistake, the API
           // re-runs it on the model Anthropic recommends for that case, in the same call.
-          const stream = client.beta.messages.stream({
+          const params = {
             model: MODEL,
             max_tokens: 4000,
             betas: ['server-side-fallback-2026-07-01'],
@@ -185,8 +192,10 @@ export function createAskHandler({
             output_config: { effort: 'low' },
             system: SYSTEM,
             messages: [{ role: 'user', content: prompt(question, results) }],
-          });
+          };
+          const stream = client.beta.messages.stream(params, { signal: stopped.signal });
           for await (const event of stream) {
+            if (stopped.signal.aborted) return;
             if (event.type === 'content_block_delta' && event.delta.type === 'text_delta')
               send({ type: 'text', text: event.delta.text });
           }
@@ -197,11 +206,13 @@ export function createAskHandler({
               : { type: 'done' },
           );
         } catch (error) {
+          if (stopped.signal.aborted) return;
           log('Parley search: Claude request failed', error);
           send({ type: 'unavailable', reason: 'error' });
         }
         controller.close();
       },
+      cancel: stop,
     });
     return new Response(body, {
       headers: {
