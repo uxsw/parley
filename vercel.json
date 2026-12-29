@@ -1,12 +1,54 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:live",
+  "outputDirectory": "live-site",
   "functions": {
     "api/ask.js": {
       "supportsCancellation": true
     }
   },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "path"
+        }
+      ],
+      "destination": "/storybook/",
+      "permanent": true
+    },
+    {
+      "source": "/iframe.html",
+      "destination": "/storybook/iframe.html",
+      "permanent": true
+    },
+    {
+      "source": "/storybook",
+      "destination": "/storybook/",
+      "permanent": true
+    },
+    {
+      "source": "/next",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/next/",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/search", "destination": "/search.html" }
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/search",
+      "destination": "/search.html"
+    }
   ]
 }

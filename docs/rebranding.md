@@ -147,8 +147,11 @@ Run `npm run ai-docs` afterwards.
 
 ## 6. Put it online
 
-`npm run build:storybook` makes a website in `storybook-static/` that any web host can serve. Parley's
-is on Vercel.
+`npm run build:live` makes a folder, `live-site/`, that any web host can serve. It has the website at the
+main address and Storybook at `/storybook/`. Parley's is on Vercel, which reads its settings from `vercel.json`.
+On another host, make `/storybook` redirect to `/storybook/`, because Storybook doesn't load without the slash.
+
+The website (`www/`) is about Parley, so rewrite it before you publish it.
 
 On Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set
 `siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,

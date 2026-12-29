@@ -16,7 +16,7 @@ const squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const kebab = (s) => s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 export const storybookUrl = (component) =>
-  config.siteUrl && `${config.siteUrl}/?path=/docs/${component.storyId}--docs`;
+  config.siteUrl && `${config.siteUrl}/storybook/?path=/docs/${component.storyId}--docs`;
 
 /** A component or a recipe, by name. */
 export function findComponent(name) {

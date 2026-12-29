@@ -1,6 +1,6 @@
 # Parley website: the first slice
 
-**Status: started.** Written 24 December 2026, from the approved [brief](site-brief.md). Steps 1 to 3 are done, and the home page (step 6) has a first version, built early so there's one real page to improve.
+**Status: started, and at the main address since 29 December 2026.** Written 24 December 2026, from the approved [brief](site-brief.md). Steps 1 to 3 are done, and the home page (step 6) has a first version, built early so there's one real page to improve.
 
 Three pages: the home page, the Button page and an article about the beak. They test the setup, the look
 and the writing before we commit to the rest of the site.
@@ -18,12 +18,14 @@ A throwaway copy of Parley, built with Astro 7.5 on 24 December 2026, to check t
 - **Code blocks bring their own colours**, so they need Parley's instead, checked for contrast.
 - **Astro needs Node 22.23.4 or later**, so Parley now asks for that too. The project's own setting is Node 24.
 
-Vercel needs no new settings. It already runs Storybook's build, which now builds the site as well.
+Vercel's build settings are in `vercel.json`. They replace the ones on its website.
 
 ## Where it lives
 
 - **Code:** a new folder, `www/`. The search and 404 pages stay in `site/` for now and move over later.
-- **Address:** `parley.johncowen.co.uk/next/`, not linked from anywhere, and with search engines asked not to list
+- **Address, now:** the website is at `parley.johncowen.co.uk` and Storybook at `/storybook/`. Old links to
+  Storybook and `/next/` redirect. Search and the MCP server didn't move. `npm run build:live` builds it all.
+- **Address, until 29 December 2026:** `parley.johncowen.co.uk/next/`, not linked from anywhere, and with search engines asked not to list
   it. Storybook, search and the MCP server stay where they are.
 - **Why not a separate branch until it's finished:** each step can be merged and seen live, on a real phone,
   without a branch that drifts from `main`. When the slice is approved, changing one setting moves the site to the
@@ -65,7 +67,7 @@ Each step is its own pull request, except step 2, which is a design choice.
 **Done when:** the frame works on a phone, by keyboard and at 200% zoom, and its gaps are logged.
 
 **Where it is:** `www/src/layouts/` has `Page.astro`, which every page uses, and `Article.astro`, for reading. The
-header's links are in `www/src/site.ts`: add a section there when its first page is built. `/next/text/` shows every
+header's links are in `www/src/site.ts`: add a section there when its first page is built. `/text/` shows every
 text style. Delete it once the beak article is built in step 5.
 
 ### 4. Build the Button page
@@ -94,19 +96,17 @@ text style. Delete it once the beak article is built in step 5.
 
 **Done when:** it passes the one-minute test in the brief with someone who has never seen Parley.
 
-**First version, 24 December 2026:** at `/next/`. Still to do: links to the Button page and the article once they
+**First version, 24 December 2026.** Still to do: links to the Button page and the article once they
 exist, and the one-minute test.
 
 ### 7. Review the slice
 
 - A person checks all three pages on a phone, in Safari and Firefox, by keyboard and with a screen reader.
 - Read the log, and choose the first idea to take into a [proposal](proposals.md).
-- Decide whether the site is ready to take the main address, or what has to change first.
 
 ## Not in this slice
 
 - The other component pages, Foundations, Patterns, Examples, and Make it yours.
-- Moving Storybook to `/storybook`, and redirecting old links.
 - New Parley components. The site builds its own version first and logs the gap.
 - Search within the site. It links to Ask Parley.
 
@@ -114,7 +114,7 @@ exist, and the one-minute test.
 
 - **The home page could swallow the time.** Step 2 settles the direction early, and the other two pages don't
   depend on how the home page turns out.
-- **Two builds have to fit together.** Vercel publishes one folder, so the site is added to Storybook's. Step 1
+- **Two builds have to fit together.** Vercel publishes one folder, so both are built into it. Step 1
   proves this with a plain page, before any design work.
 - **The site could drift into its own design system.** The log is there to show it. If the same gap
   comes up twice, it becomes a proposal.

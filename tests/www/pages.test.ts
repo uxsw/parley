@@ -10,19 +10,18 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 // Opens every page of the built website, at desktop and phone sizes.
 
 const DIST = path.resolve('www/dist');
-const BASE = '/next';
 // Addresses on the same domain that the website doesn't build: Storybook and the search page.
-const ELSEWHERE = ['/', '/search'];
+const ELSEWHERE = ['/storybook/', '/search'];
+const UNLISTED = ['/text/'];
 
 const pages = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
   .filter((file) => file.endsWith('.html'))
-  .map((file) => `${BASE}/${file.replace(/index\.html$/, '')}`)
+  .map((file) => `/${file.replace(/index\.html$/, '')}`)
   .sort();
 
 /** The built file an address serves, or undefined if there isn't one. */
 const fileFor = (pathname: string) => {
-  if (pathname !== BASE && !pathname.startsWith(`${BASE}/`)) return undefined;
-  let file = path.join(DIST, decodeURIComponent(pathname.slice(BASE.length)));
+  let file = path.join(DIST, decodeURIComponent(pathname));
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, 'index.html');
   return existsSync(file) ? file : undefined;
 };
@@ -62,7 +61,7 @@ afterAll(async () => {
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 
-it('has a home page', () => expect(pages).toContain(`${BASE}/`));
+it('has a home page', () => expect(pages).toContain('/'));
 
 describe.each(pages)('%s', (address) => {
   it.each([
@@ -114,13 +113,14 @@ describe.each(pages)('%s', (address) => {
     await page.close();
   });
 
-  it('has a title and description, and is unlisted', async () => {
+  it('has a title and description, and is only unlisted if it should be', async () => {
     const page = await browser.newPage();
     await page.goto(origin + address);
     expect(await page.title()).not.toBe('');
     expect(await page.getAttribute('meta[name=description]', 'content')).toBeTruthy();
-    // Delete this line when the site moves to the main address.
-    expect(await page.getAttribute('meta[name=robots]', 'content')).toBe('noindex');
+    expect(await page.locator('meta[name=robots][content=noindex]').count()).toBe(
+      UNLISTED.includes(address) ? 1 : 0,
+    );
     await page.close();
   });
 });
@@ -130,7 +130,7 @@ describe('the frame', () => {
   const open = async (width: number, height: number) => {
     // Reduced motion, so nothing is measured while it's still moving.
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
-    await page.goto(`${origin}${BASE}/`);
+    await page.goto(`${origin}/`);
     return page;
   };
 
@@ -194,13 +194,13 @@ describe('the frame', () => {
 describe('the wall of components', () => {
   const open = async (reducedMotion: 'reduce' | 'no-preference') => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion });
-    await page.goto(`${origin}${BASE}/`);
+    await page.goto(`${origin}/`);
     return page;
   };
 
   it('sits beside the title on an upright tablet, and leaves room for what comes next', async () => {
     const page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
-    await page.goto(`${origin}${BASE}/`);
+    await page.goto(`${origin}/`);
     const title = (await page.getByRole('heading', { level: 1 }).boundingBox())!;
     const wall = (await page.locator('.site-wall').boundingBox())!;
     expect(wall.x).toBeGreaterThanOrEqual(title.x + title.width);

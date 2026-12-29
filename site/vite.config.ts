@@ -1,10 +1,10 @@
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
-// Pages of the live site that aren't Storybook. Storybook's build runs this too, so they always
-// ship together: see .storybook/main.ts.
+// Pages of the live site that aren't the website (www/) or Storybook. npm run build:live puts all
+// three in one folder, live-site/, so they always ship together.
 const dir = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 // Components with a docs page, so the 404 page can guess which one a mistyped address meant.
@@ -28,18 +28,30 @@ const api = (): Plugin => ({
   },
 });
 
+// The AI guidelines, so any AI tool can be given one link: <site>/parley.md.
+const guidelines = (): Plugin => ({
+  name: 'parley-guidelines',
+  apply: 'build',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'parley.md',
+      source: readFileSync(dir('../parley.md'), 'utf8'),
+    });
+  },
+});
+
 export default defineConfig({
   root: dir('.'),
   // Absolute, because a 404 page is served at whatever address was asked for, however deep.
   base: '/',
-  // Serves the favicon while working on the page. In the build, Storybook has already copied it.
+  // The favicon and logos, copied to the top of the live site.
   publicDir: dir('../brand'),
-  plugins: [react(), api()],
+  plugins: [react(), api(), guidelines()],
   define: { __COMPONENTS__: JSON.stringify(components) },
   build: {
-    outDir: dir('../storybook-static'),
+    outDir: dir('../live-site'),
     emptyOutDir: false,
-    copyPublicDir: false,
     assetsDir: 'site-assets',
     rolldownOptions: { input: [dir('404.html'), dir('search.html')] },
   },

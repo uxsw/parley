@@ -13,13 +13,15 @@ interface Props {
   date?: string;
   /** The h2 headings on the page: their ids and words. */
   contents?: { id: string; label: string }[];
+  /** Asks search engines not to list the page. */
+  unlisted?: boolean;
 }
 
-const { title, description, lede, date, contents = [] } = Astro.props;
+const { title, description, lede, date, contents = [], unlisted } = Astro.props;
 const written = date && new Date(`${date}T12:00:00Z`);
 ---
 
-<Page title={`${title} | Parley`} description={description}>
+<Page title={`${title} | Parley`} description={description} unlisted={unlisted}>
   <Container as="article" className="site-article">
     <Stack as="header" gap={4} className="site-article__header">
       <Stack gap={3}>

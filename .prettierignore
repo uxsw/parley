@@ -1,5 +1,6 @@
 dist
 storybook-static
+live-site
 playground/dist
 www/dist
 www/.astro

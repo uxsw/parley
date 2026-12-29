@@ -20,11 +20,12 @@ export const sections: HeaderLink[] = [
   { label: 'Get started', href: page('#start') },
 ];
 
+const storybook = `${elsewhere}/storybook/`;
 export const search = `${elsewhere}/search`;
 
 /** Places outside the website. */
 export const places: HeaderLink[] = [
-  { label: 'Storybook', href: `${elsewhere}/` },
+  { label: 'Storybook', href: storybook },
   { label: 'Search the docs', href: search },
   { label: 'GitHub', href: config.repoUrl },
 ];
@@ -41,7 +42,7 @@ export const current = (href: string, pathname: string): HeaderLink['current'] =
 export const components = docs.components.map(({ name, storyId, summary }) => ({
   name,
   summary,
-  href: `${elsewhere}/?path=/docs/${storyId}--docs`,
+  href: `${storybook}?path=/docs/${storyId}--docs`,
 }));
 
 export const componentHref = (name: string) =>

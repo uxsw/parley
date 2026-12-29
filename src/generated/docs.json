@@ -1429,7 +1429,7 @@
         },
         {
           "heading": "6. Put it online",
-          "body": "`npm run build:storybook` makes a website in `storybook-static/` that any web host can serve. Parley's\nis on Vercel.\n\nOn Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set\n`siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,\nand change the address in `docs/mcp.md` and `README.md`. [docs/mcp.md](mcp.md) explains how it works.\n\nOn GitHub, protect the `main` branch (**Settings → Branches**) and require the **check** job to pass,\nso a change that breaks contrast or a component can't be merged."
+          "body": "`npm run build:live` makes a folder, `live-site/`, that any web host can serve. It has the website at the\nmain address and Storybook at `/storybook/`. Parley's is on Vercel, which reads its settings from `vercel.json`.\nOn another host, make `/storybook` redirect to `/storybook/`, because Storybook doesn't load without the slash.\n\nThe website (`www/`) is about Parley, so rewrite it before you publish it.\n\nOn Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set\n`siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,\nand change the address in `docs/mcp.md` and `README.md`. [docs/mcp.md](mcp.md) explains how it works.\n\nOn GitHub, protect the `main` branch (**Settings → Branches**) and require the **check** job to pass,\nso a change that breaks contrast or a component can't be merged."
         },
         {
           "heading": "Updates",
