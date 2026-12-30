@@ -1,0 +1,181 @@
+// Table. See Table.guidance.md. A plain HTML table in a box of its own, which scrolls sideways when
+// there isn't room, so the page never does.
+@use 'table-tokens' as tokens;
+
+// How far each edge fades. Registered so they can be animated. The same way as Tabs.
+@property --_table-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --_table-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes pl-table-fade-start {
+  to {
+    --_table-fade-start: #{tokens.$table-fade-size};
+  }
+}
+
+@keyframes pl-table-fade-end {
+  from {
+    --_table-fade-end: #{tokens.$table-fade-size};
+  }
+}
+
+@layer pl.components {
+  // A container, so the caption can keep to the width people see, and so a wide table never
+  // stretches what it's in.
+  .pl-table {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    overflow: auto hidden;
+
+    // Something focused in a cell stops clear of the fade.
+    scroll-padding-inline: tokens.$table-fade-size;
+
+    // An edge with more past it fades out. The scrollbar stays, for people using a mouse. The fades
+    // follow the table's own scrolling, so there are none when it all fits.
+    @supports (animation-timeline: scroll()) {
+      --_table-fade-to: right;
+      --_table-fade-start-at: 0;
+      --_table-fade-end-at: 100%;
+
+      mask:
+        linear-gradient(currentcolor, currentcolor) no-clip subtract,
+        linear-gradient(to var(--_table-fade-to), currentcolor, transparent)
+          var(--_table-fade-start-at) 0 / var(--_table-fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--_table-fade-to), transparent, currentcolor)
+          var(--_table-fade-end-at) 0 / var(--_table-fade-end) 100% no-repeat no-clip;
+      animation:
+        pl-table-fade-start linear both,
+        pl-table-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 tokens.$table-fade-size,
+        calc(100% - #{tokens.$table-fade-size}) 100%;
+
+      &:dir(rtl) {
+        --_table-fade-to: left;
+        --_table-fade-start-at: 100%;
+        --_table-fade-end-at: 0;
+      }
+    }
+
+    // Nobody can scroll paper.
+    @media print {
+      overflow: visible;
+      mask: none;
+    }
+  }
+
+  // Fills its box, and text wraps to fit. In a narrow box, such as on a phone, that would squeeze the
+  // columns, so the table is as wide as its text instead, up to a limit. The sum below is that switch:
+  // it's huge in a narrow box, so the limit applies, and negative in a wide one, so it doesn't.
+  .pl-table__table {
+    --_table-if-narrow: calc((#{tokens.$table-narrow-width} - 100%) * 999);
+
+    width: max-content;
+    min-width: 100%;
+    max-width: max(100%, min(#{tokens.$table-scroll-width}, var(--_table-if-narrow)));
+    border-collapse: collapse;
+    color: tokens.$table-fg;
+    font-size: tokens.$table-font-size;
+    font-variant-numeric: tabular-nums;
+    line-height: tokens.$table-line-height;
+
+    // A row you can do something in is tinted, so it's clear which row a link or button belongs to.
+    // Not one with an outlined button or a field: that stands out already, and its outline, or a
+    // Select's fill, would be too faint on the tint.
+    > tbody
+      > tr:has(:any-link, button):not(:has(.pl-button--secondary, .pl-select, input, textarea)) {
+      transition: background-color tokens.$table-hover-duration tokens.$table-hover-easing;
+
+      &:is(:hover, :focus-within) {
+        background-color: tokens.$table-row-bg-hover;
+
+        // Forced colours take the tint away, so the row gets an outline instead.
+        @media (forced-colors: active) {
+          outline: tokens.$table-border-width solid Highlight;
+          outline-offset: calc(-1 * #{tokens.$table-border-width});
+        }
+      }
+    }
+  }
+
+  .pl-table__caption {
+    padding-block-end: tokens.$table-caption-gap;
+    color: tokens.$table-caption-fg;
+    font-family: tokens.$table-caption-font-family;
+    font-size: tokens.$table-caption-font-size;
+    font-weight: tokens.$table-caption-font-weight;
+    line-height: tokens.$table-caption-line-height;
+    text-align: start;
+  }
+
+  // Wraps to the width people see, not the table's, and stops short of the fade.
+  .pl-table__caption-text {
+    display: block;
+    max-width: calc(100cqi - #{tokens.$table-fade-size});
+    overflow-wrap: anywhere;
+  }
+
+  // Everything in a row lines up with its first line of text, which sits in the middle of a row that
+  // has only one.
+  .pl-table__header,
+  .pl-table__cell {
+    --_table-content-height: 1lh;
+
+    padding-block: calc((#{tokens.$table-row-height} - var(--_table-content-height)) / 2);
+    padding-inline: tokens.$table-cell-padding-inline;
+    border-block-end: tokens.$table-border-width solid tokens.$table-border;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .pl-table__cell:has(.pl-button) {
+    --_table-content-height: #{tokens.$table-control-height};
+  }
+
+  // A column of buttons takes only the room it needs, so they sit at the end of the row.
+  .pl-table__cell:has(> .pl-button) {
+    width: 0;
+    white-space: nowrap;
+  }
+
+  // A quiet button has no edge to see, so its words line up with the column's heading instead.
+  .pl-table__cell:has(> .pl-button--tertiary:first-child) {
+    --_table-button-edge: calc(
+      #{tokens.$table-control-padding-inline} + #{tokens.$table-border-width}
+    );
+
+    padding-inline-start: calc(#{tokens.$table-cell-padding-inline} - var(--_table-button-edge));
+  }
+
+  .pl-table__header {
+    font-weight: tokens.$table-header-font-weight;
+
+    // The heading of a column. A row's own heading looks like the start of its row.
+    &[scope='col'] {
+      border-block-end-color: tokens.$table-header-border;
+      color: tokens.$table-header-fg;
+      font-size: tokens.$table-header-font-size;
+      vertical-align: bottom;
+    }
+  }
+
+  // Numbers line up by their last digit, so their sizes can be compared at a glance.
+  .pl-table__header--numeric,
+  .pl-table__cell--numeric {
+    text-align: end;
+  }
+
+  .pl-table__cell--numeric {
+    white-space: nowrap;
+  }
+}

@@ -344,41 +344,9 @@
   color: var(--pl-color-text-subtle);
 }
 
-/* Data table */
+/* An ID or a branch, in a table */
 
-.specimen-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-}
-
-.specimen-table th,
-.specimen-table td {
-  height: var(--pl-touch-size-lg);
-  padding: 0 var(--pl-space-3);
-  border-bottom: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-  text-align: start;
-  white-space: nowrap;
-}
-
-/* The row under the pointer or holding focus takes the hover tint, so its action is clearly that
-   row's. Actions are always shown, and only on rows where they apply. */
-.specimen-table tbody tr {
-  transition: background-color var(--pl-duration-fast) var(--pl-easing-standard);
-
-  &:hover,
-  &:focus-within {
-    background-color: var(--pl-color-action-tertiary-background-hover);
-  }
-}
-
-.specimen-table th {
-  color: var(--pl-color-text-subtle);
-  font-size: var(--pl-font-size-sm);
-  font-weight: var(--pl-font-weight-semibold);
-}
-
-.specimen-table__ref {
+.specimen-ref {
   font-family: var(--pl-font-family-mono);
 }
 

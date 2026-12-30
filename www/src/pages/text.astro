@@ -1,6 +1,7 @@
 ---
 import { Alert, Button } from '../../../src';
 import Article from '../layouts/Article.astro';
+import { BeakTable } from '../writing/BeakTable';
 
 // Every long-form text style in one place, to check them. Delete it when the first article is built.
 const contents = [
@@ -86,33 +87,8 @@ const contents = [
 
 <Button variant="primary" size="lg" onClick={() => save({ project: 'annual-report', notify: true })}>Save changes</Button>`}</code></pre>
   <p>So does a table with too many columns for the screen.</p>
-  <div class="site-text__table" tabindex="0" role="region" aria-label="Where the beak is used">
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Component</th>
-          <th scope="col">Beak</th>
-          <th scope="col">Why</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Button</th>
-          <td>Always</td>
-          <td>It’s offering you something to do.</td>
-        </tr>
-        <tr>
-          <th scope="row">TextInput</th>
-          <td>While focused</td>
-          <td>It’s your turn, but only while you type.</td>
-        </tr>
-        <tr>
-          <th scope="row">Select</th>
-          <td>Never</td>
-          <td>It has an eye that blinks.</td>
-        </tr>
-      </tbody>
-    </table>
+  <div>
+    <BeakTable client:load />
   </div>
   <hr />
   <p>A line on its own marks the end, or a change of subject too small for a heading.</p>

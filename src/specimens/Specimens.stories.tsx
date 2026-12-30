@@ -29,6 +29,9 @@ import {
   Select,
   Stack,
   Switch,
+  Table,
+  TableCell,
+  TableHeader,
   Tabs,
   Textarea,
   TextInput,
@@ -412,42 +415,45 @@ function DeploymentsTable() {
   const close = () => setCancelling(null);
   return (
     <>
-      <table className="specimen-table">
-        <caption className="pl-visually-hidden">Deployments</caption>
+      <Table caption="Deployments" hideCaption>
         <thead>
           <tr>
-            <th scope="col">Deployment</th>
-            <th scope="col">Project</th>
-            <th scope="col">Branch</th>
-            <th scope="col">Created</th>
-            <th scope="col">Status</th>
-            <th scope="col">Actions</th>
+            <TableHeader>Deployment</TableHeader>
+            <TableHeader>Project</TableHeader>
+            <TableHeader>Branch</TableHeader>
+            <TableHeader>Created</TableHeader>
+            <TableHeader>Status</TableHeader>
+            <TableHeader>Actions</TableHeader>
           </tr>
         </thead>
         <tbody>
           {DEPLOYMENTS.map((d) => (
             <tr key={d.id}>
-              <td className="specimen-table__ref">{d.id}</td>
-              <td>
+              <TableHeader scope="row">
+                <span className="specimen-ref">{d.id}</span>
+              </TableHeader>
+              <TableCell>
                 <Link href={`#${d.project}`}>{d.project}</Link>
-              </td>
-              <td className="specimen-table__ref">{d.branch}</td>
-              <td>{d.created}</td>
-              <td>
+              </TableCell>
+              <TableCell>
+                <span className="specimen-ref">{d.branch}</span>
+              </TableCell>
+              <TableCell>{d.created}</TableCell>
+              <TableCell>
                 <span className={`specimen-tag specimen-tag--${d.tone}`}>{d.status}</span>
-              </td>
-              <td className="specimen-table__action">
+              </TableCell>
+              <TableCell>
                 {/* Only a build that hasn't finished can be cancelled. */}
                 {(d.status === 'Building' || d.status === 'Queued') && (
                   <Button size="sm" variant="tertiary" onClick={() => setCancelling(d.id)}>
                     Cancel<span className="pl-visually-hidden"> {d.id}</span>
                   </Button>
                 )}
-              </td>
+              </TableCell>
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
       <Dialog
         open={cancelling !== null}
         onClose={close}
