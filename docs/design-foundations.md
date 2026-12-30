@@ -189,6 +189,8 @@ Rules that keep it a language rather than a decoration:
   in a grid. They have four 8px corners, and the beaks are left to the buttons inside. *Added 20 Dec 2026.*
 - **A menu has no beak.** It's a list like Select's, with four 8px corners, and the button that opens it has the
   beak. *Added 23 Dec 2026.*
+- **An accordion has no beak.** Its rows come in sets, like cards, with hairlines between them and no box. Its arrow is
+  plain, not an eye: it turns, and never blinks. *Added 30 Dec 2026.*
 - **A dialog keeps its beak.** It interrupts to ask something, so it is speaking. Its other three corners are
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*

@@ -1,0 +1,13 @@
+{
+  "id": "common-questions",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section headed 'Common questions' with eight questions about ordering from an online shop. Each opens to show its answer. People often want to read several at once, and should be able to open them all in one go.",
+  "expect": [
+    { "pattern": "<AccordionATTRSopenAllButton", "description": "one button opens them all" },
+    {
+      "pattern": "<AccordionItemATTRStitle=",
+      "description": "each question is a row with a title"
+    },
+    { "pattern": "<h2[\\s>]", "description": "the set has a heading above it" }
+  ]
+}

@@ -242,6 +242,19 @@ describe('the inspection report', () => {
     await page.close();
   });
 
+  it('prints every station open', async () => {
+    // With motion allowed, because closed stations are given no height so that they can slide.
+    const page = await browser.newPage({ reducedMotion: 'no-preference' });
+    await page.goto(`${origin}/inspection/`);
+    await page.emulateMedia({ media: 'print' });
+    const heights = await page
+      .locator('.site-stations__findings')
+      .evaluateAll((all) => all.map((findings) => findings.closest('details')!.offsetHeight));
+    expect(heights).toHaveLength(10);
+    expect(Math.min(...heights)).toBeGreaterThan(150);
+    await page.close();
+  });
+
   it('opens a station by keyboard', async () => {
     const page = await open(1280, 800);
     const station = page.locator('.site-stations details').first();
@@ -256,6 +269,8 @@ describe('the inspection report', () => {
     ['phone', 320, 640],
   ])('opens every station at once, and is still accessible and fits on a %s', async (_, w, h) => {
     const page = await open(w, h);
+    // The button works once React has started on the page.
+    await page.locator('astro-island:not([ssr]) .site-stations').waitFor();
     await page.getByRole('button', { name: 'Open all' }).click();
     await page.getByRole('button', { name: 'Close all' }).waitFor();
     expect(await page.locator('.site-stations details:not([open])').count()).toBe(0);

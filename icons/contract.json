@@ -6,8 +6,8 @@
       "usedBy": ["Dialog", "Alert", "TextInput"]
     },
     "chevron-down": {
-      "description": "Opens a list below.",
-      "usedBy": ["Select", "Combobox"]
+      "description": "Opens something below, such as a list or a row of an accordion.",
+      "usedBy": ["Select", "Combobox", "Accordion"]
     },
     "menu": {
       "description": "Opens a site's main menu.",

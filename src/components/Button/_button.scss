@@ -59,7 +59,7 @@
 
     // A button with a menu open keeps its hover fill, so it's clear which menu it is.
     &:hover,
-    &[aria-expanded='true'] {
+    &[aria-haspopup][aria-expanded='true'] {
       border-color: var(--_button-border-hover);
       background-color: var(--_button-bg-hover);
     }
@@ -79,7 +79,7 @@
         border-radius tokens.$button-beak-duration tokens.$button-beak-easing;
 
       &:hover,
-      &[aria-expanded='true'] {
+      &[aria-haspopup][aria-expanded='true'] {
         background-color: var(--_button-bg);
         background-size: 100% 100%;
       }

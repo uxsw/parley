@@ -1,0 +1,163 @@
+// Accordion. See Accordion.guidance.md. Each row is the browser's own <details>, which opens and
+// closes it, tells screen readers which, and lets Find in page look inside.
+@use 'accordion-tokens' as tokens;
+
+@layer pl.components {
+  // The Open all button, then the rows, which sit in a box of their own so that they touch.
+  .pl-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$accordion-gap;
+  }
+
+  .pl-accordion__open-all {
+    align-self: start;
+  }
+
+  .pl-accordion__item {
+    --_accordion-turn: -90deg;
+
+    border-block-start: tokens.$accordion-border-width solid tokens.$accordion-border;
+
+    &:last-child {
+      border-block-end: tokens.$accordion-border-width solid tokens.$accordion-border;
+    }
+
+    // Closed, the arrow points the way the text runs.
+    &:dir(rtl) {
+      --_accordion-turn: 90deg;
+    }
+
+    &[open] {
+      --_accordion-turn: 0deg;
+    }
+
+    // The row slides open where the browser can animate to a height it hasn't been told. Elsewhere it
+    // opens at once.
+    @supports (interpolate-size: allow-keywords) {
+      @media screen and (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          interpolate-size: allow-keywords;
+          overflow: clip;
+          transition:
+            block-size tokens.$accordion-open-duration tokens.$accordion-open-easing,
+            content-visibility tokens.$accordion-open-duration allow-discrete;
+        }
+
+        // Opening, the content is there at once, so a page can open a row and move focus into it.
+        &[open]::details-content {
+          transition: block-size tokens.$accordion-open-duration tokens.$accordion-open-easing;
+        }
+
+        &:not([open])::details-content {
+          block-size: 0;
+        }
+      }
+    }
+
+    // Nobody can open a row on paper.
+    @media print {
+      --_accordion-turn: 0deg;
+
+      &::details-content {
+        block-size: auto;
+        content-visibility: visible;
+      }
+    }
+  }
+
+  .pl-accordion__row {
+    display: flex;
+    gap: tokens.$accordion-row-gap;
+    min-height: tokens.$accordion-row-height;
+    padding: tokens.$accordion-row-padding-block tokens.$accordion-row-padding-inline;
+    border-radius: tokens.$accordion-row-radius;
+    font-size: tokens.$accordion-title-font-size;
+    line-height: tokens.$accordion-title-line-height;
+    list-style: none;
+    cursor: pointer;
+    outline-color: tokens.$accordion-focus;
+    transition: background-color tokens.$accordion-hover-duration tokens.$accordion-hover-easing;
+
+    // Safari's own arrow.
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background-color: tokens.$accordion-row-bg-hover;
+    }
+
+    &:focus-visible {
+      outline-offset: calc(-1 * #{tokens.$accordion-focus-inset});
+      animation: none;
+    }
+  }
+
+  // Level with the first line of the title, however many it has.
+  .pl-accordion__arrow {
+    align-items: center;
+    width: tokens.$accordion-icon-size;
+    height: 1lh;
+    color: tokens.$accordion-icon-fg;
+    rotate: var(--_accordion-turn);
+
+    > svg {
+      height: tokens.$accordion-icon-size;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: rotate tokens.$accordion-open-duration tokens.$accordion-open-easing;
+    }
+  }
+
+  // The details sit at the end of the row, or under the title when there isn't room beside it.
+  .pl-accordion__label {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: tokens.$accordion-text-gap tokens.$accordion-row-gap;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pl-accordion__text {
+    display: flex;
+    flex: 1 1 tokens.$accordion-text-min-width;
+    flex-direction: column;
+    gap: tokens.$accordion-text-gap;
+    min-width: 0;
+  }
+
+  .pl-accordion__title {
+    color: tokens.$accordion-title-fg;
+    font-family: tokens.$accordion-title-font-family;
+    font-weight: tokens.$accordion-title-font-weight;
+  }
+
+  .pl-accordion__description,
+  .pl-accordion__meta {
+    color: tokens.$accordion-description-fg;
+    font-size: tokens.$accordion-description-font-size;
+    font-weight: tokens.$accordion-description-font-weight;
+    line-height: tokens.$accordion-description-line-height;
+  }
+
+  .pl-accordion__meta {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Starts level with the title.
+  .pl-accordion__content {
+    --_accordion-arrow-space: calc(#{tokens.$accordion-icon-size} + #{tokens.$accordion-row-gap});
+
+    display: flex;
+    flex-direction: column;
+    gap: tokens.$accordion-content-gap;
+    padding-block: tokens.$accordion-content-padding-start tokens.$accordion-content-padding-end;
+    padding-inline: calc(#{tokens.$accordion-row-padding-inline} + var(--_accordion-arrow-space))
+      tokens.$accordion-row-padding-inline;
+    overflow-wrap: break-word;
+  }
+}

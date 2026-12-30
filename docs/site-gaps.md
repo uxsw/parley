@@ -23,7 +23,7 @@ get back into the system:
 | Equal columns, as many as fit | The home page, and in the playground and Storybook examples | 4 | Four sets of rules, now deleted | Parley has [Grid](../src/components/Grid/Grid.guidance.md) |
 | An example with a caption below, in a grid with more space between its rows | The home page, twice | 2 | `.site-library`, `.site-details`, now deleted | Parley has a Showcase [recipe](recipes.md) |
 | Colour swatches to choose from | The home page's colour picker | 1 | `.site-feathers` | Open |
-| An accordion: rows that open to show more. Tabs hide all but one, and people want several open to compare them | The inspection page's ten stations | 1 | `.site-stations`, on the browser's own `<details>` | Open |
+| An accordion: rows that open to show more. Tabs hide all but one, and people want several open to compare them | The inspection page's ten stations | 1 | Its own rows on `<details>`, now deleted | Parley has [Accordion](../src/components/Accordion/Accordion.guidance.md) |
 | A status: a coloured dot with a word, such as Healthy. Alert is a whole message, and AiLabel only means AI | The inspection page | 1 | `.site-stations__light`, with the feedback `solid` and `border` colours, which no component uses yet | Open |
 | A score out of ten, or a simple bar chart. Parley has the colours for charts (`color.data`), but nothing that draws one | The inspection page, twice | 2 | `.site-scorecard`, `.site-history` | Open |
 | A very large figure with a few words beside it. The biggest text size is for page titles | The inspection page's total | 1 | `.site-scorecard__total`, at twice `5xl` | Open |

@@ -12,6 +12,7 @@
     "semantic/surface-subtle",
     "semantic/surface-inverse",
     "semantic/surface-brand",
+    "component/accordion",
     "component/ai-answer",
     "component/ai-label",
     "component/alert",
