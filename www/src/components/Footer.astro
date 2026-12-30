@@ -5,7 +5,13 @@ import { licence, places, sections } from '../site';
 
 <Footer links={[...sections, ...places]}>
   <p>
-    <strong>Parley is made by John Cowen.</strong>
+    <strong>
+      Parley is made by{' '}
+      <a href="https://johncowen.co.uk" class="pl-link pl-link--subtle">
+        John Cowen
+      </a>
+      .
+    </strong>
   </p>
   <p>
     It’s free to use, copy and change, under the <a href={licence}>MIT licence</a>.
