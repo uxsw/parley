@@ -11,12 +11,13 @@ const elsewhere = import.meta.env.DEV ? config.siteUrl : '';
 export const page = (path = '') => base + path;
 
 /**
- * The website's sections, in order. For now they're parts of the home page. Give one its own address
+ * The website's sections, in order. Most are parts of the home page for now. Give one its own address
  * when its first page is built.
  */
 export const sections: HeaderLink[] = [
   { label: 'Components', href: page('#components') },
   { label: 'How it’s made', href: page('#made') },
+  { label: 'Inspection', href: page('inspection/') },
   { label: 'Get started', href: page('#start') },
 ];
 

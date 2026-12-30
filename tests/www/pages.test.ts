@@ -226,3 +226,48 @@ describe('the wall of components', () => {
     await page.close();
   });
 });
+
+describe('the inspection report', () => {
+  const open = async (width: number, height: number) => {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    await page.goto(`${origin}/inspection/`);
+    return page;
+  };
+
+  it('has a square for every point in the total', async () => {
+    const page = await open(1280, 800);
+    const total = await page.locator('.site-scorecard__total strong').textContent();
+    expect(await page.locator('.site-scorecard__points i').count()).toBe(100);
+    expect(await page.locator('.site-scorecard__point--scored').count()).toBe(Number(total));
+    await page.close();
+  });
+
+  it('opens a station by keyboard', async () => {
+    const page = await open(1280, 800);
+    const station = page.locator('.site-stations details').first();
+    await station.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    expect(await station.getByRole('heading', { name: 'What needs work' }).isVisible()).toBe(true);
+    await page.close();
+  });
+
+  it.each([
+    ['desktop', 1280, 800],
+    ['phone', 320, 640],
+  ])('opens every station at once, and is still accessible and fits on a %s', async (_, w, h) => {
+    const page = await open(w, h);
+    await page.getByRole('button', { name: 'Open all' }).click();
+    await page.getByRole('button', { name: 'Close all' }).waitFor();
+    expect(await page.locator('.site-stations details:not([open])').count()).toBe(0);
+    await page.addScriptTag({ path: axe });
+    const violations = await page.evaluate(async () => {
+      const { axe } = window as unknown as { axe: { run(): Promise<AxeResults> } };
+      return (await axe.run()).violations.map((v) => v.id);
+    });
+    expect(violations).toEqual([]);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await page.close();
+  });
+});
