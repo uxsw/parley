@@ -1462,6 +1462,8 @@ describe('Table', () => {
     expect(getComputedStyle(box()).outlineStyle).toBe('solid');
     await userEvent.keyboard('{ArrowRight}');
     await vi.waitFor(() => expect(box().scrollLeft).toBeGreaterThan(0));
+    await userEvent.keyboard('{ArrowLeft}');
+    await vi.waitFor(() => expect(box().scrollLeft).toBe(0));
   });
 
   test('Tab skips a table that fits, and moves through its links and buttons in order', async () => {

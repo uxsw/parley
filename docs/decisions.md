@@ -26,7 +26,8 @@ Newest first. One entry per proposal:
 - **A caption is required,** because it's the table's name. `hideCaption` hides it when a heading above says the same.
 - **The look:** hairlines, with a darker one under the column headings. No box, stripes or beak.
 - **Only rows with a link or quiet button are tinted on hover.** Tinting every row suggests they can all be pressed. Rows with an outlined
-  button or field aren't tinted either: the outline would only reach 2.9:1 on the tint, and it stands out already.
+  button or a field aren't tinted either: the outline would only reach 2.9:1 on the tint, a Select's fill only 1.03:1, and they
+  stand out already. In forced colours, where tints are lost, the row gets an outline instead.
 - **The tint is neutral, not petrol** as the Dashboard's was. A quiet button's own hover is the same petrol, so it disappeared.
 - **Small screens:** in a space narrower than 24rem the table scrolls sideways in its own box. In a wider one, text wraps to fit. The box
   is only a Tab stop when there's something to scroll, as in Dialog.

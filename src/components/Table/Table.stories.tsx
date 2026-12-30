@@ -4,6 +4,7 @@ import { Button } from '../Button/Button';
 import { Icon } from '../Icon/Icon';
 import { Link } from '../Link/Link';
 import { Menu } from '../Menu/Menu';
+import { Select } from '../Select/Select';
 import { Stack } from '../Stack/Stack';
 import { Table, TableCell, TableHeader } from './Table';
 
@@ -241,6 +242,71 @@ export const TestScrolls: Story = {
     await expect(caption.getBoundingClientRect().right).toBeLessThan(
       box.getBoundingClientRect().right,
     );
+  },
+};
+
+/** A web address in the caption wraps, so a table that fits doesn't scroll. */
+export const TestLongCaption: Story = {
+  tags: hidden,
+  decorators: narrow,
+  args: {
+    caption: 'https://example.com/a/very/long/address/without_any_spaces_or_hyphens_in_it',
+    children: (
+      <tbody>
+        <tr>
+          <TableHeader scope="row">Home</TableHeader>
+          <TableCell>None</TableCell>
+        </tr>
+      </tbody>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const box = boxIn(canvasElement);
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);
+  },
+};
+
+/** Only rows with a link or quiet button are tinted. A Select would be too faint on the tint. */
+export const TestTint: Story = {
+  tags: hidden,
+  args: {
+    children: (
+      <tbody>
+        <tr>
+          <TableHeader scope="row">
+            <Link href="#ada">Ada</Link>
+          </TableHeader>
+          <TableCell>Admin</TableCell>
+        </tr>
+        <tr>
+          <TableHeader scope="row">Grace</TableHeader>
+          <TableCell>
+            <Select
+              label="Role for Grace"
+              size="sm"
+              options={[
+                { value: 'admin', label: 'Admin' },
+                { value: 'editor', label: 'Editor' },
+              ]}
+              defaultValue="admin"
+            />
+          </TableCell>
+        </tr>
+      </tbody>
+    ),
+  },
+  play: async ({ canvas }) => {
+    const none = 'rgba(0, 0, 0, 0)';
+    const link = canvas.getByRole('link', { name: 'Ada' });
+    link.focus();
+    await waitFor(() =>
+      expect(getComputedStyle(link.closest('tr')!).backgroundColor).not.toBe(none),
+    );
+
+    const select = canvas.getByRole('combobox', { name: 'Role for Grace' });
+    select.focus();
+    await waitFor(() => expect(getComputedStyle(link.closest('tr')!).backgroundColor).toBe(none));
+    await expect(getComputedStyle(select.closest('tr')!).backgroundColor).toBe(none);
   },
 };
 

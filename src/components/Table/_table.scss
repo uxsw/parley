@@ -90,13 +90,20 @@
     line-height: tokens.$table-line-height;
 
     // A row you can do something in is tinted, so it's clear which row a link or button belongs to.
-    // Not one with an outlined button or field: that stands out already, and its outline would be too
-    // faint on the tint.
-    > tbody > tr:has(:any-link, button):not(:has(.pl-button--secondary, input, textarea)) {
+    // Not one with an outlined button or a field: that stands out already, and its outline, or a
+    // Select's fill, would be too faint on the tint.
+    > tbody
+      > tr:has(:any-link, button):not(:has(.pl-button--secondary, .pl-select, input, textarea)) {
       transition: background-color tokens.$table-hover-duration tokens.$table-hover-easing;
 
       &:is(:hover, :focus-within) {
         background-color: tokens.$table-row-bg-hover;
+
+        // Forced colours take the tint away, so the row gets an outline instead.
+        @media (forced-colors: active) {
+          outline: tokens.$table-border-width solid Highlight;
+          outline-offset: calc(-1 * #{tokens.$table-border-width});
+        }
       }
     }
   }
@@ -115,6 +122,7 @@
   .pl-table__caption-text {
     display: block;
     max-width: calc(100cqi - #{tokens.$table-fade-size});
+    overflow-wrap: anywhere;
   }
 
   // Everything in a row lines up with its first line of text, which sits in the middle of a row that
