@@ -34,8 +34,9 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
       <Stack gap={3}>
         <h1>Parley design system</h1>
         <p>
-          Components, tokens and guidance for data-led software, kept in step between Figma and
-          code. Take a free copy and make it your own.
+          An exploratory design system I’m building to learn how AI and design systems work
+          together. It has components, tokens and guidance, kept in step between Figma and code.
+          Take a free copy and make it your own.
         </p>
       </Stack>
       <Stack direction="row" gap={3}>
@@ -52,10 +53,11 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 
   <Container as="section" id="components" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>Components you can try</h2>
+      <h2>Parley's components</h2>
       <p>
-        These are the real ones, not pictures. Use them here, then open one in Storybook for its
-        guidance, code and examples. Parley is in alpha, so some details will still change.
+        It’s a small set for now, and I’m adding more gradually. These are the real components, so
+        try them here, then open one in Storybook for its guidance, code and examples. Parley is in
+        alpha, so some details will still change.
       </p>
     </Stack>
     <Library client:load components={components} />
@@ -65,8 +67,9 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
     <Stack gap={2} className="site-band__lead">
       <h2>Change a colour once</h2>
       <p>
-        Every colour has a name and one job. Pick a new colour for the main button and see where it
-        goes.
+        Parley’s tokens are built in layers, so it’s easy to make changes or add a theme for a
+        different brand. Tokens cover more than colour, but colour shows it best. Pick a new one for
+        the main button and see where it goes.
       </p>
     </Stack>
     <div class="site-change" id="change">
@@ -119,8 +122,11 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
 
   <Container as="section" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>Small things, done properly</h2>
-      <p>Parley’s character is in how it behaves.</p>
+      <h2>Small things, big character</h2>
+      <p>
+        Parley has a strong character on purpose. The challenge has been keeping it without making
+        pages less flexible or cohesive, so it lives in small details that don’t get in the way.
+      </p>
     </Stack>
     <Details client:load />
   </Container>
@@ -128,7 +134,11 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
   <Container as="section" id="made" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>How it’s made</h2>
-      <p>Parley is built in the open, and the reasons are written down as well as the rules.</p>
+      <p>
+        Parley is built in the open. I’m exploring how AI and design systems can work together, and
+        I’m often running before I can walk. There will be mistakes, but they’re helping me learn
+        and think about where design systems are heading.
+      </p>
     </Stack>
     <ul class="pl-grid" role="list">
       <Stack as="li" gap={2}>
