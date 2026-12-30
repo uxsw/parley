@@ -76,6 +76,8 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Checkbox: Select all                   | Tab to "Select all documents" and press Space twice      | That it's mixed, then ticked, then not ticked                                         |
 | Switch: Default                        | Tab to it and press Space                                | "Switch", and on or off each time it changes                                          |
 | Switch: When a change can’t be saved   | Tab to it, press Space, then wait                        | That it's on, then the error, once                                                    |
+| Accordion: With descriptions and details | Tab to a row and press Space                             | Its title, description and details, and that it's closed, then open                   |
+| Accordion: With a button to open them all | Tab to "Open all" and press Space                        | That the button is now expanded, or its new name, "Close all"                         |
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
 | Tabs: With counts                      | Tab in, then press Right Arrow                           | Each tab's name, then its count                                                       |

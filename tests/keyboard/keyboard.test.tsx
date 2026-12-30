@@ -9,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/styles/parley.scss';
 import {
+  Accordion,
+  AccordionItem,
   AiLabel,
   Alert,
   Button,
@@ -1186,6 +1188,85 @@ describe('Showcase', () => {
       await userEvent.tab();
       await expect.element(element).toHaveFocus();
     }
+  });
+});
+
+describe('Accordion', () => {
+  const rows = () => [...container.querySelectorAll('details')];
+  const open = () => rows().map((row) => row.open);
+  const summary = (i: number) => rows()[i].querySelector('summary')!;
+  const accordion = (
+    <Accordion openAllButton>
+      <AccordionItem title="First">
+        <a href="#first">Inside the first</a>
+      </AccordionItem>
+      <AccordionItem title="Second">
+        <a href="#second">Inside the second</a>
+      </AccordionItem>
+    </Accordion>
+  );
+
+  test('Enter and Space open and close a row, and focus stays on it', async () => {
+    render(accordion);
+    await userEvent.tab();
+    await expect.element(button('Open all')).toHaveFocus();
+    await userEvent.tab();
+    for (const key of ['{Enter}', ' ']) {
+      await userEvent.keyboard(key);
+      expect(open()).toEqual([true, false]);
+      expect(document.activeElement).toBe(summary(0));
+      await userEvent.keyboard(key);
+      expect(open()).toEqual([false, false]);
+    }
+  });
+
+  // Two frames after it opens, long before it has finished sliding.
+  const frames = () =>
+    new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+
+  test('Tab skips what is in a closed row, and goes through an open one', async () => {
+    render(accordion);
+    summary(0).focus();
+    await userEvent.tab();
+    expect(document.activeElement).toBe(summary(1));
+    await userEvent.keyboard('{Enter}');
+    await frames();
+    await userEvent.tab();
+    await expect.element(page.getByRole('link', { name: 'Inside the second' })).toHaveFocus();
+  });
+
+  test('arrow keys leave focus where it is, so they can scroll the page', async () => {
+    render(accordion);
+    summary(0).focus();
+    await userEvent.keyboard('{ArrowDown}{End}');
+    expect(document.activeElement).toBe(summary(0));
+  });
+
+  test('Enter on Open all opens every row, then closes them', async () => {
+    render(accordion);
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    expect(open()).toEqual([true, true]);
+    await expect.element(button('Close all')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(open()).toEqual([false, false]);
+  });
+
+  test('a link to something in a closed row opens it', async () => {
+    render(
+      <>
+        <a href="#returns">Returns</a>
+        <Accordion>
+          <AccordionItem title="Returning something">
+            <p id="returns">Within 30 days.</p>
+          </AccordionItem>
+        </Accordion>
+      </>,
+    );
+    await userEvent.tab();
+    await userEvent.keyboard('{Enter}');
+    await expect.poll(open).toEqual([true]);
+    history.replaceState(null, '', location.pathname + location.search);
   });
 });
 

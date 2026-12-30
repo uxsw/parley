@@ -1,6 +1,15 @@
 ---
 import { getImage } from 'astro:assets';
-import { AiLabel, Button, Container, Grid, Icon, Link, Stack } from '../../../src';
+import {
+  Accordion,
+  AccordionItem,
+  AiLabel,
+  Button,
+  Container,
+  Grid,
+  Link,
+  Stack,
+} from '../../../src';
 import ask from '../inspection/ask.png';
 import invite from '../inspection/invite.png';
 import team from '../inspection/team.png';
@@ -135,16 +144,10 @@ const screens = [
         to see what’s working and what still needs work.
       </p>
     </Stack>
-    <div class="site-stations">
-      <Button variant="secondary" size="sm" id="open-stations" hidden>
-        Open all
-      </Button>
+    <Accordion client:load openAllButton className="site-stations">
       {stations.map((station) => (
-        <details>
-          <summary>
-            <Icon name="chevron-down" className="site-stations__arrow" />
-            <span class="site-stations__name">{station.name}</span>{' '}
-            <span class="site-stations__summary">{station.summary}</span>{' '}
+        <AccordionItem title={station.name} description={station.summary}>
+          <span slot="meta" class="site-stations__result">
             <span
               class:list={[
                 'site-stations__light',
@@ -155,7 +158,7 @@ const screens = [
             </span>{' '}
             <span class="site-stations__score">{station.score}/10</span>{' '}
             <span class="site-stations__change">{change(station)}</span>
-          </summary>
+          </span>
           <div class="site-stations__findings">
             <div>
               <h3>What’s working</h3>
@@ -174,13 +177,13 @@ const screens = [
               </ul>
             </div>
           </div>
-        </details>
+        </AccordionItem>
       ))}
-      <p class="site-stations__key">
-        Healthy is 8 to 10, has gaps is 4 to 7, and broken or missing is 0 to 3. Changes are since
-        12 December.
-      </p>
-    </div>
+    </Accordion>
+    <p class="site-stations__key">
+      Healthy is 8 to 10, has gaps is 4 to 7, and broken or missing is 0 to 3. Changes are since 12
+      December.
+    </p>
   </Container>
 
   <Container as="section" className="site-band">
@@ -290,20 +293,3 @@ const screens = [
     </dl>
   </Container>
 </Page>
-
-<script>
-  // The browser opens and closes each station. This button does them all, so it needs JavaScript.
-  const button = document.querySelector<HTMLButtonElement>('#open-stations')!;
-  const all = [...document.querySelectorAll<HTMLDetailsElement>('.site-stations details')];
-  const allOpen = () => all.every((station) => station.open);
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    const open = !allOpen();
-    all.forEach((station) => (station.open = open));
-  });
-  all.forEach((station) =>
-    station.addEventListener('toggle', () => {
-      button.textContent = allOpen() ? 'Close all' : 'Open all';
-    }),
-  );
-</script>

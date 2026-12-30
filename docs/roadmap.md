@@ -169,6 +169,8 @@ the component being worked on are noted here, and picked up when each one's turn
   ring too.
 - **Four items in a Grid** can fall as three and one. It could go from four to two instead, if it looks wrong often enough.
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
+- **More for Accordion**, when something needs it: only one row open at a time, rows a page can open itself, and rows that are
+  headings.
 - **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page. A panel from the side
   was also tried for the main menu, and would suit an app's long navigation on a phone.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label
@@ -188,7 +190,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Grid, Frame, Skeleton, AiLabel, PromptField, AiAnswer, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Accordion, Grid, Frame, Skeleton, AiLabel, PromptField, AiAnswer, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

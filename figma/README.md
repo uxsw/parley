@@ -79,7 +79,7 @@ Sizes are already in pixels, so the plugin's base font size setting doesn't matt
 Each component has its own page, named as in its guidance, with the component in a section and
 examples below it. Recipes have pages of their own, such as `Recipe: Header`. Each component's guidance links to its Figma
 component (the `figma` field). Stack, Grid and Container have no Figma component: use auto layout. Some pages also
-hold parts that only exist in Figma, to build the component from: `Radio` (Radio group), `AiLabel panel` (AI label), `Tab`
+hold parts that only exist in Figma, to build the component from: `Accordion item` and `_Accordion content` (Accordion; the second is what a row opens to show, to write in or swap), `Radio` (Radio group), `AiLabel panel` (AI label), `Tab`
 (Tabs), `Alert dismiss` (Alert), `Select option`, `Select group label` and `Select menu` (Select),
 `Combobox menu` (Combobox), `Menu item` (Menu), `Main nav menu` (Main nav), `Showcase item` (Showcase), `_Frame content` (what a Frame starts with, to swap for something real), `Text input action` (Text input), and `_Field control` (Field's placeholder
 control, to swap for a real one).
@@ -89,6 +89,8 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - `state` (default, hover, focus, disabled), which in code comes from the browser. Select and
   Combobox also have `open`, while their list is showing. Button doesn't: use `hover` while its Menu is open. Text input also has `readOnly`.
   Link has `current`, which in code comes from `aria-current`. Button has `loading`, which in code is a prop.
+- `open` on Accordion item: whether the row is open, which in code the browser keeps (`defaultOpen` starts it open).
+  `description` and `meta` show or hide `description text` and `meta text`.
 - `layout` on Main nav, Header and Footer: how they're arranged, which in code follows the space they have. Main nav
   also has `open`, while its menu is showing. `actions` on Header shows or hides them, and in code is content.
 - `linked` on Card and Showcase item: whether there's an `href`.

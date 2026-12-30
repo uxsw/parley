@@ -1,0 +1,143 @@
+{
+  "accordion": {
+    "$description": "A set of rows that each open to show more. Hairlines between them, and no box.",
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between the Open all button and the rows."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Hairline above each row, and below the last."
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.lg}",
+      "$description": "At least 44px, the same as a TextInput or a tab. Taller with a description."
+    },
+    "row-padding-block": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "row-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Keeps the arrow and details off the edge of the hover tint."
+    },
+    "row-gap": {
+      "$type": "dimension",
+      "$value": "{space.3}",
+      "$description": "Between the arrow, the title and the details."
+    },
+    "row-radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}",
+      "$description": "Corners of the hover tint and the focus ring. No beak: rows come in sets, like cards."
+    },
+    "row-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.secondary.background-hover}"
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{icon-size.md}"
+    },
+    "icon-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}",
+      "$description": "The arrow, which turns as the row opens."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the title and its description."
+    },
+    "text-min-width": {
+      "$type": "dimension",
+      "$value": "{column-size.sm}",
+      "$description": "The least room the title gets before the details move under it, such as on a phone."
+    },
+    "title-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}"
+    },
+    "title-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    },
+    "title-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}"
+    },
+    "title-line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "description-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "description-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.regular}"
+    },
+    "description-line-height": {
+      "$type": "number",
+      "$value": "{line-height.normal}"
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}",
+      "$description": "The description, and the details at the end of a row."
+    },
+    "content-padding-start": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Above what a row opens to: close to its title, so they read as one thing."
+    },
+    "content-padding-end": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "content-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between paragraphs or items, as in a card."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.focus}"
+    },
+    "focus-inset": {
+      "$type": "dimension",
+      "$value": "{focus.width}",
+      "$description": "The ring is drawn inside the row, so it never crosses a hairline."
+    },
+    "hover-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "hover-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    },
+    "open-duration": {
+      "$type": "duration",
+      "$value": "{duration.slow}",
+      "$description": "The arrow turning and the row opening. Skipped with reduced motion."
+    },
+    "open-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.enter}"
+    }
+  }
+}

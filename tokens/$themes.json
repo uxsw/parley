@@ -92,6 +92,7 @@
       "semantic/size": "source",
       "semantic/typography": "source",
       "semantic/surface-default": "source",
+      "component/accordion": "enabled",
       "component/ai-answer": "enabled",
       "component/ai-label": "enabled",
       "component/alert": "enabled",

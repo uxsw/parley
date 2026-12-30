@@ -1,4 +1,6 @@
 // Parley public API. Import CSS once: dist/parley.css (or src/styles/parley.scss).
+export { Accordion, AccordionItem } from './components/Accordion/Accordion';
+export type { AccordionItemProps, AccordionProps } from './components/Accordion/Accordion';
 export { AiAnswer } from './components/AiAnswer/AiAnswer';
 export type { AiAnswerProps, AiAnswerStatus } from './components/AiAnswer/AiAnswer';
 export { AiLabel } from './components/AiLabel/AiLabel';

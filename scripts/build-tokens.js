@@ -178,6 +178,15 @@ const CONTRAST_PAIRS = [
   ['card.footer-fg', 'card.bg-surface', 4.5, 'footer of a card with its own surface'],
   ['card.go-fg', 'card.bg', 3, 'linked card arrow (1.4.11)'],
   ['card.border-hover', 'card.bg', 3, 'linked card outline on hover'],
+  // Accordion
+  ...['color.background.default', 'color.background.raised', 'accordion.row-bg-hover'].flatMap(
+    (bg) => [
+      ['accordion.title-fg', bg, 4.5, 'title of an accordion row'],
+      ['accordion.description-fg', bg, 4.5, 'description and details in an accordion row'],
+      ['accordion.icon-fg', bg, 3, 'arrow in an accordion row (1.4.11)'],
+      ['accordion.focus', bg, 3, 'focus ring in an accordion row'],
+    ],
+  ),
   // Link
   ['link.nav.marker', 'color.background.default', 3, 'line under the current page in navigation'],
   // MainNav
