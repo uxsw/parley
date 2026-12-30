@@ -37,7 +37,10 @@ Newest first. One entry per proposal:
 - **Browsers:** rows slide open in Chrome and Edge. Elsewhere they open at once.
 - **Fixed in Button:** a button kept its hover fill whenever it had `aria-expanded`, so Close all looked stuck. Now only a button
   that opens a menu does (`aria-haspopup`), as was intended.
-- **Left out:** one row open at a time, disabled rows, accordions inside accordions, and opening rows from a page's own code.
+- **Left out:** one row open at a time, disabled rows, accordions inside accordions, and a prop to open rows from a page's own code.
+- **A form can still open a row** that has a mistake in it, with a `ref`. The content now shows at once as a row opens, because focus
+  couldn't move into it while it was sliding.
+- **The rows have a box of their own** (`pl-accordion__rows`), so the gap under Open all isn't a margin. Figma was already drawn that way.
 - **Changed:** [Accordion](../src/components/Accordion/Accordion.guidance.md), and the inspection page, which uses it. On a wide screen,
   each station's summary is now under its name instead of beside it.
 - **The arrow stays on the left,** next to the title it opens, so the end of the row is free for its details. Agreed by John.

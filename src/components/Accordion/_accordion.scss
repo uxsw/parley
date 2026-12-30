@@ -3,14 +3,15 @@
 @use 'accordion-tokens' as tokens;
 
 @layer pl.components {
+  // The Open all button, then the rows, which sit in a box of their own so that they touch.
   .pl-accordion {
     display: flex;
     flex-direction: column;
+    gap: tokens.$accordion-gap;
   }
 
   .pl-accordion__open-all {
     align-self: start;
-    margin-block-end: tokens.$accordion-gap;
   }
 
   .pl-accordion__item {
@@ -41,6 +42,11 @@
           transition:
             block-size tokens.$accordion-open-duration tokens.$accordion-open-easing,
             content-visibility tokens.$accordion-open-duration allow-discrete;
+        }
+
+        // Opening, the content is there at once, so a page can open a row and move focus into it.
+        &[open]::details-content {
+          transition: block-size tokens.$accordion-open-duration tokens.$accordion-open-easing;
         }
 
         &:not([open])::details-content {

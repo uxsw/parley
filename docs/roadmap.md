@@ -169,8 +169,8 @@ the component being worked on are noted here, and picked up when each one's turn
   ring too.
 - **Four items in a Grid** can fall as three and one. It could go from four to two instead, if it looks wrong often enough.
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
-- **More for Accordion**, when something needs it: only one row open at a time, rows a page can open itself, and rows that are
-  headings.
+- **More for Accordion**, when something needs it: only one row open at a time, a prop to open rows from a page, and rows that
+  are headings.
 - **A drawer**, for details people want beside the page, isn't built. Dialog always blocks the page. A panel from the side
   was also tried for the main menu, and would suit an app's long navigation on a phone.
 - **A settings row**, with the label at the start and the switch at the end, isn't built. Switch has its label

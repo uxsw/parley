@@ -639,15 +639,34 @@ Each row is an `AccordionItem`:
 #### Behaviour
 
 - The whole row can be pressed, not only the arrow. Opening one row never closes another.
-- Rows start closed. Use `defaultOpen` for one that most people need. After that, only people open and close rows:
-  a change to the page doesn't.
+- Rows start closed. Use `defaultOpen` for one that most people need. After that, people open and close them, and a
+  change to the page never does. The one exception is a mistake in a form: see Forms in a row.
+- Rows can't be disabled. If there's nothing to show yet, leave the row out, or say so in its `meta`.
 - `openAllButton` adds a button that opens every row, then closes them all. Use it when there are more than about
   five rows and people may want to read or print them all. Change its words with `openAllLabel` and
   `closeAllLabel` if your site isn't in English.
-- What people type in a row is kept when they close it. If a form has a mistake in a closed row, open that row
-  before moving focus to the field.
+- What people type in a row is kept when they close it.
 - Printing shows every row open.
 - Rows slide open in Chrome and Edge. In other browsers, and for people who prefer reduced motion, they open at once.
+
+#### Forms in a row
+
+If a form has a mistake in a closed row, open that row, then move focus to the field. Give the `AccordionItem` a `ref`
+and set its `open`:
+
+```tsx
+const address = useRef<HTMLDetailsElement>(null);
+const street = useRef<HTMLInputElement>(null);
+
+function showMistake() {
+  if (address.current) address.current.open = true;
+  street.current?.focus();
+}
+
+<AccordionItem ref={address} title="Billing address">
+  <TextInput ref={street} label="Street" name="street" error={error} />
+</AccordionItem>;
+```
 
 #### Linking to a row
 
@@ -703,21 +722,23 @@ a row to start it open.
 
 ```html
 <div class="pl-accordion">
-  <details class="pl-accordion__item">
-    <summary class="pl-accordion__row">
-      <span class="pl-icon pl-accordion__arrow" aria-hidden="true"
-        ><svg><use href="/icons.svg#pl-icon-chevron-down" /></svg
-      ></span>
-      <span class="pl-accordion__label">
-        <span class="pl-accordion__text">
-          <span class="pl-accordion__title">Design</span>
-          <span class="pl-accordion__description">Two people need a laptop.</span>
+  <div class="pl-accordion__rows">
+    <details class="pl-accordion__item">
+      <summary class="pl-accordion__row">
+        <span class="pl-icon pl-accordion__arrow" aria-hidden="true"
+          ><svg><use href="/icons.svg#pl-icon-chevron-down" /></svg
+        ></span>
+        <span class="pl-accordion__label">
+          <span class="pl-accordion__text">
+            <span class="pl-accordion__title">Design</span>
+            <span class="pl-accordion__description">Two people need a laptop.</span>
+          </span>
+          <span class="pl-accordion__meta">12 people</span>
         </span>
-        <span class="pl-accordion__meta">12 people</span>
-      </span>
-    </summary>
-    <div class="pl-accordion__content"><p>Led by Amara Osei.</p></div>
-  </details>
+      </summary>
+      <div class="pl-accordion__content"><p>Led by Amara Osei.</p></div>
+    </details>
+  </div>
 </div>
 ```
 

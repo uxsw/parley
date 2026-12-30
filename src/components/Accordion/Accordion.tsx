@@ -87,7 +87,7 @@ export function Accordion({
           {allOpen ? closeAllLabel : openAllLabel}
         </Button>
       )}
-      {children}
+      <div className="pl-accordion__rows">{children}</div>
     </div>
   );
 }

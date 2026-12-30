@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { expect, waitFor } from 'storybook/test';
 import { Button } from '../Button/Button';
 import { Stack } from '../Stack/Stack';
@@ -244,6 +244,40 @@ export const TestKeepsState: Story = {
     await userEvent.click(canvas.getByText('Billing address'));
     await userEvent.click(canvas.getByText('Billing address'));
     await expect(street).toHaveValue('1 Quay Street');
+  },
+};
+
+/** A form can open the row with a mistake in it, and move focus to the field straight away. */
+export const TestShowsMistake: Story = {
+  tags: hidden,
+  render: function ShowsMistake() {
+    const address = useRef<HTMLDetailsElement>(null);
+    const street = useRef<HTMLInputElement>(null);
+    const [error, setError] = useState<string>();
+    return (
+      <Stack>
+        <Accordion>
+          <AccordionItem ref={address} title="Billing address">
+            <TextInput ref={street} label="Street" name="street" error={error} />
+          </AccordionItem>
+        </Accordion>
+        <Button
+          onClick={() => {
+            setError('Enter a street.');
+            if (address.current) address.current.open = true;
+            street.current?.focus();
+          }}
+        >
+          Save
+        </Button>
+      </Stack>
+    );
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
+    await expect(rowsIn(canvasElement)[0].open).toBe(true);
+    await expect(canvas.getByLabelText('Street')).toHaveFocus();
+    await expect(canvas.getByText('Enter a street.')).toBeVisible();
   },
 };
 
