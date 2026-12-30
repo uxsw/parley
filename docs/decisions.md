@@ -16,6 +16,31 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Table, rows of the same details to compare (2026-12-30)
+
+- **Question:** What do people use when every item has the same details, and they need to compare them?
+- **Outcome:** New component, Table, with a TableHeader and TableCell for what goes in its rows. Scope agreed by John.
+- **Why:** Card and Grid both said "use a table", and there wasn't one. The article page and the Dashboard example had each made their own.
+- **A real HTML table,** with ordinary `<thead>`, `<tbody>` and `<tr>` between the parts. Screen readers already know how to move through
+  one, and there's less to learn than a list of columns and data.
+- **A caption is required,** because it's the table's name. `hideCaption` hides it when a heading above says the same.
+- **The look:** hairlines, with a darker one under the column headings. No box, stripes or beak.
+- **Only rows with a link or quiet button are tinted on hover.** Tinting every row suggests they can all be pressed. Rows with an outlined
+  button or field aren't tinted either: the outline would only reach 2.9:1 on the tint, and it stands out already.
+- **The tint is neutral, not petrol** as the Dashboard's was. A quiet button's own hover is the same petrol, so it disappeared.
+- **Small screens:** in a space narrower than 24rem the table scrolls sideways in its own box. In a wider one, text wraps to fit. The box
+  is only a Tab stop when there's something to scroll, as in Dialog.
+- **Where it differs from the guides:**
+  - Modern Web Guidance turns rows into cards on a phone. We don't, because people couldn't compare down a column.
+  - It also keeps the headings and first column in view. Ours scroll, because a fixed column takes up much of a phone and our tables are short.
+  - It calls the scrolling box a `region`. We use `group`, as Dialog does, so that every table isn't a landmark.
+  - It prefers a shadow at the edge of a table. We fade it, as Tabs does, because shadows are for things that float.
+  - 02UI has striped, compact and selectable tables. Nothing needs them yet.
+- **Left out:** sorting, selecting rows, fixed headings, a compact size and merged cells.
+- **Changed:** [Table](../src/components/Table/Table.guidance.md), the article page and the Dashboard example, whose own styles are gone.
+- **Figma:** drawn on [its own page](https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=200-366), and its variables are
+  synced. It uses Figma's grid, so columns and rows line up as they do in code. A Figma row component could only have equal columns.
+
 ## Accordion, rows that open to show more (2026-12-30)
 
 - **Question:** What do people use when a page has several sections, and most only need one or two of them?

@@ -113,6 +113,7 @@
       "component/combobox": "enabled",
       "component/skeleton": "enabled",
       "component/switch": "enabled",
+      "component/table": "enabled",
       "component/tabs": "enabled",
       "component/text-input": "enabled",
       "component/textarea": "enabled"

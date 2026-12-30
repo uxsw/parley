@@ -1,0 +1,117 @@
+{
+  "table": {
+    "$description": "Rows of the same details, to look up and compare. Hairlines between them, and no box.",
+    "narrow-width": {
+      "$type": "dimension",
+      "$value": "{size.sm}",
+      "$description": "In a space narrower than this, such as a phone, the table scrolls sideways before its text is squeezed. In a wider one, text wraps to fit."
+    },
+    "scroll-width": {
+      "$type": "dimension",
+      "$value": "{size.prose}",
+      "$description": "The widest the table gets in a narrow space before its text wraps."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Hairline under each row."
+    },
+    "header-border": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "Line under the column headings, darker than the ones between rows."
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.lg}",
+      "$description": "At least 44px, the same as a row of an Accordion. Taller when text wraps."
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": "{touch-size.sm}",
+      "$description": "Height of the small buttons that go in a row, so they line up with its first line of text."
+    },
+    "control-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Space inside a small button, taken off its cell so a quiet button's words line up with the column's heading."
+    },
+    "cell-padding-inline": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "row-bg-hover": {
+      "$type": "color",
+      "$value": "{color.background.subtle}",
+      "$description": "Tint of a row with a link or quiet button in it, under the pointer or holding focus. Neutral, so the button's own hover still shows."
+    },
+    "caption-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}"
+    },
+    "caption-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    },
+    "caption-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}"
+    },
+    "caption-line-height": {
+      "$type": "number",
+      "$value": "{line-height.tight}"
+    },
+    "caption-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "caption-gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "Between the caption and the column headings."
+    },
+    "header-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}",
+      "$description": "Column headings. A row's own heading is the same size as its cells."
+    },
+    "header-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}"
+    },
+    "header-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}",
+      "$description": "Column headings, quieter than what's under them."
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{line-height.normal}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "fade-size": {
+      "$type": "dimension",
+      "$value": "{space.10}",
+      "$description": "How far the table fades out at an edge that has more past it, as Tabs does."
+    },
+    "hover-duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "hover-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.standard}"
+    }
+  }
+}

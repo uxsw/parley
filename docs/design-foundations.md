@@ -191,6 +191,8 @@ Rules that keep it a language rather than a decoration:
   beak. *Added 23 Dec 2026.*
 - **An accordion has no beak.** Its rows come in sets, like cards, with hairlines between them and no box. Its arrow is
   plain, not an eye: it turns, and never blinks. *Added 30 Dec 2026.*
+- **A table has no beak.** Hairlines and no box, like an accordion. The beaks are left to the buttons in its rows.
+  *Added 30 Dec 2026.*
 - **A dialog keeps its beak.** It interrupts to ask something, so it is speaking. Its other three corners are
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*

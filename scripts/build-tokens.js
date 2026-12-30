@@ -187,6 +187,17 @@ const CONTRAST_PAIRS = [
       ['accordion.focus', bg, 3, 'focus ring in an accordion row'],
     ],
   ),
+  // Table. Rows with an outlined button or field in them are never tinted, because the outline would only
+  // reach 2.9:1. See _table.scss.
+  ...['color.background.default', 'color.background.raised', 'table.row-bg-hover'].flatMap((bg) => [
+    ['table.fg', bg, 4.5, 'text in a table'],
+    ['table.header-fg', bg, 4.5, 'column heading in a table'],
+    ['color.text.link', bg, 4.5, 'link in a table row'],
+    ['button.fg.tertiary', bg, 4.5, 'quiet button in a table row'],
+    ['color.focus', bg, 3, 'focus ring in a table row'],
+  ]),
+  ['table.caption-fg', 'color.background.default', 4.5, 'table caption'],
+  ['table.caption-fg', 'color.background.raised', 4.5, 'table caption on a raised panel'],
   // Link
   ['link.nav.marker', 'color.background.default', 3, 'line under the current page in navigation'],
   // MainNav

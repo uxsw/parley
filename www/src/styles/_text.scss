@@ -118,26 +118,4 @@
     padding: clamp(var(--pl-space-8), 6vw, var(--pl-space-16)) var(--pl-space-5);
     border-radius: var(--pl-radius-lg);
   }
-
-  .site-text__table {
-    font-size: var(--pl-font-size-md);
-    overflow-x: auto;
-
-    table {
-      inline-size: 100%;
-      border-collapse: collapse;
-    }
-
-    :is(th, td) {
-      min-inline-size: 9rem;
-      padding: var(--pl-space-3) var(--pl-space-4) var(--pl-space-3) 0;
-      border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-      text-align: start;
-      vertical-align: top;
-    }
-
-    thead th {
-      border-block-end-color: var(--pl-color-border-strong);
-    }
-  }
 }

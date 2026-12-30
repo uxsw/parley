@@ -1,0 +1,23 @@
+{
+  "id": "invoice-table",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section headed 'Unpaid invoices' that lists each invoice's number, customer, due date and amount in pounds. People compare the amounts, open an invoice from its number, and can send a reminder for each one.",
+  "expect": [
+    { "pattern": "<TableATTRScaption=", "description": "the table has a caption" },
+    {
+      "pattern": "hideCaption",
+      "description": "the caption is hidden, because the heading says the same"
+    },
+    {
+      "pattern": "<TableHeaderATTRSnumeric",
+      "description": "the amount heading lines up with its numbers"
+    },
+    { "pattern": "<TableCellATTRSnumeric", "description": "amounts line up at the end" },
+    { "pattern": "<TableHeaderATTRSscope=\"row\"", "description": "each row has a heading" },
+    {
+      "pattern": "pl-visually-hidden|aria-label=\\{`",
+      "description": "each button names its invoice"
+    },
+    { "pattern": "<h2[\\s>]", "description": "the section has a heading" }
+  ]
+}

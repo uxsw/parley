@@ -28,6 +28,9 @@ import {
   Select,
   Showcase,
   Switch,
+  Table,
+  TableCell,
+  TableHeader,
   Tabs,
   Textarea,
   TextInput,
@@ -1418,5 +1421,68 @@ describe('PromptField', () => {
     const six = input().offsetHeight;
     await userEvent.keyboard('{Shift>}{Enter}{Enter}{/Shift}');
     expect(input().offsetHeight).toBe(six);
+  });
+});
+
+describe('Table', () => {
+  const box = () => container.querySelector<HTMLElement>('.pl-table')!;
+  const table = (width: string) => (
+    <div style={{ width }}>
+      <Table caption="Unpaid invoices">
+        <thead>
+          <tr>
+            <TableHeader>Invoice</TableHeader>
+            <TableHeader>Customer</TableHeader>
+            <TableHeader>Actions</TableHeader>
+          </tr>
+        </thead>
+        <tbody>
+          {['INV-2043', 'INV-2042'].map((id) => (
+            <tr key={id}>
+              <TableHeader scope="row">
+                <Link href={`#${id}`}>{id}</Link>
+              </TableHeader>
+              <TableCell>Okafor and Daughters</TableCell>
+              <TableCell>
+                <Button size="sm" variant="tertiary">
+                  Cancel {id}
+                </Button>
+              </TableCell>
+            </tr>
+          ))}
+        </tbody>
+      </Table>
+    </div>
+  );
+
+  test('Tab moves to a table that scrolls, and the arrow keys scroll it', async () => {
+    render(table('200px'));
+    await userEvent.tab();
+    expect(document.activeElement).toBe(box());
+    expect(getComputedStyle(box()).outlineStyle).toBe('solid');
+    await userEvent.keyboard('{ArrowRight}');
+    await vi.waitFor(() => expect(box().scrollLeft).toBeGreaterThan(0));
+  });
+
+  test('Tab skips a table that fits, and moves through its links and buttons in order', async () => {
+    render(table('900px'));
+    await vi.waitFor(() => expect(box().hasAttribute('tabindex')).toBe(false));
+    const stops: (string | null)[] = [];
+    for (let i = 0; i < 4; i++) {
+      await userEvent.tab();
+      stops.push(document.activeElement!.textContent);
+    }
+    expect(stops).toEqual(['INV-2043', 'Cancel INV-2043', 'INV-2042', 'Cancel INV-2042']);
+  });
+
+  test('something focused in a cell is scrolled clear of the fade', async () => {
+    render(table('240px'));
+    for (let i = 0; i < 3; i++) await userEvent.tab();
+    await vi.waitFor(() => {
+      const target = document.activeElement!.getBoundingClientRect();
+      const edges = box().getBoundingClientRect();
+      expect(target.right).toBeLessThanOrEqual(edges.right);
+      expect(target.left).toBeGreaterThanOrEqual(edges.left);
+    });
   });
 });

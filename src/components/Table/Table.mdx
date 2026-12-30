@@ -1,0 +1,29 @@
+import { Canvas, Controls, Markdown, Meta, Stories } from '@storybook/addon-docs/blocks';
+import * as TableStories from './Table.stories';
+import raw from './Table.guidance.md?raw';
+import { parseGuidance } from '../../stories/guidance';
+import { TokenTable } from '../../stories/TokenTable';
+
+export const guidance = parseGuidance(raw);
+
+<Meta of={TableStories} />
+
+# Table
+
+<p className="sb-lede">{guidance.meta.summary}</p>
+
+<Canvas of={TableStories.Default} />
+<Controls of={TableStories.Default} />
+
+<Markdown>{guidance.body}</Markdown>
+
+## Tokens
+
+Every value Table uses. Edit them in `tokens/component/table.json`, or in Figma and then run
+`/parley-figma-sync`. Colour swatches show the value on each surface: default, subtle, inverse, brand.
+
+<TokenTable component="table" />
+
+## All examples
+
+<Stories includePrimary={false} title="" />

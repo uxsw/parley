@@ -33,6 +33,7 @@
     "component/combobox",
     "component/skeleton",
     "component/switch",
+    "component/table",
     "component/tabs",
     "component/text-input",
     "component/textarea"
