@@ -1,0 +1,385 @@
+// The inspection report.
+$wide: 60rem;
+$hairline: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+
+@layer site {
+  .site-inspection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+    padding-block: var(--pl-space-10) var(--pl-space-16);
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+
+    h1 {
+      font-size: var(--pl-font-size-5xl);
+    }
+  }
+
+  .site-inspection__words {
+    align-self: center;
+
+    p {
+      max-inline-size: 30rem;
+      font-size: var(--pl-font-size-xl);
+    }
+
+    .site-inspection__date {
+      color: var(--pl-color-text-subtle);
+      font-size: var(--pl-font-size-md);
+    }
+  }
+
+  .site-inspection__caveat {
+    max-inline-size: var(--pl-size-prose);
+    padding-block-start: var(--pl-space-8);
+    color: var(--pl-color-text-subtle);
+  }
+
+  // The total, then a square for every point
+  .site-scorecard {
+    container-type: inline-size;
+    padding: clamp(var(--pl-space-5), 3vw, var(--pl-space-8));
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-petrol-900);
+
+    > ol {
+      display: grid;
+      gap: var(--pl-space-4);
+      padding: 0;
+      list-style: none;
+    }
+
+    // On a phone, the points go under the name and score.
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--pl-space-2) var(--pl-space-4);
+      align-items: center;
+    }
+
+    @container (width >= 28rem) {
+      > ol {
+        gap: var(--pl-space-2);
+      }
+
+      li {
+        grid-template-columns: minmax(0, 11fr) minmax(0, 14fr) 1.5rem;
+      }
+    }
+  }
+
+  .site-scorecard__top {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding-block-end: var(--pl-space-6);
+  }
+
+  .site-scorecard__total {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pl-space-3);
+    align-items: baseline;
+    font-size: var(--pl-font-size-xl);
+
+    strong {
+      // Twice the largest heading. Parley has no size for a figure like this.
+      font-size: calc(var(--pl-font-size-5xl) * 2);
+      font-weight: var(--pl-font-weight-semibold);
+      line-height: var(--pl-line-height-display);
+      letter-spacing: var(--pl-letter-spacing-tight);
+    }
+  }
+
+  .site-scorecard__points {
+    display: grid;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(10, 1fr);
+    gap: var(--pl-space-1);
+
+    i {
+      block-size: var(--pl-space-5);
+      border: var(--pl-border-width-thin) solid var(--pl-color-petrol-700);
+    }
+
+    .site-scorecard__point--scored {
+      border-color: var(--pl-color-data-emphasis);
+      background: var(--pl-color-data-emphasis);
+
+      // Keeps its fill in high contrast mode, where backgrounds are dropped.
+      forced-color-adjust: none;
+    }
+
+    // A bar has one curved corner.
+    .site-scorecard__point--last {
+      border-start-end-radius: var(--pl-beak-xs);
+    }
+
+    @container (width >= 28rem) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  .site-scorecard__score {
+    font-weight: var(--pl-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .site-scorecard__note {
+    padding-block-start: var(--pl-space-6);
+    color: var(--pl-color-text-subtle);
+    font-size: var(--pl-font-size-sm);
+  }
+
+  // Each station, which opens to its findings
+  .site-stations {
+    > button {
+      margin-block-end: var(--pl-space-4);
+    }
+
+    details {
+      border-block-start: $hairline;
+    }
+
+    summary {
+      display: grid;
+      grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+      gap: var(--pl-space-1) var(--pl-space-3);
+      align-items: baseline;
+      padding-block: var(--pl-space-4);
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover .site-stations__name {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .site-stations__arrow {
+        // Level with the first line of the name, however many it has.
+        align-self: start;
+        block-size: 1lh;
+        font-size: var(--pl-font-size-lg);
+        rotate: -90deg;
+
+        @media (prefers-reduced-motion: no-preference) {
+          transition: rotate var(--pl-duration-base) var(--pl-easing-standard);
+        }
+      }
+
+      @media (width >= #{$wide}) {
+        grid-template-columns: 1.25rem minmax(0, 5fr) minmax(0, 9fr) 7rem 3rem 7.5rem;
+      }
+    }
+
+    [open] > summary > .site-stations__arrow {
+      rotate: 0deg;
+    }
+  }
+
+  .site-stations__name {
+    font-size: var(--pl-font-size-lg);
+    font-weight: var(--pl-font-weight-semibold);
+  }
+
+  .site-stations__summary {
+    grid-row: 2;
+    grid-column: 2 / -1;
+
+    @media (width >= #{$wide}) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  // A dot, and always the words
+  .site-stations__light {
+    --_light-color: var(--pl-color-feedback-success-solid);
+
+    grid-row: 3;
+    grid-column: 2;
+    white-space: nowrap;
+
+    &::before {
+      content: '';
+      display: inline-block;
+      inline-size: 0.625rem;
+      block-size: 0.625rem;
+      margin-inline-end: var(--pl-space-2);
+      border: var(--pl-border-width-thin) solid var(--_light-color);
+      border-radius: var(--pl-radius-full);
+      background: var(--_light-color);
+    }
+
+    @media (width >= #{$wide}) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  .site-stations__light--gaps {
+    --_light-color: var(--pl-color-feedback-warning-solid);
+
+    // The yellow is too light to see on its own.
+    &::before {
+      border-color: var(--pl-color-feedback-warning-border);
+    }
+  }
+
+  .site-stations__score {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: var(--pl-font-size-lg);
+    font-weight: var(--pl-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+
+    @media (width >= #{$wide}) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  .site-stations__change {
+    grid-row: 3;
+    grid-column: 3;
+    color: var(--pl-color-text-subtle);
+    font-size: var(--pl-font-size-sm);
+    text-align: end;
+    white-space: nowrap;
+
+    @media (width >= #{$wide}) {
+      grid-row: auto;
+      grid-column: auto;
+      text-align: start;
+    }
+  }
+
+  .site-stations__findings {
+    display: grid;
+    gap: var(--pl-space-6) var(--pl-space-10);
+    padding-block: var(--pl-space-2) var(--pl-space-8);
+    padding-inline-start: var(--pl-space-8);
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    h3 {
+      padding-block-end: var(--pl-space-2);
+      font-size: var(--pl-font-size-md);
+    }
+
+    ul {
+      display: grid;
+      gap: var(--pl-space-2);
+      max-inline-size: var(--pl-size-prose);
+      padding-inline-start: var(--pl-space-5);
+    }
+  }
+
+  .site-stations__key {
+    padding-block-start: var(--pl-space-4);
+    border-block-start: $hairline;
+    color: var(--pl-color-text-subtle);
+    font-size: var(--pl-font-size-sm);
+  }
+
+  // One bar for each inspection. The latest is the one that matters.
+  .site-history {
+    display: grid;
+    gap: var(--pl-space-6);
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--pl-space-2) var(--pl-space-6);
+      align-items: center;
+
+      @media (width >= #{$wide}) {
+        grid-template-columns: 16rem 1fr 4rem;
+      }
+    }
+
+    strong {
+      font-weight: var(--pl-font-weight-semibold);
+    }
+  }
+
+  .site-history__name > span {
+    color: var(--pl-color-text-subtle);
+  }
+
+  .site-history__track {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    background: var(--pl-color-background-subtle);
+
+    > i {
+      display: block;
+      block-size: var(--pl-space-8);
+      border-start-end-radius: var(--pl-beak-md);
+      background: var(--pl-color-data-rest);
+      forced-color-adjust: none;
+    }
+
+    > .site-history__bar--now {
+      background: var(--pl-color-data-emphasis);
+    }
+
+    @media (width >= #{$wide}) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  .site-history__value {
+    font-size: var(--pl-font-size-xl);
+    font-weight: var(--pl-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .site-screen {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    border: $hairline;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .site-method {
+    > div {
+      display: grid;
+      gap: var(--pl-space-1) var(--pl-space-10);
+      padding-block: var(--pl-space-5);
+      border-block-start: $hairline;
+
+      @media (width >= #{$wide}) {
+        grid-template-columns: 16rem 1fr;
+      }
+    }
+
+    dt {
+      font-weight: var(--pl-font-weight-semibold);
+    }
+
+    dd {
+      max-inline-size: var(--pl-size-prose);
+      margin: 0;
+    }
+  }
+}
