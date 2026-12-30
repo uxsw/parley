@@ -78,7 +78,7 @@ that are built entirely from the system. Ideas get there in four steps:
 Some moments should stay one-offs. Buttons, fields and other controls always come from Parley, and
 everything meets WCAG 2.2 AA and respects reduced motion, however expressive the page is.
 
-Expression can enter the components as long as its values live in tokens, so another theme can turn it
+Expression can enter the components as long as its values live in tokens, so another project can turn it
 down. That's principle 3 in [design foundations](design-foundations.md), reworded for this on
 24 December 2026.
 
@@ -114,7 +114,7 @@ This is built into today's search page already. [The search page](search.md) say
 
 ## What it won't do
 
-- Replace Storybook, which stays the place to test components in every state, theme and surface.
+- Replace Storybook, which stays the place to test components in every state and surface.
 - Have real accounts, payments or a content management system.
 - Offer Parley as an installable package. People take a copy.
 - Have a dark mode, until Parley does.

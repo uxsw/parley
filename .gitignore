@@ -10,9 +10,9 @@ www/.astro/
 .vercel
 .env*
 
-# Figma token files: only the default theme's is committed. Generate others on demand.
+# Figma token files: only tokens.json is committed. Generate others on demand.
 figma/tokens.*.json
-!figma/tokens.default.json
+!figma/tokens.json
 
 # Design system inspection reports: working notes about this copy, kept locally
 ds-inspection/

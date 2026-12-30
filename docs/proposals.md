@@ -60,7 +60,7 @@ Strict enough that promoting one is mostly moving files, loose enough to make on
 - **Existing tokens wherever they fit.** The CSS may `@use` the component's own token module
   (`../../src/components/Button/button-tokens`) as well as its proposed tokens.
 - **New values go in `tokens.json`, and only there.** Name them as they would be named if
-  promoted (`kicker.font-size`). They may reference foundation, semantic or component tokens,
+  promoted (`kicker.font-size`). They may reference primitive scales, semantic or component tokens,
   or hold a raw value. `npm run tokens` lists each raw value as a new value that needs a token
   before promotion, so the proposal shows what it would add to the system. It refuses palette
   colours and unknown references.
@@ -70,7 +70,7 @@ Strict enough that promoting one is mostly moving files, loose enough to make on
 ## Tests
 
 Proposal stories are tagged `'proposal'`, which keeps them out of `npm test`.
-`npm run test:proposals` runs them on every theme and surface, with the same accessibility checks.
+`npm run test:proposals` runs them on every surface, with the same accessibility checks.
 CI runs them too, but as a report only: a failing proposal never blocks a merge. "This design
 fails contrast on the brand surface" is something to know when deciding, not a build error.
 

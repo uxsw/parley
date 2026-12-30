@@ -4,7 +4,7 @@
 @use '../../styles/abstracts/foundation' as fd;
 @use '../../styles/abstracts/semantic' as sem;
 
-$radio-group-size: fd.$selection-control-size; // Size of the circle: 18px in the default theme.
+$radio-group-size: fd.$selection-control-size; // Size of the circle: 18px.
 $radio-group-target: fd.$touch-size-xs; // Target size: the circle is centred in a 24px square (WCAG 2.5.8). All of it can be clicked, with the gap and the label.
 $radio-group-target-touch: fd.$touch-size-md; // Height you can tap on a touchscreen. It reaches 6px above and below, into the space between options, and nothing moves.
 $radio-group-dot: fd.$selection-control-dot; // The pupil when selected.

@@ -130,16 +130,14 @@ export function Select({
 }: SelectProps) {
   const trigger = useRef<HTMLButtonElement>(null);
   // The list opens in a portal at the end of the page, or of the dialog it's in, so carry the
-  // trigger's theme and surface over to it.
+  // trigger's surface over to it.
   const [context, setContext] = useState<{
-    theme?: string;
     surface: string;
     container?: HTMLElement;
   }>({ surface: 'default' });
   const onOpenChange = (open: boolean) => {
     if (!open || !trigger.current) return;
     setContext({
-      theme: trigger.current.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined,
       surface: trigger.current.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
       container: overlayContainer(trigger.current),
     });
@@ -174,7 +172,6 @@ export function Select({
               aria-label={typeof label === 'string' ? label : undefined}
               position="popper"
               sideOffset={4}
-              data-theme={context.theme}
               data-surface={context.surface}
             >
               <RadixSelect.ScrollUpButton className="pl-select__scroll pl-select__scroll--up">

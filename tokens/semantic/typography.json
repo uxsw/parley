@@ -1,0 +1,16 @@
+{
+  "font-family": {
+    "$type": "fontFamily",
+    "heading": {
+      "$value": "{font-family.sans}",
+      "$description": "Headings, and card and dialog titles. The same typeface as everything else, set apart by weight."
+    }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "heading": {
+      "$value": "{font-weight.semibold}",
+      "$description": "Weight of headings and component titles."
+    }
+  }
+}

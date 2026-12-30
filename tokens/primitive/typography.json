@@ -13,11 +13,7 @@
         "Arial",
         "sans-serif"
       ],
-      "$description": "Default theme: Geist (variable, 100–900, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'Geist' covers other loading methods, such as Google Fonts."
-    },
-    "heading": {
-      "$value": "{font-family.sans}",
-      "$description": "Headings, and card and dialog titles. The same typeface as everything else in the default theme, set apart by weight. A switch at primitive level, so a project can give its headings their own typeface."
+      "$description": "Geist (variable, 100–900, italics), then the system stack. The self-hosted variable font comes first, so a copy installed on someone's computer can't change how it renders; 'Geist' covers other loading methods, such as Google Fonts."
     },
     "mono": {
       "$value": [
@@ -127,7 +123,7 @@
     },
     "medium": {
       "$value": 500,
-      "$description": "Not in use: the default theme keeps to regular and semibold."
+      "$description": "Not in use: Parley keeps to regular and semibold."
     },
     "semibold": {
       "$value": 600,
@@ -135,16 +131,12 @@
     },
     "bold": {
       "$value": 700,
-      "$description": "Not in use: the default theme keeps to regular and semibold."
-    },
-    "heading": {
-      "$value": "{font-weight.semibold}",
-      "$description": "Weight of headings and component titles. A switch at primitive level so a theme can change it: semibold in the default theme; a project with a plainer face might use bold."
+      "$description": "Not in use: Parley keeps to regular and semibold."
     }
   },
   "letter-spacing": {
     "$type": "number",
-    "$description": "Tracking, in em so it scales with the text. Negative values tighten large headings; themes whose typeface should not be tightened set them to 0.",
+    "$description": "Tracking, in em so it scales with the text. Negative values tighten large headings; set them to 0 for a typeface that should not be tightened.",
     "tight": {
       "$type": "number",
       "$value": -0.02,

@@ -1,9 +1,9 @@
-// Compares the variables in a theme's Figma file with the tokens in /tokens, and copies changes
+// Compares the variables in the Figma file with the tokens in /tokens, and copies changes
 // either way. The /parley-figma-sync command in Claude Code runs it and does the Figma side, because
 // only a Figma connection can read or write the file. See "Keeping Figma and code in step" in
 // figma/README.md.
 //
-// Usage: npm run --silent figma:sync -- <command> [--theme=<name>]
+// Usage: npm run --silent figma:sync -- <command>
 //   status [--ci]           what has changed in code since the last sync (never fails)
 //   read                    prints a script to run in Figma. Save what it returns as a JSON file
 //   compare <read.json>     what changed in Figma, in code, and in both
@@ -11,7 +11,7 @@
 //   push <read.json> [name…] [--delete]   prints a script that writes code's changes to Figma
 //   record <read.json> [--file=<key>]     saves what Figma and code agree on as the last sync
 //
-// figma/synced.<theme>.json holds the values both sides had at the last sync. With it, a
+// figma/synced.json holds the values both sides had at the last sync. With it, a
 // difference has a direction: the side that no longer matches it is the side that changed. If
 // both changed, it's a conflict, and neither command touches it until it's named: `pull` with a
 // name takes Figma's value, `push` with a name takes the code's.
@@ -24,11 +24,9 @@ const args = process.argv.slice(2);
 const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.split('=')[1];
 const [command, input, ...names] = args.filter((a) => !a.startsWith('--'));
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
-const config = existsSync('parley.config.json') ? read('parley.config.json') : {};
-const theme = flag('theme') ?? config.defaultTheme ?? 'default';
-const SYNCED = `figma/synced.${theme}.json`;
-const TOKENS = `figma/tokens.${theme}.json`;
-const COLLECTIONS = ['Primitives', 'Foundation', 'Semantic', 'Components'];
+const SYNCED = 'figma/synced.json';
+const TOKENS = 'figma/tokens.json';
+const COLLECTIONS = ['Primitives', 'Semantic', 'Components'];
 const MAX_OPS = 300; // keeps one Figma script well under its 50,000 character limit
 
 const fail = (message) => {
@@ -40,7 +38,7 @@ const fail = (message) => {
 // hex colour, a number (px, weight), a string (font family), or '>name' for a link.
 
 function codeValues() {
-  if (!existsSync(TOKENS)) fail(`${TOKENS} is missing. Run: npm run figma:tokens -- ${theme}`);
+  if (!existsSync(TOKENS)) fail(`${TOKENS} is missing. Run: npm run figma:tokens`);
   const out = {};
   const walk = (node, path) => {
     if (!('value' in node && typeof node.type === 'string')) {
@@ -99,8 +97,7 @@ function figmaValues(file) {
   const dump = read(file);
   if (!dump.same || !dump.changed)
     fail(`${file} isn't what the read script returns. Run "read" again.`);
-  if (dump.base !== knownPrint || dump.theme !== theme)
-    fail('This read is from before the last sync, or for another theme. Run "read" again.');
+  if (dump.base !== knownPrint) fail('This read is from before the last sync. Run "read" again.');
   const groups = grouped(known);
   const out = Object.assign({}, ...dump.same.map((g) => groups[g]), ...Object.values(dump.changed));
   if (Object.keys(out).length !== dump.count)
@@ -207,24 +204,19 @@ function valueSpan(text, path) {
 
 function sourceOf(name) {
   const [collection, ...path] = name.split('/');
-  const jsonIn = (dir) =>
-    existsSync(dir)
-      ? readdirSync(dir)
-          .filter((f) => f.endsWith('.json'))
-          .map((f) => `${dir}/${f}`)
-      : [];
-  const tier = { Primitives: 'primitive', Foundation: 'foundation' }[collection];
-  const own = tier && theme !== 'default' ? jsonIn(`tokens/themes/${theme}/${tier}`) : [];
-  const shared =
-    collection === 'Semantic'
-      ? ['tokens/semantic/surface-default.json', 'tokens/semantic/feedback.json']
-      : jsonIn(`tokens/${tier ?? 'component'}`);
-  for (const file of [...own, ...shared]) {
+  const folder = { Primitives: 'primitive', Semantic: 'semantic' }[collection] ?? 'component';
+  // Figma only has the default surface.
+  const files = readdirSync(`tokens/${folder}`)
+    .filter(
+      (f) => f.endsWith('.json') && (!f.startsWith('surface-') || f === 'surface-default.json'),
+    )
+    .map((f) => `tokens/${folder}/${f}`);
+  for (const file of files) {
     const text = readFileSync(file, 'utf8');
     const span = valueSpan(text, [...path, '$value']);
     if (!span) continue;
     const token = path.reduce((node, key) => node[key], JSON.parse(text));
-    return { file, text, span, token, shared: theme !== 'default' && !own.includes(file) };
+    return { file, text, span, token };
   }
   return null;
 }
@@ -254,11 +246,6 @@ async function pull(items) {
     const next = source && toSource(item.figma, source.token);
     if (reason) skipped.push({ ...item, reason });
     else if (!source) skipped.push({ ...item, reason: 'has no token file.' });
-    else if (source.shared)
-      skipped.push({
-        ...item,
-        reason: `comes from ${source.file}, which every theme shares. Add an override in tokens/themes/${theme}.`,
-      });
     else if (next === null)
       skipped.push({ ...item, reason: `can't be written in ${source.file}.` });
     else {
@@ -277,7 +264,7 @@ async function pull(items) {
     );
   if (done.length)
     console.log(
-      `\nNext: npm run tokens (checks contrast and the layer rules), then npm run figma:tokens -- ${theme}.`,
+      `\nNext: npm run tokens (checks contrast and the layer rules), then npm run figma:tokens.`,
     );
 }
 
@@ -303,7 +290,14 @@ function scopes(name) {
         'font-weight': ['FONT_WEIGHT'],
       }[first] ?? []
     );
-  if (collection === 'Foundation') return first === 'font-size' ? ['FONT_SIZE'] : ['GAP'];
+  if (collection === 'Semantic' && first !== 'color')
+    return (
+      {
+        'font-size': ['FONT_SIZE'],
+        'font-family': ['FONT_FAMILY'],
+        'font-weight': ['FONT_WEIGHT'],
+      }[first] ?? ['GAP']
+    );
   if (collection === 'Semantic') {
     if (/^data\//.test(part)) return [...fill, 'STROKE_COLOR'];
     if (/on-solid$/.test(part)) return [...fill, 'TEXT_FILL'];
@@ -363,7 +357,7 @@ for (const [g, values] of Object.entries(grouped(all))) {
 }
 for (const c of collections) if (c.modes.length > 1) notes.push(c.name + ' has ' + c.modes.length + ' modes; only the first is synced.');
 for (const n of COLLECTIONS) if (collections.filter((c) => c.name === n).length > 1) notes.push('There are two collections called ' + n + '.');
-return { theme: ${JSON.stringify(theme)}, base: ${knownPrint}, count: byName.size, same, changed, notes };`;
+return { base: ${knownPrint}, count: byName.size, same, changed, notes };`;
 }
 
 function pushScript(items, withDelete) {

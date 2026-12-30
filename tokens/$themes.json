@@ -10,37 +10,30 @@
     }
   },
   {
-    "id": "foundation",
+    "id": "semantic-shared",
     "name": "ui type",
-    "group": "Foundation",
+    "group": "Shared",
     "selectedTokenSets": {
       "primitive/color": "source",
       "primitive/dimension": "source",
       "primitive/typography": "source",
-      "foundation/aliases": "enabled"
+      "semantic/feedback": "enabled",
+      "semantic/size": "enabled",
+      "semantic/typography": "enabled"
     }
   },
   {
-    "id": "foundation-content-type",
+    "id": "semantic-shared-content-type",
     "name": "content type",
-    "group": "Foundation",
+    "group": "Shared",
     "selectedTokenSets": {
       "primitive/color": "source",
       "primitive/dimension": "source",
       "primitive/typography": "source",
-      "foundation/aliases": "enabled",
-      "modes/type-scale/content/foundation/font-size": "enabled"
-    }
-  },
-  {
-    "id": "feedback",
-    "name": "Feedback",
-    "group": "Feedback",
-    "selectedTokenSets": {
-      "primitive/color": "source",
-      "primitive/dimension": "source",
-      "primitive/typography": "source",
-      "semantic/feedback": "enabled"
+      "semantic/feedback": "enabled",
+      "semantic/size": "enabled",
+      "semantic/typography": "enabled",
+      "modes/type-scale/content/semantic/font-size": "enabled"
     }
   },
   {
@@ -95,8 +88,9 @@
       "primitive/color": "source",
       "primitive/dimension": "source",
       "primitive/typography": "source",
-      "foundation/aliases": "source",
       "semantic/feedback": "source",
+      "semantic/size": "source",
+      "semantic/typography": "source",
       "semantic/surface-default": "source",
       "component/ai-answer": "enabled",
       "component/ai-label": "enabled",

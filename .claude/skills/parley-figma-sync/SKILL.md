@@ -13,14 +13,12 @@ Needs a Figma connection that can write (`use_figma`). If there isn't one, say s
 person can connect Figma in their Claude settings. Follow the Figma connection's own instructions
 before calling `use_figma`.
 
-The file key is `file` in `figma/synced.<theme>.json`. If that file doesn't exist, ask for the
-Figma file's URL. The theme is `defaultTheme` in `parley.config.json`; for another, add
-`--theme=<name>` to every command.
+The file key is `file` in `figma/synced.json`. If that file doesn't exist, ask for the Figma file's URL.
 
 ## 1. Compare
 
 1. `git status`: if `/tokens` or `figma/` has uncommitted changes, ask whether they belong in the
-   sync. Run `npm run tokens && npm run figma:tokens -- <theme>` so the code side is current.
+   sync. Run `npm run tokens && npm run figma:tokens` so the code side is current.
 2. `npm run --silent figma:sync -- read` prints a script. Run it in Figma exactly as printed. It
    only reads.
 3. Save everything it returns as a JSON file outside the repo. Never shorten it or fill gaps: if
@@ -41,7 +39,7 @@ changed in both or needing a decision. Don't choose a side of a conflict yoursel
    suggest the nearest shade that passes. If they choose another value, change it in both places.
 4. If a colour on the default surface changed, ask whether subtle, inverse and brand should change
    too. Figma doesn't have them.
-5. `npm run figma:tokens -- <theme>`, then `npm run lint` and `npm test`.
+5. `npm run figma:tokens`, then `npm run lint` and `npm test`.
 
 New, renamed and deleted variables are never copied automatically, because their names are in the
 CSS. Treat them as a code change: agree it, make it by hand, then push.
@@ -64,5 +62,5 @@ Best done from `main`, or just before merging, so Figma never shows a change tha
 
 1. Read again (step 1.2 and 1.3) and `compare`. Only the changes the person left out should remain.
 2. `npm run --silent figma:sync -- record <read.json>` (add `--file=<key>` the first time). It
-   updates `figma/synced.<theme>.json`, which belongs in the same commit as the token changes.
+   updates `figma/synced.json`, which belongs in the same commit as the token changes.
 3. Say what was copied, what was left, and that nothing is committed until they ask.

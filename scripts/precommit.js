@@ -1,6 +1,6 @@
 // Pre-commit hook (installed by simple-git-hooks on npm install).
 // 1. Refuses commits that edit generated files by hand: change the source instead.
-// 2. Rebuilds tokens, parley.md and the default Figma token file, and adds them to the commit.
+// 2. Rebuilds tokens, parley.md and the Figma token file, and adds them to the commit.
 // 3. Formats the staged files with Prettier, so CI's format check doesn't fail on push.
 // 4. Reminds you if the branch name doesn't match the work (scripts/check-branch.js). Never refuses.
 
@@ -12,7 +12,7 @@ const GENERATED = [
   'parley.md',
   'src/components/*/_*-tokens.scss',
   'proposals/*/_tokens.scss',
-  'figma/tokens.default.json',
+  'figma/tokens.json',
 ];
 const SOURCES = [
   'tokens',
@@ -41,17 +41,14 @@ if (generatedEdits && !changed(SOURCES)) {
   process.exit(1);
 }
 
-execSync(
-  'npm run --silent tokens && npm run --silent ai-docs && npm run --silent figma:tokens -- default',
-  {
-    stdio: 'inherit',
-  },
-);
+execSync('npm run --silent tokens && npm run --silent ai-docs && npm run --silent figma:tokens', {
+  stdio: 'inherit',
+});
 execSync(`git add -- ${GENERATED.map((p) => `'${p}'`).join(' ')}`, { stdio: 'inherit' });
 
 // A reminder, never a refusal: say so if this commit leaves Figma behind.
-if (changed(['tokens', 'figma/synced.default.json']))
-  execSync('npm run --silent figma:sync -- status --theme=default', { stdio: 'inherit' });
+if (changed(['tokens', 'figma/synced.json']))
+  execSync('npm run --silent figma:sync -- status', { stdio: 'inherit' });
 
 // Format staged files. A file with unstaged changes too is only checked, not rewritten, so
 // work you haven't staged never slips into the commit.

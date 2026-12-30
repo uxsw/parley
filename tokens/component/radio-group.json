@@ -4,7 +4,7 @@
     "size": {
       "$type": "dimension",
       "$value": "{selection-control.size}",
-      "$description": "Size of the circle: 18px in the default theme."
+      "$description": "Size of the circle: 18px."
     },
     "target": {
       "$type": "dimension",

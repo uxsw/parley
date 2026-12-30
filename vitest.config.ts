@@ -1,4 +1,3 @@
-import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
@@ -7,17 +6,10 @@ import { playwright } from '@vitest/browser-playwright';
 
 // Every story runs as a test in a real browser: it must render, pass its play function
 // (interaction test), and have no accessibility violations (axe, via @storybook/addon-a11y).
-// The whole set runs once per theme and surface, like the toolbars in Storybook.
+// The whole set runs once per surface, like the Surface toolbar in Storybook.
 // More info: https://storybook.js.org/docs/writing-tests/integrations/vitest-addon
 
 const SURFACES = ['default', 'subtle', 'inverse', 'brand'];
-const THEMES = [
-  'default',
-  ...readdirSync('tokens/themes', { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name),
-];
-const RUNS = THEMES.flatMap((theme) => SURFACES.map((surface) => ({ theme, surface })));
 
 // Design proposals (stories tagged 'proposal') are left out of `npm test`, so they never block a
 // merge. `npm run test:proposals` sets PL_PROPOSALS and runs them on their own, as a report.
@@ -52,7 +44,7 @@ const sitePages = {
 // The MCP server and its search, tested through a real MCP client. No browser needed either.
 const mcp = { test: { name: 'mcp', include: ['tests/mcp/**/*.test.js'] } };
 
-const project = (kind: 'storybook' | 'proposals', theme: string, surface: string) => ({
+const project = (kind: 'storybook' | 'proposals', surface: string) => ({
   extends: true as const,
   plugins: [
     storybookTest({
@@ -61,11 +53,10 @@ const project = (kind: 'storybook' | 'proposals', theme: string, surface: string
     }),
   ],
   define: {
-    'import.meta.env.VITE_PL_THEME': JSON.stringify(theme),
     'import.meta.env.VITE_PL_SURFACE': JSON.stringify(surface),
   },
   test: {
-    name: `${kind}:${theme}:${surface}`,
+    name: `${kind}:${surface}`,
     browser: browser(),
   },
 });
@@ -77,9 +68,9 @@ export default defineConfig({
       site,
       sitePages,
       mcp,
-      ...RUNS.flatMap(({ theme, surface }) => [
-        project('storybook', theme, surface),
-        ...(PROPOSALS ? [project('proposals', theme, surface)] : []),
+      ...SURFACES.flatMap((surface) => [
+        project('storybook', surface),
+        ...(PROPOSALS ? [project('proposals', surface)] : []),
       ]),
     ],
   },

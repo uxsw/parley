@@ -4,7 +4,7 @@
     "size": {
       "$type": "dimension",
       "$value": "{selection-control.size}",
-      "$description": "Box size: 18px in the default theme."
+      "$description": "Box size: 18px."
     },
     "target": {
       "$type": "dimension",

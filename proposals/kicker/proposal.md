@@ -13,7 +13,7 @@ opened: 2026-12-08
 The specimen pages started using a small mono label in capitals above their headings:
 "Settings · API keys", "Guide · Security", "Workspace · acme-prod", and "On this page" above
 the Article's contents. The fourth critique (8 December 2026) picked it out as the detail that
-makes the default theme feel sharper and more technical, and less like a government service. The
+makes Parley feel sharper and more technical, and less like a government service. The
 idea comes from newspaper kickers such as the Guardian's, set in mono rather than a bold colour.
 
 Today it is specimen-only CSS (`.specimen-kicker` and `.specimen-sheet__label`), so teams and AI
@@ -35,7 +35,7 @@ Compare a heading with and without one in the **Comparison** story below.
 
 ## Proposed tokens
 
-From `tokens.json`. No new values: each references an existing foundation or semantic token.
+From `tokens.json`. No new values: each references an existing token.
 
 | Token                   | Value                   |
 | ----------------------- | ----------------------- |
@@ -54,7 +54,7 @@ From `tokens.json`. No new values: each references an existing foundation or sem
 - **Capitals.** Capitals and tracking make it read as a label, not a sentence. They are harder
   to read in long labels, so keep kickers to a few words. Is that enough of a rule?
 - **A signature colour.** Should one kicker per page be allowed in ember, as the "one signature
-  mark" the theme brief asks for? That would be a `tone` prop, decided with the ember work rather
+  mark" the design foundations ask for? That would be a `tone` prop, decided with the ember work rather
   than here.
 - **A component or a class.** It is a single styled paragraph. A class alone (`pl-kicker`) would
   be enough for HTML; the React component is there for parity with everything else.
