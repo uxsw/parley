@@ -4,11 +4,11 @@
     "$description": "Surface: default. The page.",
     "background": {
       "default": {
-        "$value": "{color.page.default}",
-        "$description": "Fill of the surface itself. Off-white paper in the default theme."
+        "$value": "{color.neutral.25}",
+        "$description": "Fill of the surface itself. Off-white paper: cards and fields are white sheets on it."
       },
       "subtle": {
-        "$value": "{color.page.subtle}",
+        "$value": "{color.neutral.100}",
         "$description": "A slightly different area inside the surface, e.g. table stripes or code."
       },
       "raised": {
@@ -25,7 +25,8 @@
         "$description": "Secondary text, hints. Still meets 4.5:1."
       },
       "link": {
-        "$value": "{color.link.on-light}"
+        "$value": "{color.neutral.900}",
+        "$description": "Links. Near-black: the underline marks a link, not a colour."
       },
       "error": {
         "$value": "{color.red.700}",
@@ -68,7 +69,7 @@
         "$description": "Option under the pointer or keyboard focus in a list, such as a select menu."
       },
       "choice": {
-        "$value": "{color.emphasis.on-light.tint}",
+        "$value": "{color.petrol.100}",
         "$description": "Fill of a field you choose from, such as a select. It has no outline, so the fill and its arrow mark it out."
       },
       "choice-hover": {
@@ -80,7 +81,7 @@
         "$description": "Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight."
       },
       "check": {
-        "$value": "{color.emphasis.on-light.selected}",
+        "$value": "{color.petrol.600}",
         "$description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
       },
       "text-danger": {
@@ -95,10 +96,12 @@
     "action": {
       "primary": {
         "background": {
-          "$value": "{color.emphasis.on-light.strong}"
+          "$value": "{color.brand.600}",
+          "$description": "The main button. Brand is the colour of action: one main button on a screen."
         },
         "background-hover": {
-          "$value": "{color.emphasis.on-light.strong-hover}"
+          "$value": "{color.brand.700}",
+          "$description": "The main button on hover."
         },
         "text": {
           "$value": "{color.white}"
@@ -110,7 +113,7 @@
           "$description": "Fill of secondary actions: the surface shows through."
         },
         "background-hover": {
-          "$value": "{color.emphasis.on-light.tint}",
+          "$value": "{color.petrol.100}",
           "$description": "Hover fill for secondary actions."
         },
         "background-active": {
@@ -118,11 +121,11 @@
           "$description": "One step past background-hover, for something already tinted that is then hovered."
         },
         "text": {
-          "$value": "{color.emphasis.on-light.text}",
+          "$value": "{color.neutral.950}",
           "$description": "Label of secondary actions."
         },
         "border": {
-          "$value": "{color.emphasis.on-light.border}",
+          "$value": "{color.neutral.500}",
           "$description": "Outline of secondary actions. Meets 3:1."
         }
       },
@@ -131,11 +134,12 @@
           "$value": "{color.transparent}"
         },
         "background-hover": {
-          "$value": "{color.emphasis.on-light.tint}"
+          "$value": "{color.petrol.100}",
+          "$description": "Hover fill for tertiary actions."
         },
         "text": {
-          "$value": "{color.emphasis.on-light.text-quiet}",
-          "$description": "Label of tertiary (text-only) actions."
+          "$value": "{color.petrol.700}",
+          "$description": "Label of tertiary (text-only) actions. They have no underline or border, so the colour says they can be pressed."
         }
       },
       "danger": {
@@ -166,7 +170,7 @@
       }
     },
     "focus": {
-      "$value": "{color.emphasis.on-light.focus}",
+      "$value": "{color.petrol.600}",
       "$description": "Focus ring colour. Meets 3:1 against the surface."
     },
     "signature": {
@@ -215,16 +219,16 @@
       "send": {
         "$description": "The button in a prompt field. The primary action’s colours, except on the brand surface, where white would vanish on the white field.",
         "background": {
-          "$value": "{color.emphasis.on-light.strong}"
+          "$value": "{color.brand.600}"
         },
         "background-hover": {
-          "$value": "{color.emphasis.on-light.strong-hover}"
+          "$value": "{color.brand.700}"
         },
         "text": {
           "$value": "{color.white}"
         },
         "focus": {
-          "$value": "{color.emphasis.on-light.focus}",
+          "$value": "{color.petrol.600}",
           "$description": "Focus ring around the button. Meets 3:1 on the field."
         }
       }
@@ -261,7 +265,7 @@
         "$description": "Outline of checkboxes and radios, and the track of a switch that is off. Meets 3:1."
       },
       "checked": {
-        "$value": "{color.emphasis.on-light.selected}",
+        "$value": "{color.petrol.600}",
         "$description": "Fill of a checked checkbox or radio, and the track of a switch that is on."
       },
       "mark": {

@@ -13,16 +13,16 @@ shape). Figma and the code both come from it:
                                             parley.css ──▶ Storybook, apps
 ```
 
-| Folder                           | Holds                                                             | Becomes in Figma                         |
-| -------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- |
-| `primitive/`                     | Palettes and scales: `color.brand.600`, `space.4`, `font-size.md` | Primitives collection                    |
-| `foundation/`                    | Reusable aliases: `space.md`, `font-size.md`                      | Foundation collection                    |
-| `modes/<attribute>/<value>/`     | A mode: foundation overrides under `data-<attribute>="<value>"`   | A mode of the Foundation collection      |
-| `semantic/feedback.json`         | Status colours, the same everywhere                               | Feedback collection                      |
-| `semantic/surface-*.json`        | Colour roles, one file per surface                                | Surface collection, one mode per surface |
-| `component/<name>.json`          | Every value one component uses: `button.bg.primary`               | Components collection                    |
-| `themes/<name>/`                 | A theme: overrides for primitives (and foundation) only           | A mode of the Primitives collection      |
-| `$themes.json`, `$metadata.json` | Tokens Studio's map of the above                                  |                                          |
+| Folder                           | Holds                                                          | Becomes in Figma                      |
+| -------------------------------- | -------------------------------------------------------------- | ------------------------------------- |
+| `primitive/`                     | Palettes and scales: `color.brand.600`, `space.4`, `radius.md` | Primitives collection                 |
+| `semantic/feedback.json`         | Status colours, the same everywhere                            | Semantic collection                   |
+| `semantic/size.json`             | Spacing and font sizes: `space.md`, `font-size.md`             | Semantic collection                   |
+| `semantic/typography.json`       | The typeface and weight of headings                            | Semantic collection                   |
+| `semantic/surface-*.json`        | Colour roles, one file per surface                             | Semantic collection (default surface) |
+| `component/<name>.json`          | Every value one component uses: `button.bg.primary`            | Components collection                 |
+| `modes/<attribute>/<value>/`     | A mode: overrides under `data-<attribute>="<value>"`           | Nothing                               |
+| `$themes.json`, `$metadata.json` | Tokens Studio's map of the above                               |                                       |
 
 How the layers relate, and the rules between them: [docs/token-architecture.md](../docs/token-architecture.md).
 
@@ -50,24 +50,10 @@ See [Keeping Figma and code in step](../figma/README.md#keeping-figma-and-code-i
 **Editing generated files by hand:** the hook refuses the commit and leaves your edit in place,
 so you can move the change into the JSON. CI catches it too.
 
-## Themes
+## Another brand
 
-Parley has one theme, the default, so `themes/` is empty. To restyle a project, change the
-base primitives in its own copy (usually through its Figma variables).
-
-The build still supports extra themes, for a project that needs two looks in one codebase. Each
-folder in `themes/` is one: a few files that override primitive (and foundation) tokens, such as
-the palette, typeface and radius. Everything else is shared, so every component works in every
-theme.
-
-- **Make a theme:** add `themes/<name>/primitive/*.json` with only the tokens it changes, and add
-  a mode for it to the Primitives group in `$themes.json` (or create it in Tokens Studio).
-  `npm run tokens` checks contrast for it on every surface; `npm run parity` checks Tokens Studio
-  knows it.
-- **Use a theme for a project:** `npm run theme -- <name>`. Add `--only` to compile just that
-  theme. This writes `parley.config.json` and rebuilds.
-- **Use a theme for part of a page:** `data-theme="<name>"` on any element.
-- In Figma, a file holds one theme: generate its token file with `npm run figma:tokens -- <theme>`.
+Parley has one look. For another brand, take a copy and change the tokens in it: see
+[Make Parley your own](../docs/rebranding.md).
 
 ## Names
 
@@ -88,8 +74,9 @@ component that uses them. Treat a rename as a code change, done in a pull reques
 
 - Every file follows the Design Tokens Community Group format.
 - Every surface file defines exactly the same tokens.
-- Foundation and semantic tokens reference primitives; they never hold raw values.
-- Component tokens reference foundation, scale or semantic tokens. Never a raw value, a palette
+- Primitives hold raw values. They never point at another token.
+- Semantic tokens point at a primitive. They never hold raw values, or point at each other.
+- Component tokens point at semantic tokens, or at a scale that isn't a colour. Never a raw value, a palette
   colour or another component's token.
 - Text, links, focus rings, field borders and button labels meet WCAG 2.2 contrast on every
   surface. Disabled states are exempt.

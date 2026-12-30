@@ -72,9 +72,8 @@ export function Menu({ trigger, items, size = 'md', align = 'start' }: MenuProps
   // True when close() has already put focus where it belongs, so it isn't moved again.
   const focusMoved = useRef(false);
   // The menu opens in a portal at the end of the page, or of the dialog it's in, so carry the
-  // button's theme, surface and direction over to it.
+  // button's surface and direction over to it.
   const [context, setContext] = useState<{
-    theme?: string;
     surface: string;
     dir?: 'ltr' | 'rtl';
     container?: HTMLElement;
@@ -85,7 +84,6 @@ export function Menu({ trigger, items, size = 'md', align = 'start' }: MenuProps
     if (next && element) {
       focusMoved.current = false;
       setContext({
-        theme: element.closest('[data-theme]')?.getAttribute('data-theme') ?? undefined,
         surface: element.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
         dir: getComputedStyle(element).direction as 'ltr' | 'rtl',
         container: overlayContainer(element),
@@ -145,7 +143,6 @@ export function Menu({ trigger, items, size = 'md', align = 'start' }: MenuProps
           sideOffset={4}
           collisionPadding={8}
           loop
-          data-theme={context.theme}
           data-surface={context.surface}
           data-pointing={pointing || undefined}
           onKeyDownCapture={onKeyDownCapture}

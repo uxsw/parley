@@ -46,12 +46,29 @@ Then check it:
 npm run tokens
 ```
 
-This checks 340 colour pairings for contrast. If any fail, it stops and lists them. A pale brand
+This checks every colour pairing, on every surface, for contrast. If any fail, it stops and lists them. A pale brand
 colour such as yellow will fail at step 600, because white text sits on that step. Put the pale shade
 at a lighter step and use a darker one for 600.
 
 If your brand only has one colour, fill `petrol` with greys or a quieter version of it. Avoid red in
 either palette, because people will read it as an error.
+
+### A different choice, not only a different colour
+
+The palettes say which colours you have. The files in `tokens/semantic/` say what each one is for, so
+change those to make a different choice. For example, to make the main button black and keep `brand` for
+the logo and the brand surface:
+
+1. Open `tokens/semantic/surface-default.json` and find `action`, then `primary`.
+2. Change `background` from `{color.brand.600}` to `{color.neutral.950}`, and `background-hover` to
+   `{color.neutral.800}`.
+3. Do the same in `surface-subtle.json`. In `surface-inverse.json`, which is dark, choose light steps and a
+   dark `text`. The brand surface has a white button already.
+   The send button in PromptField has colours of its own, under `ai`, then `send`.
+4. Run `npm run tokens`. It stops if any pairing is too low in contrast.
+
+There are four surface files because a page can have light, dark and brand sections. Each one must define
+the same names.
 
 ### Type: `tokens/primitive/typography.json`
 
@@ -61,8 +78,9 @@ either palette, because people will read it as an error.
 3. Replace the `@fontsource` lines in `.storybook/preview.tsx`, `.storybook/manager.ts` and
    `playground/src/main.tsx`.
 
-`heading` (headings, and card and dialog titles) and `mono` (code and data) work the same way. `heading`
-points at `sans`, so headings match the rest unless you change it.
+`mono` (code and data) works the same way. Headings, and card and dialog titles, use `sans` too. To give them
+their own typeface, add it here as `font-family.serif`, for example, then point `font-family.heading` at it in
+`tokens/semantic/typography.json`.
 
  If your font looks cramped in headings, set `letter-spacing.tight` and
 `letter-spacing.snug` to `0em`.
@@ -112,7 +130,7 @@ still points at Parley's file.
    duplicate it to your drafts or team. You need access to it, so ask Parley's owner if it won't open.
 2. Copy the new file's key, the long code after `/design/` in its address.
 3. In your project, replace every `HK3beo1178bsWkKuC4T1Hy` with your key. It's in each component's
-   guidance file, `docs/decisions.md`, this guide and `figma/synced.default.json`.
+   guidance file, `docs/decisions.md`, this guide and `figma/synced.json`.
 4. Run `npm run ai-docs`, then check that a Figma link in Storybook opens the right component.
 5. Run `/parley-figma-sync` in Claude Code. It lists what you changed in step 2 and offers to copy it to your
    file.
@@ -139,8 +157,8 @@ You can delete these. They record how Parley was made, and your copy works witho
 Some documents describe how Parley looks, and AI tools follow what they say. Update these to match
 your look:
 
-- `CLAUDE.md`: the "Colour roles" and "beak" rules, under Themes.
-- `docs/design-foundations.md`: "Character of the default theme" and "Whose turn is it?".
+- `CLAUDE.md`: the "Colour roles" and "beak" rules, under Look.
+- `docs/design-foundations.md`: "Parley's character" and "Whose turn is it?".
 - `src/components/Button/Button.guidance.md`: it calls the main button ember.
 
 Run `npm run ai-docs` afterwards.

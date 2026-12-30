@@ -16,6 +16,28 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Three token layers, and no themes (2026-12-30)
+
+- **Question:** Are Parley's tokens more complicated than they need to be?
+- **Outcome:** Yes. Themes are gone, and four layers are now three: primitive (what values we have), semantic (what each is
+  for) and component. The plan always said three. Decided by John.
+- **Why themes went:** nothing used them. A project with another brand takes a copy and changes its tokens. Supporting a second
+  brand also needed an extra step in every colour, and a themed section still got an ember button.
+- **`color.emphasis`, `color.link` and `color.page` are gone.** They were primitives that pointed at other primitives, so that a theme
+  could change a choice. The main button now goes `button.bg.primary` → `color.action.primary.background` → `color.brand.600`.
+- **Foundation is part of semantic.** Its spacing and font sizes, and the two heading tokens, say what a value is for, so they were
+  semantic already. Every token kept its name.
+- **Surfaces stay, and keep their name.** They were never the problem: a surface is a kind of section, not a brand.
+- **What it costs:** two brands can't share one codebase, and a choice such as the main button's colour is changed in each surface
+  file. To bring themes back, start from the commit before this one.
+- **So it stays simple:** the build now fails if a primitive points at another token, or a semantic token at anything but a primitive.
+- **Nothing looks different.** All 867 remaining tokens have the same value as before, on every surface.
+- **Left alone:** the Sass module is still called `fd.`, for every token that isn't a colour. Renaming it would affect anyone writing
+  Sass with Parley. Components still use scales such as `radius.md` directly: only colours change from surface to surface.
+- **Changed:** [token architecture](token-architecture.md), [Make Parley your own](rebranding.md), principle 3 in the
+  [design foundations](design-foundations.md), and every token file except the components'.
+- **Figma:** the variables now sit in three collections: Primitives, Semantic and Components.
+
 ## The Ask page uses the AI look (2026-12-29)
 
 - **Question:** Does the AI look work on a real page, with real errors, a password and answers that can be stopped?

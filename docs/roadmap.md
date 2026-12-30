@@ -75,7 +75,7 @@ building the recipes, so try it in a new session too.
 
 Nothing uses Parley yet, so we can't tell what it's missing.
 
-- First decide how projects share Parley: how they install it, get updates, and set their own theme.
+- First decide how projects share Parley: how they install it, get updates, and set their own look.
   Parley can't be installed yet (see [decisions](decisions.md)).
 - Start the product in its own folder, write its spec, and build it with AI.
 - Run the product inspection skill on the result.

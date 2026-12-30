@@ -79,7 +79,7 @@
         "$description": "Secondary text in a list of options. Meets 4.5:1 on field.background and on field.highlight."
       },
       "check": {
-        "$value": "{color.emphasis.on-light.selected}",
+        "$value": "{color.petrol.600}",
         "$description": "Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight."
       },
       "text-danger": {
@@ -213,16 +213,16 @@
       "send": {
         "$description": "The button in a prompt field. The primary action’s colours, except on the brand surface, where white would vanish on the white field.",
         "background": {
-          "$value": "{color.emphasis.on-light.strong}"
+          "$value": "{color.brand.600}"
         },
         "background-hover": {
-          "$value": "{color.emphasis.on-light.strong-hover}"
+          "$value": "{color.brand.700}"
         },
         "text": {
           "$value": "{color.white}"
         },
         "focus": {
-          "$value": "{color.emphasis.on-light.focus}",
+          "$value": "{color.petrol.600}",
           "$description": "Focus ring around the button. Meets 3:1 on the field."
         }
       }

@@ -5,7 +5,7 @@ export interface Token {
   sass: string;
   path: string;
   type: string;
-  tier: 'primitive' | 'foundation' | 'semantic' | 'component';
+  tier: 'primitive' | 'semantic' | 'component';
   description: string;
   value?: string | number;
   reference?: string;

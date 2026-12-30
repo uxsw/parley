@@ -18,8 +18,8 @@ Ten decisions are agreed. Each can be refined as we work through its workstream.
 | --- | --- | --- |
 | 1 | CSS architecture | Sass compiled to one CSS file. BEM classes prefixed `pl-`, organised in cascade layers. React components are thin wrappers that apply these classes, with Radix for behaviour. No CSS Modules, no Tailwind. |
 | 2 | Tokens | Code first: DTCG-format JSON in the repo (primitive → semantic → component). Style Dictionary builds CSS variables and Sass. `/parley-figma-sync` in Claude Code keeps Figma's variables in step, either way (revised Dec 2026: replaces Tokens Studio). |
-| 3 | Figma | Start in John's personal Figma account (free plan; paid since Dec 2026). One theme per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
-| 4 | Theming | One reference brand with nested surfaces (`data-surface`). Light mode only to start; dark mode later as a separate setting. |
+| 3 | Figma | Start in John's personal Figma account (free plan; paid since Dec 2026). One brand per Figma file; the default surface and UI type scale only. Show parity through identical names and Storybook links. Add Code Connect when it moves to a company org. |
+| 4 | Look | One reference brand with nested surfaces (`data-surface`). Light mode only to start; dark mode later as a separate setting. |
 | 5 | Distribution | Teams take a clean copy from a GitHub template repo, with a light "edit these files to rebrand" guide. |
 | 6 | First components | Foundations first, then 12 components: Button, Link, Text input, Textarea, Card, Alert (plain HTML) and Checkbox, Radio group, Switch, Select, Tabs, Dialog (Radix). |
 | 7 | Documentation | Storybook is the docs to start with. One guidance file per component feeds Storybook, Figma descriptions and AI guidelines. |
@@ -39,7 +39,7 @@ Eight workstreams cover the project. Each gets its own deeper dive when we reach
    - Surfaces: semantic tokens redefined per `data-surface`, with contrast checks at build time.
 3. **Components.** Build the first 12 to one repeatable pattern: BEM CSS, a React wrapper, stories, a guidance file.
    - Plain HTML components first to set the pattern, then the Radix ones.
-4. **Figma library.** Create variables with `/parley-figma-sync`, one theme per Figma file (`figma/README.md`), then build matching Figma components from Storybook.
+4. **Figma library.** Create variables with `/parley-figma-sync`, one brand per Figma file (`figma/README.md`), then build matching Figma components from Storybook.
    - Identical component and property names in both. Each component links to its Storybook page.
    - Token values flow from code to Figma; changes tried in Figma come back through a pull request. Other design changes come back
      as proposals in Storybook, and a person decides what happens to them (`docs/proposals.md`).
@@ -70,7 +70,6 @@ Work in five phases, getting one component through the whole loop before scaling
 - **User-guide site:** 11ty or Astro, decided when there's enough content. Astro can render the React components and plain HTML side by side.
 - **Plain HTML and 11ty use:** the shared CSS already supports it. Still to decide how to provide behaviour for the Radix components without React (native elements such as `<dialog>` and `popover`, plus a small JS file).
 - **Code Connect:** added once the Figma library moves to a Sparck or CGI org on a plan that supports it.
-- **Subtle link variant:** kept. It matches a normal link in the default theme, where links already
-  use the text colour, but differs in projects that give links a colour. Revisit now that the
-  civic theme, which had coloured links, is gone.
+- **Subtle link variant:** kept. It matches a normal link in Parley, where links already
+  use the text colour, but differs in projects that give links a colour.
 - **Domain:** parley.johncowen.co.uk for now. Move to a dedicated domain with a redirect if Sparck adopts it.

@@ -36,7 +36,7 @@ import {
 import './specimens.css';
 
 // Specimen pages: the components together in realistic layouts, for judging the visual language
-// as a whole. Switch theme and surface in the toolbar. See "About specimens".
+// as a whole. Switch surface in the toolbar. See "About specimens".
 const meta: Meta = {
   title: 'Specimens/Pages',
   parameters: { bleed: true },

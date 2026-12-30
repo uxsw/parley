@@ -4,22 +4,18 @@ A project's Figma file gets Parley's variables from one generated file. Claude c
 in the file through its Figma connection, or you import the file with the free version of
 Tokens Studio. No paid Figma or Tokens Studio plan is needed.
 
-**One theme per Figma file.** A project picks its theme and generates the file for it. Figma
-doesn't switch between themes; the code does that with `data-theme`.
+**One brand per Figma file.** A project with its own brand has its own copy of the code and its own file.
 
 ## 1. Generate the token file
 
-`tokens.default.json` in this folder is always up to date (the pre-commit hook rebuilds it). If a
-project adds its own theme, `npm run figma:tokens -- <theme>` writes `figma/tokens.<theme>.json`
-(not committed). The file has four token sets, which become four
-Figma variable collections:
+`tokens.json` in this folder is always up to date (the pre-commit hook rebuilds it). The file has three
+token sets, which become three Figma variable collections:
 
-| Set            | What's in it                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------------- |
-| **Primitives** | Palettes and scales, with the theme applied: `color/brand/600`, `space/4`, `touch-size/md`, `font-size-ui/md` |
-| **Foundation** | Aliases: `space/md`, `font-size/md`                                                                           |
-| **Semantic**   | Colour roles on the default surface, and status colours: `color/text/default`                                 |
-| **Components** | Every value each component uses: `button/bg/primary`                                                          |
+| Set            | What's in it                                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Primitives** | Palettes and scales: `color/brand/600`, `space/4`, `touch-size/md`, `font-size-ui/md`                                   |
+| **Semantic**   | Colour roles on the default surface, status colours, spacing, font sizes and headings: `color/text/default`, `space/md` |
+| **Components** | Every value each component uses: `button/bg/primary`                                                                    |
 
 Each variable points at the one it comes from, as in the code: `button/bg/primary` →
 `color/action/primary/background` → `color/brand/600`. Change a primitive and everything that
@@ -29,19 +25,19 @@ uses it follows.
 
 ### Ask Claude (recommended)
 
-In Claude Code, run `/parley-figma-sync` and give it the Figma file's URL. It creates the four collections, each with one mode called Value,
+In Claude Code, run `/parley-figma-sync` and give it the Figma file's URL. It creates the three collections, each with one mode called Value,
 with the same names and links, and it updates variables that already exist rather than adding
 copies. This is how the Parley file was set up (December 2026).
 
 Each variable is limited to the Figma fields it belongs in, so the pickers stay short: colours
 named `…/bg` only appear for fills, `…/fg` for text, `…/border` for strokes; spacing only for
 gaps and padding; and so on. Primitive colours, primitive spacing and the `font-size-ui` and
-`font-size-content` scales appear in no picker, so designers bind to foundation, semantic and
+`font-size-content` scales appear in no picker, so designers bind to semantic and
 component variables, as the code does. Line heights appear in no picker either (see below).
 
 Each variable also has its code name (Figma's code syntax), so Dev Mode and AI tools reading the
-file name tokens as the code does: `var(--pl-color-background-default)` for primitive,
-foundation and semantic variables, and the Sass name for component variables
+file name tokens as the code does: `var(--pl-color-background-default)` for primitive
+and semantic variables, and the Sass name for component variables
 (`tokens.$button-bg-primary`), which have no CSS custom property.
 
 Tokens Studio's export sets no code syntax. After importing that way, ask Claude to set it.
@@ -59,13 +55,13 @@ empty, use the route above.
    is the one format its import always reads: given the W3C format (`$value`), it can import the
    sets with no tokens in them.
 3. Click the **zip-file icon** in the footer (tooltip "Load and export") → **Load from
-   file/folder** → **Choose file**, and pick `tokens.<theme>.json`.
-4. The **Sets** list should show Primitives, Foundation, Semantic and Components. Tick all four
+   file/folder** → **Choose file**, and pick `tokens.json`.
+4. The **Sets** list should show Primitives, Semantic and Components. Tick all three
    (Active), so none is "source" only.
 5. **Styles & Variables → Export styles & variables to Figma**. Open the **Token Sets** tab (the
-   Themes tab is the paid route), check all four are under "Sets selected for export", then
+   Themes tab is the paid route), check all three are under "Sets selected for export", then
    **Export**.
-6. Check the Variables panel: four collections, each with one mode, and component variables
+6. Check the Variables panel: three collections, each with one mode, and component variables
    showing as aliases (a link icon), not plain values.
 
 Sizes are already in pixels, so the plugin's base font size setting doesn't matter.
@@ -152,7 +148,7 @@ corners are `checkbox/radius`.
 Figma's free plan allows one mode per collection, so a Figma file has:
 
 - **The default surface only.** Subtle, inverse and brand sections are designed and checked in
-  code and Storybook. On a paid Figma plan, `npm run figma:tokens -- <theme> --surfaces` writes
+  code and Storybook. On a paid Figma plan, `npm run figma:tokens -- --surfaces` writes
   the surfaces as a Tokens Studio theme group, so a paid Tokens Studio plan can export them as
   modes. That route isn't tested yet.
 - **The UI type scale.** `font-size/*` points at the UI scale. For a long-form page, apply the
@@ -193,6 +189,6 @@ What it doesn't cover: component drawings (only their variables), motion, shadow
 spacing (Figma variables can't hold them), and the subtle, inverse and brand surfaces. Nothing
 watches Figma, so a change made there is only noticed when someone runs the sync.
 
-`synced.<theme>.json` in this folder records the values both sides had at the last sync. That is
+`synced.json` in this folder records the values both sides had at the last sync. That is
 how it tells which side changed. Commit it with the token changes; never edit it by hand. The work
 is done by `scripts/figma-sync.js`, which explains its own commands.

@@ -5,7 +5,7 @@ import { byPrefix, surfaces, tokens, type Token } from './tokens';
 const meta: Meta = { title: 'Foundations/Colour' };
 export default meta;
 
-// Built from the tokens, so a new palette or switch shows up here without editing this file.
+// Built from the tokens, so a new palette shows up here without editing this file.
 // Group descriptions (e.g. "Stone. Warm greys…") come from the primitive colour file.
 const groupInfo = primitiveColour.color as Record<string, { $description?: string }>;
 const primitiveColours = tokens.filter((t) => t.tier === 'primitive' && t.type === 'color');
@@ -13,7 +13,6 @@ const groups = [...new Set(primitiveColours.map((t) => t.path.split('.')[1]))];
 const isRamp = (g: string) =>
   byPrefix(`color.${g}.`).some((t) => /^\d+$/.test(t.path.split('.')[2]));
 const palettes = groups.filter(isRamp);
-const switches = groups.filter((g) => !isRamp(g) && byPrefix(`color.${g}.`).length > 1);
 
 const Swatch = ({ t }: { t: Token }) => (
   <div className="sb-swatch">
@@ -30,8 +29,8 @@ export const Primitives: StoryObj = {
       <p className="sb-intro">
         Raw palettes. Components never use these directly: they use the semantic tokens, which point
         at these. Ramp names are roles (<code>neutral</code>, <code>brand</code>…); the description
-        under each names the colour the current palette uses. To rebrand, change the{' '}
-        <code>brand</code> palette.
+        under each names the colour the current palette uses. To rebrand a copy of Parley, start
+        with the <code>brand</code> palette.
       </p>
       {palettes.map((p) => (
         <section key={p} className="pl-stack pl-stack--gap-2">
@@ -39,22 +38,6 @@ export const Primitives: StoryObj = {
           {groupInfo[p]?.$description && <p className="sb-intro">{groupInfo[p].$description}</p>}
           <div className="sb-swatches">
             {byPrefix(`color.${p}.`).map((t) => (
-              <Swatch key={t.name} t={t} />
-            ))}
-          </div>
-        </section>
-      ))}
-      <h2>Switches</h2>
-      <p className="sb-intro">
-        Primitive tokens that point at a palette step. Semantic tokens use them so a theme can
-        change a choice, such as link colour or the page background, by overriding primitives only.
-      </p>
-      {switches.map((g) => (
-        <section key={g} className="pl-stack pl-stack--gap-2">
-          <h3>{g}</h3>
-          {groupInfo[g]?.$description && <p className="sb-intro">{groupInfo[g].$description}</p>}
-          <div className="sb-swatches">
-            {byPrefix(`color.${g}.`).map((t) => (
               <Swatch key={t.name} t={t} />
             ))}
           </div>

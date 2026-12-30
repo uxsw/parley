@@ -62,12 +62,12 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 
 | Token | Use |
 | ----- | --- |
-| `--pl-color-background-default` | Fill of the surface itself. Off-white paper in the default theme. |
+| `--pl-color-background-default` | Fill of the surface itself. Off-white paper: cards and fields are white sheets on it. |
 | `--pl-color-background-subtle` | A slightly different area inside the surface, e.g. table stripes or code. |
 | `--pl-color-background-raised` | Fill of cards and panels that sit on this surface: a white sheet on the paper. |
 | `--pl-color-text-default` |  |
 | `--pl-color-text-subtle` | Secondary text, hints. Still meets 4.5:1. |
-| `--pl-color-text-link` |  |
+| `--pl-color-text-link` | Links. Near-black: the underline marks a link, not a colour. |
 | `--pl-color-text-error` | Error messages. Meets 4.5:1 on the surface. |
 | `--pl-color-border-default` | Decorative dividers. No contrast requirement. |
 | `--pl-color-border-strong` | Boundaries users must see, e.g. form fields. Meets 3:1. |
@@ -83,8 +83,8 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-field-check` | Tick beside the chosen option in a list. Petrol marks what is chosen. Meets 3:1 on field.background and on field.highlight. |
 | `--pl-color-field-text-danger` | An action in a menu that destroys something. Meets 4.5:1 on field.background and on field.highlight. |
 | `--pl-color-field-text-disabled` | An item in a menu that canâ€™t be chosen. Exempt from contrast rules. On the brand surface, disabled buttons use a pale ember that would vanish on a white list. |
-| `--pl-color-action-primary-background` |  |
-| `--pl-color-action-primary-background-hover` |  |
+| `--pl-color-action-primary-background` | The main button. Brand is the colour of action: one main button on a screen. |
+| `--pl-color-action-primary-background-hover` | The main button on hover. |
 | `--pl-color-action-primary-text` |  |
 | `--pl-color-action-secondary-background` | Fill of secondary actions: the surface shows through. |
 | `--pl-color-action-secondary-background-hover` | Hover fill for secondary actions. |
@@ -92,8 +92,8 @@ Surfaces nest: `<section data-surface="inverse">â€¦<div data-surface="default">â
 | `--pl-color-action-secondary-text` | Label of secondary actions. |
 | `--pl-color-action-secondary-border` | Outline of secondary actions. Meets 3:1. |
 | `--pl-color-action-tertiary-background` |  |
-| `--pl-color-action-tertiary-background-hover` |  |
-| `--pl-color-action-tertiary-text` | Label of tertiary (text-only) actions. |
+| `--pl-color-action-tertiary-background-hover` | Hover fill for tertiary actions. |
+| `--pl-color-action-tertiary-text` | Label of tertiary (text-only) actions. They have no underline or border, so the colour says they can be pressed. |
 | `--pl-color-action-danger-background` | Fill of the button that confirms a destructive action. Red, never ember. |
 | `--pl-color-action-danger-background-hover` | Hover fill of a destructive action: a step lighter, like the primary. |
 | `--pl-color-action-danger-text` | Label of a destructive action. Meets 4.5:1 on its fill and its hover fill. |
@@ -137,7 +137,7 @@ Status colours (the same on every surface): `--pl-color-feedback-info-background
 - Radius: `--pl-radius-none`, `--pl-radius-sm`, `--pl-radius-md`, `--pl-radius-lg`, `--pl-radius-xl`, `--pl-radius-full`
 - Beak: `--pl-beak-xs`, `--pl-beak-sm`, `--pl-beak-md`, `--pl-beak-lg`, `--pl-beak-xl` (the one deep top-end corner on things that speak: components already have it, so never add it to page layout)
 - Font size: `--pl-font-size-xs`, `--pl-font-size-sm`, `--pl-font-size-md`, `--pl-font-size-lg`, `--pl-font-size-xl`, `--pl-font-size-2xl`, `--pl-font-size-3xl`, `--pl-font-size-4xl`, `--pl-font-size-5xl` (follows the type scale in use; never use `font-size-ui` or `font-size-content` directly)
-- Font family: `--pl-font-family-sans`, `--pl-font-family-heading`, `--pl-font-family-mono` (headings already use `heading`; `mono` is for code and data)
+- Font family: `--pl-font-family-sans`, `--pl-font-family-mono`, `--pl-font-family-heading` (headings already use `heading`; `mono` is for code and data)
 - Font weight: `--pl-font-weight-regular`, `--pl-font-weight-medium`, `--pl-font-weight-semibold`, `--pl-font-weight-bold`, `--pl-font-weight-heading` (two in use: semibold for headings and titles, which have it already, and regular for everything else; don't use medium or bold)
 - Line height: `--pl-line-height-display`, `--pl-line-height-tight`, `--pl-line-height-snug`, `--pl-line-height-normal`
 - Border width: `--pl-border-width-thin`, `--pl-border-width-thick`
@@ -2389,7 +2389,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 | `nav`     | A row or list of links inside a `nav`, such as a header's. No underline until it's pointed at or current. |
 
 Use `subtle` wherever a link should be low-emphasis, even though it looks almost the same
-as `default` in the default theme, where links are near-black. In a project that gives links a
+as `default` in Parley, where links are near-black. In a project that gives links a
 colour, `subtle` keeps the text colour.
 
 Only use `nav` inside a `nav` element, where every item is a link. Anywhere else, people couldn't tell it
@@ -2422,7 +2422,7 @@ semibold. With `variant="nav"` it also gets a petrol line under it.
 
 #### Accessibility
 
-- Links are always underlined. In the default theme they are nearly the colour of the text around
+- Links are always underlined. In Parley they are nearly the colour of the text around
   them, so the underline is what marks them (WCAG 1.4.1). Never remove it. The exception is `nav`, where the
   row of links is what marks them.
 - `subtle` links still meet 4.5:1 contrast and keep their underline.

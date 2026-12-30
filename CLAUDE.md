@@ -35,10 +35,11 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   2025.10. See File format in `docs/token-architecture.md`. Changes move between it and
   the Figma file's variables, either way, with the `/parley-figma-sync` skill (see `figma/README.md`).
   Never edit `figma/synced.*.json` by hand. Layers:
-  primitive → foundation → semantic (one file per surface) → component.
+  primitive (what values we have) → semantic (what each is for) → component. Primitives never point at another
+  token, and semantic tokens only point at primitives.
 - `npm run tokens` generates `src/styles/abstracts/*` and `src/components/<Name>/_<name>-tokens.scss`.
   Never edit generated files; the pre-commit hook refuses hand edits.
-- Sass modules: `fd.` (foundation: every non-colour token, e.g. `fd.$space-md`), `sem.` (semantic
+- Sass modules: `fd.` (every token that isn't a colour, e.g. `fd.$space-md`), `sem.` (semantic
   colours, e.g. `sem.$color-text-default`), `scales.` (maps for loops), and each component's
   own `tokens.` module.
 - **Dense by default:** 14px text and 36px controls (44px on TextInput, Select and
@@ -47,23 +48,21 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
   or section to the 16px content scale with fluid headings (`font-size-content`). Never use
   either scale directly. Control heights are the `touch-size` primitive scale (24, 28, 36, 44, 52px).
   See Type scales and Density in `docs/token-architecture.md`.
-- **Modes** (`tokens/modes/<attribute>/<value>/foundation/`) remap foundation tokens under
-  `data-<attribute>="<value>"`. They override foundation tokens only.
+- **Modes** (`tokens/modes/<attribute>/<value>/semantic/`) remap semantic tokens under
+  `data-<attribute>="<value>"`. They never override primitives or a surface's colours.
 - **Explicit colours only.** No `oklch(from …)`, `color-mix()` or other derived colours. If a
   state needs a colour, it gets a token.
 - Scripts that read token files pass them through `toCssValues` in `scripts/token-format.js`.
-- The build fails on anything outside the DTCG format, on raw values in foundation, semantic or component tokens, on palette colours
+- The build fails on anything outside the DTCG format, on raw values in semantic or component tokens, on palette colours
   in component tokens, and on any contrast failure. Fix the mapping; never lower the target.
 
-## Themes
+## Look
 
-- Themes live in `tokens/themes/<name>/` and override **primitive and foundation tokens only**.
-  Never write theme-specific CSS or selectors in components: if a theme needs something a token
-  can't express, add a token.
-- `parley.config.json` sets the default theme; `data-theme` applies another to part of a page.
-  Every story is tested in every theme.
+- **Parley has one look.** There are no themes: a project with another brand changes the tokens in its own copy
+  (`docs/rebranding.md`). Never write brand-specific CSS or selectors in components: if a look needs something a
+  token can't express, add a token.
 
-- **Colour roles in the default theme:** ember acts (the primary button, the brand surface);
+- **Colour roles:** ember acts (the primary button, the brand surface);
   petrol marks what is chosen (checked controls, selected tab), focus and quiet buttons; links are
   near-black and always underlined, except in a row of navigation (`variant="nav"`); red is danger and errors only. Never swap these. See `docs/design-foundations.md`.
 
@@ -108,7 +107,7 @@ Each component lives in `src/components/<Name>/`, all parts using the same name
 (`npm run parity` checks them):
 
 1. `tokens/component/<name>.json`: every value the component uses (sizes, radius, type and
-   colours), each referencing a foundation, scale or semantic token. Colours reference semantic
+   colours), each referencing a semantic token, or a scale that isn't a colour. Colours reference semantic
    roles, never palette colours. Run `npm run tokens` to generate `_<name>-tokens.scss`.
 2. `_<name>.scss`: BEM in `@layer pl.components`, `@use 'name-tokens' as tokens;` and nothing
    else from abstracts. The base rule sets private `--_<name>-*` properties from tokens and reads
@@ -203,7 +202,7 @@ sense without the sections around it. Keep `mcp/search.js` free of anything spec
 - `npm run build` — CSS, the live site and playground
 - `npm run ai-docs` — regenerate `parley.md` and `src/generated/docs.json`
 - `npm run api` — the MCP server and the search page's answers on :3333, to try them before they're published
-- `npm run figma:tokens -- <theme>` — write `figma/tokens.<theme>.json` for a project's Figma file
+- `npm run figma:tokens` — write `figma/tokens.json` for the Figma file
 - `npm run figma:sync -- status` — token changes Figma doesn't have yet (`/parley-figma-sync` copies them)
 - `npm test` — every story as a test in Chromium, on all four surfaces: renders, passes its
   `play` function, and has no axe accessibility violations (`test:watch` to keep it running).

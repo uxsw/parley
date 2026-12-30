@@ -41,7 +41,7 @@
   },
   "touch-size": {
     "$type": "dimension",
-    "$description": "Heights for interactive controls. All meet the 24px minimum target size (WCAG 2.5.8). A primitive scale, so a theme can change it.",
+    "$description": "Heights for interactive controls. All meet the 24px minimum target size (WCAG 2.5.8). A scale of its own, so a project can change it.",
     "xs": {
       "$value": { "value": 1.5, "unit": "rem" },
       "$description": "24px. The minimum: the target around checkboxes and radios, and the height of a switch."
@@ -60,7 +60,7 @@
     },
     "xl": {
       "$value": { "value": 3.25, "unit": "rem" },
-      "$description": "52px. Not used by components yet; themes with roomier controls use it."
+      "$description": "52px. Not used by components yet; for a project that wants roomier controls."
     }
   },
   "column-size": {
@@ -150,7 +150,7 @@
   },
   "beak": {
     "$type": "dimension",
-    "$description": "The beak: one deep curve on the top end corner, with the other three corners sharp, from the Parley mark. It marks whose turn it is to speak. About 0.42 of the height, as in the mark. Set every step to radius.sm in a theme to switch it off.",
+    "$description": "The beak: one deep curve on the top end corner, with the other three corners sharp, from the Parley mark. It marks whose turn it is to speak. About 0.42 of the height, as in the mark. Set every step to the same value as radius.sm to switch it off.",
     "xs": {
       "$value": { "value": 0.5, "unit": "rem" },
       "$description": "8px. A tag."

@@ -1,59 +1,44 @@
-// Builds a Tokens Studio file for one theme, to set up a project's Figma file.
-// See figma/README.md for how to import it.
+// Builds a Tokens Studio file, to set up a project's Figma file. See figma/README.md for how to
+// import it.
 //
-// Usage: npm run figma:tokens                  the default theme (parley.config.json)
-//        npm run figma:tokens -- <theme>       another theme
-//        npm run figma:tokens -- <theme> --surfaces   every surface as a mode (needs paid plans)
+// Usage: npm run figma:tokens                  the default surface
+//        npm run figma:tokens -- --surfaces    every surface as a mode (needs paid plans)
 //
-// Output: figma/tokens.<theme>.json, one file in Tokens Studio's own single-file format (value and
-// type, not the DTCG $value and $type, which its import can misread), with four
-// token sets that become four Figma variable collections:
-//   Primitives   tokens/primitive, with the theme's overrides applied
-//   Foundation   tokens/foundation
-//   Semantic     tokens/semantic/feedback + surface-default (with --surfaces: one set per surface,
-//                and a Surface theme group, so Tokens Studio's paid theme export makes modes)
+// Output: figma/tokens.json, one file in Tokens Studio's own single-file format (value and
+// type, not the DTCG $value and $type, which its import can misread), with three
+// token sets that become three Figma variable collections:
+//   Primitives   tokens/primitive
+//   Semantic     tokens/semantic: the shared files + surface-default (with --surfaces: one set per
+//                surface, and a Surface theme group, so Tokens Studio's paid theme export makes modes)
 //   Components   tokens/component
 // References are kept ({color.brand.600}), so Figma variables alias each other like the code.
 //
-// A Figma file holds one theme: a project picks its theme and generates this file. Figma's free
-// plan allows one mode per collection, so by default the file has the default surface and the UI
-// type scale only; content scale sizes are still there as primitives (font-size-content.*).
+// Figma's free plan allows one mode per collection, so by default the file has the default surface
+// and the UI type scale only; content scale sizes are still there as primitives (font-size-content.*).
 //
 // For Figma: rem and em become px (Figma has no relative units; em is taken at 16px), $type is
 // set on every token rather than its group, and a font stack becomes one family name Figma can
 // use: the first that isn't generic, without Fontsource's " Variable" suffix, or
 // $extensions["uk.co.parley"].figma if set.
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { EXT, toCssValues } from './token-format.js';
 
 const args = process.argv.slice(2);
-const config = existsSync('parley.config.json')
-  ? JSON.parse(readFileSync('parley.config.json', 'utf8'))
-  : {};
-const theme = args.find((a) => !a.startsWith('--')) ?? config.defaultTheme ?? 'default';
 const withSurfaces = args.includes('--surfaces');
 const SURFACES = ['default', 'subtle', 'inverse', 'brand'];
 const BASE_PX = 16;
 
-const themes = ['default', ...readdirSync('tokens/themes')];
-if (!themes.includes(theme)) {
-  console.error(`\nUnknown theme "${theme}". Themes: ${themes.join(', ')}\n`);
-  process.exit(1);
-}
-
 const read = (file) => toCssValues(JSON.parse(readFileSync(file, 'utf8')));
 const jsonIn = (dir) =>
-  existsSync(dir)
-    ? readdirSync(dir)
-        .filter((f) => f.endsWith('.json'))
-        .sort()
-        .map((f) => `${dir}/${f}`)
-    : [];
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => `${dir}/${f}`);
 const isToken = (node) => node && typeof node === 'object' && '$value' in node;
 
-// Deep merge: a theme's token replaces the base token at the same path.
+// Deep merge: several files can add to one group.
 function merge(target, source) {
   for (const [k, v] of Object.entries(source)) {
     if (isToken(v) || typeof v !== 'object' || !target[k] || typeof target[k] !== 'object') {
@@ -123,13 +108,10 @@ function prepare(node, inherited) {
   return out;
 }
 
-const themed = (tier) => (theme === 'default' ? [] : jsonIn(`tokens/themes/${theme}/${tier}`));
-const sets = {
-  Primitives: prepare(mergeFiles([...jsonIn('tokens/primitive'), ...themed('primitive')])),
-  Foundation: prepare(mergeFiles([...jsonIn('tokens/foundation'), ...themed('foundation')])),
-};
+const sets = { Primitives: prepare(mergeFiles(jsonIn('tokens/primitive'))) };
+const shared = jsonIn('tokens/semantic').filter((f) => !f.includes('/surface-'));
 const semantic = (surface) =>
-  prepare(mergeFiles(['tokens/semantic/feedback.json', `tokens/semantic/surface-${surface}.json`]));
+  prepare(mergeFiles([...shared, `tokens/semantic/surface-${surface}.json`]));
 if (withSurfaces) for (const s of SURFACES) sets[`Semantic/${s}`] = semantic(s);
 else sets.Semantic = semantic('default');
 sets.Components = prepare(mergeFiles(jsonIn('tokens/component')));
@@ -202,8 +184,6 @@ const file = {
 };
 
 await mkdir('figma', { recursive: true });
-const out = `figma/tokens.${theme}${withSurfaces ? '.surfaces' : ''}.json`;
+const out = `figma/tokens${withSurfaces ? '.surfaces' : ''}.json`;
 await writeFile(out, JSON.stringify(file, null, 2) + '\n');
-console.log(
-  `${out}: theme ${theme}, ${paths.size} tokens in ${order.length} sets (${order.join(', ')}).`,
-);
+console.log(`${out}: ${paths.size} tokens in ${order.length} sets (${order.join(', ')}).`);

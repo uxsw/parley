@@ -30,12 +30,12 @@ export const Spacing: StoryObj = {
         </tbody>
       </table>
       <p className="sb-intro">
-        Foundation aliases name the steps used most. Prefer these where one fits.
+        Semantic tokens name the steps used most. Prefer these where one fits.
       </p>
       <table className="sb-table">
         <tbody>
           {tokens
-            .filter((t) => t.tier === 'foundation')
+            .filter((t) => t.tier === 'semantic' && t.type === 'dimension')
             .map((t) => (
               <tr key={t.name}>
                 <td style={{ width: '14rem' }}>

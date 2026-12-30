@@ -25,13 +25,12 @@ Parley has two goals, in this order:
    their own end users.
 
 While learning is the main goal, we lean towards opinionated choices. If Parley becomes a
-shared tool, we revisit how much of that opinion stays in the system and how much moves into the
-default theme.
+shared tool, we revisit how much of that opinion stays in the system and how much moves into
+Parley's look.
 
-**System vs. default theme.** Parley the system is the tokens, components and behaviour. The
-default theme (name to be decided) carries Parley's own voice through colour and rhythm. Other
-themes and client re-skins may change that voice, and that's fine, as long as the toolkit
-underneath is strong.
+**System vs. look.** Parley the system is the tokens, components and behaviour. Parley's look is its
+own voice, through colour and rhythm. A project that takes a copy may change that voice, and that's
+fine, as long as the toolkit underneath is strong.
 
 ## Working principles
 
@@ -56,16 +55,16 @@ every hue has a defined job.
 - Could a categorical colour be mistaken for a status (error, warning, success)?
 - Does the meaning still come across without colour?
 
-### 3. Foundations travel, expression is tuned by the theme
+### 3. Foundations travel, expression is tuned with tokens
 
-Tokens, type scales and core patterns carry across every theme and project. Components can have
-character of their own, as long as what makes them expressive is held in tokens, so another theme can
-turn it down or off. The beak works this way: a theme that wants plain corners sets it to 2px. New
+Token names, type scales and core patterns carry across to every copy of Parley. Components can have
+character of their own, as long as what makes them expressive is held in tokens, so another project can
+turn it down or off. The beak works this way: a project that wants plain corners sets it to 2px. New
 expression is tried on creative pages first, and enters the system through a [proposal](proposals.md).
 
-- Is this decision a foundation that every theme needs, or a choice for the default theme?
+- Is this decision a foundation that every project needs, or part of Parley's own look?
 - If a project swaps the colours and typeface, does this still work?
-- Can another theme turn this expression down using tokens alone, and does the component still work?
+- Can a project turn this expression down using tokens alone, and does the component still work?
 - Has this idea earned its place in the system, or is it better as a one-off?
 
 *Replaced "Foundations travel, flourishes don't" on 24 Dec 2026. It kept personality out of the
@@ -92,10 +91,10 @@ which suits a system that audits itself.
 - Motion respects reduced-motion settings.
 - Going beyond AA (for example 7:1 body text) is parked, not rejected.
 
-## Character of the default theme
+## Parley's character
 
-Agreed on 7 December 2026 in a short interview. This is the default theme's character, not a rule
-for every theme (principle 3). Use it as the yardstick for specimen pages and critiques: the
+Agreed on 7 December 2026 in a short interview. This is Parley's own look, not a rule
+for every project that takes a copy (principle 3). Use it as the yardstick for specimen pages and critiques: the
 question is "does this feel like Parley?", not "is this tasteful?".
 
 **In a sentence:** a well-made instrument. Crafted and warm, crisp and precise. The first thing
@@ -118,7 +117,7 @@ people notice is how orderly it is; the warmth is in the details.
   current one gets a petrol line), because coloured links made pages look
   like a government service. *Links changed on 20 Dec 2026.* Selected is never ember: beside red errors, an ember "on" state
   reads as a problem. The chrome around them stays warm-neutral, and status, tags and data are
-  generous with colour. This is how principle 2 applies to the default theme. *Replaced "ink
+  generous with colour. This is how principle 2 applies to Parley's look. *Replaced "ink
   actions, ember once per screen" on 12 Dec 2026: it was orderly but too plain to have an identity.*
 - **The seam.** The mark is a head split by a vertical line into two parts. Components with two
   parts split the same way, and the smaller part takes the colour. That part is full height and holds
@@ -209,7 +208,7 @@ Rules that keep it a language rather than a decoration:
 - **A blink is a lid, not a squeeze.** The lid comes down over an eye that stays still. An eye that
   narrows evenly looks like a coin turning over.
 - **With reduced motion** the shapes and colours still change, and nothing travels.
-- **A theme can turn it down.** Every beak comes from the `beak.*` tokens, so a project that
+- **A project can turn it down.** Every beak comes from the `beak.*` tokens, so a project that
   wants plain corners sets them to 2px (principle 3).
 
 #### Where this goes next
@@ -276,7 +275,7 @@ helps ("We'll save your answers as you go"), never jokey.
 ### First moves to try
 
 Starting points to test on the specimen pages, not decisions. Each one is judged against the
-test questions above, in every theme.
+test questions above.
 
 1. Warm the neutrals and check the background and surface steps. *Revised 8 Dec 2026: the first
    pass read beige. The light stone steps now lean yellow with less chroma; the page is a
@@ -317,7 +316,7 @@ test questions above, in every theme.
 | The parrot's role   | A supporting motif, never the idea Parley is built around. Keep it to the mark, the blink, the beak, feathers as colour swatches, and small moments. Don't name or explain parts of the system through it. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
 | Motion              | Short, tuned transitions on hover, focus, open and close, plus a few signature moments. `duration.fast` (120ms) for colour, `base` (180ms) for small movements, `slow` (240ms) for a signature detail, `unfold` (320ms) for a field's beak, `blink` (480ms) for a select's eye, `speak` (420ms) for something arriving, `hold` (300ms) before showing that something is on its way, `shimmer` (1800ms) for light passing over a skeleton, `wait` (800ms) for one turn of a spinner; `easing.standard`, `easing.enter` and `easing.unfold`. Reduced motion keeps colour fades and drops movement. | Leaning (Dec 2026) |
-| Themes              | One theme carries the identity. Wireframe and civic themes were removed (Dec 2026); projects restyle the base tokens instead.                                                                                                                                                                   | Decided               |
+| Look                | One look carries the identity. Themes were removed (Dec 2026); projects change the tokens in their own copy instead.                                                                                                                                                                            | Decided               |
 
 ## Open decisions
 
@@ -325,9 +324,8 @@ These are deliberately undecided. Each one gets settled when real work forces th
 
 | Decision                 | The question                                                                                                                                                                             | Revisit when                                                                 |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much only in the default theme? Current lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Parley |
+| Opinionated vs. neutral  | How much visual opinion lives in the system itself, and how much is only Parley's look? Current    lean: opinionated, while learning is the main goal.                                  | A choice in a component or template forces it, or Sparck adopts Parley |
 | Density vs. calm         | Where is the line between packing information in and keeping screens calm?                                                                                                              | Building the first data-heavy page templates                                 |
-| Default theme name       | What is the default theme called?                                                                                                                                                        | Any time                                                                     |
 | Colour usage             | What job does each secondary hue do?                                                                                                                                                     | Building labels, chips and the first charts                                  |
 | Beyond AA                | Any accessibility commitments past WCAG 2.2 AA?                                                                                                                                          | After the core components are built                                          |
 

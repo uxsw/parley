@@ -98,7 +98,6 @@ export function Combobox({
   const [search, setSearch] = useState('');
   const [active, setActive] = useState<string>();
   const [context, setContext] = useState<{
-    theme?: string;
     surface: string;
     container?: HTMLElement;
   }>({ surface: 'default' });
@@ -146,13 +145,10 @@ export function Combobox({
   };
 
   const show = (query: string, highlight?: string) => {
-    // The list opens at the end of the page, or of the dialog it's in, so carry the theme and
+    // The list opens at the end of the page, or of the dialog it's in, so carry the
     // surface over to it.
-    const closest = (attr: string) =>
-      field.current?.closest(`[${attr}]`)?.getAttribute(attr) ?? undefined;
     setContext({
-      theme: closest('data-theme'),
-      surface: closest('data-surface') ?? 'default',
+      surface: field.current?.closest('[data-surface]')?.getAttribute('data-surface') ?? 'default',
       container: overlayContainer(field.current),
     });
     setSearch(query);
@@ -287,7 +283,6 @@ export function Combobox({
               )}
               align="start"
               sideOffset={4}
-              data-theme={context.theme}
               data-surface={context.surface}
               // Focus stays in the input, so clicking the list must not take it.
               onOpenAutoFocus={(e) => {

@@ -157,12 +157,7 @@ tokens exactly as described here. Do not invent new classes, colours or spacing 
   \`npm install parley\` or rebuild the components yourself.
 - CSS: include \`parley.css\` once. React components only add classes; they need the CSS.
 - The page is the \`default\` surface. Headings and body text are styled by default.
-${
-  tokensData.themes.length > 1
-    ? `- Themes: ${tokensData.themes.join(', ')} (default: ${tokensData.defaultTheme}). To restyle part of a page in another
-  theme, add \`data-theme="<name>"\` to its container. Never restyle components yourself to change the look.`
-    : `- Never restyle components yourself to change the look: the look comes from the tokens.`
-}
+- Never restyle components yourself to change the look: the look comes from the tokens.
 
 ## Surfaces
 

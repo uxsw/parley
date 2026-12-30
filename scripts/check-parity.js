@@ -111,17 +111,6 @@ for (const file of (await readdir('tokens', { recursive: true })).filter(
   }
 }
 
-// Every theme needs a mode in the Primitives group, so Figma gets it too.
-const themeFolders = (await readdir('tokens/themes', { withFileTypes: true }))
-  .filter((d) => d.isDirectory())
-  .map((d) => d.name);
-for (const theme of themeFolders) {
-  if (!themes.some((t) => t.group === 'Primitives' && t.name === theme)) {
-    rows.push(`✖ theme "${theme}" has no mode in the Primitives group of tokens/$themes.json`);
-    errors++;
-  }
-}
-
 // People find skills through docs/skills.md, so it has to list each one, and none that are gone.
 // A skill's entry has its command on a line of its own under a heading: `/parley-figma-sync`.
 const skills = (await readdir('.claude/skills', { withFileTypes: true }))
