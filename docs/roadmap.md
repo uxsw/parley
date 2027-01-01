@@ -57,6 +57,8 @@ Next, from the website's home page, one at a time with John:
 - A row of links with short descriptions, and numbered steps.
 - **Two unequal columns that become one**, such as the home page's words beside a picture. Grid only does equal ones. It
   would use a container query.
+- A status label: a word with a colour, such as Confirmed. Six of the nine screens in the [fair test](../tests/fair-test/RESULTS.md)
+  made their own. It's a component, not a recipe, but it's the gap AI runs into most.
 
 **The page container** is now a component, Container (27 December 2026, see the [decisions log](decisions.md)).
 
@@ -129,6 +131,34 @@ what Polly knows grows with each project.
 
 **Done when:** a change to Parley is made because of something a project showed us, and the
 [decisions log](decisions.md) says so.
+
+### 8. Make the case for AI and design systems
+
+**Status:** the [spec](site-ai-page.md) is approved, and a first version of the page is built (1 January 2027), but it isn't live. John's
+idea. Before it goes live, John checks it with VoiceOver.
+
+A page on Parley's website for people deciding whether to invest in a design system built around AI. It shows which risks it
+reduces, with evidence, and says what we don't know yet.
+
+**Done when:** it's live, every claim links to its proof, and a colleague who isn't a designer can say what it reduces the risk of.
+
+### 9. Look into ideas from Waypoint
+
+**Status:** not started. Each one needs a closer look before we decide, and "no" is a fine answer.
+
+[Waypoint](https://loumanning.com/explorations/waypoint) is Lou Manning's design system, from the same course. These are the ideas
+that could add something to Parley, most useful first. It also has things Parley already does, such as written principles, reduced
+motion and a skill for reviewing components.
+
+| Idea | What Parley has now | What to find out |
+| --- | --- | --- |
+| **Prove the guidance works.** Run the same prompts with and without it, and compare | Prompt tests, which only check answers made with Parley | Does Parley make the difference? It would also be evidence for job 8 |
+| **Find the gaps in guidance.** Look for anything vague or contradictory that would make AI guess | Written guidance. The last inspection found two pairs that disagree | Does a review of Button's guidance find real problems? |
+| **[Inclusion review](https://loumanning.com/explorations/waypoint/inclusion-review).** Check for other languages, reading directions and cultures before launch | Styles that flip for right-to-left, and built-in words you can replace. But Radix isn't told the direction, and number formats are fixed to English | Would a skill help, or is a short checklist enough? Start with longer text and right-to-left |
+| **Component health at a glance.** A score for each component | Evaluations, one at a time, and a dashboard planned for the website | Can the dashboard show them? |
+| **[Backport shortlist](https://loumanning.com/explorations/waypoint/backport-shortlist).** Ideas from an experiment, ranked by value and effort | Proposals, and the website's gaps, which count how often something comes up | Would ranking by value and effort help choose what's next? |
+
+**Done when:** each idea has a yes or no, with the reason in the [decisions log](decisions.md).
 
 ## Refining the components
 

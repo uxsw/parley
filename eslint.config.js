@@ -7,7 +7,15 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'storybook-static', 'live-site', 'playground/dist', 'www/dist', 'www/.astro'],
+    ignores: [
+      'tests/fair-test/runs',
+      'dist',
+      'storybook-static',
+      'live-site',
+      'playground/dist',
+      'www/dist',
+      'www/.astro',
+    ],
   },
   {
     files: ['**/*.{ts,tsx}'],

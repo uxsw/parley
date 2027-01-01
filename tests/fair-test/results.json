@@ -1,0 +1,520 @@
+{
+  "summary": {
+    "with": {
+      "screens": 9,
+      "working": 9,
+      "withAccessibilityProblems": 0,
+      "accessibilityRulesBroken": [],
+      "keyboardStops": 86,
+      "keyboardStopsYouCannotSee": 0,
+      "cssLines": 539,
+      "scrollSideways": 0,
+      "textSizes": 6,
+      "textColours": 6,
+      "corners": 8,
+      "buttons": 6
+    },
+    "without": {
+      "screens": 9,
+      "working": 9,
+      "withAccessibilityProblems": 0,
+      "accessibilityRulesBroken": [],
+      "keyboardStops": 137,
+      "keyboardStopsYouCannotSee": 0,
+      "cssLines": 4325,
+      "scrollSideways": 0,
+      "textSizes": 16,
+      "textColours": 32,
+      "corners": 5,
+      "buttons": 21
+    }
+  },
+  "results": [
+    {
+      "way": "with",
+      "name": "bookings-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 41,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["28px", "14px", "13px"],
+        "textColours": [
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(3, 60, 18)",
+          "rgb(5, 103, 135)",
+          "rgb(71, 40, 0)"
+        ],
+        "corners": ["8px", "2px", "4px 12px 0px 4px"],
+        "buttons": [
+          "rgba(255, 255, 255, 0) rgb(5, 103, 135) 4px 12px 0px 4px rgba(255, 255, 255, 0) 13px 28px"
+        ]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "bookings-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 41,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["28px", "14px", "16px", "13px"],
+        "textColours": [
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(3, 60, 18)",
+          "rgb(5, 103, 135)",
+          "rgb(71, 40, 0)"
+        ],
+        "corners": ["8px", "4px", "4px 12px 0px 4px"],
+        "buttons": [
+          "rgba(255, 255, 255, 0) rgb(5, 103, 135) 4px 12px 0px 4px rgba(255, 255, 255, 0) 13px 28px"
+        ]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "bookings-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 42,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["28px", "14px", "13px"],
+        "textColours": [
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(3, 60, 18)",
+          "rgb(5, 103, 135)",
+          "rgb(71, 40, 0)"
+        ],
+        "corners": ["8px", "2px", "4px 12px 0px 4px"],
+        "buttons": [
+          "rgba(255, 255, 255, 0) rgb(5, 103, 135) 4px 12px 0px 4px rgba(255, 255, 255, 0) 13px 28px"
+        ]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "expenses-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 46,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["28px", "14px", "13px", "16px"],
+        "textColours": ["rgb(28, 25, 22)", "rgb(97, 91, 87)", "rgb(255, 255, 255)"],
+        "corners": ["8px", "9999px", "4px", "4px 20px 0px 4px"],
+        "buttons": [
+          "rgb(207, 72, 36) rgb(255, 255, 255) 4px 20px 0px 4px rgb(207, 72, 36) 16px 44px",
+          "rgba(255, 255, 255, 0) rgb(28, 25, 22) 4px 20px 0px 4px rgb(142, 136, 131) 16px 44px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "expenses-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 78,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["18px", "28px", "14px", "13px", "16px"],
+        "textColours": ["rgb(28, 25, 22)", "rgb(97, 91, 87)", "rgb(255, 255, 255)"],
+        "corners": ["8px", "9999px", "4px", "4px 20px 0px 4px"],
+        "buttons": [
+          "rgb(207, 72, 36) rgb(255, 255, 255) 4px 20px 0px 4px rgb(207, 72, 36) 16px 44px",
+          "rgba(255, 255, 255, 0) rgb(28, 25, 22) 4px 20px 0px 4px rgb(142, 136, 131) 16px 44px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "expenses-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 35,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["28px", "14px", "13px", "16px"],
+        "textColours": ["rgb(28, 25, 22)", "rgb(97, 91, 87)", "rgb(255, 255, 255)"],
+        "corners": ["8px", "9999px", "4px", "4px 20px 0px 4px"],
+        "buttons": [
+          "rgb(207, 72, 36) rgb(255, 255, 255) 4px 20px 0px 4px rgb(207, 72, 36) 16px 44px",
+          "rgba(255, 255, 255, 0) rgb(28, 25, 22) 4px 20px 0px 4px rgb(142, 136, 131) 16px 44px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "requests-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 79,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["14px", "28px", "18px", "24px", "13px", "16px"],
+        "textColours": [
+          "rgb(71, 40, 0)",
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(255, 255, 255)",
+          "rgb(5, 103, 135)"
+        ],
+        "corners": ["8px", "9999px", "4px 20px 0px 0px", "2px", "4px 12px 0px 4px"],
+        "buttons": [
+          "rgb(9, 126, 162) rgb(255, 255, 255) 4px 20px 0px 0px rgb(255, 255, 255) 14px 44px",
+          "rgba(0, 0, 0, 0) rgb(97, 91, 87) 4px 20px 0px 0px rgb(97, 91, 87) 14px 44px",
+          "rgba(255, 255, 255, 0) rgb(5, 103, 135) 4px 12px 0px 4px rgba(255, 255, 255, 0) 13px 28px"
+        ]
+      },
+      "keyboard": {
+        "stops": 12,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "requests-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 48,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["14px", "28px", "13px", "18px"],
+        "textColours": [
+          "rgb(71, 40, 0)",
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(255, 255, 255)"
+        ],
+        "corners": ["8px", "9999px", "4px 20px 0px 0px", "2px", "4px 12px 0px 4px"],
+        "buttons": [
+          "rgb(9, 126, 162) rgb(255, 255, 255) 4px 20px 0px 0px rgb(255, 255, 255) 14px 44px",
+          "rgba(0, 0, 0, 0) rgb(97, 91, 87) 4px 20px 0px 0px rgb(97, 91, 87) 14px 44px"
+        ]
+      },
+      "keyboard": {
+        "stops": 12,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "with",
+      "name": "requests-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 129,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["14px", "28px", "18px", "13px", "16px"],
+        "textColours": [
+          "rgb(71, 40, 0)",
+          "rgb(28, 25, 22)",
+          "rgb(97, 91, 87)",
+          "rgb(255, 255, 255)",
+          "rgb(5, 103, 135)"
+        ],
+        "corners": ["8px", "9999px", "4px 20px 0px 0px", "2px", "4px 16px 0px 4px"],
+        "buttons": [
+          "rgb(9, 126, 162) rgb(255, 255, 255) 4px 20px 0px 0px rgb(255, 255, 255) 14px 44px",
+          "rgba(0, 0, 0, 0) rgb(97, 91, 87) 4px 20px 0px 0px rgb(97, 91, 87) 14px 44px",
+          "rgba(255, 255, 255, 0) rgb(5, 103, 135) 4px 16px 0px 4px rgba(255, 255, 255, 0) 14px 36px"
+        ]
+      },
+      "keyboard": {
+        "stops": 11,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "bookings-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 438,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["34px", "16px", "14px"],
+        "textColours": [
+          "rgb(255, 255, 255)",
+          "rgb(207, 224, 229)",
+          "rgb(84, 101, 109)",
+          "rgb(22, 37, 44)",
+          "rgb(27, 110, 74)",
+          "rgb(138, 79, 0)"
+        ],
+        "corners": ["6px"],
+        "buttons": ["rgb(255, 255, 255) rgb(22, 37, 44) 6px rgb(123, 140, 148) 16px 44px"]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "bookings-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 420,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["34px", "16px", "14px"],
+        "textColours": [
+          "rgb(255, 255, 255)",
+          "rgb(201, 221, 229)",
+          "rgb(21, 37, 45)",
+          "rgb(82, 99, 108)",
+          "rgb(20, 83, 45)",
+          "rgb(86, 59, 0)"
+        ],
+        "corners": ["4px", "3px"],
+        "buttons": ["rgb(255, 255, 255) rgb(21, 37, 45) 4px rgb(123, 140, 149) 16px 44px"]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "bookings-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 394,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["40px", "18px", "16px", "15px", "19px"],
+        "textColours": [
+          "rgb(255, 255, 255)",
+          "rgb(82, 100, 108)",
+          "rgb(20, 39, 46)",
+          "rgb(27, 107, 66)"
+        ],
+        "corners": ["6px", "4px"],
+        "buttons": ["rgb(255, 255, 255) rgb(20, 39, 46) 6px rgb(112, 132, 140) 16px 44px"]
+      },
+      "keyboard": {
+        "stops": 8,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "expenses-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 498,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["16px", "44px", "15px"],
+        "textColours": ["rgb(27, 29, 34)", "rgb(86, 91, 100)", "rgb(255, 255, 255)"],
+        "corners": ["4px", "50%"],
+        "buttons": [
+          "rgb(27, 29, 34) rgb(255, 255, 255) 4px rgb(27, 29, 34) 16px 48px",
+          "rgb(255, 255, 255) rgb(27, 29, 34) 4px rgb(118, 123, 133) 16px 48px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "expenses-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 505,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["18px", "42px", "16px"],
+        "textColours": [
+          "rgb(18, 71, 107)",
+          "rgb(20, 36, 44)",
+          "rgb(70, 87, 95)",
+          "rgb(255, 255, 255)"
+        ],
+        "corners": ["6px", "50%"],
+        "buttons": [
+          "rgb(18, 71, 107) rgb(255, 255, 255) 6px rgb(18, 71, 107) 16px 48px",
+          "rgb(255, 255, 255) rgb(20, 36, 44) 6px rgb(108, 125, 133) 16px 48px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "expenses-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 521,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["16px", "44px", "18px"],
+        "textColours": [
+          "rgb(255, 255, 255)",
+          "rgb(201, 222, 215)",
+          "rgb(23, 33, 30)",
+          "rgb(82, 98, 92)"
+        ],
+        "corners": ["6px", "50%"],
+        "buttons": [
+          "rgb(15, 92, 73) rgb(255, 255, 255) 6px rgb(15, 92, 73) 16px 48px",
+          "rgb(255, 255, 255) rgb(23, 33, 30) 6px rgb(116, 133, 126) 16px 48px"
+        ]
+      },
+      "keyboard": {
+        "stops": 9,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "requests-1",
+      "works": true,
+      "errors": [],
+      "cssLines": 483,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["16px", "40px", "15px", "28px", "24px", "14px", "17px"],
+        "textColours": [
+          "rgb(23, 41, 43)",
+          "rgb(189, 208, 209)",
+          "rgb(255, 255, 255)",
+          "rgb(82, 102, 106)",
+          "rgb(18, 57, 61)"
+        ],
+        "corners": ["6px", "8px 8px 0px 0px"],
+        "buttons": [
+          "rgba(0, 0, 0, 0) rgb(23, 41, 43) 6px rgb(23, 41, 43) 16px 44px",
+          "rgb(255, 255, 255) rgb(23, 41, 43) 8px 8px 0px 0px rgb(23, 41, 43) 16px 48px",
+          "rgba(0, 0, 0, 0) rgb(255, 255, 255) 8px 8px 0px 0px rgb(255, 255, 255) 16px 48px",
+          "rgb(255, 255, 255) rgb(18, 57, 61) 6px rgb(118, 138, 141) 16px 40px"
+        ]
+      },
+      "keyboard": {
+        "stops": 28,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "requests-2",
+      "works": true,
+      "errors": [],
+      "cssLines": 521,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["16px", "36px", "14px", "26px", "17px", "15px"],
+        "textColours": ["rgb(19, 41, 61)", "rgb(71, 89, 106)"],
+        "corners": ["6px", "8px 8px 0px 0px"],
+        "buttons": [
+          "rgba(0, 0, 0, 0) rgb(19, 41, 61) 6px rgb(19, 41, 61) 16px 44px",
+          "rgb(255, 255, 255) rgb(19, 41, 61) 8px 8px 0px 0px rgb(19, 41, 61) 16px 48px",
+          "rgba(0, 0, 0, 0) rgb(19, 41, 61) 8px 8px 0px 0px rgb(19, 41, 61) 16px 48px",
+          "rgb(255, 255, 255) rgb(19, 41, 61) 6px rgb(118, 136, 154) 16px 40px"
+        ]
+      },
+      "keyboard": {
+        "stops": 29,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    },
+    {
+      "way": "without",
+      "name": "requests-3",
+      "works": true,
+      "errors": [],
+      "cssLines": 545,
+      "axeWide": [],
+      "looks": {
+        "textSizes": ["15px", "16px", "30px", "14px", "32px", "17px"],
+        "textColours": [
+          "rgb(219, 230, 230)",
+          "rgb(255, 255, 255)",
+          "rgb(20, 38, 43)",
+          "rgb(77, 96, 101)",
+          "rgb(13, 90, 99)"
+        ],
+        "corners": ["6px", "8px 8px 0px 0px"],
+        "buttons": [
+          "rgba(0, 0, 0, 0) rgb(20, 38, 43) 6px rgb(20, 38, 43) 16px 36px",
+          "rgb(255, 255, 255) rgb(20, 38, 43) 8px 8px 0px 0px rgb(20, 38, 43) 16px 48px",
+          "rgba(0, 0, 0, 0) rgb(77, 96, 101) 8px 8px 0px 0px rgb(77, 96, 101) 16px 48px",
+          "rgb(255, 255, 255) rgb(13, 90, 99) 6px rgb(13, 90, 99) 15px 36px"
+        ]
+      },
+      "keyboard": {
+        "stops": 29,
+        "unseen": 0
+      },
+      "axeNarrow": [],
+      "scrollsSideways": false
+    }
+  ]
+}

@@ -17,6 +17,7 @@ export const page = (path = '') => base + path;
 export const sections: HeaderLink[] = [
   { label: 'Components', href: page('#components') },
   { label: 'How it’s made', href: page('#made') },
+  { label: 'Why AI', href: page('ai-and-design-systems/') },
   { label: 'Inspection', href: page('inspection/') },
   { label: 'Get started', href: page('#start') },
 ];

@@ -1,0 +1,129 @@
+/* Layout for this screen only. Everything else comes from Parley. */
+
+.help-requests {
+  /* Keeps the notice's z-index below menus, which open outside main. */
+  isolation: isolate;
+  padding-block: var(--pl-space-lg) var(--pl-space-xl);
+}
+
+.help-requests__section {
+  container-type: inline-size;
+}
+
+.help-requests__subtle {
+  color: var(--pl-color-text-subtle);
+  font-size: var(--pl-font-size-sm);
+}
+
+/* This week's figures */
+
+.help-requests__figures,
+.help-requests__figure dd {
+  margin: 0;
+}
+
+.help-requests__figure {
+  border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  padding-block-start: var(--pl-space-3);
+}
+
+.help-requests__number {
+  font-family: var(--pl-font-family-heading);
+  font-size: var(--pl-font-size-4xl);
+  font-weight: var(--pl-font-weight-heading);
+  line-height: var(--pl-line-height-tight);
+}
+
+/* One column: label and number share a line, so the requests start higher up a phone. */
+@container (max-width: 24.99rem) {
+  .help-requests__figure {
+    align-items: baseline;
+    display: flex;
+    gap: var(--pl-space-md);
+    justify-content: space-between;
+  }
+
+  .help-requests__number {
+    font-size: var(--pl-font-size-2xl);
+  }
+}
+
+/* Requests. On a phone: title and actions, with the facts below. */
+
+.help-requests__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.help-requests__row {
+  align-items: start;
+  border-block-end: var(--pl-border-width-thin) solid var(--pl-color-border-default);
+  display: grid;
+  gap: var(--pl-space-3) var(--pl-space-md);
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-block: var(--pl-space-md);
+}
+
+.help-requests__title {
+  font-size: var(--pl-font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.help-requests__facts {
+  display: grid;
+  gap: var(--pl-space-md);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  margin: 0;
+}
+
+.help-requests__facts dd {
+  margin: 0;
+}
+
+.help-requests__urgent {
+  align-items: center;
+  background: var(--pl-color-feedback-warning-background);
+  border-radius: var(--pl-radius-sm);
+  color: var(--pl-color-feedback-warning-text);
+  display: inline-flex;
+  gap: var(--pl-space-xs);
+  padding-inline: var(--pl-space-xs) var(--pl-space-sm);
+}
+
+.help-requests__actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Keeps a focused button clear of the notice at the bottom of the screen. */
+.help-requests__actions > * {
+  scroll-margin-block-end: calc(var(--pl-space-20) * 2);
+}
+
+/* With room: one line for each request, lined up down the list. */
+@container (min-width: 44rem) {
+  .help-requests__row {
+    align-items: center;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) auto;
+  }
+
+  .help-requests__facts {
+    grid-column: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .help-requests__actions {
+    grid-column: 3;
+  }
+}
+
+/* What just happened. Stays in view however far down the list someone is. */
+.help-requests__notice {
+  border-radius: var(--pl-radius-lg);
+  box-shadow: var(--pl-shadow-float);
+  inset-block-end: var(--pl-space-md);
+  position: sticky;
+  z-index: 1;
+}
