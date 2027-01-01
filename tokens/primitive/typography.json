@@ -17,14 +17,15 @@
     },
     "mono": {
       "$value": [
-        "IBM Plex Mono",
+        "Geist Mono Variable",
+        "Geist Mono",
         "ui-monospace",
         "SFMono-Regular",
         "Menlo",
         "Consolas",
         "monospace"
       ],
-      "$description": "IBM Plex Mono, for code and data, then the system monospace stack."
+      "$description": "Geist Mono (variable, 100–900, italics), for code and data, then the system monospace stack. Listed twice for the same reason as Geist."
     }
   },
   "font-size-ui": {

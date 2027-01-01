@@ -2,7 +2,7 @@ import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
 // The same self-hosted typefaces the stories use (see preview.tsx).
 import '@fontsource-variable/geist/wght.css';
-import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource-variable/geist-mono/wght.css';
 import primitives from '../tokens/primitive/color.json';
 import typography from '../tokens/primitive/typography.json';
 

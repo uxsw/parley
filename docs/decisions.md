@@ -16,6 +16,18 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Geist Mono for code and data (2027-01-01)
+
+- **Question:** Should code and data stay in IBM Plex Mono, now that everything else is in Geist?
+- **Outcome:** Geist Mono. Decided by John directly. It replaces "IBM Plex Mono stays for code and data" in
+  "One typeface, Geist, in two weights" below.
+- **Why:** Plex Mono was chosen to go with IBM Plex Sans, which has gone. Geist Mono is drawn to go with Geist.
+- **Changed:** the `font-family.mono` primitive, which AiLabel, the counts in Tabs and the group headings in Select follow.
+  Storybook, the playground, the website and the Ask page load it. The last two hadn't loaded a monospace font before, so
+  they showed each visitor's own.
+- **Figma:** updated (2027-01-01): one variable, `font-family/mono`, which the AI label, AI answer, Prompt field, Select and Tabs
+  pages follow.
+
 ## Table, rows of the same details to compare (2026-12-30)
 
 - **Question:** What do people use when every item has the same details, and they need to compare them?

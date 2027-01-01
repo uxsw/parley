@@ -92,7 +92,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@modelcontextprotocol/server": "^2.5.0",
     "mcp-handler": "^2.5.0",
     "radix-ui": "^1.8.1",

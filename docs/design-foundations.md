@@ -140,7 +140,7 @@ people notice is how orderly it is; the warmth is in the details.
   everything else, including buttons, labels and tabs. Hierarchy comes from size, space and colour
   before weight. Slightly tighter letter-spacing on large headings. One big title
   set close (1.1), then a sharp drop to section headings near body size. Tabular figures, and
-  IBM Plex Mono for data, IDs, codes and small labels above titles. The Parley wordmark is the only
+  Geist Mono for data, IDs, codes and small labels above titles. The Parley wordmark is the only
   thing in a script face: it's a drawing (`brand/parley-wordmark.svg`), kept small, not a font to use.
   *Replaced Bricolage Grotesque headings over IBM Plex Sans on 20 Dec 2026.*
 - **Errors:** small, regular weight, under the field, with an icon. No bold red text above the
@@ -315,7 +315,7 @@ test questions above.
 | Surfaces            | By role: hairline borders for structure, warm tints for grouping, shadow only for things that float. Sections are a hairline and a label, never a box; boxes only for objects (cards, dialogs, alerts, fields). | Leaning (Dec 2026) |
 | Type: UI scale      | The standard scale. Fixed, 14px base, hand-tuned steps: 12, 13, 14, 16, 18, 21, 24, 28, 32px. Used by components and app screens. | Decided (Dec 2026)    |
 | Type: content scale | Fluid, 16px base, larger fluid headings, opted into with `data-type-scale="content"` for long-form and article pages. | Decided (Dec 2026)    |
-| Typeface            | Geist for everything, in two weights (semibold headings, regular elsewhere), with IBM Plex Mono for code and data. Chosen by John on 20 Dec 2026 after trying it in Figma. Replaced IBM Plex Sans with Bricolage Grotesque headings. More weights may come later. | Decided (Dec 2026)    |
+| Typeface            | Geist for everything, in two weights (semibold headings, regular elsewhere), with Geist Mono for code and data. Chosen by John on 20 Dec 2026 after trying it in Figma. Replaced IBM Plex Sans with Bricolage Grotesque headings. Geist Mono replaced IBM Plex Mono on 1 Jan 2027. More weights may come later. | Decided (Dec 2026)    |
 | Brand mark          | Parrot: a macaw's head split down a vertical seam, hood and cut-out face with a ringed eye on the left, beak with the mouth cut out on the right. Drawn by John in Figma. A small cut with a heavier hood serves 16–24px. Ember is only ever the beak. Replaced Ignition (ring and spark) after the rename. Files, construction and what may vary in `brand/README.md`. | Decided (Dec 2026)    |
 | The parrot's role   | A supporting motif, never the idea Parley is built around. Keep it to the mark, the blink, the beak, feathers as colour swatches, and small moments. Don't name or explain parts of the system through it. | Decided (Dec 2026)    |
 | Data display        | A foundation: number alignment, tabular figures, empty and loading states, data-viz colour. Details decided when the components are built.                                                                                                                         | Leaning               |
