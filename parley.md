@@ -3737,14 +3737,14 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
   than two.
 - Always show them. People on touch screens and keyboards can't hover to find them.
 - Give each one a name that includes the row: "Cancel INV-2043". Add the extra words with `pl-visually-hidden`.
-- A row with a link or quiet button in it is tinted under the pointer, and while something in it has focus. Rows with nothing to
+- A row with a link, or a quiet or primary button, in it is tinted under the pointer, and while something in it has focus. Rows with nothing to
   press aren't, and nor are rows with an outlined button or field.
 
 #### Small screens
 
 - Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own
   box instead, and the page stays still. The edge fades where there's more to see.
-- The caption doesn't scroll. It wraps to the width people can see, and stops short of the fade.
+- The caption wraps to the width people can see, and stops short of the fade. Once the table is scrolled, it moves with it.
 - Rows never turn into cards, because people couldn't compare down a column.
 - Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone.
 

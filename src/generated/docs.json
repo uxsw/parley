@@ -1202,11 +1202,11 @@
         },
         {
           "heading": "Links and buttons in rows",
-          "body": "- Link the name of the row to its own page. Don't make the whole row a link or give it a click handler.\n- Put actions in the last column. Use small, quiet buttons (`size=\"sm\"`, `variant=\"tertiary\"`), or a Menu when there are more\n  than two.\n- Always show them. People on touch screens and keyboards can't hover to find them.\n- Give each one a name that includes the row: \"Cancel INV-2043\". Add the extra words with `pl-visually-hidden`.\n- A row with a link or quiet button in it is tinted under the pointer, and while something in it has focus. Rows with nothing to\n  press aren't, and nor are rows with an outlined button or field."
+          "body": "- Link the name of the row to its own page. Don't make the whole row a link or give it a click handler.\n- Put actions in the last column. Use small, quiet buttons (`size=\"sm\"`, `variant=\"tertiary\"`), or a Menu when there are more\n  than two.\n- Always show them. People on touch screens and keyboards can't hover to find them.\n- Give each one a name that includes the row: \"Cancel INV-2043\". Add the extra words with `pl-visually-hidden`.\n- A row with a link, or a quiet or primary button, in it is tinted under the pointer, and while something in it has focus. Rows with nothing to\n  press aren't, and nor are rows with an outlined button or field."
         },
         {
           "heading": "Small screens",
-          "body": "- Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own\n  box instead, and the page stays still. The edge fades where there's more to see.\n- The caption doesn't scroll. It wraps to the width people can see, and stops short of the fade.\n- Rows never turn into cards, because people couldn't compare down a column.\n- Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone."
+          "body": "- Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own\n  box instead, and the page stays still. The edge fades where there's more to see.\n- The caption wraps to the width people can see, and stops short of the fade. Once the table is scrolled, it moves with it.\n- Rows never turn into cards, because people couldn't compare down a column.\n- Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone."
         },
         {
           "heading": "Accessibility",

@@ -92,7 +92,7 @@ The words for the home page and the components page, before any design. Notes in
 >
 > The guidance: when to use Table, and when not to. [Read it](../src/components/Table/Table.guidance.md)
 >
-> The verdict, from a new evaluation on 1 January 2027: **FAIL**, with 82 to 90 out of 100. The build had changed one value in the CSS, and on a phone that faded part of a link's focus ring. The tests use the CSS from before the build, so all of them had passed. A must-pass check failed, so the score couldn't save it.
+> The verdict, from two new evaluations on 1 January 2027: **FAIL, then PASS**. The build had changed one value in the CSS, and on a phone that faded part of a link's focus ring. Every test had passed, because the tests used the CSS from before the build. AI fixed it and added a test for the built CSS, and a fresh session evaluated Table again. It passed, with 89 to 97 out of 100. It isn't perfect: on dark and brand backgrounds, you can't see a quiet button's hover in a tinted row.
 
 ### 6. Whose turn is it?
 
