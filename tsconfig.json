@@ -22,6 +22,7 @@
     "site",
     ".storybook",
     "scripts",
+    "tests/built-css",
     "tests/keyboard",
     "tests/site",
     "tests/www"

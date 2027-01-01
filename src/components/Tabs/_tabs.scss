@@ -64,9 +64,12 @@
           var(--_tabs-fade-start-at) 0 / var(--_tabs-fade-start) 100% no-repeat no-clip,
         linear-gradient(to var(--_tabs-fade-to), transparent, currentcolor) var(--_tabs-fade-end-at)
           0 / var(--_tabs-fade-end) 100% no-repeat no-clip;
+
+      // Scrolling sets the pace, so 1s is never seen. Left out, a build that shortens the CSS writes 0s,
+      // and Chrome then fades the start before anyone scrolls.
       animation:
-        pl-tabs-fade-start linear both,
-        pl-tabs-fade-end linear both;
+        pl-tabs-fade-start 1s linear both,
+        pl-tabs-fade-end 1s linear both;
       animation-timeline: scroll(self inline);
       animation-range:
         0 tokens.$tabs-fade-size,

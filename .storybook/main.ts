@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import { CSS_TARGET } from '../scripts/css-target.js';
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
@@ -30,6 +31,7 @@ const config: StorybookConfig = {
     },
   ],
   addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-vitest'],
+  viteFinal: (vite) => ({ ...vite, build: { ...vite.build, cssTarget: CSS_TARGET } }),
   staticDirs: [
     // The Parley mark: serves brand/favicon.svg, linked in manager-head.html.
     { from: '../brand', to: '/' },

@@ -1194,11 +1194,11 @@
         },
         {
           "heading": "Content",
-          "body": "- Say what the rows are in the caption: \"Invoices from 2026\", not \"Table of data\". If a heading straight above says the same,\n  add `hideCaption`. Screen readers still hear it.\n- Keep column headings to a word or two, and put the unit there: \"Amount (£)\".\n- Put the column that names the row first, then the ones people compare most.\n- Write every cell in a column the same way, with the same number of decimal places.\n- Never leave a detail empty. Say \"None\", or \"Not yet\". Only a cell for actions can be empty, when there's nothing to do.\n- When there are no rows, leave the table out and say why, with what to do next. While rows load, say so in an element\n  with `role=\"status\"`."
+          "body": "- Say what the rows are in the caption: \"Invoices from 2026\", not \"Table of data\". If a heading straight above says the same,\n  add `hideCaption`. Screen readers still hear it.\n- Column headings sit at the bottom of their row, so a short one stays next to its column when another wraps.\n- Keep column headings to a word or two, and put the unit there: \"Amount (£)\".\n- Put the column that names the row first, then the ones people compare most.\n- Write every cell in a column the same way, with the same number of decimal places.\n- Never leave a detail empty. Say \"None\", or \"Not yet\". Only a cell for actions can be empty, when there's nothing to do.\n- When there are no rows, leave the table out and say why, with what to do next. While rows load, say so in an element\n  with `role=\"status\"`."
         },
         {
           "heading": "Numbers",
-          "body": "- Add `numeric` to numbers people compare, such as amounts and counts, and to the heading of their column. They line up at the end,\n  so a bigger number looks bigger.\n- Don't add it to numbers that are really names, such as an order number or a phone number, or to dates."
+          "body": "- Add `numeric` to numbers people compare, such as amounts and counts, and to the heading of their column. They line up at the end,\n  so a bigger number looks bigger. They never wrap.\n- Don't add it to numbers that are really names, such as an order number or a phone number, or to dates."
         },
         {
           "heading": "Links and buttons in rows",
@@ -1206,7 +1206,7 @@
         },
         {
           "heading": "Small screens",
-          "body": "- Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own\n  box instead, and the page stays still. The edge fades where there's more to see.\n- Rows never turn into cards, because people couldn't compare down a column.\n- Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone."
+          "body": "- Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own\n  box instead, and the page stays still. The edge fades where there's more to see.\n- The caption doesn't scroll. It wraps to the width people can see, and stops short of the fade.\n- Rows never turn into cards, because people couldn't compare down a column.\n- Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone."
         },
         {
           "heading": "Accessibility",
