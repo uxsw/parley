@@ -10,10 +10,11 @@
 // in GUIDES below. The MCP server (mcp/) and any search page read that file.
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readDecisions } from './decisions.js';
 
-// Guides about changing or rebranding Parley itself, as opposed to building with it. The decisions
-// log, the proposals themselves and the outline stay out: they describe what was considered, not
-// what is true now. docs/proposals.md is in: it's how anything new gets into Parley.
+// Guides about changing or rebranding Parley itself, as opposed to building with it. The proposals
+// themselves and the outline stay out: they describe what was considered, not what is true now. The
+// decisions log is published separately, with each entry's status. docs/proposals.md is in: it's how anything new gets into Parley.
 const GUIDES = [
   'docs/design-foundations.md',
   'docs/token-architecture.md',
@@ -231,8 +232,14 @@ const published = ({ name, storyId, meta, native, props, body }) => ({
   props,
   sections: sectionsOf(body),
 });
-const docs = { recipes: recipes.map(published), components: components.map(published), guides };
+const decisions = readDecisions(await readFile('docs/decisions.md', 'utf8'));
+const docs = {
+  recipes: recipes.map(published),
+  components: components.map(published),
+  guides,
+  decisions,
+};
 await writeFile('src/generated/docs.json', JSON.stringify(docs, null, 2) + '\n');
 console.log(
-  `src/generated/docs.json: ${recipes.length} recipes, ${components.length} components, ${guides.length} guides.`,
+  `src/generated/docs.json: ${recipes.length} recipes, ${components.length} components, ${guides.length} guides, ${decisions.length} decisions.`,
 );

@@ -6,7 +6,7 @@ in step, and AI tools can read all of them.
 [See the website](https://parley.johncowen.co.uk) or [open Storybook](https://parley.johncowen.co.uk/storybook/)
 
 You don't install Parley as a package. Each project takes its own copy, rebrands it and changes what
-it needs. It's still early: there are 18 components and 2 recipes, all at alpha, in light mode only.
+it needs. It's still early: there are 28 components and 3 recipes, all at alpha, in light mode only.
 
 ## Start a project with it
 
@@ -104,4 +104,4 @@ The tests run in a browser, which you install once with `npx playwright install 
 [MIT](LICENSE): you can use, change and share Parley, as long as you keep the licence notice.
 
 The icons and typefaces have their own open licences: IBM Carbon icons (Apache 2.0), Lucide icons
-(ISC), and Geist, IBM Plex Mono and Pacifico, which the wordmark is drawn from (SIL Open Font License).
+(ISC), and Geist, Geist Mono and Pacifico, which the wordmark is drawn from (SIL Open Font License).

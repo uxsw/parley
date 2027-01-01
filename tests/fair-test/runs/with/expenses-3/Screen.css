@@ -1,0 +1,35 @@
+/* Page layout only. Parley has no layout for a heading with a wider column beside it. */
+
+.claim {
+  display: grid;
+  gap: var(--pl-space-lg);
+  padding-block: var(--pl-space-lg) var(--pl-space-16);
+}
+
+.claim__task {
+  min-inline-size: 0;
+  max-inline-size: var(--pl-size-prose);
+}
+
+/* Space above a question when a link in the error summary jumps to it. */
+.claim__question {
+  scroll-margin-block-start: var(--pl-space-lg);
+}
+
+/* Amount and date have short answers, so their fields are short too. */
+.claim__question--short {
+  max-inline-size: var(--pl-size-xs);
+}
+
+/* People can type anything here, including one very long word. */
+.claim__sent {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 60rem) {
+  .claim {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--pl-space-xl);
+    padding-block-start: var(--pl-space-12);
+  }
+}

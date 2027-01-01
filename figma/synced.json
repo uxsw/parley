@@ -1,6 +1,6 @@
 {
   "file": "HK3beo1178bsWkKuC4T1Hy",
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "values": {
     "Components/accordion/border": ">color/border/default",
     "Components/accordion/border-width": ">border-width/thin",
@@ -627,7 +627,7 @@
     "Primitives/column-size/sm": 192,
     "Primitives/focus/offset": 2,
     "Primitives/focus/width": 2,
-    "Primitives/font-family/mono": "IBM Plex Mono",
+    "Primitives/font-family/mono": "Geist Mono",
     "Primitives/font-family/sans": "Geist",
     "Primitives/font-size-content-min/2xl": 23,
     "Primitives/font-size-content-min/3xl": 28,

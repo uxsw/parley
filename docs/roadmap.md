@@ -57,6 +57,8 @@ Next, from the website's home page, one at a time with John:
 - A row of links with short descriptions, and numbered steps.
 - **Two unequal columns that become one**, such as the home page's words beside a picture. Grid only does equal ones. It
   would use a container query.
+- A status label: a word with a colour, such as Confirmed. Six of the nine screens in the [fair test](../tests/fair-test/RESULTS.md)
+  made their own. It's a component, not a recipe, but it's the gap AI runs into most.
 
 **The page container** is now a component, Container (27 December 2026, see the [decisions log](decisions.md)).
 
@@ -130,6 +132,43 @@ what Polly knows grows with each project.
 **Done when:** a change to Parley is made because of something a project showed us, and the
 [decisions log](decisions.md) says so.
 
+### 8. Make the case for AI and design systems
+
+**Status:** built (1 January 2027), from the [spec](site-pages.md): the home page is a case study for people who work on design systems,
+Components is a catalogue, and Evidence has the detail. None of it is live yet. John's idea. Before they go live, John checks them with VoiceOver.
+
+**Done when:** they're live, every claim links to its proof, and someone who works on design systems has read the home page and said what they took from it.
+
+### 9. Look into ideas from Waypoint
+
+**Status:** not started. Each one needs a closer look before we decide, and "no" is a fine answer.
+
+[Waypoint](https://loumanning.com/explorations/waypoint) is Lou Manning's design system, from the same course. These are the ideas
+that could add something to Parley, most useful first. It also has things Parley already does, such as written principles, reduced
+motion and a skill for reviewing components.
+
+| Idea | What Parley has now | What to find out |
+| --- | --- | --- |
+| **Prove the guidance works.** Run the same prompts with and without it, and compare | Prompt tests, which only check answers made with Parley | Does Parley make the difference? It would also be evidence for job 8 |
+| **Find the gaps in guidance.** Look for anything vague or contradictory that would make AI guess | Written guidance. The last inspection found two pairs that disagree | Does a review of Button's guidance find real problems? |
+| **[Inclusion review](https://loumanning.com/explorations/waypoint/inclusion-review).** Check for other languages, reading directions and cultures before launch | Styles that flip for right-to-left, and built-in words you can replace. But Radix isn't told the direction, and number formats are fixed to English | Would a skill help, or is a short checklist enough? Start with longer text and right-to-left |
+| **Component health at a glance.** A score for each component | Evaluations, one at a time, and a dashboard planned for the website | Can the dashboard show them? |
+| **[Backport shortlist](https://loumanning.com/explorations/waypoint/backport-shortlist).** Ideas from an experiment, ranked by value and effort | Proposals, and the website's gaps, which count how often something comes up | Would ranking by value and effort help choose what's next? |
+
+**Done when:** each idea has a yes or no, with the reason in the [decisions log](decisions.md).
+
+### 10. Try generative UI
+
+**Status:** not started. John's idea (1 January 2027), and promised as "next" on the home page.
+
+Generative UI means AI puts a screen together while someone waits, in answer to what they asked. It should only choose from Parley's
+components, and never write code of its own. Google's [A2UI](https://a2ui.org) is one way to do it.
+
+- Start with one small example, such as answers on the Ask page that can include a real table or component.
+- Check what it makes as it makes it: accessible, on-brand, and quick enough to wait for.
+
+**Done when:** someone can ask a question and get a working screen made only from Parley, and we know how often it goes wrong.
+
 ## Refining the components
 
 **Status:** started 20 December 2026. Select is done in code and Figma, and Combobox was added with it. Alert is done
@@ -171,6 +210,9 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
 - **More for Accordion**, when something needs it: only one row open at a time, a prop to open rows from a page, and rows that
   are headings.
+- **A quiet button's hover in a tinted Table row** can't be seen on the inverse and brand surfaces, because the two colours are the same.
+  Table's second evaluation found it (1 January 2027). Give one of them a different colour there, which John picks, then check
+  every surface. The tint was made neutral to avoid this, so update that entry in the decisions log too.
 - **More for Table**, when something needs it: sorting by a column (the most likely), selecting rows, headings and a first column that stay in
   view, and a compact size.
 - **A status tag**, such as Building or Failed, isn't built. The Dashboard example and the inspection page each make their own.

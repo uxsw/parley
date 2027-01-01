@@ -4,11 +4,13 @@ A running log of decisions on design proposals (see `docs/proposals.md`). Each p
 deleted once it's decided, so this is where the reasoning lives on, including for rejected
 ideas, so they aren't explored again blind.
 
-Newest first. One entry per proposal:
+Newest first. AI tools can look entries up ([how](mcp.md)), so each has a status. When a new decision changes an older one, update
+the older one's status too. One entry per proposal:
 
 ```md
 ## <Proposal title> (<yyyy-mm-dd>)
 
+- **Status:** Stands. | Changed by "<title>": what is different now. | Replaced by "<title>".
 - **Question:** the question the proposal asked
 - **Outcome:** Replace | Variant | New component | Reject
 - **Why:** a few sentences
@@ -16,8 +18,37 @@ Newest first. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## AI tools can look up decisions (2027-01-01)
+
+- **Status:** Stands.
+- **Question:** AI tools could read Parley's guidance through the MCP server, but not why it says what it says. Should they be
+  able to read this log?
+- **Outcome:** Yes, with a lookup of its own, `find_decisions`. John's decision, while rewriting the home page.
+- **Why:** AI can't follow reasoning it can't see. The log had been left out because it mixes old thinking with what is true now.
+- **How old thinking stays old:** every entry now has a status: stands, changed or replaced. The lookup gives it first, and names the
+  later decision. `npm run ai-docs` fails if an entry has no status, or names a decision that doesn't exist.
+- **Kept apart from the guidance:** `search_docs` and the search page still leave the log out, so a question about how to use
+  something is never answered with history. If a decision and the guidance disagree, the guidance is right.
+- **What it costs:** whoever adds a decision has to mark the older ones it changes. Nothing can check that they did.
+- **Changed:** `mcp/`, `scripts/decisions.js`, every entry here, and [the MCP server's guide](mcp.md).
+- **Figma:** nothing
+
+## Geist Mono for code and data (2027-01-01)
+
+- **Status:** Stands.
+- **Question:** Should code and data stay in IBM Plex Mono, now that everything else is in Geist?
+- **Outcome:** Geist Mono. Decided by John directly. It replaces "IBM Plex Mono stays for code and data" in
+  "One typeface, Geist, in two weights" below.
+- **Why:** Plex Mono was chosen to go with IBM Plex Sans, which has gone. Geist Mono is drawn to go with Geist.
+- **Changed:** the `font-family.mono` primitive, which AiLabel, the counts in Tabs and the group headings in Select follow.
+  Storybook, the playground, the website and the Ask page load it. The last two hadn't loaded a monospace font before, so
+  they showed each visitor's own.
+- **Figma:** updated (2027-01-01): one variable, `font-family/mono`, which the AI label, AI answer, Prompt field, Select and Tabs
+  pages follow.
+
 ## Table, rows of the same details to compare (2026-12-30)
 
+- **Status:** Stands.
 - **Question:** What do people use when every item has the same details, and they need to compare them?
 - **Outcome:** New component, Table, with a TableHeader and TableCell for what goes in its rows. Scope agreed by John.
 - **Why:** Card and Grid both said "use a table", and there wasn't one. The article page and the Dashboard example had each made their own.
@@ -44,6 +75,7 @@ Newest first. One entry per proposal:
 
 ## Accordion, rows that open to show more (2026-12-30)
 
+- **Status:** Stands.
 - **Question:** What do people use when a page has several sections, and most only need one or two of them?
 - **Outcome:** New component, Accordion, with an AccordionItem for each row. Scope agreed by John.
 - **Why now:** only the inspection page needs it, and we usually wait for two places. The inspection listed it as missing, and the
@@ -74,6 +106,7 @@ Newest first. One entry per proposal:
 
 ## Three token layers, and no themes (2026-12-30)
 
+- **Status:** Stands.
 - **Question:** Are Parley's tokens more complicated than they need to be?
 - **Outcome:** Yes. Themes are gone, and four layers are now three: primitive (what values we have), semantic (what each is
   for) and component. The plan always said three. Decided by John.
@@ -96,6 +129,7 @@ Newest first. One entry per proposal:
 
 ## The Ask page uses the AI look (2026-12-29)
 
+- **Status:** Stands.
 - **Question:** Does the AI look work on a real page, with real errors, a password and answers that can be stopped?
 - **Outcome:** Yes. The page uses PromptField and AiAnswer, and needed no change to either.
 - **Stop reaches the AI.** Before, leaving the page didn't reliably stop the AI, so it could go on writing, and costing money. Now
@@ -110,6 +144,7 @@ Newest first. One entry per proposal:
 
 ## AiAnswer, what AI wrote (2026-12-28)
 
+- **Status:** Stands.
 - **Question:** How do people know they are reading something AI wrote, from the moment they ask until it ends?
 - **Outcome:** New component, AiAnswer: Card's shape with a thin gradient edge that never moves, an AI label, and a reminder in
   plain text from the first word. Scope agreed by John.
@@ -130,6 +165,7 @@ Newest first. One entry per proposal:
 
 ## PromptField, where people ask AI (2026-12-28)
 
+- **Status:** Stands.
 - **Question:** What does the field for asking AI something look like, and how does it work?
 - **Outcome:** New component, PromptField: round ends, a gradient edge, the letters "AI", and a round send button that becomes
   Stop. It grows to six lines. Scope agreed by John.
@@ -152,6 +188,7 @@ Newest first. One entry per proposal:
 
 ## AiLabel, the letters that mean AI (2026-12-28)
 
+- **Status:** Stands.
 - **Question:** How do we mark something as AI, and let people find out how it was made?
 - **Outcome:** New component, AiLabel: the letters "AI" in a round damson badge. With an explanation it's a button that opens
   a small panel. Without one it's only a mark. Scope agreed by John.
@@ -172,6 +209,7 @@ Newest first. One entry per proposal:
 
 ## Skeleton, for text on its way (2026-12-28)
 
+- **Status:** Stands.
 - **Question:** What should people see while text is on its way, such as an answer from AI?
 - **Outcome:** New component, Skeleton. Lines of text only, with a `lines` setting. It holds its space at once, and the lines
   appear after 0.3 seconds, so quick answers don't flash.
@@ -192,6 +230,7 @@ Newest first. One entry per proposal:
 
 ## AI has a look of its own (2026-12-28)
 
+- **Status:** Stands.
 - **Question:** Should Parley have its own look for asking AI something, and for what AI writes?
 - **Outcome:** New components: Skeleton, AiLabel, PromptField and AiAnswer. Accepted by John after two rounds.
 - **Why:** More products will have AI in them, and people should always know when they're using it. The Ask page
@@ -211,6 +250,7 @@ Newest first. One entry per proposal:
 
 ## A page's content goes in Container (2026-12-27)
 
+- **Status:** Stands.
 - **Question:** Header and Footer share a page width and edge spacing. How should what's between them line up, without
   each site writing its own CSS? And is 20px at the edges right on a phone?
 - **Outcome:** New component, a layout primitive called Container. The edges are 16px on a phone, down from 20px. The
@@ -226,6 +266,7 @@ Newest first. One entry per proposal:
 
 ## Tailwind is not used (2026-12-27)
 
+- **Status:** Stands.
 - **Question:** AI tools are brilliant at Tailwind, because they've seen so much of it. Why doesn't Parley use it?
 - **Outcome:** Stick with Parley's own SCSS and BEM class names. Agreed at the start (3 December 2026), and
   written down now.
@@ -238,6 +279,7 @@ Newest first. One entry per proposal:
 
 ## The home page's main headline (2026-12-27)
 
+- **Status:** Stands.
 - **Question:** Does the home page need a headline larger than Parley's type scales go? It grew from 48 to 96px, with its own line
   height and letter spacing.
 - **Outcome:** No. It uses `font-size.5xl` on the content scale, 40 to 67px, with its introduction 12px below, the same as an
@@ -249,6 +291,7 @@ Newest first. One entry per proposal:
 
 ## How a section opens (2026-12-27)
 
+- **Status:** Stands.
 - **Question:** Should the home page's section openings, a large heading on the left and its introduction on the right, become
   part of Parley?
 - **Outcome:** Reject. The introduction goes straight under its heading, 8px below. Decided by John.
@@ -263,6 +306,7 @@ Newest first. One entry per proposal:
 
 ## Rows of buttons, and `align` on Stack (2026-12-27)
 
+- **Status:** Stands.
 - **Question:** Should Parley have a recipe or component for laying out buttons? The home page had its own class for it.
 - **Outcome:** Neither. A row of buttons is always `Stack direction="row" gap={3}`. Suggested by Claude and agreed by John.
 - **Why not a recipe:** recipes arrange part of a page. This is one Stack, and what matters, order and emphasis, is in
@@ -275,6 +319,8 @@ Newest first. One entry per proposal:
 
 ## Select on dark and brand surfaces (2026-12-26)
 
+- **Status:** Changed by "Three token layers, and no themes": themes are gone, and so is `color.emphasis`. The
+  colours stand.
 - **Question:** Select's fill vanished inside a Card or Frame on the inverse and brand surfaces, because it was the same colour as
   theirs. What should it be? Combobox shares the fill, so it had the same fault.
 - **Outcome:** dark petrol on inverse, and a deeper ember on brand. Suggested by Claude and agreed by John.
@@ -290,6 +336,7 @@ Newest first. One entry per proposal:
 
 ## Showcase, and the frame around its examples (2026-12-26)
 
+- **Status:** Stands.
 - **Question:** How should Parley show things to look at or try, each with a heading and a few words below?
 - **Outcome:** New recipe, Showcase, and a new component, Frame. John compared five looks for the frame and chose a white area
   with a hairline above and no other border, for both sizes.
@@ -310,6 +357,7 @@ Newest first. One entry per proposal:
 
 ## Grid, for equal columns (2026-12-26)
 
+- **Status:** Stands.
 - **Question:** How general should Parley's multi-column layouts be, and should they use media queries?
 - **Outcome:** New layout piece, Grid, beside Stack. It lays out any content in equal columns, as many as fit. John chose to
   build it first. A layout with two unequal columns, and a section recipe that uses both, can come after.
@@ -333,6 +381,7 @@ Newest first. One entry per proposal:
 
 ## MainNav, a menu that fills the screen (2026-12-25)
 
+- **Status:** Stands.
 - **Question:** On a phone, what should a site's main menu look like, and what should open it?
 - **Outcome:** New component, MainNav, used by Header. John chose it from three working menus: a short list under the header,
   one that fills the screen, and a panel from the side.
@@ -359,6 +408,7 @@ Newest first. One entry per proposal:
 
 ## Recipes, starting with Header and Footer (2026-12-25)
 
+- **Status:** Stands.
 - **Question:** What is a recipe, how does it differ from a component, and do a header and footer work as the first two?
 - **Outcome:** New. John chose to start with the header and footer, and to settle what a recipe is while building them.
 - **What a recipe is:** an approved arrangement of Parley's components for part of a page, with rules for its content. It
@@ -379,6 +429,7 @@ Newest first. One entry per proposal:
 
 ## The website leads with components, not the parrot (2026-12-24)
 
+- **Status:** Stands.
 - **Question:** What should the top of the [website's](site-brief.md) home page look like, and how much of it should
   the parrot carry?
 - **Outcome:** Direction D, "the wall of components", chosen by John from four working sketches. The parrot is a
@@ -401,6 +452,7 @@ Newest first. One entry per proposal:
 
 ## Expression can enter components (2026-12-24)
 
+- **Status:** Changed by "Three token layers, and no themes": tokens do the tuning, not a theme.
 - **Question:** Should principle 3, "Foundations travel, flourishes don't", change so components can be more
   expressive?
 - **Outcome:** Replace. Decided by John while planning the [website](site-brief.md), not through a proposal
@@ -414,6 +466,7 @@ Newest first. One entry per proposal:
 
 ## Token files follow the DTCG 2025.10 format (2026-12-24)
 
+- **Status:** Stands.
 - **Question:** Should Parley's token files move to the stable Design Tokens Community Group format?
 - **Outcome:** Replace. John chose to do it now, while there is less to convert.
 - **Why:** It is the shared format that design tools and token tools are settling on. Parley already used its
@@ -430,6 +483,7 @@ Newest first. One entry per proposal:
 
 ## Menu (2026-12-23)
 
+- **Status:** Stands.
 - **Question:** How should people reach several actions on one thing without a row of buttons?
 - **Outcome:** New component. Scope and look agreed by John before it was built.
 - **Why:** Select's guidance already turned menus of actions away, and nothing else did the job. No product needs
@@ -461,6 +515,7 @@ Newest first. One entry per proposal:
 
 ## Search stays part of TextInput (2026-12-23)
 
+- **Status:** Stands.
 - **Question:** Does Parley need a Search component?
 - **Outcome:** Reject. John chose to improve TextInput instead.
 - **Why:** `<TextInput type="search">` already has the icon, the clear button and Escape to clear. A
@@ -483,6 +538,7 @@ Newest first. One entry per proposal:
 
 ## Button loading state (2026-12-23)
 
+- **Status:** Stands.
 - **Question:** Should Button show that its action is in progress, and if so, how?
 - **Outcome:** Variant. A `loading` state, with a spinner beside the label. Chosen by John over the
   half-closed eye, and over a spinner in place of the label.
@@ -511,6 +567,7 @@ Newest first. One entry per proposal:
 
 ## Field and Fieldset, reviewed and kept separate (2026-12-23)
 
+- **Status:** Stands.
 - **Question:** Do we need both, when Nord has deprecated its Fieldset, and do they hold up against current
   guidance?
 - **Outcome:** Keep both. Reviewed at John's request against Google's Modern Web Guidance.
@@ -533,6 +590,7 @@ Newest first. One entry per proposal:
 
 ## Dialog refresh, with a beak and softer corners (2026-12-23)
 
+- **Status:** Stands.
 - **Question:** Does Dialog hold up against current guidance, and does it match the refreshed components?
 - **Outcome:** Replace. Changed directly, without a proposal, at John's request from
   [02UI's modal guide](https://02ui.com/components/modal/), Google's Modern Web Guidance and our own
@@ -566,6 +624,7 @@ Newest first. One entry per proposal:
 
 ## Link refresh (2026-12-22)
 
+- **Status:** Changed by "Recipes, starting with Header and Footer": a link in a row of navigation has no underline.
 - **Question:** Does Link hold up against current guidance, now that links are near-black?
 - **Outcome:** Replace. Changed directly, without a proposal, at John's request from
   [02UI's link guide](https://02ui.com/components/link/) and Google's Modern Web Guidance.
@@ -588,6 +647,7 @@ Newest first. One entry per proposal:
 
 ## Switch refresh, keeping the blink (2026-12-22)
 
+- **Status:** Stands.
 - **Question:** Does Switch still match the refreshed Checkbox and RadioGroup, and does it hold up against
   current accessibility guidance?
 - **Outcome:** Replace. Changed directly, without a proposal, at John's request from
@@ -619,6 +679,7 @@ Newest first. One entry per proposal:
 
 ## RadioGroup refresh, keeping the blink (2026-12-22)
 
+- **Status:** Stands.
 - **Question:** Does RadioGroup still match the refreshed Checkbox, and does it hold up against current
   accessibility guidance?
 - **Outcome:** Replace. Changed directly, without a proposal, at John's request from
@@ -642,6 +703,7 @@ Newest first. One entry per proposal:
 
 ## Checkbox refresh, with its own error (2026-12-22)
 
+- **Status:** Stands.
 - **Question:** Does Checkbox still match the components refreshed around it, and does it hold up against
   current accessibility guidance?
 - **Outcome:** Replace. Worked out by Claude at John's request from
@@ -671,6 +733,7 @@ Newest first. One entry per proposal:
 
 ## Tabs refresh, with counts and a row that scrolls (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** How should tabs look beside the new Button and fields, and what should happen when they
   don't fit, hold a form or take time to load?
 - **Outcome:** Replace. Worked out by Claude at John's request from
@@ -701,6 +764,7 @@ Newest first. One entry per proposal:
 
 ## Textarea refresh, growing with the answer (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** How should a longer answer look beside the new TextInput, how tall should it be, and what
   happens at a length limit?
 - **Outcome:** Replace. Worked out by Claude at John's request from
@@ -729,6 +793,7 @@ Newest first. One entry per proposal:
 
 ## TextInput refresh, with search, password and read-only (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** How should a text input look beside the new Select, and what should it do by itself?
 - **Outcome:** Replace. Worked out by Claude at John's request from
   [02UI's text field guide](https://02ui.com/components/text-field/), Google's Modern Web Guidance and
@@ -758,6 +823,7 @@ Newest first. One entry per proposal:
 
 ## Card without a beak, with a picture and its own actions (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** What should a card look like in a grid, and what should a linked card be able to hold?
 - **Outcome:** Replace. Decided by John: no beak, 8px on all four corners, and closer to
   [02UI's card guide](https://02ui.com/components/card/). The details were worked out from that guide and
@@ -788,6 +854,7 @@ Newest first. One entry per proposal:
 
 ## A lighter Alert, with an action and a dismiss button (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** How should an alert look beside the new Select, and what should a banner be able to do?
 - **Outcome:** Replace. Decided by John: 8px on all four corners, no solid icon block, and the icon in the
   dark status colour on the tint. The rest was worked out from
@@ -811,6 +878,7 @@ Newest first. One entry per proposal:
 
 ## Select refresh (2026-12-20)
 
+- **Status:** Changed by "Select on dark and brand surfaces": its fill is different on those two surfaces.
 - **Question:** What should make a select recognisable as a select, rather than a text input or a button?
 - **Outcome:** Replace. Decided by John, from three working directions.
 - **Why:** The old Select was a text input with a chevron. The new one is filled, with no outline, and its
@@ -833,6 +901,7 @@ Newest first. One entry per proposal:
 
 ## Combobox (2026-12-20)
 
+- **Status:** Stands.
 - **Question:** How should people choose one option from a list that is too long to scan?
 - **Outcome:** New component. Decided by John.
 - **Why:** Select's guidance sent long lists to a searchable combobox that didn't exist. It is separate from
@@ -847,6 +916,8 @@ Newest first. One entry per proposal:
 
 ## Near-black links, and softer buttons with a tip (2026-12-20)
 
+- **Status:** Changed by "Recipes, starting with Header and Footer" and "Three token layers, and no themes": a link
+  in a row of navigation has no underline, and the link tokens have new names.
 - **Question:** Should links be petrol, and how should a button's corners look?
 - **Outcome:** Links are near-black. Buttons have 4px corners, with a square corner (the tip) below the
   beak. Decided by John directly, by changing the variables in Figma.
@@ -865,6 +936,7 @@ Newest first. One entry per proposal:
 
 ## One typeface, Geist, in two weights (2026-12-20)
 
+- **Status:** Changed by "Geist Mono for code and data": code and data are in Geist Mono.
 - **Question:** Which typefaces and weights should Parley use?
 - **Outcome:** Geist for everything, semibold for headings and titles and regular everywhere else.
   Decided by John directly, after trying it in Figma. It replaces "A typeface for headings" below.
@@ -880,6 +952,7 @@ Newest first. One entry per proposal:
 
 ## One Parley, shared by John's projects (2026-12-19)
 
+- **Status:** Stands. Not built yet, so taking a copy is still the only way to use Parley.
 - **Question:** Should each project take its own copy of Parley, or should projects share one?
 - **Outcome:** Share one. Decided by John directly rather than through a proposal folder. It replaces
   decision 5 in the outline.
@@ -893,6 +966,7 @@ Newest first. One entry per proposal:
 
 ## Parley's knowledge is called Polly (2026-12-19)
 
+- **Status:** Stands. The name isn't used in the tools yet.
 - **Question:** What should we call the knowledge AI tools look up in Parley?
 - **Outcome:** Polly. Decided by John directly rather than through a proposal folder.
 - **Why:** The knowledge built up over time will outlast MCP, the technology that serves it today, so it
@@ -905,6 +979,7 @@ Newest first. One entry per proposal:
 
 ## An MCP server of our own (2026-12-14)
 
+- **Status:** Changed by "AI tools can look up decisions": it can look up this log too.
 - **Question:** How should AI tools look things up in Parley: company-docs-mcp, Mintlify or our own server?
 - **Outcome:** Our own, published on Vercel with Storybook. Decided by John directly rather than
   through a proposal folder.
@@ -917,6 +992,7 @@ Newest first. One entry per proposal:
 
 ## A typeface for headings (2026-12-12)
 
+- **Status:** Replaced by "One typeface, Geist, in two weights".
 - **Question:** Should headings have their own typeface, to give Parley more character?
 - **Outcome:** Yes: Bricolage Grotesque, for headings and for card and dialog titles. Decided by John
   directly rather than through a proposal folder.
@@ -929,6 +1005,7 @@ Newest first. One entry per proposal:
 
 ## Keeping Figma and code in step (2026-12-12)
 
+- **Status:** Stands.
 - **Question:** How should token changes move between Figma and the code, so that people can change
   either and nothing drifts?
 - **Outcome:** A saved command, `/figma-sync`, instead of Tokens Studio. (Renamed
@@ -945,6 +1022,10 @@ Newest first. One entry per proposal:
 
 ## The beak marks whose turn it is to speak (2026-12-12)
 
+- **Status:** Changed by "Select refresh", "Card without a beak, with a picture and its own actions", "A lighter
+  Alert, with an action and a dismiss button", "Checkbox refresh, with its own error" and "Near-black links, and
+  softer buttons with a tip": Select, Card, Alert and Checkbox have no beak, and a button has a square tip below its
+  beak.
 - **Question:** The system is well built but generic. What makes a component recognisably Parley?
 - **Outcome:** Replace. Decided in a review of the Overview specimen, not through a proposal folder.
 - **Why:** The mark has a seam, one deep curve and an eye, and the name means a conversation. Giving
@@ -970,6 +1051,10 @@ Newest first. One entry per proposal:
 
 ## Ember acts, petrol is chosen (2026-12-12)
 
+- **Status:** Changed by "A lighter Alert, with an action and a dismiss button", "Card without a beak, with a
+  picture and its own actions", "Near-black links, and softer buttons with a tip" and "Three token layers, and no
+  themes": links are near-black, Alert and Card look different, and the tokens have new names. The jobs of the two
+  colours stand.
 - **Question:** The default theme is orderly but plain. How should it use more colour and get an
   identity?
 - **Outcome:** Replace. Decided in a review of the Overview specimen, not through a proposal folder.
@@ -998,6 +1083,7 @@ Newest first. One entry per proposal:
 
 ## Button danger variant (2026-12-08)
 
+- **Status:** Changed by "Menu": a menu item that destroys something can be red too.
 - **Question:** Should Button have a danger variant for the button that confirms a destructive
   action?
 - **Outcome:** Variant.
@@ -1017,6 +1103,7 @@ Newest first. One entry per proposal:
 
 ## Field errors below the control (2026-12-08)
 
+- **Status:** Stands.
 - **Question:** Should field and group errors keep the pattern of a bold message above the
   control, a 2px red border and a red bar beside groups?
 - **Outcome:** Replace. Decided in the default-theme review rather than through a proposal folder,
@@ -1036,6 +1123,7 @@ Newest first. One entry per proposal:
 
 ## Icon set (2026-12-07)
 
+- **Status:** Stands.
 - **Question:** Should Parley name its icons by role, so each project can choose its icon
   set, with Lucide as the default?
 - **Outcome:** New component, with Carbon as the default set instead of Lucide.

@@ -94,6 +94,68 @@ describe.each(pages)('%s', (address) => {
     await page.close();
   });
 
+  it('can be followed with the Tab key, in order, and shows where you are', async () => {
+    // Without smooth scrolling, so each stop is measured where it ends up.
+    const page = await browser.newPage({
+      viewport: { width: 1280, height: 800 },
+      reducedMotion: 'reduce',
+    });
+    await page.goto(origin + address, { waitUntil: 'networkidle' });
+    const problems: string[] = [];
+    let stops = 0;
+    for (; stops < 300; stops++) {
+      await page.keyboard.press('Tab');
+      const stop = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement | null;
+        const win = window as unknown as { last?: Element };
+        if (!el || el === document.body) return null;
+        // A wrapper Astro adds isn't a place in the page, so compare with where focus was before.
+        const backwards =
+          win.last && !(win.last.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const first = !win.last;
+        win.last = el;
+        el.setAttribute('data-reached', '');
+        // The ring can be drawn on a pseudo-element, or on the box around a control.
+        const ringed = [el, el.parentElement, el.closest('label, .pl-card'), el.nextElementSibling]
+          .filter((e): e is Element => Boolean(e))
+          .some((e) =>
+            [undefined, '::before', '::after'].some((pseudo) => {
+              const { outlineStyle, outlineWidth } = getComputedStyle(e, pseudo);
+              return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
+            }),
+          );
+        // PromptField's is a shadow around the whole field, which it only has while it's focused.
+        const prompt = el.closest('.pl-prompt-field');
+        const glowing = Boolean(prompt) && getComputedStyle(prompt!).boxShadow !== 'none';
+        const { top, bottom } = el.getBoundingClientRect();
+        return {
+          name: `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 40)}"`,
+          backwards: Boolean(backwards) && !first,
+          ringed: ringed || glowing,
+          onScreen: bottom > 0 && top < window.innerHeight,
+        };
+      });
+      if (!stop) break;
+      if (stop.backwards) problems.push(`${stop.name} is out of order`);
+      if (!stop.ringed) problems.push(`${stop.name} has no focus ring`);
+      if (!stop.onScreen) problems.push(`${stop.name} is off the screen`);
+      if (stop.backwards) break;
+    }
+    // Tabs that aren't selected are left out on purpose: the arrow keys move between them.
+    const skipped = await page.$$eval('a[href], button, summary, input, select, textarea', (all) =>
+      all
+        .filter((el) => (el as HTMLElement).tabIndex >= 0 && !el.matches(':disabled'))
+        .filter((el) => !(el instanceof HTMLInputElement && el.type === 'radio'))
+        .filter((el) => el.checkVisibility({ visibilityProperty: true }))
+        .filter((el) => !el.hasAttribute('data-reached'))
+        .map((el) => el.outerHTML.slice(0, 80)),
+    );
+    expect(skipped, 'the Tab key skips these').toEqual([]);
+    expect(problems).toEqual([]);
+    expect(stops).toBeGreaterThan(5);
+    await page.close();
+  });
+
   it('links only to things that exist', async () => {
     const page = await browser.newPage();
     await page.goto(origin + address);
@@ -174,7 +236,7 @@ describe('the frame', () => {
     const page = await open(360, 740);
     await page.getByRole('button', { name: 'Menu' }).click();
     const nav = page.getByRole('navigation', { name: 'Main' });
-    await nav.getByRole('link', { name: 'Get started' }).click();
+    await nav.getByRole('link', { name: 'Look inside' }).click();
     expect(await nav.getByRole('link').count()).toBe(0);
     expect(new URL(page.url()).hash).toBe('#start');
     await page.close();

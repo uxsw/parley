@@ -14,6 +14,9 @@ job 4 on the [roadmap](roadmap.md), "Build one small real product".
 > Designers and design engineers who want to see how a system like this is made, and take it as a
 > starting point for their own.
 
+**The home page speaks to people who work on design systems first** (John, 1 January 2027, provisional). It's a case study, and taking a
+copy comes second. See the [spec](site-pages.md).
+
 It's also John's portfolio piece, and a reference for John's own work. If it works for the people above, it does both.
 We don't expect many people to use Parley as it stands on a real project.
 
@@ -27,10 +30,10 @@ We don't expect many people to use Parley as it stands on a real project.
 
 | Section | What's there |
 | --- | --- |
-| **Home** | What Parley is, with its personality on show |
+| **Home** | A case study of Parley: why it exists, what's in it, and how its decisions get made |
 | **How it's made** | Tokens, Figma sync, AI skills and the MCP server, testing, how decisions get made |
 | **Foundations** | Principles, colour, type, surfaces, and "Whose turn is it?" |
-| **Components** | A page each: guidance, live examples, links to Storybook and Figma |
+| **Components** | One page with all of them, to search and try (built). Later, a page each: guidance, live examples, links to Storybook and Figma |
 | **Patterns** | Ways of combining components, added as the example pages need them |
 | **Examples** | Full pages, listed below |
 | **Journal** | The story behind decisions, written as articles |

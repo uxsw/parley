@@ -52,9 +52,12 @@
           var(--_table-fade-start-at) 0 / var(--_table-fade-start) 100% no-repeat no-clip,
         linear-gradient(to var(--_table-fade-to), transparent, currentcolor)
           var(--_table-fade-end-at) 0 / var(--_table-fade-end) 100% no-repeat no-clip;
+
+      // Scrolling sets the pace, so 1s is never seen. Left out, a build that shortens the CSS writes 0s,
+      // and Chrome then fades the start before anyone scrolls.
       animation:
-        pl-table-fade-start linear both,
-        pl-table-fade-end linear both;
+        pl-table-fade-start 1s linear both,
+        pl-table-fade-end 1s linear both;
       animation-timeline: scroll(self inline);
       animation-range:
         0 tokens.$table-fade-size,

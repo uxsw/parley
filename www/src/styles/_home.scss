@@ -35,6 +35,70 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
     h1 {
       font-size: var(--pl-font-size-5xl);
+      text-wrap: balance;
+    }
+  }
+
+  // The name, as a small label over the title
+  .site-hero__name {
+    display: block;
+    padding-block-end: var(--pl-space-4);
+    font-family: var(--pl-font-family-mono);
+    font-size: var(--pl-font-size-md);
+    font-weight: var(--pl-font-weight-regular);
+    letter-spacing: normal;
+  }
+
+  // Five facts in a row, each a link to its proof. Ruled like a masthead, not boxed.
+  .site-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--pl-space-6);
+    margin: 0;
+    padding: 0 0 clamp(var(--pl-space-12), 7vw, calc(var(--pl-space-20) * 1.3));
+    list-style: none;
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    > li {
+      display: grid;
+      border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
+
+      // Two to a row on a phone, so the fifth takes both columns.
+      @media (width < #{$wide}) {
+        &:last-child {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    a {
+      display: grid;
+      gap: var(--pl-space-1);
+      align-content: start;
+      padding-block: var(--pl-space-4) var(--pl-space-6);
+      color: var(--pl-color-text-default);
+      text-decoration: none;
+    }
+
+    strong {
+      font-size: var(--pl-font-size-3xl);
+      font-weight: var(--pl-font-weight-semibold);
+      font-variant-numeric: tabular-nums;
+      line-height: var(--pl-line-height-display);
+      letter-spacing: var(--pl-letter-spacing-tight);
+    }
+
+    span {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    a:hover span {
+      text-decoration-thickness: 2px;
     }
   }
 
@@ -62,46 +126,135 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
   .site-band__lead {
     padding-block-end: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+  }
 
+  // After the thing it's about
+  .site-band__after {
+    padding-block-start: clamp(var(--pl-space-8), 4vw, var(--pl-space-12));
+  }
+
+  .site-band__lead,
+  .site-band__words,
+  .site-band__after {
     > p {
       max-inline-size: var(--pl-size-prose);
       font-size: var(--pl-font-size-lg);
     }
   }
 
-  // Under the working components: every component, to search
-  .site-library__index {
-    margin-block-start: clamp(var(--pl-space-12), 5vw, var(--pl-space-20));
+  // Equal items with a hairline over each, from the Guardian
+  .site-ruled > li {
+    place-content: start start;
+    padding-block-start: var(--pl-space-4);
+    border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-strong);
 
-    @include halves;
-
-    > ul {
-      columns: 3 9rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    li {
-      padding-block: var(--pl-space-2);
-      break-inside: avoid;
+    > p {
+      max-inline-size: var(--pl-size-prose);
     }
   }
 
-  .site-library__find {
-    max-inline-size: var(--pl-size-sm);
+  // Things from Parley's own files, each with a caption
+  .site-artefacts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pl-space-10) var(--pl-column-gap-lg);
+    padding-block-start: clamp(var(--pl-space-10), 5vw, var(--pl-space-16));
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .site-artefact {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: var(--pl-space-3);
+    margin: 0;
+
+    figcaption {
+      max-inline-size: var(--pl-size-prose);
+    }
+
+    strong {
+      font-weight: var(--pl-font-weight-semibold);
+    }
+  }
+
+  // The last one says the most, so its words sit beside it
+  .site-artefact--wide {
+    @media (width >= #{$wide}) {
+      grid-column: 1 / -1;
+      grid-template-rows: auto;
+      grid-template-columns: subgrid;
+      column-gap: var(--pl-column-gap-lg);
+      align-items: center;
+    }
+  }
+
+  // Words quoted from a file
+  .site-quote {
+    display: grid;
+    gap: var(--pl-space-4);
+    font-family: var(--pl-font-family-mono);
+    font-size: var(--pl-font-size-sm);
+    line-height: var(--pl-line-height-normal);
+    overflow-wrap: break-word;
+
+    dl,
+    ul {
+      display: grid;
+      gap: var(--pl-space-3);
+      margin: 0;
+    }
+
+    ul {
+      padding-inline-start: 2ch;
+    }
+
+    dt {
+      color: var(--pl-color-text-subtle);
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  .site-quote__date {
+    white-space: nowrap;
+  }
+
+  .site-quote__title {
+    font-weight: var(--pl-font-weight-semibold);
+  }
+
+  .site-turns p {
+    max-inline-size: var(--pl-size-prose);
+  }
+
+  // The rule the section ends on
+  .site-turns__rule {
+    max-inline-size: 48rem;
+    padding-block-start: clamp(var(--pl-space-10), 5vw, var(--pl-space-16));
+    font-size: var(--pl-font-size-2xl);
+    line-height: var(--pl-line-height-snug);
+    text-wrap: balance;
   }
 
   // One colour, followed from token to Figma to button
   .site-change {
     --_change-color: var(--pl-color-brand-600);
 
+    padding-block-start: clamp(var(--pl-space-12), 6vw, var(--pl-space-20));
+
     @include halves;
   }
 
   .site-feathers {
     legend {
-      padding-block-end: var(--pl-space-4);
-      font-weight: var(--pl-font-weight-semibold);
+      max-inline-size: 30rem;
+      padding-block-end: var(--pl-space-6);
+      font-size: var(--pl-font-size-lg);
     }
 
     > div {
@@ -163,10 +316,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
       align-items: center;
       padding-block: var(--pl-space-5);
       border-block-start: var(--pl-border-width-thin) solid var(--pl-color-border-default);
-
-      > :nth-child(2) {
-        grid-area: 1 / 2 / 3;
-      }
     }
 
     // The colour arrives at each step a little after the last.
@@ -179,12 +328,6 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
       transition: background-color var(--pl-duration-slow) 440ms;
     }
-  }
-
-  .site-path__note {
-    grid-row: 2;
-    color: var(--pl-color-text-subtle);
-    font-size: var(--pl-font-size-sm);
   }
 
   .site-path__chip {
@@ -214,36 +357,31 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
     h2 {
       @include section-heading;
     }
-
-    h3 {
-      font-size: var(--pl-font-size-xl);
-    }
   }
 
   .site-start__words {
+    display: grid;
+    gap: var(--pl-space-8);
+
     @media (width >= #{$wide}) {
       grid-column: 2;
     }
 
-    p {
+    > p {
       max-inline-size: 34rem;
-      font-size: var(--pl-font-size-lg);
     }
   }
 
-  .site-start__steps {
-    grid-column: 1 / -1;
-    padding-block-start: var(--pl-space-8);
-    counter-reset: step;
+  // Ruled, like an index
+  .site-start__links {
+    margin: 0;
+    padding: 0;
+    font-size: var(--pl-font-size-xl);
+    list-style: none;
 
     > li {
-      padding-block-start: var(--pl-space-4);
+      padding-block: var(--pl-space-3);
       border-block-start: var(--pl-border-width-thin) solid var(--pl-color-petrol-600);
-      counter-increment: step;
-    }
-
-    h3::before {
-      content: counter(step) '. ';
     }
   }
 

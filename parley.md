@@ -3716,6 +3716,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 
 - Say what the rows are in the caption: "Invoices from 2026", not "Table of data". If a heading straight above says the same,
   add `hideCaption`. Screen readers still hear it.
+- Column headings sit at the bottom of their row, so a short one stays next to its column when another wraps.
 - Keep column headings to a word or two, and put the unit there: "Amount (£)".
 - Put the column that names the row first, then the ones people compare most.
 - Write every cell in a column the same way, with the same number of decimal places.
@@ -3726,7 +3727,7 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
 #### Numbers
 
 - Add `numeric` to numbers people compare, such as amounts and counts, and to the heading of their column. They line up at the end,
-  so a bigger number looks bigger.
+  so a bigger number looks bigger. They never wrap.
 - Don't add it to numbers that are really names, such as an order number or a phone number, or to dates.
 
 #### Links and buttons in rows
@@ -3736,13 +3737,14 @@ Also accepts the native element's attributes (\`className\`, \`onClick\`, \`aria
   than two.
 - Always show them. People on touch screens and keyboards can't hover to find them.
 - Give each one a name that includes the row: "Cancel INV-2043". Add the extra words with `pl-visually-hidden`.
-- A row with a link or quiet button in it is tinted under the pointer, and while something in it has focus. Rows with nothing to
+- A row with a link, or a quiet or primary button, in it is tinted under the pointer, and while something in it has focus. Rows with nothing to
   press aren't, and nor are rows with an outlined button or field.
 
 #### Small screens
 
 - Text wraps to fit. In a space as narrow as a phone that would squeeze the columns, so the table scrolls sideways in its own
   box instead, and the page stays still. The edge fades where there's more to see.
+- The caption wraps to the width people can see, and stops short of the fade. Once the table is scrolled, it moves with it.
 - Rows never turn into cards, because people couldn't compare down a column.
 - Leave out columns people can do without. Four or five is comfortable, and fewer is better on a phone.
 

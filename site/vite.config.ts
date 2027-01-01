@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { CSS_TARGET } from '../scripts/css-target.js';
 
 // Pages of the live site that aren't the website (www/) or Storybook. npm run build:live puts all
 // three in one folder, live-site/, so they always ship together.
@@ -52,6 +53,7 @@ export default defineConfig({
   build: {
     outDir: dir('../live-site'),
     emptyOutDir: false,
+    cssTarget: CSS_TARGET,
     assetsDir: 'site-assets',
     rolldownOptions: { input: [dir('404.html'), dir('search.html')] },
   },

@@ -1,0 +1,46 @@
+// The Components page: every component by what it's for.
+@layer site {
+  .site-library {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(var(--pl-space-12), 6vw, var(--pl-space-20));
+  }
+
+  .site-library__top {
+    display: grid;
+    gap: var(--pl-space-6);
+  }
+
+  .site-library__find {
+    max-inline-size: var(--pl-size-sm);
+  }
+
+  .site-library__kinds {
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-library__group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pl-space-8);
+
+    h2 {
+      font-size: var(--pl-font-size-2xl);
+    }
+
+    > :first-child p {
+      max-inline-size: var(--pl-size-prose);
+      font-size: var(--pl-font-size-lg);
+    }
+  }
+
+  .site-library__checks {
+    display: grid;
+    gap: var(--pl-space-2);
+    max-inline-size: var(--pl-size-prose);
+    margin: 0;
+    padding-inline-start: var(--pl-space-5);
+    font-size: var(--pl-font-size-lg);
+  }
+}

@@ -44,6 +44,16 @@ const sitePages = {
 // The MCP server and its search, tested through a real MCP client. No browser needed either.
 const mcp = { test: { name: 'mcp', include: ['tests/mcp/**/*.test.js'] } };
 
+// Parley's CSS after a build has shortened it, as websites get it.
+const builtCss = {
+  test: {
+    name: 'built-css',
+    include: ['tests/built-css/**/*.test.ts'],
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
+  },
+};
+
 const project = (kind: 'storybook' | 'proposals', surface: string) => ({
   extends: true as const,
   plugins: [
@@ -68,6 +78,7 @@ export default defineConfig({
       site,
       sitePages,
       mcp,
+      builtCss,
       ...SURFACES.flatMap((surface) => [
         project('storybook', surface),
         ...(PROPOSALS ? [project('proposals', surface)] : []),
