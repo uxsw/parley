@@ -124,11 +124,14 @@ describe.each(pages)('%s', (address) => {
               return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
             }),
           );
+        // PromptField's is a shadow around the whole field, which it only has while it's focused.
+        const prompt = el.closest('.pl-prompt-field');
+        const glowing = Boolean(prompt) && getComputedStyle(prompt!).boxShadow !== 'none';
         const { top, bottom } = el.getBoundingClientRect();
         return {
           name: `${el.tagName.toLowerCase()} "${(el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 40)}"`,
           backwards: Boolean(backwards) && !first,
-          ringed,
+          ringed: ringed || glowing,
           onScreen: bottom > 0 && top < window.innerHeight,
         };
       });

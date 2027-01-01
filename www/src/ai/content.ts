@@ -1,8 +1,9 @@
 import config from '../../../parley.config.json';
-import { page, places } from '../site';
-import type { Gap } from './Gaps';
+import type { Gap } from '../library/Gaps';
+import { componentHref, page, places } from '../site';
 
-// The longer words on the "Why AI" pages. What it's for, and what it mustn't claim: docs/site-ai-page.md
+// The longer words on the home, Components and Evidence pages. What each page is for, and what it mustn't
+// claim: docs/site-pages.md
 
 export const file = (path: string) => `${config.repoUrl}/blob/main/${path}`;
 
@@ -24,20 +25,36 @@ export const captions = {
 
 /** What every change has to pass, from .github/workflows/ci.yml. */
 export const checks = [
-  'Colour contrast, for every pairing',
-  'Accessibility, for every example on four backgrounds',
-  'Keyboard use, with real key presses',
-  'Code, guidance and examples, for every component',
-  'Parley’s rules, on a saved set of screens AI made',
+  {
+    name: 'Colour contrast',
+    detail:
+      'Every pairing of text and background is measured. If one is too low, Parley won’t build.',
+  },
+  {
+    name: 'Accessibility',
+    detail: 'Every example is scanned for common problems, on four different backgrounds.',
+  },
+  {
+    name: 'Keyboard use',
+    detail: 'A test presses real keys in a browser, to check that the ones we promise work.',
+  },
+  {
+    name: 'All its parts',
+    detail: 'Each one needs its code, guidance, examples and a link to its match in Figma.',
+  },
+  {
+    name: 'Parley’s rules',
+    detail: 'A saved set of screens that AI made is checked for anything it made up.',
+  },
 ];
 
 /** Components that came from a gap someone logged: docs/site-gaps.md */
 export const filled = [
-  { name: 'Table', gap: 'for comparing rows of details' },
-  { name: 'Accordion', gap: 'for rows that open to show more' },
-  { name: 'Grid', gap: 'for equal columns that fit their space' },
-  { name: 'Container', gap: 'for one page width everywhere' },
-];
+  { name: 'Table', gap: 'Rows to compare' },
+  { name: 'Accordion', gap: 'Rows that open' },
+  { name: 'Grid', gap: 'Equal columns' },
+  { name: 'Container', gap: 'One page width' },
+].map((item) => ({ ...item, href: componentHref(item.name) }));
 
 /** How Parley is governed, each with somewhere to read more. */
 export const rails = ({
@@ -80,28 +97,28 @@ export const rails = ({
 /** From docs/site-gaps.md, five at most. The order of work matches docs/roadmap.md. */
 export const gaps: Gap[] = [
   {
-    found: 'A label for a status',
-    here: 'We wrote “Checked” and “Not yet” as plain words in the list below.',
-    next: 'Next. Six of the nine screens in the test had to make their own.',
+    missing: 'A label for a status, such as Confirmed',
+    where: 'AI had to make its own on six of the nine screens in our test.',
+    next: 'Next. It’s the gap AI runs into most.',
   },
   {
-    found: 'Two columns of different widths',
-    here: 'We made our own for the first page.',
-    next: 'Next. This has come up more often than anything else.',
+    missing: 'Two columns of different widths',
+    where: 'This website, more often than anything else.',
+    next: 'Next, as a recipe.',
   },
   {
-    found: 'A large figure with a few words',
-    here: 'We made our own on the first page.',
-    next: 'Later. The inspection page has one too, so they should match.',
+    missing: 'Numbered steps',
+    where: 'The steps above. We used Parley’s grid and added the numbers.',
+    next: 'Next, as a recipe.',
   },
   {
-    found: 'Numbered steps',
-    here: 'We used Parley’s grid and added the numbers.',
-    next: 'Next. They’re already on the list of layouts to add.',
+    missing: 'A large figure with a few words',
+    where: 'The inspection page, and a screen AI made in our test.',
+    next: 'Later.',
   },
   {
-    found: 'Tables on a phone',
-    here: 'You have to scroll sideways to read the last columns.',
+    missing: 'Tables that fit on a phone',
+    where: 'This one. You may have to scroll it sideways.',
     next: 'Not planned. Turning rows into cards would fit, but you couldn’t compare them.',
   },
 ];

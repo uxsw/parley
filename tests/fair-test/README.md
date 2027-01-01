@@ -3,7 +3,7 @@
 **Status: run on 1 January 2027.** See the [results](RESULTS.md). This plan was written first, so that the results couldn't change
 what counted as a good one.
 
-The [AI and design systems page](../../docs/site-ai-page.md) needs evidence. We know AI can build well with Parley. We don't know whether
+The [website's home page](../../docs/site-pages.md) needs evidence. We know AI can build well with Parley. We don't know whether
 it would have done just as well without it.
 
 ## How it works

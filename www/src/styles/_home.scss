@@ -62,33 +62,14 @@ $gap: clamp(var(--pl-space-6), 4vw, var(--pl-space-16));
 
   .site-band__lead {
     padding-block-end: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+  }
 
+  .site-band__lead,
+  .site-band__words {
     > p {
       max-inline-size: var(--pl-size-prose);
       font-size: var(--pl-font-size-lg);
     }
-  }
-
-  // Under the working components: every component, to search
-  .site-library__index {
-    margin-block-start: clamp(var(--pl-space-12), 5vw, var(--pl-space-20));
-
-    @include halves;
-
-    > ul {
-      columns: 3 9rem;
-      padding: 0;
-      list-style: none;
-    }
-
-    li {
-      padding-block: var(--pl-space-2);
-      break-inside: avoid;
-    }
-  }
-
-  .site-library__find {
-    max-inline-size: var(--pl-size-sm);
   }
 
   // One colour, followed from token to Figma to button

@@ -1,15 +1,22 @@
 ---
-import { Button, Container, Link, Stack } from '../../../src';
+import { Button, Container, Grid, Link, Stack } from '../../../src';
 import config from '../../../parley.config.json';
+import decisionsLog from '../../../docs/decisions.md?raw';
+import synced from '../../../figma/synced.json';
+import test from '../../../tests/fair-test/results.json';
 import color from '../../../tokens/primitive/color.json';
+import { Tries } from '../ai/Comparison';
+import { file, filled, rails } from '../ai/content';
+import { screensFor } from '../ai/screens';
 import { body, head, tail, wing } from '../home/bird';
-import { Details } from '../home/Details';
-import { Library } from '../home/Library';
 import Wall from '../home/Wall.astro';
+import { inspected, total } from '../inspection/report';
 import Page from '../layouts/Page.astro';
-import { components } from '../site';
+import { Filled } from '../library/Gaps';
+import { page } from '../site';
 
-// Styles: styles/_home.scss, _wall.scss and _bird.scss.
+// Why a design system with AI at its core matters. Spec: docs/site-pages.md
+// Styles: styles/_home.scss, _ai.scss, _wall.scss and _bird.scss.
 const palettes = color.color as unknown as Record<
   string,
   Record<string, { $value: { hex: string } }>
@@ -22,54 +29,64 @@ const choices = [
 ]
   .map(([name, key]) => ({ name, key, step: key === 'green' ? '700' : '600' }))
   .map((c) => ({ ...c, hex: palettes[c.key][c.step].$value.hex }));
-const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
+
+const expenses = await screensFor('expenses', 'Claim an expense');
+const { with: parley, without } = test.summary;
+const shared = Object.keys(synced.values).length;
+const decisions = decisionsLog.match(/^## .+\(\d{4}-\d\d-\d\d\)$/gm)!.length;
+const year = inspected.slice(0, 4);
 ---
 
 <Page
-  title="Parley design system"
-  description="Components, tokens and guidance for data-led software, kept in step between Figma and code."
+  title="Parley: a design system with AI at its core"
+  description="Parley is a design system that AI can read, build with, check and help to improve. See what it does today, and what’s next."
 >
   <Container as="section" className="site-hero">
     <Stack gap={6} className="site-hero__words">
       <Stack gap={3}>
-        <h1>Parley design system</h1>
+        <h1>A design system with AI at its core</h1>
         <p>
-          An exploratory design system I’m building to learn how AI and design systems work
-          together. It has components, tokens and guidance, kept in step between Figma and code.
-          Take a free copy and make it your own.
+          I’m building Parley to find out what’s possible when AI can read a design system, build
+          with it, check it and help me improve it.
         </p>
       </Stack>
       <Stack direction="row" gap={3}>
-        <Button size="lg" href="#components">
-          Browse components
+        <Button size="lg" href="#screens">
+          See what it can do
         </Button>
-        <Button size="lg" variant="secondary" href="#start">
-          Get started
+        <Button size="lg" variant="secondary" href={page('components/')}>
+          Browse components
         </Button>
       </Stack>
     </Stack>
     <Wall />
   </Container>
 
-  <Container as="section" id="components" className="site-band">
+  <Container as="section" id="screens" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>Parley's components</h2>
+      <h2>It builds screens that match</h2>
       <p>
-        It’s a small set for now, and I’m adding more gradually. These are the real components, so
-        try them here, then open one in Storybook for its guidance, code and examples. Parley is in
-        alpha, so some details will still change.
+        I asked AI for three different screens, three times each, with Parley and without. This is
+        one of them, an expense form. Across all nine screens it used {parley.buttons} button styles
+        with Parley. Without Parley or any other brand rules, it used {without.buttons}.
+      </p>
+      <p>
+        <Link href={page('evidence/#screens')}>See all 18 screens, and how the test was done</Link>
       </p>
     </Stack>
-    <Library client:load components={components} />
+    <Tries task={expenses} />
   </Container>
 
   <Container as="section" id="colour" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>Change a colour once</h2>
+      <h2>It keeps design and code in step</h2>
       <p>
-        Parley’s tokens are built in layers, so it’s easy to make changes or fit a copy to a
-        different brand. Tokens cover more than colour, but colour shows it best. Pick a new one for
-        the main button and see where it goes.
+        Figma and the code share {shared} colours, sizes and other values, under the same names.
+        When one side changes, AI lists the differences, I choose what to keep, and it does the
+        copying. Pick a new colour for the main button and see where it goes.
+      </p>
+      <p>
+        <Link href={file('figma/README.md')}>How the syncing works</Link>
       </p>
     </Stack>
     <div class="site-change" id="change">
@@ -120,60 +137,82 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
     </div>
   </Container>
 
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>Small things, big character</h2>
-      <p>
-        Parley has a strong character on purpose. The challenge has been keeping it without making
-        pages less flexible or cohesive, so it lives in small details that don’t get in the way.
-      </p>
-    </Stack>
-    <Details client:load />
+  <Container as="section" id="gaps" className="site-band">
+    <div class="site-pair">
+      <Stack gap={2} className="site-band__words">
+        <h2>It checks its work, and finds the gaps</h2>
+        <p>
+          Every change has to pass automatic checks for things like contrast, accessibility and
+          keyboard use, and then it’s up to me.
+        </p>
+        <p>
+          AI also looks for what’s missing. The gaps that keep coming up usually get built, so
+          Parley improves as it’s used. These four started that way, including the table they’re in.
+        </p>
+        <p>
+          <Link href={page('components/#checks')}>See the checks, and what’s still missing</Link>
+        </p>
+      </Stack>
+      <Filled client:load filled={filled} />
+    </div>
   </Container>
 
   <Container as="section" id="made" className="site-band">
     <Stack gap={2} className="site-band__lead">
       <h2>How it’s made</h2>
       <p>
-        Parley is built in the open. I’m exploring how AI and design systems can work together, and
-        I’m often running before I can walk. There will be mistakes, but they’re helping me learn
-        and think about where design systems are heading.
+        I’m building Parley in the open. You can read all the rules, tools and decisions behind it,
+        and so can AI.
       </p>
     </Stack>
-    <ul class="pl-grid" role="list">
+    <Grid as="ul" min="lg" gap="lg">
+      {rails({ decisions, total, year }).map(({ title, text, href }) => (
+        <Stack as="li" gap={2}>
+          <h3>
+            <Link href={href} variant="subtle">
+              {title}
+            </Link>
+          </h3>
+          <p>{text}</p>
+        </Stack>
+      ))}
+    </Grid>
+    <p class="site-case__credit">
+      Much of this comes from Brad Frost’s{' '}
+      <Link href="https://aianddesign.systems">AI and design systems course</Link>. Lou Manning’s{' '}
+      <Link href="https://loumanning.com/explorations/waypoint">Waypoint case study</Link> gave me
+      the idea for telling it this way.
+    </p>
+  </Container>
+
+  <Container as="section" id="next" className="site-band site-band--last" data-surface="subtle">
+    <Stack gap={2} className="site-band__lead">
+      <h2>What comes next</h2>
+      <p>
+        I haven’t built these yet. Both need a system that AI can read, and Parley already is one.
+      </p>
+    </Stack>
+    <Grid as="ul" min="lg" gap="lg" className="site-next">
       <Stack as="li" gap={2}>
-        <h3>
-          <Link href={guide('design-foundations.md')} variant="subtle">
-            Principles
-          </Link>
-        </h3>
-        <p>What Parley is trying to be, with questions to test your own work against.</p>
+        <h3>Screens made while you wait</h3>
+        <p>
+          Someone would ask a question, and AI would answer with a screen it puts together there and
+          then from approved components. It’s called{' '}
+          <Link href="https://a2ui.org/">generative UI</Link>, and it only works if AI can read the
+          design system in real time.
+        </p>
       </Stack>
       <Stack as="li" gap={2}>
-        <h3>
-          <Link href={guide('token-architecture.md')} variant="subtle">
-            Tokens
-          </Link>
-        </h3>
-        <p>How one colour or size reaches every component, in Figma and in code.</p>
+        <h3>Learning from every team</h3>
+        <p>
+          AI would scan each product to see which components it uses, where it has drifted and what
+          the team had to make for themselves. I’d use that to decide what to improve.
+        </p>
       </Stack>
-      <Stack as="li" gap={2}>
-        <h3>
-          <Link href={guide('mcp.md')} variant="subtle">
-            Working with AI
-          </Link>
-        </h3>
-        <p>Let AI tools look up the real components, so they don’t invent their own.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>
-          <Link href={guide('decisions.md')} variant="subtle">
-            Decisions
-          </Link>
-        </h3>
-        <p>What was tried, what was dropped, and why.</p>
-      </Stack>
-    </ul>
+    </Grid>
+    <p class="site-next__more">
+      <Link href={file('docs/roadmap.md')}>See the roadmap</Link>
+    </p>
   </Container>
 
   <Container as="section" id="start" className="site-start" data-surface="inverse">
@@ -194,9 +233,13 @@ const guide = (file: string) => `${config.repoUrl}/blob/main/docs/${file}`;
           Parley isn’t a package you install. You take your own copy, so you can change anything in
           it.
         </p>
+        <p>
+          It’s in alpha. I’m the only person working on it, and no other team has used it yet.{' '}
+          <Link href={page('evidence/#limits')}>Read what I don’t know yet</Link>
+        </p>
       </Stack>
       <Stack direction="row" gap={3}>
-        <Button size="lg" href={guide('rebranding.md')}>
+        <Button size="lg" href={file('docs/rebranding.md')}>
           Read the guide
         </Button>
         <Button size="lg" variant="secondary" href={config.repoUrl}>

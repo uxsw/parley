@@ -134,8 +134,8 @@ what Polly knows grows with each project.
 
 ### 8. Make the case for AI and design systems
 
-**Status:** built as two pages (1 January 2027), from the [spec](site-ai-page.md): one on what Parley can do with AI at its core, and one
-with the evidence. Neither is live. John's idea. Before they go live, John checks them with VoiceOver.
+**Status:** built (1 January 2027), from the [spec](site-pages.md): the home page says what Parley can do with AI at its core,
+Components shows what's in it, and Evidence has the detail. None of it is live yet. John's idea. Before they go live, John checks them with VoiceOver.
 
 **Done when:** they're live, every claim links to its proof, and a colleague who isn't a designer can name two things Parley does because of AI.
 
@@ -159,7 +159,7 @@ motion and a skill for reviewing components.
 
 ### 10. Try generative UI
 
-**Status:** not started. John's idea (1 January 2027), and promised as "next" on the page from job 8.
+**Status:** not started. John's idea (1 January 2027), and promised as "next" on the home page.
 
 Generative UI means AI puts a screen together while someone waits, in answer to what they asked. It should only choose from Parley's
 components, and never write code of its own. Google's [A2UI](https://a2ui.org) is one way to do it.

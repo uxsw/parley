@@ -10,14 +10,10 @@ const elsewhere = import.meta.env.DEV ? config.siteUrl : '';
 /** The address of one of the website's own pages: page('components/button/'). */
 export const page = (path = '') => base + path;
 
-/**
- * The website's sections, in order. Most are parts of the home page for now. Give one its own address
- * when its first page is built.
- */
+/** The website's sections, in order. Two are parts of the home page for now. */
 export const sections: HeaderLink[] = [
-  { label: 'Components', href: page('#components') },
+  { label: 'Components', href: page('components/') },
   { label: 'How it’s made', href: page('#made') },
-  { label: 'Why AI', href: page('ai-and-design-systems/') },
   { label: 'Inspection', href: page('inspection/') },
   { label: 'Get started', href: page('#start') },
 ];
@@ -40,12 +36,15 @@ export const current = (href: string, pathname: string): HeaderLink['current'] =
   return href.startsWith(base) && href !== base && pathname.startsWith(href) ? true : undefined;
 };
 
-/** Every component. Their pages are Storybook's until the website has its own. */
-export const components = docs.components.map(({ name, storyId, summary }) => ({
+const entry = ({ name, storyId, summary }: { name: string; storyId: string; summary: string }) => ({
   name,
   summary,
   href: `${storybook}?path=/docs/${storyId}--docs`,
-}));
+});
+
+/** Every component and recipe. Their pages are Storybook's until the website has its own. */
+export const components = docs.components.map(entry);
+export const recipes = docs.recipes.map(entry);
 
 export const componentHref = (name: string) =>
   components.find((component) => component.name === name)!.href;

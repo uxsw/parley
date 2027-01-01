@@ -1,14 +1,13 @@
 ---
-import { Card, Container, Grid, Link, Stack } from '../../../../src';
-import { Comparison } from '../../ai/Comparison';
-import { access, file, gaps } from '../../ai/content';
-import { Gaps } from '../../ai/Gaps';
-import { screensFor } from '../../ai/screens';
-import { inspected, total } from '../../inspection/report';
-import Page from '../../layouts/Page.astro';
-import { componentHref, page, places, search } from '../../site';
+import { Card, Container, Grid, Link, Stack } from '../../../src';
+import { Comparison } from '../ai/Comparison';
+import { access, file } from '../ai/content';
+import { screensFor } from '../ai/screens';
+import { inspected, total } from '../inspection/report';
+import Page from '../layouts/Page.astro';
+import { page, search } from '../site';
 
-// The detail behind the short page, ../ai-and-design-systems.astro. Spec: docs/site-ai-page.md
+// The detail behind what the home page says. Spec: docs/site-pages.md
 
 const results = file('tests/fair-test/RESULTS.md');
 const date = new Date(`${inspected}T12:00:00Z`).toLocaleDateString('en-GB', {
@@ -20,20 +19,18 @@ const tasks = [
   await screensFor('bookings', 'Room bookings'),
   await screensFor('requests', 'Help requests'),
 ];
-const storybook = places.find(({ label }) => label === 'Storybook')!.href;
 ---
 
 <Page
-  title="The evidence, and how it works | Parley"
-  description="All 18 screens from the test, one change followed from start to finish, and a review of what was missing and what hasn’t been checked."
+  title="The evidence | Parley"
+  description="All 18 screens from the test, what Parley would lose without AI, and what hasn’t been checked yet."
 >
   <Container as="section" className="site-case">
     <Stack gap={3} className="site-case__words">
-      <h1>The evidence, and how it works</h1>
+      <h1>The evidence</h1>
       <p>
-        This is the detail behind{' '}
-        <Link href={page('ai-and-design-systems/')}>A design system with AI at its core</Link>: the
-        full test, where AI fits in, and what’s still missing.
+        This is the detail behind <Link href={page()}>what Parley says it can do</Link>: the full
+        test, what AI adds, and what I haven’t checked yet.
       </p>
     </Stack>
   </Container>
@@ -56,49 +53,6 @@ const storybook = places.find(({ label }) => label === 'Storybook')!.href;
         measured the results. <Link href={results}>Read how the test was done</Link>
       </p>
     </Stack>
-  </Container>
-
-  <Container as="section" id="change" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>One change, from start to finish</h2>
-      <p>
-        At the start of 30 December, Parley had no table. This is how it got one, and who did what.
-      </p>
-    </Stack>
-    <Grid as="ol" min="sm" gap="lg" className="site-steps">
-      <Stack as="li" gap={2}>
-        <h3>AI found the gap</h3>
-        <p>
-          During the inspection, a new AI session was asked for three screens. It had to write its
-          own table, as I’d already done twice.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>A person decided</h3>
-        <p>
-          I agreed what to build and what to leave out. The reasons went into the{' '}
-          <Link href={file('docs/decisions.md')}>decisions log</Link>.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI built it twice</h3>
-        <p>Once in Figma and once in code, with the same names and the same values.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>It was checked</h3>
-        <p>
-          Automatic tests covered every example on four backgrounds. AI then scored it against a
-          fixed list, and we fixed the faults it found.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI put it to use</h3>
-        <p>
-          Two days later, in the test above, AI chose{' '}
-          <Link href={componentHref('Table')}>Table</Link> for five of its six lists.
-        </p>
-      </Stack>
-    </Grid>
   </Container>
 
   <Container as="section" id="without-ai" className="site-band">
@@ -132,31 +86,21 @@ const storybook = places.find(({ label }) => label === 'Storybook')!.href;
     </Grid>
   </Container>
 
-  <Container as="section" id="review" className="site-band">
+  <Container as="section" id="access" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>These pages, reviewed</h2>
-      <p>
-        AI built these pages with me, using Parley, so they’re a good test of both. Parley was
-        missing a few things, and we had to work around them.
-      </p>
+      <h2>Can everyone use this website?</h2>
+      <p>What has been checked on these pages, and what hasn’t.</p>
     </Stack>
-    <Gaps client:load gaps={gaps} />
-    <Stack gap={6} className="site-case__access">
-      <Stack gap={2}>
-        <h3>Can everyone use it?</h3>
-        <p>What has been checked on these pages, and what hasn’t.</p>
-      </Stack>
-      <dl class="site-method">
-        {access.map(({ name, result, detail }) => (
-          <div>
-            <dt>{name}</dt>
-            <dd>
-              <strong>{result}</strong> {detail}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Stack>
+    <dl class="site-method">
+      {access.map(({ name, result, detail }) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>
+            <strong>{result}</strong> {detail}
+          </dd>
+        </div>
+      ))}
+    </dl>
   </Container>
 
   <Container as="section" id="limits" className="site-band">
@@ -200,8 +144,8 @@ const storybook = places.find(({ label }) => label === 'Storybook')!.href;
           too, if I’ve sent you the password.
         </p>
       </Card>
-      <Card as="li" title="Use the components" href={storybook}>
-        <p>Every component and its guidance, on a page you can try out.</p>
+      <Card as="li" title="Use the components" href={page('components/')}>
+        <p>Every component on one page, with the checks it has to pass.</p>
       </Card>
       <Card as="li" title="Connect your own AI tool" href={file('docs/mcp.md')}>
         <p>
