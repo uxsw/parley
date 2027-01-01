@@ -1,7 +1,8 @@
 import config from '../../../parley.config.json';
-import type { Gap, Risk } from './Tables';
+import { page, places } from '../site';
+import type { Gap } from './Gaps';
 
-// The longer words on the "Why AI" page. What it's for, and what it mustn't claim: docs/site-ai-page.md
+// The longer words on the "Why AI" pages. What it's for, and what it mustn't claim: docs/site-ai-page.md
 
 export const file = (path: string) => `${config.repoUrl}/blob/main/${path}`;
 
@@ -21,35 +22,58 @@ export const captions = {
   },
 };
 
-export const risks: Risk[] = [
+/** What every change has to pass, from .github/workflows/ci.yml. */
+export const checks = [
+  'Colour contrast, for every pairing',
+  'Accessibility, for every example on four backgrounds',
+  'Keyboard use, with real key presses',
+  'Code, guidance and examples, for every component',
+  'Parley’s rules, on a saved set of screens AI made',
+];
+
+/** Components that came from a gap someone logged: docs/site-gaps.md */
+export const filled = [
+  { name: 'Table', gap: 'for comparing rows of details' },
+  { name: 'Accordion', gap: 'for rows that open to show more' },
+  { name: 'Grid', gap: 'for equal columns that fit their space' },
+  { name: 'Container', gap: 'for one page width everywhere' },
+];
+
+/** How Parley is governed, each with somewhere to read more. */
+export const rails = ({
+  decisions,
+  total,
+  year,
+}: Record<'decisions' | 'total', number> & { year: string }) => [
   {
-    risk: 'AI makes up its own version',
-    usually: 'A new button or colour turns up each time. Each one looks fine on its own.',
-    parley:
-      'AI looks up the real parts before it builds. A check can then flag names that don’t exist.',
-    proof: { label: 'How AI looks things up', href: file('docs/mcp.md') },
+    title: 'Rules for AI',
+    text: 'One guide that tells any AI tool how to build with Parley, and what it mustn’t make up.',
+    href: file('parley.md'),
   },
   {
-    risk: 'Design and code drift apart',
-    usually:
-      'The design file and the product slowly stop matching, and nobody knows which is right.',
-    parley:
-      'AI compares the two and lists what changed on each side. A person chooses what to copy.',
-    proof: { label: 'How they stay in step', href: file('figma/README.md') },
+    title: 'Repeatable skills',
+    text: 'Three jobs AI does the same way each time: build a component, score it, and sync Figma.',
+    href: file('docs/skills.md'),
   },
   {
-    risk: 'Accessibility is left until last',
-    usually: 'Problems turn up just before launch, when they cost the most to fix.',
-    parley:
-      'Contrast, keyboard use and common mistakes are checked automatically, for every change.',
-    proof: { label: 'The checks', href: file('.github/workflows/ci.yml') },
+    title: 'Proposals',
+    text: 'I build new ideas separately and try them out, then decide whether they join Parley.',
+    href: file('docs/proposals.md'),
   },
   {
-    risk: 'Nobody remembers why',
-    usually: 'People leave, and the same questions are argued over again.',
-    parley:
-      'Each decision is written down with its reasons and what it costs. AI reads them before it reviews a part.',
-    proof: { label: 'The decisions', href: file('docs/decisions.md') },
+    title: 'Decisions',
+    text: `${decisions} decisions, each with its reasons. AI reads them before it suggests a change.`,
+    href: file('docs/decisions.md'),
+  },
+  {
+    title: 'Inspection',
+    text: `AI scored Parley ${total} out of 100 in ${year}, using Brad Frost’s public inspection.`,
+    href: page('inspection/'),
+  },
+  {
+    title: 'Live guidance',
+    text: 'Every component with its guidance and working examples, to read and try.',
+    href: places[0].href,
   },
 ];
 
@@ -62,12 +86,12 @@ export const gaps: Gap[] = [
   },
   {
     found: 'Two columns of different widths',
-    here: 'We made our own at the top of this page, and again at the end.',
+    here: 'We made our own for the first page.',
     next: 'Next. This has come up more often than anything else.',
   },
   {
     found: 'A large figure with a few words',
-    here: 'We made our own for the three at the top.',
+    here: 'We made our own on the first page.',
     next: 'Later. The inspection page has one too, so they should match.',
   },
   {
@@ -100,11 +124,11 @@ export const access = [
     name: 'Using a screen reader',
     result: 'Not yet.',
     detail:
-      'A test confirms that the headings, links and buttons have names. It can’t tell whether the page makes sense read aloud, so I’ll check that by listening to it.',
+      'A test confirms that the headings, links and buttons have names. It can’t tell whether the pages make sense read aloud, so I’ll check that by listening to them.',
   },
   {
     name: 'People who rely on these',
     result: 'Not yet.',
-    detail: 'Nobody who uses a keyboard or screen reader every day has tried this page.',
+    detail: 'Nobody who uses a keyboard or screen reader every day has tried these pages.',
   },
 ];

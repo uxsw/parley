@@ -13,33 +13,39 @@ export interface Task {
   with: Set;
 }
 
-const Row = ({ title, caption, pictures }: Set & { title: string }) => (
-  <figure className="site-tries">
-    <figcaption>
-      <h3>{title}</h3>
-      <p>{caption}</p>
-    </figcaption>
-    <div className="site-tries__pictures">
-      {pictures.map(({ src, width, height }) => (
-        <img key={src} src={src} alt="" width={width} height={height} loading="lazy" />
-      ))}
-    </div>
-  </figure>
+interface TriesProps {
+  task: Pick<Task, 'without' | 'with'>;
+  /** The level of the two headings. */
+  heading?: 'h3' | 'h4';
+}
+
+/** Three tries at one task without Parley, then three with it. */
+export const Tries = ({ task, heading: Heading = 'h3' }: TriesProps) => (
+  <div className="site-compare">
+    {(['without', 'with'] as const).map((way) => (
+      <figure key={way} className="site-tries">
+        <figcaption>
+          <Heading>{way === 'with' ? 'With Parley' : 'Without Parley'}</Heading>
+          <p>{task[way].caption}</p>
+        </figcaption>
+        <div className="site-tries__pictures">
+          {task[way].pictures.map(({ src, width, height }) => (
+            <img key={src} src={src} alt="" width={width} height={height} loading="lazy" />
+          ))}
+        </div>
+      </figure>
+    ))}
+  </div>
 );
 
-/** The screens from the fair test, one task at a time: three tries without Parley, then three with it. */
+/** Every screen from the fair test, one task at a time. */
 export const Comparison = ({ tasks }: { tasks: Task[] }) => (
   <Tabs
     label="Screens AI made for each task"
     items={tasks.map((task) => ({
       value: task.value,
       label: task.label,
-      content: (
-        <div className="site-compare">
-          <Row title="Without Parley" {...task.without} />
-          <Row title="With Parley" {...task.with} />
-        </div>
-      ),
+      content: <Tries task={task} />,
     }))}
   />
 );

@@ -1,0 +1,218 @@
+---
+import { Card, Container, Grid, Link, Stack } from '../../../../src';
+import { Comparison } from '../../ai/Comparison';
+import { access, file, gaps } from '../../ai/content';
+import { Gaps } from '../../ai/Gaps';
+import { screensFor } from '../../ai/screens';
+import { inspected, total } from '../../inspection/report';
+import Page from '../../layouts/Page.astro';
+import { componentHref, page, places, search } from '../../site';
+
+// The detail behind the short page, ../ai-and-design-systems.astro. Spec: docs/site-ai-page.md
+
+const results = file('tests/fair-test/RESULTS.md');
+const date = new Date(`${inspected}T12:00:00Z`).toLocaleDateString('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+const tasks = [
+  await screensFor('expenses', 'Claim an expense'),
+  await screensFor('bookings', 'Room bookings'),
+  await screensFor('requests', 'Help requests'),
+];
+const storybook = places.find(({ label }) => label === 'Storybook')!.href;
+---
+
+<Page
+  title="The evidence, and how it works | Parley"
+  description="All 18 screens from the test, one change followed from start to finish, and a review of what was missing and what hasn’t been checked."
+>
+  <Container as="section" className="site-case">
+    <Stack gap={3} className="site-case__words">
+      <h1>The evidence, and how it works</h1>
+      <p>
+        This is the detail behind{' '}
+        <Link href={page('ai-and-design-systems/')}>A design system with AI at its core</Link>: the
+        full test, where AI fits in, and what’s still missing.
+      </p>
+    </Stack>
+  </Container>
+
+  <Container as="section" id="screens" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>The same tasks, with and without Parley</h2>
+      <p>
+        I gave one AI three ordinary tasks for a made-up company. It did each of them three times
+        with Parley and three times without, starting fresh every time, as if different people had
+        asked on different days.
+      </p>
+    </Stack>
+    <Comparison client:load tasks={tasks} />
+    <Stack gap={3} className="site-case__note">
+      <h3>Was it a fair test?</h3>
+      <p>
+        Without Parley, the AI had no brand guidelines either, and those might have closed some of
+        the gap. It was one AI tool, and Claude, which helps to build Parley, ran the test and
+        measured the results. <Link href={results}>Read how the test was done</Link>
+      </p>
+    </Stack>
+  </Container>
+
+  <Container as="section" id="change" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>One change, from start to finish</h2>
+      <p>
+        At the start of 30 December, Parley had no table. This is how it got one, and who did what.
+      </p>
+    </Stack>
+    <Grid as="ol" min="sm" gap="lg" className="site-steps">
+      <Stack as="li" gap={2}>
+        <h3>AI found the gap</h3>
+        <p>
+          During the inspection, a new AI session was asked for three screens. It had to write its
+          own table, as I’d already done twice.
+        </p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>A person decided</h3>
+        <p>
+          I agreed what to build and what to leave out. The reasons went into the{' '}
+          <Link href={file('docs/decisions.md')}>decisions log</Link>.
+        </p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>AI built it twice</h3>
+        <p>Once in Figma and once in code, with the same names and the same values.</p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>It was checked</h3>
+        <p>
+          Automatic tests covered every example on four backgrounds. AI then scored it against a
+          fixed list, and we fixed the faults it found.
+        </p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>AI put it to use</h3>
+        <p>
+          Two days later, in the test above, AI chose{' '}
+          <Link href={componentHref('Table')}>Table</Link> for five of its six lists.
+        </p>
+      </Stack>
+    </Grid>
+  </Container>
+
+  <Container as="section" id="without-ai" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>Take the AI out, and what’s left?</h2>
+      <p>
+        You’d still have a good set of parts, because Parley’s components work with no AI at all.
+        You’d lose the work that joins everything up. People would have to do that by hand, and it’s
+        often the first thing to go when a team is busy.
+      </p>
+    </Stack>
+    <Grid min="lg" gap="lg" className="site-split">
+      <Stack gap={4} data-surface="subtle">
+        <h3>What you’d still have</h3>
+        <ul>
+          <li>The components, in Figma and in code</li>
+          <li>The colours, sizes and spacing they share</li>
+          <li>The written guidance</li>
+          <li>The automatic checks</li>
+        </ul>
+      </Stack>
+      <Stack gap={4} data-surface="inverse">
+        <h3>What you’d lose</h3>
+        <ul>
+          <li>New screens built from the real components when you ask for them</li>
+          <li>Answers about the system, in your own words</li>
+          <li>Figma and code compared, with a list of what changed</li>
+          <li>Every component reviewed against the same questions</li>
+        </ul>
+      </Stack>
+    </Grid>
+  </Container>
+
+  <Container as="section" id="review" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>These pages, reviewed</h2>
+      <p>
+        AI built these pages with me, using Parley, so they’re a good test of both. Parley was
+        missing a few things, and we had to work around them.
+      </p>
+    </Stack>
+    <Gaps client:load gaps={gaps} />
+    <Stack gap={6} className="site-case__access">
+      <Stack gap={2}>
+        <h3>Can everyone use it?</h3>
+        <p>What has been checked on these pages, and what hasn’t.</p>
+      </Stack>
+      <dl class="site-method">
+        {access.map(({ name, result, detail }) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>
+              <strong>{result}</strong> {detail}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Stack>
+  </Container>
+
+  <Container as="section" id="limits" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>What I don’t know yet</h2>
+      <p>
+        Parley is in alpha, and I’m the only person working on it, so there’s a lot I can’t answer.
+      </p>
+    </Stack>
+    <Grid as="ul" gap="lg">
+      <Stack as="li" gap={2}>
+        <h3>Does it save time or money?</h3>
+        <p>
+          I haven’t measured it. In the test, AI cost about 70% more to run with Parley, probably
+          because it looks things up first.
+        </p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>Would it work for a whole organisation?</h3>
+        <p>No other team has used it, so I can’t say how it copes with many people and products.</p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>Does it work for disabled people?</h3>
+        <p>Automatic checks find only some problems. Disabled people haven’t tested it yet.</p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>Do other AI tools do as well?</h3>
+        <p>I’ve tested one. Whichever you use, a person still needs to check its work.</p>
+      </Stack>
+    </Grid>
+  </Container>
+
+  <Container as="section" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>Try it yourself</h2>
+    </Stack>
+    <Grid as="ul">
+      <Card as="li" title="Ask Parley a question" href={search}>
+        <p>
+          Try “When should I use a table?” You’ll see the guidance it finds. AI writes an answer
+          too, if I’ve sent you the password.
+        </p>
+      </Card>
+      <Card as="li" title="Use the components" href={storybook}>
+        <p>Every component and its guidance, on a page you can try out.</p>
+      </Card>
+      <Card as="li" title="Connect your own AI tool" href={file('docs/mcp.md')}>
+        <p>
+          Give it Parley’s address, then ask it to build something. There’s nothing to sign up for.
+        </p>
+      </Card>
+      <Card as="li" title="Read the inspection" href={page('inspection/')}>
+        <p>
+          AI scored Parley {total} out of 100 against a public standard on {date}.
+        </p>
+      </Card>
+    </Grid>
+  </Container>
+</Page>

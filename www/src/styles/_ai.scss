@@ -1,17 +1,10 @@
-// The "Why AI" page: the case for a design system with AI built in.
+// The "Why AI" pages: what Parley can do with AI at its core, and the evidence behind it.
 $wide: 60rem;
 $hairline: var(--pl-border-width-thin) solid var(--pl-color-border-default);
 
 @layer site {
   .site-case {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
     padding-block: var(--pl-space-10) var(--pl-space-16);
-
-    @media (width >= #{$wide}) {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    }
 
     h1 {
       font-size: var(--pl-font-size-5xl);
@@ -32,39 +25,159 @@ $hairline: var(--pl-border-width-thin) solid var(--pl-color-border-default);
     padding-block-start: var(--pl-space-12);
   }
 
+  .site-case__status {
+    display: grid;
+    gap: var(--pl-space-4);
+    padding-block: var(--pl-space-12);
+
+    > p {
+      max-inline-size: var(--pl-size-prose);
+    }
+  }
+
   .site-case__credit {
-    max-inline-size: var(--pl-size-prose);
-    padding-block-start: var(--pl-space-16);
     color: var(--pl-color-text-subtle);
   }
 
-  // Three figures, each with what it means and where it comes from
-  .site-figures {
+  // What Parley sends an AI tool, as a sheet of paper on a dark desk
+  .site-reply {
     display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: clamp(var(--pl-space-4), 2vw, var(--pl-space-8));
+    gap: var(--pl-space-4);
+    margin: 0;
     padding: clamp(var(--pl-space-5), 3vw, var(--pl-space-8));
     border-radius: var(--pl-radius-lg);
     background: var(--pl-color-petrol-900);
-    list-style: none;
 
-    li {
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-column: 1 / -1;
-      align-items: center;
-      padding-block: var(--pl-space-5);
+    figcaption {
+      font-weight: var(--pl-font-weight-semibold);
+    }
+  }
 
-      + li {
-        border-block-start: var(--pl-border-width-thin) solid var(--pl-color-petrol-700);
-      }
+  // Markdown as it's written, marks and all
+  .site-reply__file {
+    margin: 0;
+    padding-block: var(--pl-space-5);
+    border-block: var(--pl-border-width-thin) solid var(--pl-color-petrol-700);
+    font-size: var(--pl-font-size-sm);
+    line-height: var(--pl-line-height-normal);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+
+  .site-reply__line {
+    display: block;
+  }
+
+  .site-reply__line--heading {
+    font-weight: var(--pl-font-weight-semibold);
+  }
+
+  // A second line starts under the words, not under the dash
+  .site-reply__line--item {
+    padding-inline-start: 2ch;
+    text-indent: -2ch;
+  }
+
+  .site-reply__mark {
+    color: var(--pl-color-text-subtle);
+  }
+
+  // One thing Parley can do on each row: the words, then the proof
+  .site-power {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--pl-space-8) clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
+    align-items: start;
+    padding-block: clamp(var(--pl-space-8), 4vw, var(--pl-space-12));
+    border-block-start: $hairline;
+
+    @media (width >= #{$wide}) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
 
+    &:last-child {
+      padding-block-end: 0;
+    }
+
+    h3 {
+      font-size: var(--pl-font-size-2xl);
+      line-height: var(--pl-line-height-snug);
+    }
+
+    > .site-compare {
+      padding-block-start: 0;
+    }
+  }
+
+  .site-power__words > p {
+    max-inline-size: 34rem;
+    font-size: var(--pl-font-size-lg);
+  }
+
+  .site-power__figure {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(var(--pl-space-4), 3vw, var(--pl-space-8));
+    align-items: center;
+    padding: clamp(var(--pl-space-5), 3vw, var(--pl-space-8));
+    border-radius: var(--pl-radius-lg);
+    background: var(--pl-color-petrol-900);
+    font-size: var(--pl-font-size-lg);
+
     strong {
-      font-size: var(--pl-font-size-5xl);
+      font-size: calc(var(--pl-font-size-5xl) * 1.5);
       font-weight: var(--pl-font-weight-semibold);
       line-height: var(--pl-line-height-display);
       letter-spacing: var(--pl-letter-spacing-tight);
+    }
+  }
+
+  .site-power__list {
+    padding: 0;
+    font-size: var(--pl-font-size-lg);
+    list-style: none;
+
+    > li {
+      padding-block: var(--pl-space-3);
+
+      + li {
+        border-block-start: $hairline;
+      }
+    }
+  }
+
+  // The tick gets its own column, to keep a second line clear of it
+  .site-power__check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--pl-space-3);
+    align-items: center;
+
+    > svg {
+      color: var(--pl-color-petrol-600);
+    }
+  }
+
+  // Not built yet, so it stands apart from everything that is
+  .site-next {
+    display: grid;
+    gap: clamp(var(--pl-space-8), 4vw, var(--pl-space-12));
+    padding-block: clamp(var(--pl-space-12), 7vw, var(--pl-space-20));
+    background: var(--pl-color-petrol-900);
+
+    h2 {
+      font-size: var(--pl-font-size-3xl);
+      line-height: var(--pl-line-height-display);
+      letter-spacing: var(--pl-letter-spacing-tight);
+    }
+
+    h3 {
+      font-size: var(--pl-font-size-xl);
+    }
+
+    p {
+      max-inline-size: var(--pl-size-prose);
+      font-size: var(--pl-font-size-lg);
     }
   }
 
@@ -143,20 +256,14 @@ $hairline: var(--pl-border-width-thin) solid var(--pl-color-border-default);
     }
   }
 
-  .site-ask {
+  // Words beside the thing they describe
+  .site-pair {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--pl-space-10) clamp(var(--pl-space-8), 4vw, var(--pl-space-16));
 
     @media (width >= #{$wide}) {
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    }
-
-    ol {
-      display: grid;
-      gap: var(--pl-space-4);
-      align-content: start;
-      padding-inline-start: var(--pl-space-6);
-      font-size: var(--pl-font-size-lg);
     }
   }
 }

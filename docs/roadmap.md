@@ -134,13 +134,10 @@ what Polly knows grows with each project.
 
 ### 8. Make the case for AI and design systems
 
-**Status:** the [spec](site-ai-page.md) is approved, and a first version of the page is built (1 January 2027), but it isn't live. John's
-idea. Before it goes live, John checks it with VoiceOver.
+**Status:** built as two pages (1 January 2027), from the [spec](site-ai-page.md): one on what Parley can do with AI at its core, and one
+with the evidence. Neither is live. John's idea. Before they go live, John checks them with VoiceOver.
 
-A page on Parley's website for people deciding whether to invest in a design system built around AI. It shows which risks it
-reduces, with evidence, and says what we don't know yet.
-
-**Done when:** it's live, every claim links to its proof, and a colleague who isn't a designer can say what it reduces the risk of.
+**Done when:** they're live, every claim links to its proof, and a colleague who isn't a designer can name two things Parley does because of AI.
 
 ### 9. Look into ideas from Waypoint
 
@@ -159,6 +156,18 @@ motion and a skill for reviewing components.
 | **[Backport shortlist](https://loumanning.com/explorations/waypoint/backport-shortlist).** Ideas from an experiment, ranked by value and effort | Proposals, and the website's gaps, which count how often something comes up | Would ranking by value and effort help choose what's next? |
 
 **Done when:** each idea has a yes or no, with the reason in the [decisions log](decisions.md).
+
+### 10. Try generative UI
+
+**Status:** not started. John's idea (1 January 2027), and promised as "next" on the page from job 8.
+
+Generative UI means AI puts a screen together while someone waits, in answer to what they asked. It should only choose from Parley's
+components, and never write code of its own. Google's [A2UI](https://a2ui.org) is one way to do it.
+
+- Start with one small example, such as answers on the Ask page that can include a real table or component.
+- Check what it makes as it makes it: accessible, on-brand, and quick enough to wait for.
+
+**Done when:** someone can ask a question and get a working screen made only from Parley, and we know how often it goes wrong.
 
 ## Refining the components
 

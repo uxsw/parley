@@ -1,316 +1,220 @@
 ---
-import { getImage } from 'astro:assets';
-import { Button, Card, Container, Grid, Link, Stack } from '../../../src';
+import { Button, Container, Grid, Icon, Link, Stack } from '../../../src';
+import decisionsLog from '../../../docs/decisions.md?raw';
+import synced from '../../../figma/synced.json';
+import docs from '../../../src/generated/docs.json';
 import test from '../../../tests/fair-test/results.json';
-import { Comparison, type Task } from '../ai/Comparison';
-import { access, captions, file, gaps, risks } from '../ai/content';
-import { Gaps, Risks } from '../ai/Tables';
+import { Tries } from '../ai/Comparison';
+import { checks, file, filled, rails } from '../ai/content';
+import { screensFor } from '../ai/screens';
 import { inspected, total } from '../inspection/report';
 import Page from '../layouts/Page.astro';
-import { componentHref, page, places, search } from '../site';
+import { componentHref, page, search } from '../site';
 
-// What this page is for, and what it mustn't claim: docs/site-ai-page.md. Styles: styles/_ai.scss.
+// What Parley can do because AI is at its core. The detail is in ai-and-design-systems/evidence.astro.
+// What both are for, and what they mustn't claim: docs/site-ai-page.md. Styles: styles/_ai.scss.
 
-const results = file('tests/fair-test/RESULTS.md');
+const evidence = page('ai-and-design-systems/evidence/');
+const expenses = await screensFor('expenses', 'Claim an expense');
 const { with: parley, without } = test.summary;
-const date = new Date(`${inspected}T12:00:00Z`).toLocaleDateString('en-GB', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
+const shared = Object.keys(synced.values).length;
+const decisions = decisionsLog.match(/^## .+\(\d{4}-\d\d-\d\d\)$/gm)!.length;
+const year = inspected.slice(0, 4);
+
+// What the MCP server sends an AI tool that asks about Table, shortened.
+const table = docs.components.find(({ name }) => name === 'Table')!;
+const whenToUse = table.sections.find(({ heading }) => heading === 'When to use')!;
+const reply = [
+  `# ${table.name}`,
+  '',
+  table.summary,
+  '',
+  `## ${whenToUse.heading}`,
+  '',
+  ...whenToUse.body.split('\n'),
+].map((line) => {
+  const [, mark = '', text] = line.match(/^(#+ |- )?(.*)$/)!;
+  return { mark, text, heading: mark.startsWith('#') };
 });
-
-const figures = [
-  {
-    figure: String(parley.buttons),
-    text: `button styles across nine screens made by AI with Parley. Without it, there were ${without.buttons}.`,
-    href: '#evidence',
-    link: 'See the screens',
-  },
-  {
-    figure: `${Math.round((1 - parley.cssLines / without.cssLines) * 100)}%`,
-    text: 'less styling code written for the same nine screens when AI used Parley.',
-    href: results,
-    link: 'Read the results',
-  },
-  {
-    figure: String(total),
-    text: `out of 100, when AI inspected Parley against a public standard on ${date}.`,
-    href: page('inspection/'),
-    link: 'See the inspection',
-  },
-];
-
-// The AI's own screens, straight from the test.
-const shots = import.meta.glob<{ default: ImageMetadata }>(
-  '../../../tests/fair-test/runs/*/*/wide.png',
-  { eager: true },
-);
-const pictures = (way: 'with' | 'without', task: string) =>
-  Promise.all(
-    [1, 2, 3].map(async (n) => {
-      const shot = shots[`../../../tests/fair-test/runs/${way}/${task}-${n}/wide.png`];
-      const { src, attributes } = await getImage({ src: shot.default, width: 960 });
-      return { src, width: Number(attributes.width), height: Number(attributes.height) };
-    }),
-  );
-const tasks: Task[] = await Promise.all(
-  (
-    [
-      ['expenses', 'Claim an expense'],
-      ['bookings', 'Room bookings'],
-      ['requests', 'Help requests'],
-    ] as const
-  ).map(async ([value, label]) => ({
-    value,
-    label,
-    without: { caption: captions[value].without, pictures: await pictures('without', value) },
-    with: { caption: captions[value].with, pictures: await pictures('with', value) },
-  })),
-);
-
-const storybook = places.find(({ label }) => label === 'Storybook')!.href;
 ---
 
 <Page
-  title="Why AI needs a design system | Parley"
-  description="Nine screens made by AI with Parley, and nine without. What a design system with AI built in changes, which risks it reduces, and what isn’t known yet."
+  title="A design system with AI at its core | Parley"
+  description="Parley is a design system that AI can read, build with, check and help to improve. See what it does today, what’s next, and the evidence."
 >
   <Container as="section" className="site-case">
-    <Stack gap={6} className="site-case__words">
-      <Stack gap={3}>
-        <h1>Why AI needs a design system</h1>
-        <p>
-          Ask AI for nine screens and you’ll probably get nine that work. They may also look like
-          nine different products. In Parley, AI looks up the rules, builds from them, and helps
-          keep design and code in step. Checks and people decide what gets through.
-        </p>
-      </Stack>
-      <Stack direction="row" gap={3}>
-        <Button size="lg" href="#evidence">
-          See the evidence
-        </Button>
-      </Stack>
-    </Stack>
-    <ul class="site-figures" data-surface="inverse" role="list">
-      {figures.map(({ figure, text, href, link }) => (
-        <li>
-          <strong>{figure}</strong>
+    <div class="site-pair">
+      <Stack gap={6} className="site-case__words">
+        <Stack gap={3}>
+          <h1>A design system with AI at its core</h1>
           <p>
-            {text} <Link href={href}>{link}</Link>
+            I’m building Parley so that AI can read it, build with it, check it and help me improve
+            it. That covers work that used to be too slow to do by hand, and some that wasn’t
+            possible at all.
           </p>
-        </li>
-      ))}
-    </ul>
-  </Container>
-
-  <Container as="section" id="evidence" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>The same tasks, with and without Parley</h2>
-      <p>
-        I gave one AI three ordinary tasks for a made-up company. It did each of them three times
-        with Parley and three times without, starting fresh every time, as if different people had
-        asked on different days.
-      </p>
-    </Stack>
-    <Comparison client:load tasks={tasks} />
-    <Stack gap={3} className="site-case__note">
-      <h3>What Parley didn’t change</h3>
-      <p>
-        All 18 screens worked, and an automatic check found no accessibility problems in any of
-        them. This AI didn’t need Parley to make a screen that works. It needed Parley to make
-        screens that belong together.
-      </p>
-      <p>
-        Without Parley, the AI had no brand guidelines either, and those might have closed some of
-        the gap. <Link href={results}>Read how the test was done</Link>
-      </p>
-    </Stack>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>What can go wrong, and what stops it</h2>
-      <p>
-        These happen without AI too. AI makes them happen faster, because it can build more in a day
-        than anyone can check.
-      </p>
-    </Stack>
-    <Risks client:load risks={risks} />
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>Take the AI out, and what’s left?</h2>
-      <p>
-        A good set of parts. Parley’s components work with no AI at all. What you’d lose is the work
-        that joins everything up. People would have to do it by hand, and it’s often the first thing
-        to go when a team is busy.
-      </p>
-    </Stack>
-    <Grid min="lg" gap="lg" className="site-split">
-      <Stack gap={4} data-surface="subtle">
-        <h3>What you’d still have</h3>
-        <ul>
-          <li>The components, in Figma and in code</li>
-          <li>The colours, sizes and spacing they share</li>
-          <li>The written guidance</li>
-          <li>The automatic checks</li>
-        </ul>
+        </Stack>
+        <Stack direction="row" gap={3}>
+          <Button size="lg" href="#powers">
+            See what it can do
+          </Button>
+          <Button size="lg" variant="secondary" href={search}>
+            Ask Parley
+          </Button>
+        </Stack>
       </Stack>
-      <Stack gap={4} data-surface="inverse">
-        <h3>What you’d lose</h3>
-        <ul>
-          <li>New screens built from the real components when you ask for them</li>
-          <li>Answers about the system, in your own words</li>
-          <li>Figma and code compared, with a list of what changed</li>
-          <li>Every component reviewed against the same questions</li>
-        </ul>
-      </Stack>
-    </Grid>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>One change, from start to finish</h2>
-      <p>
-        At the start of 30 December, Parley had no table. This is how it got one, and who did what.
-      </p>
-    </Stack>
-    <Grid as="ol" min="sm" gap="lg" className="site-steps">
-      <Stack as="li" gap={2}>
-        <h3>AI found the gap</h3>
+      <figure class="site-reply" data-surface="inverse">
+        <figcaption>What AI gets when it looks up a table in Parley</figcaption>
+        <pre class="site-reply__file"><code>{reply.map(({ mark, text, heading }) => <span class:list={['site-reply__line', { 'site-reply__line--heading': heading, 'site-reply__line--item': mark === '- ' }]}><span class="site-reply__mark">{mark}</span>{`${text}\n`}</span>)}</code></pre>
         <p>
-          During the inspection, a new AI session was asked for three screens. It had to write its
-          own table, as I’d already done twice.
+          It also gets the settings, accessibility notes, examples and Figma link.{' '}
+          <Link href={file('docs/mcp.md')}>Connect your own AI tool</Link>
         </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>A person decided</h3>
-        <p>
-          I agreed what to build and what to leave out. The reasons went into the{' '}
-          <Link href={file('docs/decisions.md')}>decisions log</Link>.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI built it twice</h3>
-        <p>Once in Figma and once in code, with the same names and the same values.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>It was checked</h3>
-        <p>
-          Every example was tested automatically on four backgrounds. AI then scored it against a
-          fixed list, and the faults it found were fixed.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI put it to use</h3>
-        <p>
-          Two days later, in the test above, AI chose{' '}
-          <Link href={componentHref('Table')}>Table</Link> for five of its six lists.
-        </p>
-      </Stack>
-    </Grid>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>Try it yourself</h2>
-    </Stack>
-    <Grid as="ul">
-      <Card as="li" title="Ask Parley a question" href={search}>
-        <p>
-          Try “When should I use a table?” You’ll see the guidance it finds. AI writes an answer
-          too, if I’ve sent you the password.
-        </p>
-      </Card>
-      <Card as="li" title="Use the components" href={storybook}>
-        <p>Every component and its guidance, on a page you can try out.</p>
-      </Card>
-      <Card as="li" title="Connect your own AI tool" href={file('docs/mcp.md')}>
-        <p>
-          Give it Parley’s address, then ask it to build something. There’s nothing to sign up for.
-        </p>
-      </Card>
-    </Grid>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>This page, reviewed</h2>
-      <p>
-        AI built this page with me, using Parley, so it’s a good test of both. Here’s what Parley
-        was missing, what we did instead, and what happens next.
-      </p>
-    </Stack>
-    <Gaps client:load gaps={gaps} />
-    <Stack gap={6} className="site-case__access">
-      <Stack gap={2}>
-        <h3>Can everyone use it?</h3>
-        <p>What has been checked on this page, and what hasn’t.</p>
-      </Stack>
-      <dl class="site-method">
-        {access.map(({ name, result, detail }) => (
-          <div>
-            <dt>{name}</dt>
-            <dd>
-              <strong>{result}</strong> {detail}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Stack>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>What I don’t know yet</h2>
-      <p>
-        Parley is in alpha, and I’m the only person working on it. These questions are still open.
-      </p>
-    </Stack>
-    <Grid as="ul" gap="lg">
-      <Stack as="li" gap={2}>
-        <h3>Does it save time or money?</h3>
-        <p>
-          I haven’t measured it. In the test, AI cost about 70% more to run with Parley, probably
-          because it looks things up first.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Would it work for a whole organisation?</h3>
-        <p>No other team has used it, so I can’t say how it copes with many people and products.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Does it work for disabled people?</h3>
-        <p>Automatic checks find only some problems. Disabled people haven’t tested it yet.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Do other AI tools do as well?</h3>
-        <p>I’ve tested one. Whichever you use, a person still needs to check its work.</p>
-      </Stack>
-    </Grid>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>Before you invest in one</h2>
-      <p>Five questions to ask in your own organisation, whichever design system you choose.</p>
-    </Stack>
-    <div class="site-ask">
-      <ol>
-        <li>What problem should it solve, and how would we know it had?</li>
-        <li>How many versions of the same button do we have today?</li>
-        <li>Which AI tools are our teams allowed to use?</li>
-        <li>Who will look after it once it’s built?</li>
-        <li>What result would make us stop?</li>
-      </ol>
-      <Stack gap={4}>
-        <h3>Then start small</h3>
-        <p>
-          Pick one product and one team that wants to try it. Measure something before you begin.
-          Make something real, show people, and decide from there.
-        </p>
-      </Stack>
+      </figure>
     </div>
+  </Container>
+
+  <Container as="section" id="powers" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>What AI does in Parley</h2>
+      <p>
+        Teams rarely have time to keep design, code and guidance joined up. In Parley, AI does a lot
+        of that work. Automatic checks and people still decide what gets through.
+      </p>
+    </Stack>
+    <div class="site-powers">
+      <section class="site-power">
+        <Stack gap={3} className="site-power__words">
+          <h3>Builds screens that match</h3>
+          <p>
+            AI looks up Parley’s components and builds with those. Across nine screens it used{' '}
+            {parley.buttons} button styles. Without Parley or any other brand rules, it used{' '}
+            {without.buttons}.
+          </p>
+          <p>
+            <Link href={`${evidence}#screens`}>See all 18 screens</Link>
+          </p>
+        </Stack>
+        <Tries task={expenses} heading="h4" />
+      </section>
+
+      <section class="site-power">
+        <Stack gap={3} className="site-power__words">
+          <h3>Keeps design and code in step</h3>
+          <p>
+            If I change a colour in Figma or in code, AI compares the two and lists the differences.
+            I choose which ones to copy across, and it does the copying.
+          </p>
+          <p>
+            <Link href={file('figma/README.md')}>How the syncing works</Link>
+          </p>
+        </Stack>
+        <p class="site-power__figure" data-surface="inverse">
+          <strong>{shared}</strong>
+          <span>
+            colours, sizes and other values shared by Figma and code, under the same names
+          </span>
+        </p>
+      </section>
+
+      <section class="site-power">
+        <Stack gap={3} className="site-power__words">
+          <h3>Helps check the quality</h3>
+          <p>
+            Every change has to pass these automatic checks before it joins Parley. AI can also
+            score a component in Figma and in code, using the same list of questions each time. I
+            have the final say.
+          </p>
+          <p>
+            <Link href={file('.github/workflows/ci.yml')}>See every check</Link>
+          </p>
+        </Stack>
+        <ul class="site-power__list" role="list">
+          {checks.map((check) => (
+            <li class="site-power__check">
+              <Icon name="check" />
+              <span>{check}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="site-power">
+        <Stack gap={3} className="site-power__words">
+          <h3>Finds what’s missing</h3>
+          <p>
+            AI inspects Parley, and we keep a log of anything Parley couldn’t do while we built this
+            website. The gaps that keep coming up usually get built, so Parley improves as it’s
+            used. These four all started that way.
+          </p>
+          <p>
+            <Link href={`${evidence}#change`}>See how Parley got its table</Link>
+          </p>
+        </Stack>
+        <ul class="site-power__list" role="list">
+          {filled.map(({ gap, name }) => (
+            <li>
+              <Link href={componentHref(name)}>{name}</Link> {gap}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </Container>
+
+  <Container as="section" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>How Parley is governed</h2>
+      <p>You can read all the rules, tools and decisions behind Parley, and so can AI.</p>
+    </Stack>
+    <Grid as="ul" min="lg" gap="lg">
+      {rails({ decisions, total, year }).map(({ title, text, href }) => (
+        <Stack as="li" gap={2}>
+          <h3>
+            <Link href={href} variant="subtle">
+              {title}
+            </Link>
+          </h3>
+          <p>{text}</p>
+        </Stack>
+      ))}
+    </Grid>
+  </Container>
+
+  <Container as="section" className="site-next" data-surface="inverse">
+    <Stack gap={2}>
+      <h2>What comes next</h2>
+      <p>
+        I haven’t built these yet. Both need a system that AI can read, and Parley already is one.
+      </p>
+    </Stack>
+    <Grid as="ul" min="lg" gap="lg">
+      <Stack as="li" gap={2}>
+        <h3>Screens made while you wait</h3>
+        <p>
+          Someone would ask a question, and AI would answer with a screen it puts together there and
+          then from approved components. It’s called{' '}
+          <Link href="https://a2ui.org/">generative UI</Link>, and it only works if AI can read the
+          design system in real time.
+        </p>
+      </Stack>
+      <Stack as="li" gap={2}>
+        <h3>Learning from every team</h3>
+        <p>
+          AI would scan each product to see which components it uses, where it has drifted and what
+          the team had to make for themselves. I’d use that to decide what to improve.
+        </p>
+      </Stack>
+    </Grid>
+    <p>
+      <Link href={file('docs/roadmap.md')}>See the roadmap</Link>
+    </p>
+  </Container>
+
+  <Container as="section" className="site-case__status">
+    <p>
+      Parley is in alpha. I’m the only person working on it, and no other team has used it yet.{' '}
+      <Link href={`${evidence}#limits`}>Read what I don’t know yet</Link>
+    </p>
     <p class="site-case__credit">
       Much of this comes from Brad Frost’s{' '}
       <Link href="https://aianddesign.systems">AI and design systems course</Link>. Lou Manning’s{' '}
