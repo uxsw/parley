@@ -1,7 +1,15 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { handleRequest } from '../../mcp/server.js';
-import { components, recipes, findTokens, searchDocs } from '../../mcp/search.js';
+import {
+  components,
+  decisions,
+  recipes,
+  findDecisions,
+  findTokens,
+  searchDocs,
+} from '../../mcp/search.js';
+import { readDecisions } from '../../scripts/decisions.js';
 
 // Uses the official MCP client, as Claude or Cursor would, with requests going straight to the
 // server's code instead of over the network.
@@ -26,6 +34,7 @@ describe('the MCP server', () => {
   it('offers its tools, all read-only, and says how to use them', async () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual([
+      'find_decisions',
       'find_tokens',
       'get_component',
       'get_guide',
@@ -122,6 +131,53 @@ describe('search', () => {
 
   it('returns nothing for words Parley never uses', () => {
     expect(searchDocs('xylophone')).toEqual([]);
+  });
+});
+
+describe('decisions', () => {
+  it.each([
+    ['tailwind', 'Tailwind is not used'],
+    ['themes', 'Three token layers, and no themes'],
+    ['table on a phone', 'Table, rows of the same details to compare'],
+    ['why does a button have a beak', 'The beak marks whose turn it is to speak'],
+    ['typeface', 'One typeface, Geist, in two weights'],
+  ])('"%s" finds %s', (query, title) => {
+    expect(findDecisions(query).map((d) => d.title)).toContain(title);
+  });
+
+  it('says which still stand, before anything else', async () => {
+    const stands = await call('find_decisions', { query: 'tailwind', limit: 1 });
+    expect(stands.text).toMatch(/^# Tailwind is not used \(2026-12-27\)\n\n\*\*Still stands\.\*\*/);
+    const { text } = await call('find_decisions', { query: 'typeface headings Bricolage' });
+    expect(text).toContain(
+      '**No longer true. Kept as history: do not follow it.** Replaced by "One typeface, Geist, in two weights".',
+    );
+  });
+
+  it('are all listed with their status when there is no query', async () => {
+    const { text } = await call('find_decisions');
+    expect(text.split('\n')).toHaveLength(decisions.length);
+    expect(text).toContain('- A typeface for headings (2026-12-12): No longer true.');
+  });
+
+  it('says so when nothing matches', async () => {
+    expect((await call('find_decisions', { query: 'xylophone' })).text).toContain('No decision');
+  });
+
+  it('never turn up in a search of the guidance', () => {
+    const titles = new Set(decisions.map((d) => d.title));
+    for (const query of ['tailwind', 'themes', 'typeface for headings'])
+      for (const { name } of searchDocs(query, { limit: 10 })) expect(titles.has(name)).toBe(false);
+  });
+
+  const entry = (title, status) => `## ${title} (2027-01-01)\n\n${status}- **Why:** reasons\n`;
+  it.each([
+    ['no status', entry('A', ''), 'must start with a status'],
+    ['a status nobody knows', entry('A', '- **Status:** Maybe.\n'), 'must start with a status'],
+    ['a later decision that is missing', entry('A', '- **Status:** Replaced by "B".\n'), '"B"'],
+    ['no later decision', entry('A', '- **Status:** Replaced.\n'), 'must name'],
+  ])('stop the build with %s', (_, markdown, message) => {
+    expect(() => readDecisions(markdown)).toThrow(message);
   });
 });
 

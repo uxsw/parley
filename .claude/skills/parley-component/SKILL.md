@@ -90,8 +90,9 @@ looking at it.
 
 ## 5. Write it down
 
-- Add an entry at the top of `docs/decisions.md`, in the same shape as the ones there: question, outcome,
+- Add an entry at the top of `docs/decisions.md`, in the same shape as the ones there: status, question, outcome,
   why, what changed, where it differs from the guides and why, and Figma.
+  If it changes or replaces an older decision, update that one's status, then run `npm run ai-docs`.
 - Update `docs/roadmap.md`: remove what's done, add what was put off, and add the component to
   "Untested by a person" if its behaviour or look changed.
 - If a new kind of fault turned up that other components could have, suggest a check for the rubric.

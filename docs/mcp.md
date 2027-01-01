@@ -26,19 +26,24 @@ If your tool doesn't support MCP, give it `parley.md` instead: it has the same b
 | `get_guide` | A whole guide, including the rules for building UI |
 | `find_tokens` | Tokens by purpose, such as "text colour", with their values |
 | `search_docs` | The best matching sections for a few keywords |
+| `find_decisions` | Why Parley works the way it does: [decisions](decisions.md) with their reasons, and whether each still stands |
 
 ## How it works
 
 1. `npm run ai-docs` writes `src/generated/docs.json` from the same sources as `parley.md`, plus the
-   guides listed in `scripts/build-ai-docs.js`.
+   guides listed in `scripts/build-ai-docs.js` and the decisions log.
 2. `mcp/search.js` looks things up in that file and in the tokens. It matches keywords, with a short
    list of synonyms such as "modal" for dialog. It knows nothing about MCP, so other things can use it.
 3. `mcp/server.js` offers those lookups as MCP tools. The search page uses the same search
    ([docs/search.md](search.md)).
 4. `api/mcp.js` runs the server on Vercel, and `vercel.json` gives it the address `/mcp`.
 
-It's published with the website and Storybook, so they always match. The decisions log, the proposals themselves and the
-outline are left out, because they describe what was considered rather than what is true now.
+It's published with the website and Storybook, so they always match. The proposals themselves and the outline are left out,
+because they describe what was considered rather than what is true now.
+
+The decisions log has some old thinking in it too, so it has a lookup of its own. Every entry has a status: it stands, a later
+decision changed it, or a later decision replaced it. The lookup gives that first. `search_docs` and the search page leave the
+log out, so they only answer with what is true now.
 
 ## Change it
 

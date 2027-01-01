@@ -6,7 +6,9 @@ import { z } from 'zod';
 import {
   componentTokens,
   components,
+  decisions,
   findComponent,
+  findDecisions,
   findGuide,
   findTokens,
   guides,
@@ -19,7 +21,8 @@ const INSTRUCTIONS = `Parley is a design system. Before building UI with it, rea
 with get_guide, then call list_components. Look for a recipe first (${recipes.map((r) => r.name).join(', ')}): \
 recipes are components already arranged for part of a page. Call get_component for each recipe or component \
 you use. Use only the recipes, components, props, \
-classes and tokens these tools return: never invent any. If Parley has nothing suitable, say so.`;
+classes and tokens these tools return: never invent any. If Parley has nothing suitable, say so. To learn why Parley works the way it does, or before \
+suggesting a change to it, use find_decisions. Follow the guidance if a decision disagrees with it.`;
 
 const text = (value) => ({ content: [{ type: 'text', text: value }] });
 const error = (value) => ({ ...text(value), isError: true });
@@ -39,6 +42,15 @@ const tokenLine = (t) =>
   `- \`${t.name}\`: ${tokenValue(t)}${t.description ? `. ${t.description}` : ''}`;
 
 const listing = (list) => list.map((c) => `- ${c.name} (${c.status}): ${c.summary}`).join('\n');
+
+const STATUS = {
+  stands: 'Still stands.',
+  changed: 'Partly out of date.',
+  replaced: 'No longer true. Kept as history: do not follow it.',
+};
+const describeDecision = ({ title, date, status, note, body }) =>
+  `# ${title} (${date})\n\n**${STATUS[status]}** ${note.replace(/^Stands\.\s*/, '')}`.trim() +
+  `\n\n${body}`;
 
 function describeComponent(c) {
   const url = storybookUrl(c);
@@ -161,6 +173,32 @@ const handler = createMcpHandler(
                 )
                 .join('\n\n---\n\n')
             : `Nothing matches "${query}". Try other words, or list_components.`,
+        );
+      },
+    );
+
+    server.registerTool(
+      'find_decisions',
+      {
+        title: 'Find decisions',
+        description:
+          'Finds decisions about Parley with the reasons for them, including ideas that were turned down. Each says whether it still stands. Leave the query out to list them all. To find out how to use something, use get_component or search_docs instead.',
+        inputSchema: z.object({
+          query: query('A few keywords, such as "tailwind" or "table phone"').optional(),
+          limit: z.number().int().min(1).max(5).default(3),
+        }),
+        annotations: readOnly,
+      },
+      ({ query, limit }) => {
+        if (!query)
+          return text(
+            decisions.map((d) => `- ${d.title} (${d.date}): ${STATUS[d.status]}`).join('\n'),
+          );
+        const found = findDecisions(query, { limit });
+        return text(
+          found.length
+            ? found.map(describeDecision).join('\n\n---\n\n')
+            : `No decision matches "${query}". Try other words, or leave the query out to list them all.`,
         );
       },
     );

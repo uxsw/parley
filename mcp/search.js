@@ -6,7 +6,7 @@ import config from '../parley.config.json' with { type: 'json' };
 import docs from '../src/generated/docs.json' with { type: 'json' };
 import tokenData from '../src/generated/tokens.json' with { type: 'json' };
 
-export const { components, guides, recipes } = docs;
+export const { components, decisions, guides, recipes } = docs;
 // Recipes are documented the same way as components, so they're found the same way.
 const building = [...recipes, ...components];
 const { tokens } = tokenData;
@@ -106,8 +106,54 @@ function queryTerms(query) {
   return terms;
 }
 
+/** Counts the words of each entry, and how rare each word is among them all. */
+function createIndex(list) {
+  const entries = list.map((entry) => {
+    // The name and heading count for more than the body.
+    const name = words(entry.name);
+    const heading = words(entry.heading);
+    const all = [
+      ...name,
+      ...name,
+      ...name,
+      ...heading,
+      ...heading,
+      ...heading,
+      ...words(entry.body),
+    ];
+    const counts = new Map();
+    for (const w of all) counts.set(w, (counts.get(w) ?? 0) + 1);
+    return { ...entry, nameTerms: name, counts, length: all.length };
+  });
+  const averageLength = entries.reduce((n, e) => n + e.length, 0) / entries.length;
+  const rarity = (term) => {
+    const n = entries.filter((e) => e.counts.has(term)).length;
+    return Math.log(1 + (entries.length - n + 0.5) / (n + 0.5));
+  };
+
+  /**
+   * Finds the entries that best match a query, by keyword (the standard BM25 ranking: rare words
+   * count for more, and long entries don't win just by being long). `adjust` can weigh an entry.
+   */
+  return (typed, limit, adjust) => {
+    const terms = [...typed].map(([term, weight]) => [term, weight * rarity(term)]);
+    return entries
+      .map((entry) => {
+        let score = 0;
+        for (const [term, weight] of terms) {
+          const n = entry.counts.get(term) ?? 0;
+          score += (weight * n * 2.2) / (n + 1.2 * (0.25 + (0.75 * entry.length) / averageLength));
+        }
+        return { entry, score: score * adjust(entry) };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+  };
+}
+
 /** Every section of every document, each carrying the name of the document it came from. */
-const entries = [
+const searchSections = createIndex([
   ...building.flatMap((c) => [
     { kind: 'component', name: c.name, heading: 'Summary', body: c.summary },
     { kind: 'component', name: c.name, heading: 'Props', body: c.props },
@@ -116,55 +162,43 @@ const entries = [
   ...guides.flatMap((g) =>
     g.sections.map((s) => ({ kind: 'guide', name: g.title, audience: g.audience, ...s })),
   ),
-].map((entry) => {
-  // The name and heading count for more than the body.
-  const name = words(entry.name);
-  const heading = words(entry.heading);
-  const all = [...name, ...name, ...name, ...heading, ...heading, ...heading, ...words(entry.body)];
-  const counts = new Map();
-  for (const w of all) counts.set(w, (counts.get(w) ?? 0) + 1);
-  return { ...entry, nameTerms: name, counts, length: all.length };
-});
+]);
 
-const averageLength = entries.reduce((n, e) => n + e.length, 0) / entries.length;
-const rarity = (term) => {
-  const n = entries.filter((e) => e.counts.has(term)).length;
-  return Math.log(1 + (entries.length - n + 0.5) / (n + 0.5));
-};
-
-/**
- * Finds the sections that best match a query, by keyword (the standard BM25 ranking: rare words
- * count for more, and long sections don't win just by being long).
- */
+/** Finds the sections of guidance that best match a query. */
 export function searchDocs(query, { limit = 5 } = {}) {
   const typed = queryTerms(query);
-  const terms = [...typed].map(([term, weight]) => [term, weight * rarity(term)]);
-  return entries
-    .map((entry) => {
-      let score = 0;
-      for (const [term, weight] of terms) {
-        const n = entry.counts.get(term) ?? 0;
-        score += (weight * n * 2.2) / (n + 1.2 * (0.25 + (0.75 * entry.length) / averageLength));
-      }
-      // A component named in the query is probably what it's about. Most questions are about using
-      // Parley, so guides about changing it come lower.
-      if (entry.kind === 'component' && entry.nameTerms.every((w) => typed.get(w) === 1))
-        score *= 1.5;
-      if (entry.audience === 'changing') score *= 0.6;
-      return { entry, score };
-    })
-    .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit)
-    .map(({ entry: { kind, name, heading, body, audience }, score }) => ({
-      kind,
-      name,
-      heading,
-      body,
-      audience,
-      score,
-    }));
+  return searchSections(typed, limit, (entry) => {
+    // A component named in the query is probably what it's about. Most questions are about using
+    // Parley, so guides about changing it come lower.
+    const named = entry.kind === 'component' && entry.nameTerms.every((w) => typed.get(w) === 1);
+    return (named ? 1.5 : 1) * (entry.audience === 'changing' ? 0.6 : 1);
+  }).map(({ entry: { kind, name, heading, body, audience }, score }) => ({
+    kind,
+    name,
+    heading,
+    body,
+    audience,
+    score,
+  }));
 }
+
+const searchDecisions = createIndex(
+  decisions.map((decision) => ({
+    name: decision.title,
+    heading: '',
+    body: decision.body,
+    decision,
+  })),
+);
+
+/**
+ * Finds the decisions that best match a query. Kept apart from searchDocs, so a question about using
+ * Parley is never answered with a decision that no longer stands.
+ */
+export const findDecisions = (query, { limit = 3 } = {}) =>
+  searchDecisions(queryTerms(query), limit, ({ decision }) =>
+    decision.status === 'replaced' ? 0.5 : 1,
+  ).map(({ entry }) => entry.decision);
 
 /**
  * Finds tokens by words in their name or description. Only tokens people may use directly: palette
