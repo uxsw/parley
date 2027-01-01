@@ -210,6 +210,9 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
 - **More for Accordion**, when something needs it: only one row open at a time, a prop to open rows from a page, and rows that
   are headings.
+- **A quiet button's hover in a tinted Table row** can't be seen on the inverse and brand surfaces, because the two colours are the same.
+  Table's second evaluation found it (1 January 2027). Give one of them a different colour there, which John picks, then check
+  every surface. The tint was made neutral to avoid this, so update that entry in the decisions log too.
 - **More for Table**, when something needs it: sorting by a column (the most likely), selecting rows, headings and a first column that stay in
   view, and a compact size.
 - **A status tag**, such as Building or Failed, isn't built. The Dashboard example and the inspection page each make their own.
