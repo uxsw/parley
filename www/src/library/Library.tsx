@@ -46,7 +46,7 @@ export function Library({ groups }: { groups: Group[] }) {
           <section key={id} id={id} className="site-library__group">
             <Stack gap={2}>
               <h2>{title}</h2>
-              <p>{text}</p>
+              {text && <p>{text}</p>}
             </Stack>
             {live.length > 0 && (
               <Showcase

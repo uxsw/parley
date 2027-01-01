@@ -236,7 +236,7 @@ describe('the frame', () => {
     const page = await open(360, 740);
     await page.getByRole('button', { name: 'Menu' }).click();
     const nav = page.getByRole('navigation', { name: 'Main' });
-    await nav.getByRole('link', { name: 'Get started' }).click();
+    await nav.getByRole('link', { name: 'Look inside' }).click();
     expect(await nav.getByRole('link').count()).toBe(0);
     expect(new URL(page.url()).hash).toBe('#start');
     await page.close();

@@ -134,10 +134,10 @@ what Polly knows grows with each project.
 
 ### 8. Make the case for AI and design systems
 
-**Status:** built (1 January 2027), from the [spec](site-pages.md): the home page says what Parley can do with AI at its core,
-Components shows what's in it, and Evidence has the detail. None of it is live yet. John's idea. Before they go live, John checks them with VoiceOver.
+**Status:** built (1 January 2027), from the [spec](site-pages.md): the home page is a case study for people who work on design systems,
+Components is a catalogue, and Evidence has the detail. None of it is live yet. John's idea. Before they go live, John checks them with VoiceOver.
 
-**Done when:** they're live, every claim links to its proof, and a colleague who isn't a designer can name two things Parley does because of AI.
+**Done when:** they're live, every claim links to its proof, and someone who works on design systems has read the home page and said what they took from it.
 
 ### 9. Look into ideas from Waypoint
 

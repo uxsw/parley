@@ -266,6 +266,9 @@ start with the main action; see the roadmap.*
 Plain, with warmth. Short sentences, active voice, and say exactly what happens. Human where it
 helps ("We'll save your answers as you go"), never jokey.
 
+Parley's own website is different: it's John's case study, so it says "I", uses trade words and has opinions. Its rules are
+provisional, and in the [spec for its pages](site-pages.md#rules-for-the-words). *Added 1 Jan 2027.*
+
 ### Test questions
 
 - Is order and precision the first thing you notice?

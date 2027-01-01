@@ -1,21 +1,23 @@
 ---
-import { Button, Container, Grid, Link, Stack } from '../../../src';
+import { Button, Container, Frame, Grid, Link, Stack } from '../../../src';
 import config from '../../../parley.config.json';
-import decisionsLog from '../../../docs/decisions.md?raw';
+import rubric from '../../../.claude/skills/parley-component-eval/rubric.json';
 import synced from '../../../figma/synced.json';
+import { decisions } from '../../../mcp/search.js';
 import test from '../../../tests/fair-test/results.json';
 import color from '../../../tokens/primitive/color.json';
 import { Tries } from '../ai/Comparison';
-import { file, filled, rails } from '../ai/content';
+import { file } from '../ai/content';
 import { screensFor } from '../ai/screens';
 import { body, head, tail, wing } from '../home/bird';
+import { Beaks, Eye, Verdicts } from '../home/Demos';
+import { guidance, log, lookup, question } from '../home/evidence';
 import Wall from '../home/Wall.astro';
-import { inspected, total } from '../inspection/report';
+import { total } from '../inspection/report';
 import Page from '../layouts/Page.astro';
-import { Filled } from '../library/Gaps';
-import { page } from '../site';
+import { components, page, places } from '../site';
 
-// Why a design system with AI at its core matters. Spec: docs/site-pages.md
+// A case study of Parley. John approved the words: docs/home-copy.md. Change them there first.
 // Styles: styles/_home.scss, _ai.scss, _wall.scss and _bird.scss.
 const palettes = color.color as unknown as Record<
   string,
@@ -33,65 +35,221 @@ const choices = [
 const expenses = await screensFor('expenses', 'Claim an expense');
 const { with: parley, without } = test.summary;
 const shared = Object.keys(synced.values).length;
-const decisions = decisionsLog.match(/^## .+\(\d{4}-\d\d-\d\d\)$/gm)!.length;
-const year = inspected.slice(0, 4);
+const prompts = Object.keys(import.meta.glob('../../../tests/prompts/*.json')).length;
+const storybook = places.find(({ label }) => label === 'Storybook')!.href;
+
+const facts = [
+  { figure: decisions.length, words: 'logged decisions', href: file('docs/decisions.md') },
+  { figure: components.length, words: 'components', href: page('components/') },
+  { figure: shared, words: 'tokens shared with Figma', href: file('figma/README.md') },
+  { figure: 'A live', words: 'MCP server', href: file('docs/mcp.md') },
+  { figure: total, words: 'out of 100 on Brad Frost’s inspection', href: page('inspection/') },
+];
+
+const parts = [
+  {
+    title: 'MCP server',
+    text: 'AI tools can look up a component’s props, guidance and tokens before they write a line, and the decisions behind them, each marked with whether it still stands. Public, with no sign-in.',
+    link: 'Connect your AI tool',
+    href: file('docs/mcp.md'),
+  },
+  {
+    title: 'Figma and code, in step both ways',
+    text: `${shared} tokens, the same in Figma and code. Change a value on either side and the sync skill diffs them, asks which to keep and writes the change across.`,
+    link: 'How the sync works',
+    href: file('figma/README.md'),
+  },
+  {
+    title: 'Component evaluation',
+    text: `${rubric.criteria.length} checks against a fixed rubric, in Figma and in code. AI gathers the evidence. A script works out the verdict.`,
+    link: 'Read the rubric',
+    href: file('.claude/skills/parley-component-eval/rubric.json'),
+  },
+  {
+    title: 'Prompt tests',
+    text: `${prompts} prompts with saved answers, most of them written by Claude as it built each component. Every change checks them for invented classes and hard-coded values, and another AI tool’s answers can go through the same check.`,
+    link: 'See the prompts',
+    href: file('tests/prompts/README.md'),
+  },
+  {
+    title: 'Proposals',
+    text: 'New ideas are built for real, but where nothing in the system can import them. Then they’re promoted or deleted, and the reasons go in the log.',
+    link: 'How a proposal works',
+    href: file('docs/proposals.md'),
+  },
+  {
+    title: 'AI components',
+    text: 'PromptField, AiAnswer and AiLabel, for products that need to be clear about what AI made. They only ever say “AI”, never a model’s name.',
+    link: 'See all three',
+    href: page('components/#ai'),
+  },
+];
+
+const story = [
+  {
+    title: 'The gap',
+    text: 'During an inspection, a new AI session built three screens with Parley and had to write its own table. Two of Parley’s own pages already had theirs.',
+  },
+  {
+    title: 'The scope',
+    text: 'I agreed a real HTML table with a required caption. Sorting, selecting rows and a compact size were left out.',
+  },
+  {
+    title: 'The build',
+    text: 'AI drew it in Figma and wrote it in code, with the same names and values.',
+  },
+  {
+    title: 'The checks',
+    text: 'The evaluation caught a Select almost vanishing on a tinted row, at 1.03:1. Those rows no longer have a tint.',
+  },
+  {
+    title: 'The result',
+    text: 'Two days later, in the test above, AI chose Table for five of its six lists.',
+  },
+];
+
+const calls = [
+  {
+    title: 'One look, and no themes',
+    text: 'Parley had four token layers so that it could support a second brand. Nothing used it, so I took themes out and went back to three. Two brands can’t share one codebase now, and I think the simpler tokens are worth it.',
+  },
+  {
+    title: 'No Tailwind, even though AI is better at it',
+    text: 'AI has seen far more Tailwind than Parley. I kept named classes, because you can find a style, read it and see what changing it will affect. AI mostly uses the components, so it rarely has to write CSS.',
+  },
+  {
+    title: 'Menu, before anything needed it',
+    text: 'I usually wait until two places need the same thing. Menu had none. Select’s guidance told people not to use it for actions, and there was nothing else to send them to.',
+  },
+  {
+    title: 'One gradient, and it means AI',
+    text: 'Parley’s principles ruled out gradients: they date quickly, and most mean nothing. I allowed one, around the field where you ask AI and the answer it gives. If it spreads to anything else, it stops working.',
+  },
+];
 ---
 
 <Page
-  title="Parley: a design system with AI at its core"
-  description="Parley is a design system that AI can read, build with, check and help to improve. See what it does today, and what’s next."
+  title="Parley: a design system that shows its reasoning"
+  description="Parley is a design system for data-led software. Tokens, Figma, code and guidance stay in step, and the decisions behind them are written down for people and AI to use."
 >
   <Container as="section" className="site-hero">
     <Stack gap={6} className="site-hero__words">
       <Stack gap={3}>
-        <h1>A design system with AI at its core</h1>
+        <h1>
+          <span class="site-hero__name">Parley</span>A design system that shows its reasoning
+        </h1>
         <p>
-          I’m building Parley to find out what’s possible when AI can read a design system, build
-          with it, check it and help me improve it.
+          Parley is for data-led software that people work in all day. Tokens, Figma, code and
+          guidance stay in step, and the decisions behind them are written down for people and AI to
+          use.
         </p>
       </Stack>
       <Stack direction="row" gap={3}>
-        <Button size="lg" href="#screens">
-          See what it can do
+        <Button size="lg" href={page('components/')}>
+          Browse the components
         </Button>
-        <Button size="lg" variant="secondary" href={page('components/')}>
-          Browse components
+        <Button size="lg" variant="secondary" href={config.repoUrl}>
+          View on GitHub
         </Button>
       </Stack>
     </Stack>
     <Wall />
   </Container>
 
-  <Container as="section" id="screens" className="site-band">
+  <Container>
+    <ul class="site-facts" role="list">
+      {facts.map(({ figure, words, href }) => (
+        <li>
+          <a href={href}>
+            <strong>{figure}</strong> <span>{words}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+
+  <Container as="section" id="why" className="site-band site-band--first">
+    <div class="site-pair">
+      <Stack gap={2} className="site-band__words">
+        <h2>Making components got quick. Deciding didn’t.</h2>
+        <p>
+          AI can draw a component in Figma, write it in code and test it in a day. Knowing which
+          ones to make, why, and what to leave out still takes judgement.
+        </p>
+        <p>
+          That judgement tends to stay in someone’s head. A colleague can go and ask. AI can’t
+          follow reasoning it can’t see.
+        </p>
+        <p>
+          So in Parley, the reasoning is part of the documentation. On a phone, Table scrolls
+          sideways and never turns into cards, because people couldn’t compare down a column. AI can
+          look that up before it builds a table, or before it suggests changing one.
+        </p>
+      </Stack>
+      <figure class="site-reply" data-surface="inverse">
+        <figcaption>
+          <code>find_decisions("{question}")</code>
+        </figcaption>
+        <div class="site-reply__file">
+          <p class="site-reply__line--heading">
+            {lookup.title} <span class="site-quote__date">({lookup.date})</span>
+          </p>
+          {lookup.stands && <p class="site-reply__line--heading">Still stands.</p>}
+          {lookup.lines.map((line) => (
+            <p>{line}</p>
+          ))}
+        </div>
+      </figure>
+    </div>
+  </Container>
+
+  <Container as="section" id="proof" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>It builds screens that match</h2>
+      <h2>
+        Same tasks: {without.buttons} button styles without Parley, {parley.buttons} with it
+      </h2>
       <p>
-        I asked AI for three different screens, three times each, with Parley and without. This is
-        one of them, an expense form. Across all nine screens it used {parley.buttons} button styles
-        with Parley. Without Parley or any other brand rules, it used {without.buttons}.
+        I gave AI three screens to build, three times each, with Parley and without. Across nine
+        screens, text colours went from {without.textColours} to {parley.textColours} as well.
       </p>
       <p>
-        <Link href={page('evidence/#screens')}>See all 18 screens, and how the test was done</Link>
+        Here’s one of the three, an expense form. Without Parley it came out yellow, then blue, then
+        green. It had no brand rules to follow, so some of that gap is about having any system at
+        all.
       </p>
     </Stack>
     <Tries task={expenses} />
-  </Container>
-
-  <Container as="section" id="colour" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>It keeps design and code in step</h2>
+    <Stack gap={2} className="site-band__after">
       <p>
-        Figma and the code share {shared} colours, sizes and other values, under the same names.
-        When one side changes, AI lists the differences, I choose what to keep, and it does the
-        copying. Pick a new colour for the main button and see where it goes.
+        Consistency had a price. At Claude’s pay-as-you-go API prices, the nine screens would cost
+        $8.79 with Parley and $5.19 without, because the AI reads a lot of Parley before it starts.
+        They took about the same time, near three minutes each.
       </p>
       <p>
-        <Link href={file('figma/README.md')}>How the syncing works</Link>
+        <Link href={page('evidence/')}>See all 18 screens and the method</Link>
       </p>
     </Stack>
+  </Container>
+
+  <Container as="section" id="parts" className="site-band">
+    <h2 class="site-band__lead">The parts that aren’t buttons</h2>
+    <Grid as="ul" min="lg" gap="lg" className="site-ruled">
+      {parts.map(({ title, text, link, href }) => (
+        <Stack as="li" gap={2}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+          <p>
+            <Link href={href}>{link}</Link>
+          </p>
+        </Stack>
+      ))}
+    </Grid>
     <div class="site-change" id="change">
       <fieldset class="site-feathers">
-        <legend>Main button colour</legend>
+        <legend>
+          Pick a colour for the primary button and follow it from the token, to the Figma variable,
+          to the button.
+        </legend>
         <div>
           {choices.map((c, i) => (
             <label style={`--_change-color: var(--pl-color-${c.key}-${c.step})`}>
@@ -103,7 +261,7 @@ const year = inspected.slice(0, 4);
                 data-css={`var(--pl-color-${c.key}-${c.step})`}
                 checked={i === 0}
               />
-              <i></i>
+              <i />
               <span>{c.name}</span>
             </label>
           ))}
@@ -116,7 +274,6 @@ const year = inspected.slice(0, 4);
             <i></i>
             <code data-ref>brand.600</code>
           </p>
-          <p class="site-path__note">One line in one file.</p>
         </li>
         <li>
           <h3>The Figma variable</h3>
@@ -124,95 +281,208 @@ const year = inspected.slice(0, 4);
             <i></i>
             <code data-hexout>{choices[0].hex}</code>
           </p>
-          <p class="site-path__note">Copied across with one command.</p>
         </li>
         <li>
           <h3>The button</h3>
           <div>
             <Button size="lg">Save changes</Button>
           </div>
-          <p class="site-path__note">Rebuilt, and checked for contrast.</p>
         </li>
       </ol>
     </div>
   </Container>
 
-  <Container as="section" id="gaps" className="site-band">
-    <div class="site-pair">
-      <Stack gap={2} className="site-band__words">
-        <h2>It checks its work, and finds the gaps</h2>
-        <p>
-          Every change has to pass automatic checks for things like contrast, accessibility and
-          keyboard use, and then it’s up to me.
-        </p>
-        <p>
-          AI also looks for what’s missing. The gaps that keep coming up usually get built, so
-          Parley improves as it’s used. These four started that way, including the table they’re in.
-        </p>
-        <p>
-          <Link href={page('components/#checks')}>See the checks, and what’s still missing</Link>
-        </p>
-      </Stack>
-      <Filled client:load filled={filled} />
-    </div>
-  </Container>
-
-  <Container as="section" id="made" className="site-band">
+  <Container as="section" id="table" className="site-band">
     <Stack gap={2} className="site-band__lead">
-      <h2>How it’s made</h2>
+      <h2>Table, from gap to component</h2>
       <p>
-        I’m building Parley in the open. You can read all the rules, tools and decisions behind it,
-        and so can AI.
+        Parley is for data-led software, and on the morning of 30 December 2026 it had no table.
+        Card and Grid both told people to use one.
       </p>
     </Stack>
-    <Grid as="ul" min="lg" gap="lg">
-      {rails({ decisions, total, year }).map(({ title, text, href }) => (
+    <Grid as="ol" min="sm" gap="lg" className="site-steps">
+      {story.map(({ title, text }) => (
         <Stack as="li" gap={2}>
-          <h3>
-            <Link href={href} variant="subtle">
-              {title}
-            </Link>
-          </h3>
+          <h3>{title}</h3>
           <p>{text}</p>
         </Stack>
       ))}
     </Grid>
-    <p class="site-case__credit">
-      Much of this comes from Brad Frost’s{' '}
-      <Link href="https://aianddesign.systems">AI and design systems course</Link>. Lou Manning’s{' '}
-      <Link href="https://loumanning.com/explorations/waypoint">Waypoint case study</Link> gave me
-      the idea for telling it this way.
+    <div class="site-artefacts">
+      <figure class="site-artefact">
+        <Frame>
+          <div class="site-quote">
+            <p class="site-quote__title">
+              {log.title} <span class="site-quote__date">({log.date})</span>
+            </p>
+            <dl>
+              {log.lines.map(({ label, text }) => (
+                <div>
+                  <dt>{label}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Frame>
+        <figcaption>
+          The log entry: what was decided, and what was left out.{' '}
+          <Link href={file('docs/decisions.md')} aria-label="Read it: the log entry">
+            Read it
+          </Link>
+        </figcaption>
+      </figure>
+      <figure class="site-artefact">
+        <Frame>
+          <div class="site-quote">
+            {guidance.map(({ heading, lines }) => (
+              <>
+                <p class="site-quote__title">{heading}</p>
+                <ul>
+                  {lines.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              </>
+            ))}
+          </div>
+        </Frame>
+        <figcaption>
+          The guidance: when to use Table, and when not to.{' '}
+          <Link
+            href={file('src/components/Table/Table.guidance.md')}
+            aria-label="Read it: the guidance"
+          >
+            Read it
+          </Link>
+        </figcaption>
+      </figure>
+      <figure class="site-artefact site-artefact--wide">
+        <Frame>
+          <Verdicts client:load />
+        </Frame>
+        <figcaption>
+          The verdict, from two new evaluations on 1 January 2027: <strong>FAIL, then PASS</strong>.
+          The build had changed one value in the CSS, and on a phone that faded part of a link’s
+          focus ring. Every test had passed, because the tests used the CSS from before the build.
+          AI fixed it and added a test for the built CSS, and a fresh session evaluated Table again.
+          It passed, with 89 to 97 out of 100. It isn’t perfect: on dark and brand backgrounds, you
+          can’t see a quiet button’s hover in a tinted row.
+        </figcaption>
+      </figure>
+    </div>
+  </Container>
+
+  <Container as="section" id="beak" className="site-band">
+    <Stack gap={2} className="site-band__lead">
+      <h2>One corner marks who’s speaking</h2>
+      <p>
+        In its second week, Parley was well built and generic. Decoration would have been the quick
+        fix, and the first thing to go once a page got busy. I wanted character that carried
+        information.
+      </p>
+      <p>
+        A parley is a conversation, so the shape that identifies it marks whose turn it is to speak.
+        I call it the beak. Buttons and dialogs have it, and so does the selected tab. A text field
+        gets it while it has focus, because then it’s your turn.
+      </p>
+    </Stack>
+    <Grid min="lg" gap="lg" className="site-turns">
+      <Stack gap={6}>
+        <figure class="site-artefact">
+          <Beaks client:load />
+          <figcaption>Click into the field and its corner opens.</figcaption>
+        </figure>
+        <Stack gap={2}>
+          <h3>Where I took it off</h3>
+          <p>
+            Cards come in sets, and the corner was the first thing you saw in a grid. It helped make
+            alerts louder than anything around them. On an 18px checkbox it was too small to read.
+          </p>
+        </Stack>
+      </Stack>
+      <Stack gap={6}>
+        <figure class="site-artefact">
+          <Eye client:load />
+          <figcaption>Change the switch and it blinks.</figcaption>
+        </figure>
+        <Stack gap={2}>
+          <h3>The blink</h3>
+          <p>
+            Things you choose with have an eye instead. Switches, radios and selects blink when you
+            change them. They never blink on hover, or if you’ve asked for less motion.
+          </p>
+        </Stack>
+      </Stack>
+    </Grid>
+    <p class="site-turns__rule">
+      “Add some personality” can’t be checked. “One beak per object, and only on things that speak”
+      can.
     </p>
   </Container>
 
-  <Container as="section" id="next" className="site-band site-band--last" data-surface="subtle">
-    <Stack gap={2} className="site-band__lead">
-      <h2>What comes next</h2>
-      <p>
-        I haven’t built these yet. Both need a system that AI can read, and Parley already is one.
-      </p>
-    </Stack>
-    <Grid as="ul" min="lg" gap="lg" className="site-next">
-      <Stack as="li" gap={2}>
-        <h3>Screens made while you wait</h3>
-        <p>
-          Someone would ask a question, and AI would answer with a screen it puts together there and
-          then from approved components. It’s called{' '}
-          <Link href="https://a2ui.org/">generative UI</Link>, and it only works if AI can read the
-          design system in real time.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Learning from every team</h3>
-        <p>
-          AI would scan each product to see which components it uses, where it has drifted and what
-          the team had to make for themselves. I’d use that to decide what to improve.
-        </p>
-      </Stack>
+  <Container as="section" id="decisions" className="site-band" data-surface="subtle">
+    <h2 class="site-band__lead">Four calls you might disagree with</h2>
+    <Grid as="ul" min="lg" gap="lg" className="site-ruled">
+      {calls.map(({ title, text }) => (
+        <Stack as="li" gap={2}>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </Stack>
+      ))}
     </Grid>
-    <p class="site-next__more">
-      <Link href={file('docs/roadmap.md')}>See the roadmap</Link>
+    <p class="site-band__after">
+      <Link href={file('docs/decisions.md')}>Read all {decisions.length} decisions</Link>
     </p>
+  </Container>
+
+  <Container as="section" id="status" className="site-band site-band--last">
+    <Stack gap={2} className="site-band__lead">
+      <h2>Alpha, and one person’s work</h2>
+      <p>I build Parley with AI, and no other team has used it.</p>
+    </Stack>
+    <dl class="site-method">
+      <div>
+        <dt>The inspection</dt>
+        <dd>
+          AI scored it {total} out of 100 on 30 December 2026, using Brad Frost’s design system
+          inspection. Best practices, shared language and orchestration came out highest, at 9 out
+          of 10. Feedback and adoption was lowest, at 6.{' '}
+          <Link href={page('inspection/')}>Read the full report</Link>
+        </dd>
+      </div>
+      <div>
+        <dt>The test</dt>
+        <dd>
+          Claude helps to build Parley, and it also built and measured the 18 screens. They passed
+          the same accessibility checks with or without Parley.{' '}
+          <Link href={file('tests/fair-test/RESULTS.md')}>Read the results</Link>
+        </dd>
+      </div>
+      <div>
+        <dt>Not checked yet</dt>
+        <dd>
+          Disabled people haven’t tested it. The last VoiceOver check was a short one on 12 December
+          2026, before most components changed. The automatic tests only run in Chromium.
+        </dd>
+      </div>
+      <div>
+        <dt>Missing</dt>
+        <dd>
+          A status label, which AI had to make for itself on six of its nine screens with Parley. A
+          layout for two unequal columns. Version numbers.
+        </dd>
+      </div>
+      <div>
+        <dt>Next</dt>
+        <dd>
+          Generative UI: AI answering a question with a screen it assembles from Parley’s components
+          while you wait. After that, scanning the projects that use Parley, to see what they had to
+          make for themselves. Neither is built.{' '}
+          <Link href={file('docs/roadmap.md')}>See the roadmap</Link>
+        </dd>
+      </div>
+    </dl>
   </Container>
 
   <Container as="section" id="start" className="site-start" data-surface="inverse">
@@ -226,43 +496,42 @@ const year = inspected.slice(0, 4);
         d="M52,340V362M66,342V364M80,340V362M100,340V362M114,338V360"
       ></path>
     </svg>
-    <Stack gap={5} className="site-start__words">
-      <Stack gap={2}>
-        <h2>Get started</h2>
-        <p>
-          Parley isn’t a package you install. You take your own copy, so you can change anything in
-          it.
-        </p>
-        <p>
-          It’s in alpha. I’m the only person working on it, and no other team has used it yet.{' '}
-          <Link href={page('evidence/#limits')}>Read what I don’t know yet</Link>
-        </p>
-      </Stack>
-      <Stack direction="row" gap={3}>
-        <Button size="lg" href={file('docs/rebranding.md')}>
-          Read the guide
-        </Button>
-        <Button size="lg" variant="secondary" href={config.repoUrl}>
-          View on GitHub
-        </Button>
-      </Stack>
-    </Stack>
-    <ol class="site-start__steps pl-grid pl-grid--gap-lg" role="list">
-      <Stack as="li" gap={2}>
-        <h3>Take a copy</h3>
-        <p>Make your own project from Parley’s on GitHub, then open it on your computer.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Change the look</h3>
-        <p>Set your colours, typeface and corners. Most of the look is in four files.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>Build a page</h3>
-        <p>
-          Use the components yourself, or give Parley to your AI tool and ask for what you want.
-        </p>
-      </Stack>
-    </ol>
+    <div class="site-start__words">
+      <h2>Look inside</h2>
+      <ul class="site-start__links" role="list">
+        <li>
+          <Link href={page('components/')} variant="subtle">
+            Browse the components
+          </Link>
+        </li>
+        <li>
+          <Link href={storybook} variant="subtle">
+            Open Storybook
+          </Link>
+        </li>
+        <li>
+          <Link href={config.repoUrl} variant="subtle">
+            Read the code on GitHub
+          </Link>
+        </li>
+        <li>
+          <Link href={file('docs/mcp.md')} variant="subtle">
+            Connect your AI tool
+          </Link>
+        </li>
+        <li>
+          <Link href={file('docs/rebranding.md')} variant="subtle">
+            Take a copy and make it yours
+          </Link>
+        </li>
+      </ul>
+      <p>
+        Much of how Parley works comes from Brad Frost’s{' '}
+        <Link href="https://aianddesign.systems">AI and design systems course</Link>. Lou Manning’s{' '}
+        <Link href="https://loumanning.com/explorations/waypoint">Waypoint</Link> gave me the idea
+        of telling it as a case study.
+      </p>
+    </div>
   </Container>
 </Page>
 
@@ -278,15 +547,11 @@ const year = inspected.slice(0, 4);
 
   // The parrot at the end dozes until you come near.
   const bird = document.getElementById('perched')!;
+  const start = document.getElementById('start')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   if (!calm.matches) bird.classList.add('site-bird--dozing');
-  document
-    .getElementById('start')!
-    .addEventListener('pointerenter', () => bird.classList.remove('site-bird--dozing'));
-  document
-    .getElementById('start')!
-    .addEventListener(
-      'pointerleave',
-      () => !calm.matches && bird.classList.add('site-bird--dozing'),
-    );
+  start.addEventListener('pointerenter', () => bird.classList.remove('site-bird--dozing'));
+  start.addEventListener('pointerleave', () => {
+    if (!calm.matches) bird.classList.add('site-bird--dozing');
+  });
 </script>

@@ -34,4 +34,13 @@
       font-size: var(--pl-font-size-lg);
     }
   }
+
+  .site-library__checks {
+    display: grid;
+    gap: var(--pl-space-2);
+    max-inline-size: var(--pl-size-prose);
+    margin: 0;
+    padding-inline-start: var(--pl-space-5);
+    font-size: var(--pl-font-size-lg);
+  }
 }

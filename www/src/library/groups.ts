@@ -10,21 +10,19 @@ export interface Group {
   /** Its address on the page. */
   id: string;
   title: string;
-  text: string;
+  text?: string;
   entries: Entry[];
 }
 
-const plan = [
+const plan: (Omit<Group, 'entries'> & { names: string[] })[] = [
   {
     id: 'actions',
-    title: 'Act and get around',
-    text: 'For doing something, or going somewhere.',
+    title: 'Actions and navigation',
     names: ['Button', 'Menu', 'Tabs', 'Link'],
   },
   {
     id: 'forms',
-    title: 'Ask for information',
-    text: 'For forms, settings and filters. Try one with your keyboard.',
+    title: 'Forms',
     names: [
       'TextInput',
       'Select',
@@ -38,20 +36,18 @@ const plan = [
   },
   {
     id: 'content',
-    title: 'Show and tell',
-    text: 'For information people read, compare or need to know about.',
+    title: 'Content and feedback',
     names: ['Table', 'Accordion', 'Card', 'Alert', 'Dialog', 'Skeleton'],
   },
   {
     id: 'ai',
-    title: 'Work with AI',
-    text: 'For asking AI something, and being clear about what it made. These examples don’t send anything to AI.',
+    title: 'AI',
+    text: 'These examples don’t send anything to AI.',
     names: ['PromptField', 'AiAnswer', 'AiLabel'],
   },
   {
     id: 'layout',
-    title: 'Put a page together',
-    text: 'You don’t notice these on a page. They space things out, or sit inside the components above.',
+    title: 'Layout and parts',
     names: ['Stack', 'Grid', 'Container', 'Frame', 'MainNav', 'Field', 'Icon'],
   },
 ];
@@ -72,8 +68,11 @@ export const groups: Group[] = [
   })),
   {
     id: 'recipes',
-    title: 'Start from a recipe',
-    text: 'Recipes are components already arranged for part of a page, so nobody has to work it out again.',
-    entries: recipes,
+    title: 'Recipes',
+    text: 'Components already arranged for part of a page.',
+    // Header first, as on a page.
+    entries: ['Header', 'Footer']
+      .map((name) => recipes.find((r) => r.name === name)!)
+      .concat(recipes.filter(({ name }) => !['Header', 'Footer'].includes(name))),
   },
 ];

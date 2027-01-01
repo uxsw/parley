@@ -10,12 +10,12 @@ const elsewhere = import.meta.env.DEV ? config.siteUrl : '';
 /** The address of one of the website's own pages: page('components/button/'). */
 export const page = (path = '') => base + path;
 
-/** The website's sections, in order. Two are parts of the home page for now. */
+/** The website's sections, in order. The last is part of the home page. */
 export const sections: HeaderLink[] = [
   { label: 'Components', href: page('components/') },
-  { label: 'How it’s made', href: page('#made') },
+  { label: 'Evidence', href: page('evidence/') },
   { label: 'Inspection', href: page('inspection/') },
-  { label: 'Get started', href: page('#start') },
+  { label: 'Look inside', href: page('#start') },
 ];
 
 const storybook = `${elsewhere}/storybook/`;

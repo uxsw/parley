@@ -1,6 +1,7 @@
-# Home page copy: draft
+# Home page copy
 
-The words for the home page and the components page, before any design. Notes in italics aren't copy.
+**Approved by John, 1 January 2027.** The words for the home page and the components page. Change them here first, then on the page.
+Notes in italics aren't copy.
 
 ## Home page
 

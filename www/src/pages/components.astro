@@ -1,183 +1,44 @@
 ---
-import { Button, Container, Grid, Icon, Link, Stack } from '../../../src';
-import docs from '../../../src/generated/docs.json';
-import { checks, file, gaps } from '../ai/content';
+import { Container, Link, Stack } from '../../../src';
+import { file } from '../ai/content';
 import Page from '../layouts/Page.astro';
-import { Details } from '../library/Details';
-import { Gaps } from '../library/Gaps';
 import { groups } from '../library/groups';
 import { Library } from '../library/Library';
-import { componentHref, components, page } from '../site';
+import { components, recipes } from '../site';
 
-// What's in Parley, and why you can trust it. Spec: docs/site-pages.md. Styles: styles/_library.scss and _ai.scss.
-
-// What the MCP server sends an AI tool that asks about Table, shortened.
-const table = docs.components.find(({ name }) => name === 'Table')!;
-const whenToUse = table.sections.find(({ heading }) => heading === 'When to use')!;
-const reply = [
-  `# ${table.name}`,
-  '',
-  table.summary,
-  '',
-  `## ${whenToUse.heading}`,
-  '',
-  ...whenToUse.body.split('\n'),
-].map((line) => {
-  const [, mark = '', text] = line.match(/^(#+ |- )?(.*)$/)!;
-  return { mark, text, heading: mark.startsWith('#') };
-});
+// A catalogue of what's in Parley. John approved the words: docs/home-copy.md. Styles: styles/_library.scss.
 ---
 
 <Page
   title="Components | Parley"
-  description="Every Parley component to try, the checks each one has to pass, and what’s still missing."
+  description="Every Parley component and recipe, most of them live to try, with links to their guidance and code."
 >
-  <Container as="section" className="site-case">
-    <Stack gap={6} className="site-case__words">
-      <Stack gap={3}>
-        <h1>Components that people and AI can build with</h1>
-        <p>
-          There are {components.length} so far, and I add one when something real needs it. These
-          are the real components, so try them here, then follow a name for its guidance and code.
-        </p>
-      </Stack>
-      <Stack direction="row" gap={3}>
-        <Button size="lg" href="#checks">
-          See how they’re checked
-        </Button>
-        <Button size="lg" variant="secondary" href="#gaps">
-          See what’s missing
-        </Button>
-      </Stack>
+  <Container as="section" className="site-case site-case--catalogue">
+    <Stack gap={3} className="site-case__words">
+      <h1>Components</h1>
+      <p>
+        {components.length} components and {recipes.length} recipes, all in alpha. Most are live
+        here. Each name links to its guidance and code.
+      </p>
     </Stack>
-  </Container>
-
-  <Container as="section" className="site-band">
     <Library client:load groups={groups} />
   </Container>
 
   <Container as="section" id="checks" className="site-band">
-    <Stack gap={2} className="site-band__lead">
+    <Stack gap={6} className="site-band__words">
       <h2>What every component comes with</h2>
+      <ul class="site-library__checks">
+        <li>Tokens for every value it uses</li>
+        <li>Guidance that says when to use it, and when not to</li>
+        <li>
+          A story for each variant, size and state, scanned for accessibility on four surfaces
+        </li>
+        <li>Contrast checks that stop the build if a pairing fails</li>
+        <li>A matching Figma component, apart from the layout primitives</li>
+      </ul>
       <p>
-        A component isn’t finished when it looks right. It also has to work for the people who use
-        it, and make sense to the people and AI who build with it.
+        Something missing? <Link href={file('docs/site-gaps.md')}>Read the gap log</Link>
       </p>
-    </Stack>
-    <div class="site-powers">
-      <section class="site-power">
-        <Stack gap={3} className="site-power__words">
-          <h3>Checks it has to pass</h3>
-          <p>
-            These run on every change, and one failure stops it joining Parley. AI can also score a
-            component in Figma and in code, using the same questions each time. I have the final
-            say.
-          </p>
-          <p>
-            Automatic checks miss things. I last went through the components with a screen reader on
-            12 December 2026, before most of them changed, and disabled people haven’t tested them
-            yet.
-          </p>
-          <p>
-            <Link href={file('.github/workflows/ci.yml')}>See every check</Link>
-          </p>
-        </Stack>
-        <ul class="site-power__list" role="list">
-          {checks.map(({ name, detail }) => (
-            <li class="site-power__check">
-              <Icon name="check" />
-              <div>
-                <strong>{name}</strong>
-                <p>{detail}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="site-power">
-        <Stack gap={3} className="site-power__words">
-          <h3>Guidance that AI can read</h3>
-          <p>
-            Every component says when to use it, when not to, and how to keep it accessible. People
-            read that in Storybook. AI tools look up the same words, so they build with the real
-            component and don’t invent their own.
-          </p>
-          <p>
-            <Link href={file('docs/mcp.md')}>Connect your own AI tool</Link>
-          </p>
-        </Stack>
-        <figure class="site-reply" data-surface="inverse">
-          <figcaption>What AI gets when it looks up a table in Parley</figcaption>
-          <pre class="site-reply__file"><code>{reply.map(({ mark, text, heading }) => <span class:list={['site-reply__line', { 'site-reply__line--heading': heading, 'site-reply__line--item': mark === '- ' }]}><span class="site-reply__mark">{mark}</span>{`${text}\n`}</span>)}</code></pre>
-          <p>It also gets the settings, accessibility notes, examples and Figma link.</p>
-        </figure>
-      </section>
-    </div>
-  </Container>
-
-  <Container as="section" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>Small things, big character</h2>
-      <p>
-        Parley has a strong character on purpose. The challenge has been keeping it without making
-        pages less flexible or cohesive, so it lives in small details that don’t get in the way.
-      </p>
-    </Stack>
-    <Details client:load />
-  </Container>
-
-  <Container as="section" id="gaps" className="site-band">
-    <Stack gap={2} className="site-band__lead">
-      <h2>How gaps get filled</h2>
-      <p>
-        AI inspects Parley, and we log anything it couldn’t do while we built this website. At the
-        start of 30 December 2026, it had no table. This is how it got one, and who did what.
-      </p>
-    </Stack>
-    <Grid as="ol" min="sm" gap="lg" className="site-steps">
-      <Stack as="li" gap={2}>
-        <h3>AI found the gap</h3>
-        <p>
-          During the inspection, a new AI session was asked for three screens. It had to write its
-          own table, as I’d already done twice.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>A person decided</h3>
-        <p>
-          I agreed what to build and what to leave out. The reasons went into the{' '}
-          <Link href={file('docs/decisions.md')}>decisions log</Link>.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI built it twice</h3>
-        <p>Once in Figma and once in code, with the same names and the same values.</p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>It was checked</h3>
-        <p>
-          Automatic tests covered every example on four backgrounds. AI then scored it against a
-          fixed list, and we fixed the faults it found.
-        </p>
-      </Stack>
-      <Stack as="li" gap={2}>
-        <h3>AI put it to use</h3>
-        <p>
-          Two days later, in <Link href={page('evidence/#screens')}>our test</Link>, AI chose{' '}
-          <Link href={componentHref('Table')}>Table</Link> for five of its six lists.
-        </p>
-      </Stack>
-    </Grid>
-    <Stack gap={6} className="site-case__after">
-      <Stack gap={2}>
-        <h3>What’s still missing</h3>
-        <p>
-          The gaps that keep coming up usually get built first.{' '}
-          <Link href={file('docs/site-gaps.md')}>Read the full log</Link>
-        </p>
-      </Stack>
-      <Gaps client:load gaps={gaps} />
     </Stack>
   </Container>
 </Page>
