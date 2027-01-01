@@ -24,8 +24,9 @@ number is in `results.json`. How it was done, and what it can't show, is in the 
 - **Parley has more corner styles on purpose.** Its buttons, fields and tabs each have their own.
 - **The AI had less to write.** With Parley it wrote about 540 lines of CSS in all. Without, about 4,300, which a team would have to look after.
   We didn't plan to measure this.
-- **It cost more to run with Parley,** about $8.79 against $5.19 for nine screens, at the prices the tool reports. The AI spends longer looking
-  things up. The time was about the same, near three minutes a screen.
+- **The AI used more with Parley.** At Claude's pay-as-you-go API prices, nine screens come to about $8.79 with it and $5.19 without. That's
+  Claude Code's own estimate, not a bill: a subscription such as Claude Pro covers the runs within its usage limits. The AI reads a lot of Parley
+  before it starts. The time was about the same, near three minutes a screen.
 
 ## Be fair about it
 
