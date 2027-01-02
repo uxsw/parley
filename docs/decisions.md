@@ -27,7 +27,9 @@ the older one's status too. One entry per proposal:
   three times. Only the home page will use it for now. It was built anyway, because dashboards are what Parley is for.
 - **With or without a picture:** a picture goes on top, and without one there's a single line above, as the website had. Both were kept
   because John likes the line.
-- **48px between figures with no picture,** and 24px with. Nothing boxes in a ruled figure, so at 24px the lines nearly touched.
+- **48px between figures with no picture.** Nothing boxes in a ruled figure, so at 24px the lines nearly touched.
+- **A line between figures with pictures,** down a 32px gap. John asked for it after seeing Stat on the home page with 24px and no line: the
+  picture and the words below it didn't hold together. It's the same line that goes above a figure with no picture.
 - **One row or a list, never in between.** Five figures in a Grid fall as four and one. The group counts its figures, and only makes a row if it
   has room for them all.
 - **The look:** no beak, because they come in sets. The figure is always the normal text colour: never green or red for good or bad.

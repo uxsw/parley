@@ -100,7 +100,7 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - `linked` on Card, Showcase item and Stat: whether there's an `href`.
 - `picture` on Stat and StatGroup: whether there is one. `picture content` swaps it: the pictures on Stat's page (`_Stat picture`) are
   examples, so add your own. `layout` is a row or a list, which in code follows the space.
-- `divider` on Stat: the line above a figure in a list with pictures. Turn it off on the first.
+- `divider` on Stat: the line before a figure with a picture, down the gap in a row and above it in a list. Turn it off on the first.
 - `stat 3` to `stat 6` on StatGroup show or hide its figures, which in code are its children.
 - `explanation` on AiLabel: whether it has content, which in code is what makes it a button. It also has `open`, while its
   panel is showing.

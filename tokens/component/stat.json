@@ -8,8 +8,8 @@
     },
     "column-gap-picture": {
       "$type": "dimension",
-      "$value": "{column-gap.md}",
-      "$description": "Between figures with pictures. The pictures have edges of their own, as cards do."
+      "$value": "{column-gap.lg}",
+      "$description": "Between figures with pictures. It has a line down the middle, so each side gets half of it."
     },
     "line-width": {
       "$type": "dimension",
@@ -18,7 +18,7 @@
     "line": {
       "$type": "color",
       "$value": "{color.border.strong}",
-      "$description": "The line above a figure with no picture."
+      "$description": "The line above a figure with no picture, and between figures with pictures in a row."
     },
     "divider": {
       "$type": "color",

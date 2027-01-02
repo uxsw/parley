@@ -207,7 +207,6 @@ the component being worked on are noted here, and picked up when each one's turn
   there. Found while drawing Menu.
 - **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
   ring too.
-- **Use Stat on the website.** It's built in code and drawn in Figma (2 January 2027). Next: use it on the website's home page, with pictures drawn there from the [Illustration](illustration.md) guide.
 - **More for Stat**, when something needs it: a change since last time, such as "+12%", and a much larger size, as on the inspection page.
 - **More space between columns with no box.** 24px suits cards, which have padding. Ruled items have none, so their lines nearly touch. Try
   48px, as `column-gap.xl`. "The parts that aren't buttons" on the home page is where to check it. Stat already uses 48px, from its own token.
