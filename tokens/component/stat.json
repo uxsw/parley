@@ -1,0 +1,103 @@
+{
+  "stat": {
+    "$description": "A key figure with a few words, in a row of two to six.",
+    "column-gap": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Between figures with no picture. Nothing boxes them in, so they need more space than cards, or the lines above them nearly touch."
+    },
+    "column-gap-picture": {
+      "$type": "dimension",
+      "$value": "{column-gap.md}",
+      "$description": "Between figures with pictures. The pictures have edges of their own, as cards do."
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{border-width.thin}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "The line above a figure with no picture."
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.border.default}",
+      "$description": "Between figures with pictures, once they're a list. Quieter than line: the pictures already separate them."
+    },
+    "line-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between the line and what's under it, and below each figure in a list."
+    },
+    "picture-gap": {
+      "$type": "dimension",
+      "$value": "{space.md}",
+      "$description": "Between the picture and the figure, below it or beside it."
+    },
+    "picture-ratio": {
+      "$type": "number",
+      "$value": "{aspect-ratio.wide}",
+      "$description": "Shape of the picture, the same as in Card."
+    },
+    "picture-radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "All four corners, like Card. No beak: they come in sets."
+    },
+    "picture-max-width": {
+      "$type": "dimension",
+      "$value": "{column-size.sm}",
+      "$description": "The widest a picture gets beside its words, in a list."
+    },
+    "words-gap": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "Between the figure and its label: close, so they read as one thing."
+    },
+    "figure-font-family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.heading}"
+    },
+    "figure-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.3xl}"
+    },
+    "figure-font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.heading}"
+    },
+    "figure-letter-spacing": {
+      "$type": "number",
+      "$value": "{letter-spacing.tight}",
+      "$extensions": { "uk.co.parley": { "type": "letterSpacing", "unit": "em" } }
+    },
+    "figure-line-height": {
+      "$type": "number",
+      "$value": "{line-height.display}"
+    },
+    "figure-fg": {
+      "$type": "color",
+      "$value": "{color.text.default}",
+      "$description": "Always the normal text colour. Never coloured to say good or bad."
+    },
+    "label-font-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "label-fg": {
+      "$type": "color",
+      "$value": "{color.text.subtle}"
+    },
+    "label-fg-link": {
+      "$type": "color",
+      "$value": "{color.text.link}",
+      "$description": "The label when the figure is a link. Underlined too."
+    },
+    "underline-hover": {
+      "$type": "dimension",
+      "$value": "{border-width.thick}",
+      "$description": "Underline thickness under the pointer, as on Link."
+    }
+  }
+}

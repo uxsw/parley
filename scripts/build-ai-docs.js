@@ -21,6 +21,7 @@ const GUIDES = [
   'docs/rebranding.md',
   'docs/proposals.md',
   'docs/recipes.md',
+  'docs/illustration.md',
 ];
 
 const tokensData = JSON.parse(await readFile('src/generated/tokens.json', 'utf8'));

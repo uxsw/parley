@@ -112,6 +112,7 @@
       "component/select": "enabled",
       "component/combobox": "enabled",
       "component/skeleton": "enabled",
+      "component/stat": "enabled",
       "component/switch": "enabled",
       "component/table": "enabled",
       "component/tabs": "enabled",

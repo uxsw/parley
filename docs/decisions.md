@@ -18,6 +18,46 @@ the older one's status too. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## Stat, a key figure with a few words (2027-01-02)
+
+- **Status:** Stands.
+- **Question:** What do people use for a few numbers worth stopping at, such as the facts that open a page or a dashboard?
+- **Outcome:** New component, Stat, with a StatGroup that lays them out. John chose pictures that count from four directions, and agreed the scope.
+- **Why:** the home page's five facts looked exactly like the text-only items further down, and the website's gap log had a large figure
+  three times. Only the home page will use it for now. It was built anyway, because dashboards are what Parley is for.
+- **With or without a picture:** a picture goes on top, and without one there's a single line above, as the website had. Both were kept
+  because John likes the line.
+- **48px between figures with no picture,** and 24px with. Nothing boxes in a ruled figure, so at 24px the lines nearly touched.
+- **One row or a list, never in between.** Five figures in a Grid fall as four and one. The group counts its figures, and only makes a row if it
+  has room for them all.
+- **The look:** no beak, because they come in sets. The figure is always the normal text colour: never green or red for good or bad.
+- **Where it differs from the guides:**
+  - Modern Web Guidance has each card respond to its own width. Here the group decides, because a figure on a phone can be wider than one in a
+    row of five.
+  - 02UI has no component like this.
+- **Left out:** changes such as "+12%", numbers that count up, and a much larger size, which the inspection page's score would need.
+- **Changed:** [Stat](../src/components/Stat/Stat.guidance.md). Grid's guidance now points to it.
+- **Figma:** drawn on a page of its own, with its variables synced. `StatGroup` holds six figures and shows three, with switches for the
+  rest, so nobody has to detach it. Each picture sits in a frame that holds its 16:9 shape, because swapping a picture drops Figma's own
+  ratio lock.
+
+## A style for illustrations (2027-01-02)
+
+- **Status:** Stands.
+- **Question:** The wall of components on the home page has a style of its own. Should other pictures be able to use it?
+- **Outcome:** Yes, written down as [Illustration](illustration.md), with ten example drawings. Agreed by John, after seeing it tried four
+  ways on the home page's key figures.
+- **Why:** nothing recorded the style, so each new picture would have been a fresh guess. The figures also showed that colour was all
+  in the hero and nowhere else.
+- **Count when you can:** where there's a number, the picture is made of that many marks. John chose this over symbols for the key
+  figures.
+- **Colours come in sets of four,** so nobody picks single colours. Damson, red and green are left out, because they already mean
+  something beside a number.
+- **Rules, not a library:** pictures live with the page that shows them. Components only leave a space for one.
+- **Changed:** [Illustration](illustration.md), which AI tools can look up too, and a pointer in the
+  [design foundations](design-foundations.md).
+- **Figma:** nothing yet. The drawings are only in code.
+
 ## The website has its own repo (2027-01-02)
 
 - **Status:** Stands.

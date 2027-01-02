@@ -6,7 +6,7 @@ in step, and AI tools can read all of them.
 [See the website](https://parley.johncowen.co.uk) or [open Storybook](https://parley.johncowen.co.uk/storybook/)
 
 You don't install Parley as a package. Each project takes its own copy, rebrands it and changes what
-it needs. It's still early: there are 28 components and 3 recipes, all at alpha, in light mode only.
+it needs. It's still early: there are 29 components and 3 recipes, all at alpha, in light mode only.
 
 ## Start a project with it
 

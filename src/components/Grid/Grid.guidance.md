@@ -17,6 +17,7 @@ figma: Grid
 - When a recipe already arranges what you're showing. Look for one first.
 - For items in one column, or a row of buttons. Use Stack.
 - For two columns of different widths, such as a heading with words beside it. Parley has no layout for that yet.
+- For key figures with a few words each. Use StatGroup.
 - For rows of the same details that people compare down a column. Use a table.
 - For the fields of a form. One column is easier to follow.
 
@@ -24,7 +25,7 @@ figma: Grid
 
 - Choose how narrow a column may get with `min`, not how many columns there are. Grid fits as many as it can, and
   they share the width equally.
-- `min="sm"` is 12rem, for short items such as a number with its label. `min="md"` is 16rem, for cards and most other
+- `min="sm"` is 12rem, for short items such as a few words each. `min="md"` is 16rem, for cards and most other
   things, and is the default. `min="lg"` is 24rem, for items that need room, such as a form or a large picture.
 - It goes by the space it's in, not the screen. The same Grid works across a page, in a sidebar and in a Dialog, so
   never add media queries to it.

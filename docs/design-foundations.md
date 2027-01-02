@@ -193,6 +193,7 @@ Rules that keep it a language rather than a decoration:
   plain, not an eye: it turns, and never blinks. *Added 30 Dec 2026.*
 - **A table has no beak.** Hairlines and no box, like an accordion. The beaks are left to the buttons in its rows.
   *Added 30 Dec 2026.*
+- **A stat has no beak.** Key figures come in sets, like cards. A picture in one has four 8px corners. *Added 2 Jan 2027.*
 - **A dialog keeps its beak.** It interrupts to ask something, so it is speaking. Its other three corners are
   8px, like the fields and cards around it. A large dialog fills a phone's screen, so it has no corners
   there. *Added 23 Dec 2026.*
@@ -252,6 +253,11 @@ has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from
 - **Judge a gradient by what people see, not how it's made.** The light passing over a Skeleton is drawn with one, but
   people see light, so it's fine. It stays neutral, and never takes these colours.
 - **What isn't AI stays plain**, even beside something that is.
+
+### Pictures
+
+Small pictures that support words have a style of their own: flat blocks, circles and one deep curve, in one of five colour sets. Where
+there's a number, the picture counts it. The rules and examples are in [Illustration](illustration.md). *Added 2 Jan 2027.*
 
 ### Button order
 

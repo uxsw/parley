@@ -80,6 +80,7 @@ About 20 minutes. Do it before a release, and add a row when a component is adde
 | Accordion: With a button to open them all | Tab to "Open all" and press Space                        | That the button is now expanded, or its new name, "Close all"                         |
 | Table: With links and buttons             | Move to the table, then across and down its cells        | Its caption and size, and the heading of each column and row                          |
 | Table: In a narrow space                  | Tab to it, then press Right Arrow                        | The caption, and that the table scrolls                                               |
+| Stat: As links | Move to the group, then Tab through it | Its name and how many figures, then each figure and label as one link, with no picture |
 | Tabs: Default                          | Tab in, then press Right Arrow                           | Each tab's name, that it's selected, and its place in the set                         |
 |                                        | Press Tab                                                | The panel that belongs to that tab                                                    |
 | Tabs: With counts                      | Tab in, then press Right Arrow                           | Each tab's name, then its count                                                       |

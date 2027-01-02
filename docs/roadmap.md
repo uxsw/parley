@@ -207,6 +207,10 @@ the component being worked on are noted here, and picked up when each one's turn
   there. Found while drawing Menu.
 - **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
   ring too.
+- **Use Stat on the website.** It's built in code and drawn in Figma (2 January 2027). Next: use it on the website's home page, with pictures drawn there from the [Illustration](illustration.md) guide.
+- **More for Stat**, when something needs it: a change since last time, such as "+12%", and a much larger size, as on the inspection page.
+- **More space between columns with no box.** 24px suits cards, which have padding. Ruled items have none, so their lines nearly touch. Try
+  48px, as `column-gap.xl`. "The parts that aren't buttons" on the home page is where to check it. Stat already uses 48px, from its own token.
 - **Four items in a Grid** can fall as three and one. It could go from four to two instead, if it looks wrong often enough.
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
 - **More for Accordion**, when something needs it: only one row open at a time, a prop to open rows from a page, and rows that
@@ -236,7 +240,7 @@ the component being worked on are noted here, and picked up when each one's turn
 - **Right-to-left pages.** Radix components need to be told the direction, and Parley doesn't pass it on yet.
 - **The seam** isn't used by any component since Alert and Card changed. Decide whether to keep it.
 - **The blink** is good enough for now, and could be refined.
-- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Accordion, Table, Grid, Frame, Skeleton, AiLabel, PromptField, AiAnswer, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
+- **Untested by a person:** Button, Dialog, Link, Switch, RadioGroup, Checkbox, Tabs, TextInput, Textarea, Select, Combobox, Menu, MainNav, Alert, Card, Accordion, Table, Stat, Grid, Frame, Skeleton, AiLabel, PromptField, AiAnswer, Header, Footer and Showcase in Safari and Firefox, on a phone, and with a screen
   reader.
 
 ## Paused: a way of working

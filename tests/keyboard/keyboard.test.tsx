@@ -27,6 +27,8 @@ import {
   RadioGroup,
   Select,
   Showcase,
+  Stat,
+  StatGroup,
   Switch,
   Table,
   TableCell,
@@ -1191,6 +1193,25 @@ describe('Showcase', () => {
       await userEvent.tab();
       await expect.element(element).toHaveFocus();
     }
+  });
+});
+
+describe('StatGroup', () => {
+  test('Tab moves through the linked figures in order, and Enter follows one', async () => {
+    render(
+      <StatGroup>
+        <Stat figure={52} label="logged decisions" href="#decisions" />
+        <Stat figure={34} label="of 40 seats used" />
+        <Stat figure={28} label="components" href="#components" />
+      </StatGroup>,
+    );
+    await userEvent.tab();
+    await expect.element(page.getByRole('link', { name: '52 logged decisions' })).toHaveFocus();
+    await userEvent.tab();
+    await expect.element(page.getByRole('link', { name: '28 components' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(location.hash).toBe('#components');
+    history.replaceState(null, '', location.pathname + location.search);
   });
 });
 
