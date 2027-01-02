@@ -145,9 +145,9 @@ You can delete these. They record how Parley was made, and your copy works witho
 - `.impeccable/`: saved design reviews.
 - `docs/Parley — design system outline.md`: Parley's plan. Also remove the "Full plan" line near the
   top of `CLAUDE.md`.
-- `site/`: the 404 page, which is a talking parrot. Redraw it or delete it. If you delete it, also
-  remove `sitePages` from `.storybook/main.ts`, `site` from `package.json`, `tsconfig.json`,
-  `vitest.config.ts` and `.claude/launch.json`, and the `tests/site/` folder.
+- `site/`: the search page, if you don't want one. It calls itself "Ask Parley", so change its words if you keep it. If you delete it,
+  also remove `site` and the second half of `build:live` from `package.json`, `/search` from `vercel.json`, `site` from `tsconfig.json`
+  and `.claude/launch.json`, `site` and `sitePages` from `vitest.config.ts`, and the `tests/site/` folder.
 - The entries in `docs/decisions.md`. Keep the file and its template for your own.
 - `proposals/kicker/`: a design idea Parley hasn't decided on. Look at it first in case you want
   it. If you delete it, also remove the mentions of `kicker` in `CLAUDE.md` and `docs/proposals.md`.
@@ -165,11 +165,12 @@ Run `npm run ai-docs` afterwards.
 
 ## 6. Put it online
 
-`npm run build:live` makes a folder, `live-site/`, that any web host can serve. It has the website at the
-main address and Storybook at `/storybook/`. Parley's is on Vercel, which reads its settings from `vercel.json`.
+`npm run build:live` makes a folder, `live-site/`, that any web host can serve. It has Storybook at
+`/storybook/` and the search page. Parley's is on Vercel, which reads its settings from `vercel.json`.
 On another host, make `/storybook` redirect to `/storybook/`, because Storybook doesn't load without the slash.
 
-The website (`www/`) is about Parley, so rewrite it before you publish it.
+The main address goes to Storybook until you put something else there. Parley's own website is [a separate project](https://github.com/uxsw/parley-web),
+which you don't need.
 
 On Vercel you also get an MCP server at `/mcp`, so AI tools can look things up in your version. Set
 `siteUrl` in `parley.config.json` to your own address, so its Storybook links go to the right place,

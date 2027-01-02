@@ -4,7 +4,7 @@
 the sections that match best, then asks Claude to write a short answer from those sections alone,
 citing each one. The sections are shown under the answer, so people can check it.
 
-It's a showpiece for the live site, built with Parley's components. It isn't part of Parley.
+It's a showpiece, built with Parley's components. It isn't part of Parley.
 
 ## How it works
 

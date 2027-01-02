@@ -139,7 +139,7 @@ Layout primitives (Stack, Grid, Container) may skip the tokens file and use `fd.
 A recipe is an approved arrangement of components for part of a page, such as Header and Footer. They live in
 `src/recipes/<Name>/`. Read `docs/recipes.md` before making or changing one. In short:
 
-- Look for a recipe before arranging components yourself, in `playground/`, `www/` and examples too.
+- Look for a recipe before arranging components yourself, in `playground/` and examples too.
 - It has the same parts as a component, but **no token file**: it uses `fd.` and `sem.` for spacing and
   surface colours only. If it needs a look none of its components has, add that to the component.
 - Its guidance also has "What it's made of" and "Content" sections.
@@ -191,15 +191,17 @@ sense without the sections around it. Keep `mcp/search.js` free of anything spec
 - `npm run watch:tokens` — rebuild tokens on save
 - `npm run storybook` — Storybook on :6006 (use the Surface toolbar to test every surface)
 - `npm run playground` — prototype playground app
-- `npm run site` — the live site's own pages (`site/`): the search page (`docs/search.md`) and the
-  404 page. Showpieces, not part of Parley: never copy their CSS or
-  drawing into components
-- `npm run www` — Parley's website (`www/`, Astro) on :4321. Built with Parley but not part of it:
-  its classes start with `site-`, and what Parley couldn't do is logged in `docs/site-gaps.md`. Plan:
-  `docs/site-first-slice.md`. `npm run test:www` builds it and tests every page
-- `npm run build:live` — the whole live site in `live-site/`, which Vercel publishes: the website at `/`,
-  Storybook at `/storybook/`, and the search and 404 pages. Old addresses redirect in `vercel.json`
+- `npm run site` — the search page (`site/`, `docs/search.md`). A showpiece, not part of Parley: never copy its CSS into
+  components
+- `npm run build:live` — what Vercel publishes from this repo, in `live-site/`: Storybook at `/storybook/` and the search
+  page. The MCP server is published with them
 - `npm run build` — CSS, the live site and playground
+
+Parley's website is a separate repo, <https://github.com/uxsw/parley-web>, which installs Parley from GitHub. It owns the address
+`parley.johncowen.co.uk` and forwards `/storybook/`, `/search`, `/mcp` and `/parley.md` to this one. It reads Parley's files by path, such
+as `brand/`, `mcp/search.js` and `tests/prompts/`, so moving one can break its next update. What it finds missing in Parley is in its
+`docs/site-gaps.md`.
+
 - `npm run ai-docs` — regenerate `parley.md` and `src/generated/docs.json`
 - `npm run api` — the MCP server and the search page's answers on :3333, to try them before they're published
 - `npm run figma:tokens` — write `figma/tokens.json` for the Figma file

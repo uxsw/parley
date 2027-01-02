@@ -57,7 +57,7 @@ Next, from the website's home page, one at a time with John:
 - A row of links with short descriptions, and numbered steps.
 - **Two unequal columns that become one**, such as the home page's words beside a picture. Grid only does equal ones. It
   would use a container query.
-- A status label: a word with a colour, such as Confirmed. Six of the nine screens in the [fair test](../tests/fair-test/RESULTS.md)
+- A status label: a word with a colour, such as Confirmed. Six of the nine screens in the [fair test](https://github.com/uxsw/parley-web/blob/main/tests/fair-test/RESULTS.md)
   made their own. It's a component, not a recipe, but it's the gap AI runs into most.
 
 **The page container** is now a component, Container (27 December 2026, see the [decisions log](decisions.md)).
@@ -72,10 +72,11 @@ building the recipes, so try it in a new session too.
 
 ### 4. Build one small real product
 
-**Status:** planned. The product is Parley's own website: see the [brief](site-brief.md) and the plan for its
-[first slice](site-first-slice.md). It lives in this repo, so how separate projects install and update Parley is still open.
+**Status:** started. The product is Parley's own website: see the [brief](https://github.com/uxsw/parley-web/blob/main/docs/site-brief.md) and the plan for its
+[first slice](https://github.com/uxsw/parley-web/blob/main/docs/site-first-slice.md). Since 2 January 2027 it has [its own repo](https://github.com/uxsw/parley-web), and installs Parley
+from GitHub at a version it chooses. That works for a project of John's with Parley's own look. How one with another brand would do it is still open.
 
-Nothing uses Parley yet, so we can't tell what it's missing.
+Until something uses Parley, we can't tell what it's missing. What the website finds is in its [gap log](https://github.com/uxsw/parley-web/blob/main/docs/site-gaps.md).
 
 - First decide how projects share Parley: how they install it, get updates, and set their own look.
   Parley can't be installed yet (see [decisions](decisions.md)).
@@ -134,8 +135,8 @@ what Polly knows grows with each project.
 
 ### 8. Make the case for AI and design systems
 
-**Status:** built (1 January 2027), from the [spec](site-pages.md): the home page is a case study for people who work on design systems,
-Components is a catalogue, and Evidence has the detail. None of it is live yet. John's idea. Before they go live, John checks them with VoiceOver.
+**Status:** built (1 January 2027), from the [spec](https://github.com/uxsw/parley-web/blob/main/docs/site-pages.md): the home page is a case study for people who work on design systems,
+Components is a catalogue, and Evidence has the detail. John's idea. They're live, and John still needs to check them with VoiceOver.
 
 **Done when:** they're live, every claim links to its proof, and someone who works on design systems has read the home page and said what they took from it.
 
