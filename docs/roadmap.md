@@ -207,6 +207,11 @@ the component being worked on are noted here, and picked up when each one's turn
   there. Found while drawing Menu.
 - **A focus ring on Select and Combobox options.** Only a pale fill marks the one with keyboard focus. Menu's items have a
   ring too.
+- **Stat**, a key figure with a few words and a space for a picture. Agreed by John on 2 January 2027, and next to build. The website needed a
+  large figure three times. On a phone the picture sits beside the words. The pictures follow [Illustration](illustration.md) and live on
+  the website.
+- **More space between columns with no box.** 24px suits cards, which have padding. Ruled items have none, so their lines nearly touch. Try
+  48px, as `column-gap.xl`. "The parts that aren't buttons" on the home page is where to check it. Stat doesn't need it.
 - **Four items in a Grid** can fall as three and one. It could go from four to two instead, if it looks wrong often enough.
 - **Grids still made by hand:** the playground's, and those in the Storybook examples. Move them to Grid when next working there.
 - **More for Accordion**, when something needs it: only one row open at a time, a prop to open rows from a page, and rows that

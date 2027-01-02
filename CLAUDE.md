@@ -80,6 +80,11 @@ Read `docs/token-architecture.md` before changing tokens or component CSS. In sh
 - Every `tokens/semantic/surface-*.json` must define the same tokens.
 - Component CSS must work on every surface without surface-specific selectors.
 
+## Illustration
+
+- Before drawing a picture, or asking for one, read `docs/illustration.md`: three shapes, five colour sets, and count when there's a
+  number. Pictures live with the page that shows them, never in a component.
+
 ## Icons
 
 - Components draw icons with `<Icon name="<role>" />`. Roles are named by meaning and listed in

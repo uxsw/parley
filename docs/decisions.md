@@ -18,6 +18,23 @@ the older one's status too. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## A style for illustrations (2027-01-02)
+
+- **Status:** Stands.
+- **Question:** The wall of components on the home page has a style of its own. Should other pictures be able to use it?
+- **Outcome:** Yes, written down as [Illustration](illustration.md), with ten example drawings. Agreed by John, after seeing it tried four
+  ways on the home page's key figures.
+- **Why:** nothing recorded the style, so each new picture would have been a fresh guess. The figures also showed that colour was all
+  in the hero and nowhere else.
+- **Count when you can:** where there's a number, the picture is made of that many marks. John chose this over symbols for the key
+  figures.
+- **Colours come in sets of four,** so nobody picks single colours. Damson, red and green are left out, because they already mean
+  something beside a number.
+- **Rules, not a library:** pictures live with the page that shows them. Components only leave a space for one.
+- **Changed:** [Illustration](illustration.md), which AI tools can look up too, and a pointer in the
+  [design foundations](design-foundations.md).
+- **Figma:** nothing yet. The drawings are only in code.
+
 ## The website has its own repo (2027-01-02)
 
 - **Status:** Stands.

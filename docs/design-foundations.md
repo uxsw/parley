@@ -253,6 +253,11 @@ has a look of its own, and nothing else may borrow it. *Agreed 28 Dec 2026, from
   people see light, so it's fine. It stays neutral, and never takes these colours.
 - **What isn't AI stays plain**, even beside something that is.
 
+### Pictures
+
+Small pictures that support words have a style of their own: flat blocks, circles and one deep curve, in one of five colour sets. Where
+there's a number, the picture counts it. The rules and examples are in [Illustration](illustration.md). *Added 2 Jan 2027.*
+
 ### Button order
 
 In a dialog, buttons sit at the end of the row, with the way out first and the main action last, in the
