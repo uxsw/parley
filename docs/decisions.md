@@ -37,7 +37,9 @@ the older one's status too. One entry per proposal:
   - 02UI has no component like this.
 - **Left out:** changes such as "+12%", numbers that count up, and a much larger size, which the inspection page's score would need.
 - **Changed:** [Stat](../src/components/Stat/Stat.guidance.md). Grid's guidance now points to it.
-- **Figma:** not drawn yet, and its variables aren't synced.
+- **Figma:** drawn on a page of its own, with its variables synced. `StatGroup` holds six figures and shows three, with switches for the
+  rest, so nobody has to detach it. Each picture sits in a frame that holds its 16:9 shape, because swapping a picture drops Figma's own
+  ratio lock.
 
 ## A style for illustrations (2027-01-02)
 

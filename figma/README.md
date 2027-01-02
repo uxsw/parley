@@ -82,7 +82,7 @@ component (the `figma` field). Stack, Grid and Container have no Figma component
 hold parts that only exist in Figma, to build the component from: `Accordion item` and `_Accordion content` (Accordion; the second is what a row opens to show, to write in or swap), `Radio` (Radio group), `AiLabel panel` (AI label), `Tab`
 (Tabs), `Alert dismiss` (Alert), `Select option`, `Select group label` and `Select menu` (Select),
 `Combobox menu` (Combobox), `Menu item` (Menu), `Main nav menu` (Main nav), `Showcase item` (Showcase), `_Frame content` (what a Frame starts with, to swap for something real), `Text input action` (Text input), and `_Field control` (Field's placeholder
-control, to swap for a real one). Table's page has `Table header` and `Table cell` too, which code also has. For a table with
+control, to swap for a real one). Table's page has `Table header` and `Table cell` too, which code also has, and Stat's has `StatGroup`. For a table with
 more or fewer rows or columns, detach `Table`: its cells stay linked.
 
 Figma component properties use the React prop names (`variant`, `size`, `shape`, `iconStart`), plus:
@@ -97,7 +97,11 @@ Figma component properties use the React prop names (`variant`, `size`, `shape`,
 - `scrolls` on Table: whether it's too wide for its space, which in code it works out itself. `state=hover` on Table header
   and Table cell is one cell of a tinted row, so set it on every cell in the row. Their `content` chooses between text and a
   Link or Button, and in code is whatever's inside.
-- `linked` on Card and Showcase item: whether there's an `href`.
+- `linked` on Card, Showcase item and Stat: whether there's an `href`.
+- `picture` on Stat and StatGroup: whether there is one. `picture content` swaps it: the pictures on Stat's page (`_Stat picture`) are
+  examples, so add your own. `layout` is a row or a list, which in code follows the space.
+- `divider` on Stat: the line above a figure in a list with pictures. Turn it off on the first.
+- `stat 3` to `stat 6` on StatGroup show or hide its figures, which in code are its children.
 - `explanation` on AiLabel: whether it has content, which in code is what makes it a button. It also has `open`, while its
   panel is showing.
 - `status` on AiAnswer is the React prop. `answer` and `answer so far` are its content, finished and unfinished.

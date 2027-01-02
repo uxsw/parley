@@ -4,7 +4,7 @@ status: alpha
 summary: A key figure with a few words, in a row of two to six. Each can have a picture, and can link to where the figure comes from.
 css: pl-stat
 react: Stat
-figma: Stat
+figma: https://www.figma.com/design/HK3beo1178bsWkKuC4T1Hy/Parley?node-id=222-382
 ---
 
 ## When to use
