@@ -396,7 +396,7 @@
     "Components/skeleton/highlight": ">color/loading/highlight",
     "Components/skeleton/radius": ">radius/md",
     "Components/stat/column-gap": ">space/12",
-    "Components/stat/column-gap-picture": ">column-gap/md",
+    "Components/stat/column-gap-picture": ">column-gap/lg",
     "Components/stat/divider": ">color/border/default",
     "Components/stat/figure-fg": ">color/text/default",
     "Components/stat/figure-font-family": ">font-family/heading",

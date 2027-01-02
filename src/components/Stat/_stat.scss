@@ -22,6 +22,7 @@ $row-from: (
     --_stat-column-gap: #{tokens.$stat-column-gap};
     --_stat-space-after: #{tokens.$stat-line-gap};
     --_stat-divider-width: #{tokens.$stat-line-width};
+    --_stat-rule-width: 0;
     --_stat-picture-columns: min(40%, #{tokens.$stat-picture-max-width}) minmax(0, 1fr);
 
     display: grid;
@@ -41,6 +42,7 @@ $row-from: (
           --_stat-flow: column;
           --_stat-space-after: 0;
           --_stat-divider-width: 0;
+          --_stat-rule-width: #{tokens.$stat-line-width};
           --_stat-picture-columns: minmax(0, 1fr);
         }
       }
@@ -53,9 +55,19 @@ $row-from: (
     min-inline-size: 0;
     border-block-start: tokens.$stat-line-width solid tokens.$stat-line;
 
-    // With a picture, the line is only there to separate the figures in a list.
+    // With a picture, there's a line down each gap in a row, or a quieter one between the items of a list.
     &:has(.pl-stat__picture) {
+      position: relative;
       border-block-start: var(--_stat-divider-width) solid tokens.$stat-divider;
+
+      // In the middle of the gap, and as tall as the row. It takes no space, so the pictures stay the same size.
+      &:not(:first-child)::before {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(var(--_stat-column-gap) / -2);
+        border-inline-start: var(--_stat-rule-width) solid tokens.$stat-line;
+        content: '';
+      }
 
       &:first-child {
         border-block-start-width: 0;

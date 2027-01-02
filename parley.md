@@ -3566,7 +3566,8 @@ With `href`, all of it is one link.
 
 #### Pictures
 
-- Give every Stat in the group a picture, or none of them. Without pictures, each has a line above it.
+- Give every Stat in the group a picture, or none of them. Without pictures, each has a line above it. With them, a
+  line down each gap ties every picture to its own words.
 - Draw them as the [Illustration guide](https://github.com/uxsw/parley/blob/main/docs/illustration.md) says: where there's
   a number, draw that many marks, from the real data.
 - Each picture needs a background of its own that fills its frame. In a product, use the same background for the whole row.
