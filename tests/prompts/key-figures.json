@@ -1,0 +1,10 @@
+{
+  "id": "key-figures",
+  "target": "tsx",
+  "prompt": "Using Parley (read parley.md), build a React section for the top of an expenses dashboard. It shows four key figures, each linking to its own page: 214 claims this month, 3 claims that are late, £8,420 waiting to be paid, and 34 of 40 seats used. There are no pictures.",
+  "expect": [
+    { "pattern": "<StatGroup[\\s>]", "description": "the figures are laid out by a StatGroup" },
+    { "pattern": "<StatATTRSfigure=", "description": "each figure is a Stat" },
+    { "pattern": "<StatATTRShref=", "description": "each links to its own page" }
+  ]
+}

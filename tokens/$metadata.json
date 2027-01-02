@@ -32,6 +32,7 @@
     "component/select",
     "component/combobox",
     "component/skeleton",
+    "component/stat",
     "component/switch",
     "component/table",
     "component/tabs",

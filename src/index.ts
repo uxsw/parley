@@ -49,6 +49,8 @@ export { Skeleton } from './components/Skeleton/Skeleton';
 export type { SkeletonProps } from './components/Skeleton/Skeleton';
 export { Stack } from './components/Stack/Stack';
 export type { Space, StackProps } from './components/Stack/Stack';
+export { Stat, StatGroup } from './components/Stat/Stat';
+export type { StatGroupProps, StatProps } from './components/Stat/Stat';
 export { Switch } from './components/Switch/Switch';
 export type { SwitchProps } from './components/Switch/Switch';
 export { Table, TableCell, TableHeader } from './components/Table/Table';

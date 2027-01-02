@@ -1,0 +1,143 @@
+// Stat and StatGroup. See Stat.guidance.md. The group decides the layout, not each figure: all in one
+// row when there's room for every one of them, and otherwise a list.
+@use 'stat-tokens' as tokens;
+
+// How wide the group must be to hold this many in a row.
+$row-from: (
+  3: 32rem,
+  4: 44rem,
+  5: 54rem,
+  6: 64rem,
+);
+
+@layer pl.components {
+  .pl-stat-group {
+    container-type: inline-size;
+    inline-size: 100%;
+  }
+
+  // Starts as a list. The queries below turn it into a row by changing only these.
+  .pl-stat-group__items {
+    --_stat-flow: row;
+    --_stat-column-gap: #{tokens.$stat-column-gap};
+    --_stat-space-after: #{tokens.$stat-line-gap};
+    --_stat-divider-width: #{tokens.$stat-line-width};
+    --_stat-picture-columns: min(40%, #{tokens.$stat-picture-max-width}) minmax(0, 1fr);
+
+    display: grid;
+    grid-auto-flow: var(--_stat-flow);
+    grid-auto-columns: minmax(0, 1fr);
+    column-gap: var(--_stat-column-gap);
+    padding: 0;
+    list-style: none;
+
+    &:has(.pl-stat__picture) {
+      --_stat-column-gap: #{tokens.$stat-column-gap-picture};
+    }
+
+    @each $count, $width in $row-from {
+      @container (width >= #{$width}) {
+        &:not(:has(> :nth-child(#{$count + 1}))) {
+          --_stat-flow: column;
+          --_stat-space-after: 0;
+          --_stat-divider-width: 0;
+          --_stat-picture-columns: minmax(0, 1fr);
+        }
+      }
+    }
+  }
+
+  .pl-stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+    border-block-start: tokens.$stat-line-width solid tokens.$stat-line;
+
+    // With a picture, the line is only there to separate the figures in a list.
+    &:has(.pl-stat__picture) {
+      border-block-start: var(--_stat-divider-width) solid tokens.$stat-divider;
+
+      &:first-child {
+        border-block-start-width: 0;
+      }
+    }
+  }
+
+  .pl-stat__content {
+    --_stat-label-fg: #{tokens.$stat-label-fg};
+
+    // minmax(0): a long word breaks, instead of widening the column.
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-block: tokens.$stat-line-gap var(--_stat-space-after);
+    color: tokens.$stat-figure-fg;
+    text-decoration: none;
+
+    &:has(> .pl-stat__picture) {
+      grid-template-columns: var(--_stat-picture-columns);
+      gap: tokens.$stat-picture-gap;
+      align-items: center;
+      padding-block: var(--_stat-space-after);
+    }
+
+    // The list starts and ends at its own edges, so the space around it is up to the page.
+    .pl-stat:first-child > &:has(> .pl-stat__picture) {
+      padding-block-start: 0;
+    }
+
+    .pl-stat:last-child > & {
+      padding-block-end: 0;
+    }
+
+    &[href] {
+      --_stat-label-fg: #{tokens.$stat-label-fg-link};
+    }
+  }
+
+  .pl-stat__picture {
+    overflow: hidden;
+    border-radius: tokens.$stat-picture-radius;
+
+    > * {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: tokens.$stat-picture-ratio;
+      object-fit: cover;
+    }
+  }
+
+  .pl-stat__words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: tokens.$stat-words-gap;
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  .pl-stat__figure {
+    font-family: tokens.$stat-figure-font-family;
+    font-size: tokens.$stat-figure-font-size;
+    font-weight: tokens.$stat-figure-font-weight;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: tokens.$stat-figure-letter-spacing;
+    line-height: tokens.$stat-figure-line-height;
+  }
+
+  .pl-stat__label {
+    color: var(--_stat-label-fg);
+    font-size: tokens.$stat-label-font-size;
+    text-wrap: balance;
+
+    .pl-stat__content[href] & {
+      text-decoration-line: underline;
+      text-decoration-thickness: from-font;
+      text-underline-offset: 0.15em;
+    }
+
+    .pl-stat__content[href]:hover & {
+      text-decoration-thickness: tokens.$stat-underline-hover;
+    }
+  }
+}

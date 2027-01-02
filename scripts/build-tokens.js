@@ -272,6 +272,12 @@ const CONTRAST_PAIRS = [
     ['menu.item-fg-danger', bg, 4.5, 'menu item that destroys something'],
     ['menu.item-focus', bg, 3, 'focus ring in a menu'],
   ]),
+  // Stat
+  ...['color.background.default', 'color.background.raised'].flatMap((bg) => [
+    ['stat.figure-fg', bg, 4.5, 'key figure'],
+    ['stat.label-fg', bg, 4.5, 'label of a key figure'],
+    ['stat.label-fg-link', bg, 4.5, 'label of a key figure that is a link'],
+  ]),
   ['tabs.tab-fg', 'color.background.default', 4.5, 'unselected tab label'],
   ['tabs.tab-fg', 'tabs.tab-bg-hover', 4.5, 'tab label on hover'],
   ['tabs.tab-fg-selected', 'tabs.indicator', 4.5, 'selected tab label'],
