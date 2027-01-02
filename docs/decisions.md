@@ -18,6 +18,22 @@ the older one's status too. One entry per proposal:
 - **Figma:** link to the frame or branch
 ```
 
+## The website has its own repo (2027-01-02)
+
+- **Status:** Stands.
+- **Question:** Should Parley's website stay in the same repo as Parley?
+- **Outcome:** No. It moved to [parley-web](https://github.com/uxsw/parley-web), with its history. Decided by John directly.
+- **Why:** anyone taking a copy of Parley also got a website that had nothing to do with them, and had to work around it.
+- **What stayed:** Storybook, the MCP server and search, including the search page. It searches Parley's docs and is built with its
+  components, so anyone's copy can use it.
+- **How the website gets Parley:** it installs it from GitHub, at a version that only changes when someone updates it.
+- **Addresses:** the website has `parley.johncowen.co.uk`, and forwards Storybook, search and the MCP server to this repo's own Vercel project.
+- **What it costs:** a change to both takes two steps, Parley first and then the website. The website reads some of Parley's files by
+  path, so moving one can break its next update.
+- **Changed:** `www/`, the 404 page, the fair test and the website's plans moved. Older entries here that name those files mean the
+  ones in the website's repo. New decisions about the website go in [its own log](https://github.com/uxsw/parley-web/blob/main/docs/decisions.md).
+- **Figma:** nothing
+
 ## AI tools can look up decisions (2027-01-01)
 
 - **Status:** Stands.
@@ -430,7 +446,7 @@ the older one's status too. One entry per proposal:
 ## The website leads with components, not the parrot (2026-12-24)
 
 - **Status:** Stands.
-- **Question:** What should the top of the [website's](site-brief.md) home page look like, and how much of it should
+- **Question:** What should the top of the [website's](https://github.com/uxsw/parley-web/blob/main/docs/site-brief.md) home page look like, and how much of it should
   the parrot carry?
 - **Outcome:** Direction D, "the wall of components", chosen by John from four working sketches. The parrot is a
   supporting motif, and never the idea the system is built around.
@@ -455,7 +471,7 @@ the older one's status too. One entry per proposal:
 - **Status:** Changed by "Three token layers, and no themes": tokens do the tuning, not a theme.
 - **Question:** Should principle 3, "Foundations travel, flourishes don't", change so components can be more
   expressive?
-- **Outcome:** Replace. Decided by John while planning the [website](site-brief.md), not through a proposal
+- **Outcome:** Replace. Decided by John while planning the [website](https://github.com/uxsw/parley-web/blob/main/docs/site-brief.md), not through a proposal
   folder. It is now "Foundations travel, expression is tuned by the theme".
 - **Why:** The long-term aim is highly crafted, expressive pages built entirely from Parley. The old principle
   kept personality in the default theme and in one-off pages, so ideas from those pages had no way in.

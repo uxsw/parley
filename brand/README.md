@@ -28,7 +28,7 @@ ready to edit. The face and the mouth are holes, so the background shows through
 "Parley" set in Pacifico and turned into outlines, from John's drawing in Figma (December 2026). It is
 the only place a script face appears, so the font itself is never loaded. Keep it small, about the
 size of a line of navigation, and use Geist wherever the name is part of a sentence or heading. On
-other backgrounds, paste the path inline and give it `currentColor`, as `site/404.html` does.
+other backgrounds, paste the path inline and give it `currentColor`, as the website's [404 page](https://github.com/uxsw/parley-web/blob/main/src/pages/404.astro) does.
 
 ## Construction
 
@@ -81,8 +81,8 @@ made of. `parley-mark-inline.svg` exposes the parts for this: set `color` for on
 
 ## Not done yet
 
-- **Whole parrot** as a brand file. There is a first one on the live site's 404 page
-  (`site/404.html`), in blue-and-gold macaw colours: the mark is its head, unchanged, and the seam
+- **Whole parrot** as a brand file. There is a first one on the website's 404 page
+  ([in the website's repo](https://github.com/uxsw/parley-web/blob/main/src/pages/404.astro)), in blue-and-gold macaw colours: the mark is its head, unchanged, and the seam
   runs on down the body. It is drawn for that page, so it isn't a file here yet.
 - **Lockup with the name.** The mark and the wordmark sit side by side in Storybook and on the live
   site's pages, but there isn't a single file of the two together.

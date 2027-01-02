@@ -267,7 +267,7 @@ Plain, with warmth. Short sentences, active voice, and say exactly what happens.
 helps ("We'll save your answers as you go"), never jokey.
 
 Parley's own website is different: it's John's case study, so it says "I", uses trade words and has opinions. Its rules are
-provisional, and in the [spec for its pages](site-pages.md#rules-for-the-words). *Added 1 Jan 2027.*
+provisional, and in the [spec for its pages](https://github.com/uxsw/parley-web/blob/main/docs/site-pages.md#rules-for-the-words). *Added 1 Jan 2027.*
 
 ### Test questions
 

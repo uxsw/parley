@@ -23,7 +23,7 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle,
-    // On the live site, this is Parley's website. Storybook is at /storybook/.
+    // Online, Storybook is at /storybook/, and / is whatever the address leads with: for Parley, its website.
     brandUrl: '/',
     brandTarget: '_self',
     colorPrimary: ember,

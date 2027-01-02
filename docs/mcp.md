@@ -38,7 +38,7 @@ If your tool doesn't support MCP, give it `parley.md` instead: it has the same b
    ([docs/search.md](search.md)).
 4. `api/mcp.js` runs the server on Vercel, and `vercel.json` gives it the address `/mcp`.
 
-It's published with the website and Storybook, so they always match. The proposals themselves and the outline are left out,
+It's published with Storybook and the search page, so they always match. The proposals themselves and the outline are left out,
 because they describe what was considered rather than what is true now.
 
 The decisions log has some old thinking in it too, so it has a lookup of its own. Every entry has a status: it stands, a later

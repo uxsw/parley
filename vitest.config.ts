@@ -32,7 +32,7 @@ const keyboard = {
   test: { name: 'keyboard', include: ['tests/keyboard/**/*.test.tsx'], browser: browser() },
 };
 
-// The 404 page's parrot. Plain functions, so no browser is needed.
+// How the search page reads an answer. Plain functions, so no browser is needed.
 const site = { test: { name: 'site', include: ['tests/site/**/*.test.ts'] } };
 
 // The search page, in a browser with a stand-in for the server, so no test asks the real AI.

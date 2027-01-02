@@ -2,8 +2,6 @@ dist
 storybook-static
 live-site
 playground/dist
-www/dist
-www/.astro
 package-lock.json
 # Prose docs: Prettier pads markdown tables, which makes them harder to edit
 docs
@@ -19,6 +17,3 @@ parley.md
 
 # Impeccable critique snapshots, written by the tool
 .impeccable
-
-# Made by AI for the fair test, and kept exactly as they came
-tests/fair-test/runs
